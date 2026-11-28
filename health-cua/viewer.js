@@ -1,5 +1,6 @@
 // Episode player: one synthetic task through the API, our GUI and OpenMRS. A pointer replays each recorded action on the
 // screenshots (glide, press, type, scroll, keys), the API pane follows by phase, and playback starts when the player is in view.
+// Like a video: a click on the screen pauses or plays, and the slider below previews any step on hover.
 const PHASES = ['Read the chart', 'Place the order', 'Write the note', 'Finish'];
 const NAMES = { api: 'API', gui: 'GUI', openmrs: 'OpenMRS' };
 const SPEED = +new URLSearchParams(location.search).get('speed') || 1;  // the overview video plays faster
@@ -38,14 +39,14 @@ function locate(list, w, hasFinalFrame) {
 function init() {
   S = makeStage($('shot'), () => BASE);
   agents();
-  buildCalls(); buildPhases(); buildOutcome(); drawLanes(); verdict('api-verdict', 'api');
+  buildCalls(); drawLanes(); scrubber();
   addEventListener('resize', () => { clearTimeout(drawLanes.t); drawLanes.t = setTimeout(drawLanes, 200); });
   document.querySelectorAll('.tab').forEach((t) => t.addEventListener('click', () => { userPaused = true; stop(); setUi(t.dataset.ui); }));
-  $('prev').onclick = () => { userPaused = true; stop(); show(i - 1); };
-  $('next').onclick = () => { userPaused = true; stop(); show(i + 1); };
-  $('play').onclick = () => { if (playing) { userPaused = true; stop(); } else { userPaused = false; start(); } };
+  const toggle = () => { if (playing) { userPaused = true; stop(); } else { userPaused = false; start(); } };
+  $('shot').addEventListener('click', toggle);
   $('scrub').oninput = (e) => { userPaused = true; stop(); show(+e.target.value); };
   $('viewer').addEventListener('keydown', (e) => {
+    if (e.key === ' ' && e.target === $('viewer')) { toggle(); e.preventDefault(); }
     if (e.key === 'ArrowRight') { userPaused = true; stop(); show(i + 1); e.preventDefault(); }
     if (e.key === 'ArrowLeft') { userPaused = true; stop(); show(i - 1); e.preventDefault(); }
   });
@@ -74,12 +75,12 @@ function pick(key) {
   const load = CACHE[key] ? Promise.resolve(CACHE[key]) : fetch(ROOTDIR + (key ? key + '/' : '') + 'episode.json?v=202611281200').then((r) => r.json()).then((d) => (CACHE[key] = d));
   load.then((d) => {
     D = d; BASE = ROOTDIR + (key ? key + '/' : ''); apiShown = -1, i = 0;  // the old step may lie past the end of this episode
-    $('calls').innerHTML = ''; $('outcome-grid').innerHTML = '';
-    buildCalls(); buildOutcome(); drawLanes(); verdict('api-verdict', 'api');
+    $('calls').innerHTML = '';
+    buildCalls(); drawLanes();
     document.querySelectorAll('.tab').forEach((t) => { t.hidden = !D.interfaces[t.dataset.ui]; });
     ui = D.interfaces.gui ? 'gui' : 'openmrs';
     document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.ui === ui)));
-    show(0);
+    show(0); chapters();
     if (visible && !reduced) start();
   });
 }
@@ -113,7 +114,7 @@ function drawLanes() {
     userPaused = true; stop();
     const g = d.dataset.g, k = +d.dataset.k;
     if (g === 'api') { const t = frames(ui).findIndex((f) => f.phase >= frames('api')[k].phase); show(t >= 0 ? t : 0); return; }
-    if (g !== ui) { ui = g; document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.ui === ui))); }
+    if (g !== ui) { ui = g; document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.ui === ui))); chapters(); }
     show(k);
   };
   laneCursor(-1);
@@ -148,63 +149,52 @@ function buildCalls() {
     ol.append(li);
   });
   const fin = el('li', 'final-item');
-  fin.append(el('div', 'tool', 'Done'), el('p', 'final', D.interfaces.api.final));
+  fin.append(el('div', 'tool', 'Done. ' + graded('api')), el('p', 'final', D.interfaces.api.final));
   ol.append(fin);
 }
 
-function buildPhases() {
-  PHASES.forEach((p, k) => {
-    const b = el('button', 'phase', p);
-    b.type = 'button';
-    b.onclick = () => { userPaused = true; stop(); show(frames(ui).findIndex((f) => f.phase === k)); };
-    $('phases').append(b);
-  });
+// The grader's result in a few words, shown when an episode ends.
+function graded(n) {
+  const v = D.interfaces[n];
+  if (v.success) return 'The grader passed it.';
+  return `The grader failed it (${v.checks.filter((c) => !c.pass).map((c) => c.label).join(', ')}).`;
 }
 
-// The grader's verdict on every check of the task, per interface, with the episode's result below (the checks the task was written with).
-function buildOutcome() {
-  const box = $('outcome-grid');
-  const uis = ['api', 'gui', 'openmrs'].filter((n) => D.interfaces[n]);
-  const t = el('table', 'verdict');
-  t.append(el('caption', null, `Grader verdict on each check of this task, ${D.model}`));
-  const head = el('tr');
-  head.append(el('th', null, 'Check'));
-  uis.forEach((n) => { const th = el('th'); th.scope = 'col'; th.append(el('span', 'dot ' + n), document.createTextNode(NAMES[n])); head.append(th); });
-  const thead = el('thead'); thead.append(head);
-  const body = el('tbody');
-  D.interfaces[uis[0]].checks.forEach(({ label }) => {
-    const tr = el('tr'); const th = el('th', null, label); th.scope = 'row'; tr.append(th);
-    uis.forEach((n) => {
-      const c = D.interfaces[n].checks.find((x) => x.label === label), ok = !!(c && c.pass);
-      const td = el('td', ok ? 'ok' : 'fail', ok ? '✓' : '✗'); td.setAttribute('aria-label', ok ? 'passed' : 'failed'); tr.append(td);
-    });
-    body.append(tr);
+// The slider under the screen, as in a video player: coloured chapters by phase, and on hover the screen at that step
+// with the phase and chart section.
+function scrubber() {
+  const box = $('scrubber'), peek = $('peek'), pimg = peek.querySelector('img'), plab = peek.querySelector('span');
+  const at = (e) => {
+    const r = $('scrub').getBoundingClientRect(), m = frames(ui);
+    const t = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+    return { k: Math.round(t * (m.length - 1)), x: t * r.width };
+  };
+  box.addEventListener('mousemove', (e) => {
+    const { k, x } = at(e), f = frames(ui)[k];
+    pimg.src = BASE + f.img;
+    plab.innerHTML = `<b>${PHASES[f.phase]}</b>${f.sec ? ' · ' + f.sec : ''}`;
+    const w = peek.offsetWidth, W = box.clientWidth;
+    peek.style.left = Math.max(0, Math.min(W - w, x - w / 2)) + 'px';
+    peek.classList.add('on');
   });
-  const fr = el('tr'); const fth = el('th', null, 'Episode'); fth.scope = 'row'; fr.append(fth);
-  uis.forEach((n) => {
-    const v = D.interfaces[n], td = el('td', v.success ? 'ok' : 'fail');
-    td.append(el('b', null, v.success ? 'Success' : 'Failed'), el('small', null, v.actions + (n === 'api' ? ' tool calls' : ' actions')));
-    fr.append(td);
-  });
-  const foot = el('tfoot'); foot.append(fr);
-  t.append(thead, body, foot);
-  box.append(t);
+  box.addEventListener('mouseleave', () => peek.classList.remove('on'));
+  chapters();
 }
-
-// The grader's result for the episode shown, in the pane header, as the reader watches it.
-function verdict(id, n) {
-  const v = D.interfaces[n], e = $(id); if (!e || !v) return;
-  const p = v.checks.filter((c) => c.pass).length, t = v.checks.length;
-  e.className = 'vbadge ' + (v.success ? 'ok' : 'fail');
-  e.textContent = `${v.success ? 'Pass' : 'Fail'} ${p}/${t}`;
-  e.title = `${p} of ${t} checks passed`;
+function chapters() {
+  const m = frames(ui), n = m.length - 1 || 1;
+  $('chapters').innerHTML = PHASES.map((_, p) => {
+    const ks = m.map((f, k) => (f.phase === p ? k : -1)).filter((k) => k >= 0);
+    if (!ks.length) return '';
+    const a = Math.max(0, ks[0] - 0.5) / n, b = Math.min(n, ks[ks.length - 1] + 0.5) / n;
+    return `<i class="p${p}" style="left:${100 * a}%;width:${100 * (b - a)}%"></i>`;
+  }).join('');
 }
 
 function setUi(name) {
   const w = where();
   ui = name;
   document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.ui === name)));
-  show(locate(frames(ui), w, true));
+  show(locate(frames(ui), w, true)); chapters();
 }
 
 // View of frame k. Paused, the pointer rests where the agent acts next under a magnifier; playing, it stays put and glides there.
@@ -213,7 +203,7 @@ function show(k, moving = false) {
   i = Math.max(0, Math.min(m.length - 1, k));
   const f = m[i];
   S.show(f, [m[i + 1], m[i + 2]], { keep: moving, lens: !moving });
-  caption(f); verdict('screen-verdict', ui);
+  caption(f);
   sync();
 }
 
@@ -221,9 +211,8 @@ function caption(f) {
   const doEl = $('do');
   doEl.textContent = '';
   if (f.do) doEl.append(el('span', 'act', f.do));
-  else doEl.textContent = 'Episode complete';
+  else doEl.textContent = 'Done. ' + graded(ui);
   $('say').textContent = f.say ? '“' + f.say + '”' : f.do ? '' : D.interfaces[ui].final;
-  $('screen-count').textContent = f.n ? 'Action ' + f.n + ' of ' + D.interfaces[ui].actions : D.interfaces[ui].actions + ' actions';
 }
 
 // The API pane follows the screen episode by phase; a newly reached call types in like a line of code.
@@ -239,24 +228,22 @@ function sync() {
     tick();
   }
   apiShown = a;
-  const na = frames('api').length;
-  $('api-count').textContent = a < na ? 'Call ' + frames('api')[a].n + ' of ' + D.interfaces.api.actions : D.interfaces.api.actions + ' calls';
-  [...$('phases').children].forEach((b, k) => b.classList.toggle('on', k === where().phase));
   laneCursor(a);
   const s = $('scrub');
   s.max = String(frames(ui).length - 1);
   s.value = String(i);
+  s.style.setProperty('--pos', (100 * i / (frames(ui).length - 1 || 1)) + '%');
 }
 
 function start() {
   if (playing || !D) return;
   playing = true; run++;
-  $('play').textContent = '❚❚'; $('play').setAttribute('aria-label', 'Pause');
+  $('resume').hidden = true;
   loop(run).catch(() => {});
 }
 function stop() {
   run++; playing = false;
-  $('play').textContent = '▶'; $('play').setAttribute('aria-label', 'Play');
+  $('resume').hidden = false;
   S.clear();
 }
 
@@ -268,7 +255,7 @@ async function loop(token) {
       await sleep(2200);
       ui = ui === 'gui' ? 'openmrs' : 'gui';
       document.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.ui === ui)));
-      show(0); await sleep(600); continue;
+      show(0); chapters(); await sleep(600); continue;
     }
     await S.act(m[i], alive);
     await S.crossfade(m[i + 1], alive);

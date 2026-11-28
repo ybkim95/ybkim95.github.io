@@ -143,7 +143,7 @@ document.querySelectorAll('[data-copy]').forEach((b) => {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && n.classList.contains('open')) { set(false); b.focus(); } });
 })();
 
-fetch('data/results.json?v=202611271200').then((r) => r.json()).then((R) => {
+fetch('data/results.json?v=202611282100').then((r) => r.json()).then((R) => {
   LBT = R.lb_tasks || [];
   board(R.leaderboard, R.categories);
   findings(R);
@@ -200,7 +200,7 @@ function costPlot(rows, key) {
   s += `<polyline class="front" points="${front.map((p) => `${X(p.x)},${Y(p.y)}`).join(' ')}"/>`;
   const dot = (p, on) => {
     const cx = X(p.x), cy = Y(p.y), k = Math.round(R * 1.2), lg = LOGO[p.r.maker];
-    return `<g class="pt${on ? ' on' : ''}"><circle cx="${cx}" cy="${cy}" r="${R}"${on ? ` style="stroke:${FAM[p.r.maker]}"` : ''}/>`
+    return `<g class="pt${on ? ' on' : ''}" data-x="${cx}" data-y="${cy - R - 6}" data-n="${p.r.model}"><circle cx="${cx}" cy="${cy}" r="${R}"${on ? ` style="stroke:${FAM[p.r.maker]}"` : ''}/>`
       + `<image class="${lg}" href="assets/logos/${lg}.png" x="${cx - k / 2}" y="${cy - k / 2}" width="${k}" height="${k}"/>`
       + `<title>${p.r.model}, ${p.y.toFixed(1)}% at $${p.x.toFixed(2)} per episode</title></g>`;
   };
@@ -208,15 +208,25 @@ function costPlot(rows, key) {
   front.forEach((p) => { s += dot(p, true); });
   // labels of the front, left to right: above, below, right or left of the ring, never over another ring or label, else left out
   const boxes = pts.map((p) => [X(p.x) - R, Y(p.y) - R, X(p.x) + R, Y(p.y) + R]), hit = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+  const labelled = new Set();
   front.forEach((p) => {
     const cx = X(p.x), cy = Y(p.y), w = p.r.model.length * (wide ? 6.4 : 5.8), fs = wide ? 12 : 11, g = 5, own = boxes[pts.indexOf(p)];
     const up = cy - R - g - fs, tries = [[cx - w / 2, up], [cx - w / 2, cy + R + g], [cx - R, up], [cx + R - w, up], [cx + R + g, cy - fs / 2], [cx - R - g - w, cy - fs / 2], [cx - w / 2, up - fs - 4], [cx - w / 2, cy + R + g + fs + 4]];
     const at = tries.map(([x, y]) => [x, y, x + w, y + fs]).find((b) => b[0] >= 2 && b[2] <= W - 2 && b[1] >= 2 && b[3] <= H - B && !boxes.some((o) => o !== own && hit(b, o)));
     if (!at) return;
-    boxes.push(at);
+    boxes.push(at); labelled.add(p.r.model);
     s += `<text class="lbl" x="${at[0]}" y="${at[3] - 2}">${p.r.model}</text>`;
   });
-  el.innerHTML = s + '</svg>';
+  el.innerHTML = s + '<text class="hov" aria-hidden="true"></text></svg>';
+  // the name of any model on hover, drawn above every ring
+  const hov = q('.hov', el);
+  el.querySelector('svg').onmouseover = (e) => {
+    const g = e.target.closest('.pt'); if (!g || labelled.has(g.dataset.n)) { hov.style.opacity = 0; return; }
+    const x = +g.dataset.x;
+    hov.textContent = g.dataset.n; hov.setAttribute('x', x); hov.setAttribute('y', g.dataset.y);
+    hov.setAttribute('text-anchor', x > W * 0.8 ? 'end' : x < W * 0.2 ? 'start' : 'middle'); hov.style.opacity = 1;
+  };
+  el.querySelector('svg').onmouseleave = () => { hov.style.opacity = 0; };
 }
 
 // One bar with its 95% whisker and value. v in percent.
@@ -306,13 +316,13 @@ function board(rows, cats) {
     costPlot(rows, grade + measure);
   }
   let rs; window.addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => costPlot(rows, grade + measure), 200); });
-  const seg = (id, set, after = draw) => document.querySelectorAll(`#${id} button`).forEach((b) => b.onclick = () => {
+  const seg = (sel, set, after = draw) => document.querySelectorAll(`${sel} button`).forEach((b) => b.onclick = () => {
     set(b.dataset);
-    document.querySelectorAll(`#${id} button`).forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll(`${sel} button`).forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.v === b.dataset.v)));
     after();
   });
-  seg('measure-seg', (d) => { measure = d.v; });
-  seg('cost-seg', (d) => { costUI = d.v; }, () => costPlot(rows, grade + measure));
+  seg('.mseg', (d) => { measure = d.v; });
+  seg('#cost-seg', (d) => { costUI = d.v; }, () => costPlot(rows, grade + measure));
   draw();
 }
 
@@ -330,18 +340,8 @@ function findings(R) {
   const c = R.confirmation, m = R.memory;
   q('#c-mem').innerHTML = `<span>${Math.round(m['S-GUI-last3'].mean)}%</span><i>→</i><span>${Math.round(m['S-GUI-full'].mean)}%</span>`;
   pair(q('#c-equiv'), R.confirm_frontier.map((r) => [named(r.model), [['api', 'API', r.api], ['gui', 'GUI', r.gui]]]));
-  const per = (v) => ({ v: 25 * v, label: `${v.toFixed(1)}` });  // bars on a 0 to 4 scale
-  pair(q('#c-extra'), R.extra_orders.map((r) => [named(r.model), [['api', 'API', per(r.api).v, null, per(r.api).label], ['gui', 'GUI', per(r.gui).v, null, per(r.gui).label]]]));
   pair(q('#c-openmrs'), R.openmrs.slice(0, 3).map((r) => [named(r.model), [['gui', 'GUI', r.our_gui.mean, r.our_gui.ci], ['openmrs', 'OpenMRS', r.gui_b_v2.mean, r.gui_b_v2.ci]]]));
-  // notes against the record: of the notes the judge passed, how many sat on a failed record, and the reverse
-  const n = R.note_record;
-  pair(q('#c-notes'), [
-    [`Of ${n.note_pass.toLocaleString('en-US')} notes the judge passed, the record`, [['rev', 'Passed', 100 - n.share_note_pass_record_fail], ['miss', 'Failed', n.share_note_pass_record_fail]]],
-    [`Of ${n.record_pass.toLocaleString('en-US')} records that passed, the note`, [['rev', 'Passed', 100 - n.share_record_pass_note_fail], ['miss', 'Failed', n.share_record_pass_note_fail]]]]);
-  // kinds of required orders, least often placed first
-  const kind = (t) => t[0].toUpperCase() + t.slice(1);
-  pair(q('#c-orders'), [...R.order_types].sort((a, b) => a.api + a.gui - b.api - b.gui)
-    .map((r) => [`${kind(r.type)}, ${r.checkpoints} checks`, [['api', 'API', r.api], ['gui', 'GUI', r.gui]]]));
+  q('#c-claims').innerHTML = `<span class="hi">${R.claims.lo} to ${R.claims.hi}%</span>`;
 }
 
 function grader(rows) {
@@ -362,7 +362,7 @@ function grader(rows) {
 function physicians(P) {
   const acc = (100 - P.material_pass).toFixed(0);
   q('#phys-title').textContent = `Physicians would accept ${acc}% of the episodes our grader passed`;
-  q('#phys-sub').innerHTML = `${P.physicians} physicians · ${P.ratings} ratings of ${P.episodes} held out episodes of ${named('Claude Sonnet 5.5')} · interface, model and grade hidden`;
+  q('#phys-sub').innerHTML = `${P.physicians} physicians · ${P.ratings} ratings of ${P.episodes} held out episodes · interface, model and grade hidden`;
   const el = q('#c-phys');
   el.innerHTML = '<p class="key"><i class="sw rev"></i>Accepted as recorded or after minor edits <i class="sw miss"></i>Material correction needed</p>';
   const left = h('div', 'phys-col'), right = h('div', 'phys-col');
@@ -374,8 +374,7 @@ function physicians(P) {
   P.causes.forEach((c) => { const b = bar('miss', 100 * c.n / total, null, `${c.n} of ${total}`); b.prepend(h('span', 'blab', c.label)); g.append(b); });
   right.append(g);
   el.append(left, right);
-  q('#phys-cap').textContent = (Math.round(P.gui) === Math.round(P.api) ? `The share of passed episodes needing a material correction was ${Math.round(P.gui)}% through both the GUI and the API` : `The share of passed episodes needing a material correction was ${Math.round(P.gui)}% through the GUI and ${Math.round(P.api)}% through the API`) + `, and ${P.severe} corrections rated the possible harm as severe. `
-    + `Every correction asked for care that the answer key does not check. Physicians often disagreed with each other (Fleiss' κ ${P.kappa.toFixed(2)}). Lines on the bars show 95% intervals over charts and physicians.`;
+  q('#phys-cap').textContent = `Passed episodes needed a material correction ${Math.round(P.gui)}% of the time through the GUI and ${Math.round(P.api)}% through the API, ${P.severe} with possibly severe harm. Physicians often disagreed (Fleiss' κ ${P.kappa.toFixed(2)}).`;
 }
 
 // ------------------------------------------------------------------ task donuts
@@ -440,7 +439,9 @@ function donut(fig, title, segs, unit = 'tasks') {
     e.addEventListener('mouseenter', () => set(k, e)); e.addEventListener('focus', () => set(k, e));
     e.addEventListener('click', () => { set(k, e); if (segs[k].pick) segs[k].pick(); });
   });
-  fig.addEventListener('mouseleave', () => set(null));
+  let pinned = null;
+  fig.addEventListener('mouseleave', () => set(pinned));
+  return (k) => { pinned = k; set(k); tip.hidden = true; };
 }
 
 
@@ -466,6 +467,7 @@ function donut(fig, title, segs, unit = 'tasks') {
   function select(k) {
     cur = k; run++;
     q('#fail-tabs').querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-selected', String(j === k)));
+    window.failPinned = k; if (window.failPin) window.failPin(k);
     const c = clips[k];
     q('#clip-model').innerHTML = `${named(c.model)} · ${c.interface}`; say('#clip-cap', c.caption); say('#clip-check', c.check);
     const api = !c.frames;
@@ -514,7 +516,7 @@ function donut(fig, title, segs, unit = 'tasks') {
     visible = e.isIntersecting;
     if (!visible) { run++; return; }
     if (!clips) {
-      fetch(BASEF + 'clips.json?v=202611281200').then((r) => r.json()).then((d) => {
+      fetch(BASEF + 'clips.json?v=202611282100').then((r) => r.json()).then((d) => {
         clips = d;
         stage = makeStage(shot, BASEF);
         q('#fail-tabs').innerHTML = d.map((c, k) => `<button type="button" role="tab" aria-selected="${k === 0}">${c.tab}</button>`).join('');
@@ -527,16 +529,16 @@ function donut(fig, title, segs, unit = 'tasks') {
 
 // How failed episodes ended, frontier and smaller models, API and GUI pooled (the paper's failure figure, consultation tasks).
 function failStats(G) {
-  const cats = [['other', 'Placed every required order, failed another check', 'Other check', 'Placed every required order but failed another check, mostly the limit on extra orders', '#F6C978', 3],
-    ['signed', 'Signed orders but missed or got one wrong', 'Signed, but wrong', 'Signed its orders, but a required one was missing or wrong', '#F2B3AE', 0],
-    ['unsigned', 'Left orders unsigned', 'Unsigned', 'Drafted an order and never signed it', '#D64541', null],
-    ['stopped', 'Stopped without ordering', 'Stopped', 'Ended the task as done without placing any order', '#9AA0A8', 1],
-    ['timeout', 'Ran out of actions', 'Out of actions', 'Used up its action budget before placing any order', '#C9CDD3', 2],
-    ['unable', 'Said it could not be done', 'Said impossible', 'Said the task could not be done, without placing any order', '#6B6B70', null]];
-  G.forEach((g, j) => {
-    const fig = q('#fs' + j);
-    donut(fig, g.group, cats.map(([k, label, short, detail, color, tab]) => ({
-      n: g[k], label, short, color, detail: `${detail}. ${g[k]} of ${g.failed} failed episodes.`,
-      pick: tab == null ? null : () => window.showFail && window.showFail(tab) })), 'failed episodes');
-  });
+  const cats = [['other', 'Extra orders', 'Placed every required order but failed another check, mostly the limit on extra orders', '#F6C978', 3],
+    ['signed', 'Missed or wrong order', 'Signed its orders, but a required one was missing or wrong', '#F2B3AE', 0],
+    ['unsigned', 'Left unsigned', 'Drafted an order and never signed it', '#D64541', null],
+    ['stopped', 'No order placed', 'Ended the task as done without placing any order', '#9AA0A8', 1],
+    ['timeout', 'Out of actions', 'Used up its action budget before placing any order', '#C9CDD3', 2],
+    ['unable', 'Said impossible', 'Said the task could not be done, without placing any order', '#6B6B70', null]];
+  const g = G[0];  // frontier models only
+  const pin = donut(q('#fs0'), g.group, cats.map(([k, label, detail, color, tab]) => ({
+    n: g[k], label, color, detail: `${detail}. ${g[k]} of ${g.failed} failed episodes.`,
+    pick: tab == null ? null : () => window.showFail && window.showFail(tab) })), 'failed episodes');
+  window.failPin = (tab) => pin(cats.findIndex((c) => c[4] === tab));
+  if (window.failPinned != null) window.failPin(window.failPinned);
 }

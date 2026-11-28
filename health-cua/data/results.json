@@ -7363,6 +7363,10 @@
    "claimed": 319
   }
  ],
+ "claims": {
+  "lo": 7,
+  "hi": 32
+ },
  "note_record": {
   "episodes": 4102,
   "arms": 36,

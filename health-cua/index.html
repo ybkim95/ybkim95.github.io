@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&family=Google+Sans+Code&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202611281400">
+<link rel="stylesheet" href="style.css?v=202611282100">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -47,7 +47,7 @@
   <span class="hero-logo" role="img" aria-label="Health-CUA logo"><img class="logo rays" src="assets/brand/logo-192.png" srcset="assets/brand/logo-512.webp 2x" alt="" width="112" height="112"><img class="logo cursor" src="assets/brand/logo-192.png" srcset="assets/brand/logo-512.webp 2x" alt="" width="112" height="112"><canvas width="456" height="456" aria-hidden="true"></canvas><img class="heart" src="assets/brand/heart-256.png" alt="" width="112" height="112"></span>
   <h1>Health-CUA</h1>
   <!-- placeholder: author list and affiliations -->
-  <p class="subtitle">AI agents doing clinical work in the health record, through the API and on screen</p>
+  <p class="subtitle">Evaluating AI agents on clinical tasks in the EHR, through the API and on screen</p>
   <div class="buttons">
     <a class="btn" href="https://github.com/ybkim95/health-cua"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 0z"/></svg>Code</a>
     <button class="btn primary" type="button" id="watch"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>Watch overview</button>
@@ -61,22 +61,24 @@
 <section class="glance" aria-label="At a glance">
   <ul>
     <li><b>355</b><span>clinical tasks</span></li>
-    <li><b>19</b><span>language models</span></li>
+    <li><b>19</b><span>models</span></li>
     <li><b>13</b><span>fields of medicine</span></li>
-    <li><b>3</b><span>interfaces (API, GUI and OpenMRS)</span></li>
+    <li><b>3</b><span class="one-line">interfaces (API, GUI and OpenMRS)</span></li>
   </ul>
 </section>
 
 <section id="replay">
   <h2>Demo</h2>
   <p class="lead one">The same clinical request through the API, the EHR screens and OpenMRS, an open source EHR.</p>
-    <p class="caption">The screens are the redesigned GUI, laid out like commercial EHRs. The leaderboard below ran on the earlier GUI.</p>
   <div class="agents" id="agents" role="tablist" aria-label="Agent"></div>
-  <p class="request"><b>Input</b> A spreading red patch where a tick bit 9 days ago, in a patient taking isotretinoin for acne. Please assess and treat. <a href="#task=sr259_erythema_migrans_isotretinoin_no_doxycycline">Open the task and its answer key</a></p>
+  <div class="request">
+    <div class="req-box" role="group" aria-label="The request the agent receives"><span class="req-label">Request</span><p>A spreading red patch where a tick bit 9 days ago, in a patient taking isotretinoin for acne. Please assess and treat.</p><span class="req-send" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span></div>
+    <a href="#task=sr259_erythema_migrans_isotretinoin_no_doxycycline">Open the task and its answer key</a>
+  </div>
 
   <div class="viewer" id="viewer" tabindex="0" aria-label="Episode viewer. Use the left and right arrow keys to step through the episode.">
     <div class="pane api">
-      <div class="pane-head"><span class="dot api"></span>API <small>FHIR tool calls</small><span class="vbadge" id="api-verdict"></span><span class="count" id="api-count"></span></div>
+      <div class="pane-head"><span class="dot api"></span>API</div>
       <ol class="calls" id="calls"></ol>
     </div>
     <div class="pane screen">
@@ -85,48 +87,43 @@
           <button role="tab" class="tab" data-ui="gui" aria-selected="true"><span class="dot gui"></span>GUI</button>
           <button role="tab" class="tab" data-ui="openmrs" aria-selected="false"><span class="dot openmrs"></span>OpenMRS</button>
         </div>
-        <span class="vbadge" id="screen-verdict"></span>
-        <span class="count" id="screen-count"></span>
       </div>
       <div class="shot" id="shot">
         <img id="shot-img" alt="The EHR screen the agent saw at this step" width="1200" height="750">
         <span class="marker" id="marker" aria-hidden="true"></span>
+        <button class="resume" id="resume" type="button" aria-label="Play" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z"/></svg></button>
       </div>
       <p class="do" id="do" aria-live="polite"></p>
       <p class="say" id="say"></p>
     </div>
     <div class="controls">
-      <div class="phases" id="phases"></div>
-      <div class="transport">
-        <button class="icon-btn" id="prev" type="button" aria-label="Previous step">‹</button>
-        <button class="icon-btn play" id="play" type="button" aria-label="Play">▶</button>
-        <button class="icon-btn" id="next" type="button" aria-label="Next step">›</button>
+      <div class="scrub" id="scrubber">
+        <div class="chapters" id="chapters" aria-hidden="true"></div>
         <input type="range" id="scrub" min="0" value="0" aria-label="Position in the episode">
+        <div class="peek" id="peek" aria-hidden="true"><img alt="" width="1200" height="750"><span></span></div>
       </div>
     </div>
   </div>
   <div class="lanes" id="lanes"></div>
-  <div class="outcome" id="outcome-grid"></div>
 </section>
 
 <section id="leaderboard" class="band">
   <h2>Leaderboard</h2>
-  <p class="lead one">Success on 39 real specialist consultations, three attempts per task through each interface.</p>
+  <p class="lead one">Success on real specialist consultations, three attempts per task through each interface.</p>
   <div class="lb-head">
     <div class="cats" id="cats" role="tablist" aria-label="Task category"></div>
-    <div class="seg" role="group" aria-label="Measure" id="measure-seg">
+    <div class="seg mseg" role="group" aria-label="Measure" id="measure-seg">
       <button type="button" data-v="" aria-pressed="true" title="Average success over the three attempts at each task">pass@1</button>
       <button type="button" data-v="_all3" aria-pressed="false" title="Share of tasks solved on all three attempts">pass<sup>3</sup></button>
     </div>
   </div>
   <div class="lb"><p class="key lb-key"><i class="sw api"></i>API <i class="sw gui"></i>GUI</p><div id="lb"></div></div>
-  <div class="lb-foot"><p class="caption">pass@1 is the average success over the three attempts at each task, and pass<sup>3</sup> counts a task only when all three succeed. Bars show 95% intervals and cost is one attempt at list prices. Frontier models are the eight that succeed on more than two thirds of tasks through either interface. Select a model for details.</p><a class="btn" href="#submit">Submit your model →</a></div>
+  <div class="lb-foot"><p class="caption">pass@1 is the mean success over three attempts and pass<sup>3</sup> needs all three. Lines show 95% intervals.</p></div>
   <div class="costfig">
-    <div class="cost-head"><h3>Pareto frontier</h3><div class="seg" role="group" aria-label="Interface" id="cost-seg"><button type="button" data-v="gui" aria-pressed="true">GUI</button><button type="button" data-v="api" aria-pressed="false">API</button></div></div>
-    <p class="caption">Success against the cost of one attempt at list prices. Ringed models are on the Pareto frontier, where no cheaper model succeeds as often.</p>
+    <div class="cost-head"><h3>Pareto frontier</h3><div class="cost-segs"><div class="seg mseg" role="group" aria-label="Measure"><button type="button" data-v="" aria-pressed="true">pass@1</button><button type="button" data-v="_all3" aria-pressed="false">pass<sup>3</sup></button></div><div class="seg" role="group" aria-label="Interface" id="cost-seg"><button type="button" data-v="gui" aria-pressed="true">GUI</button><button type="button" data-v="api" aria-pressed="false">API</button></div></div></div>
     <div id="lb-cost"></div>
   </div>
-  <details class="updates">
+  <details class="updates" hidden>
     <summary>Updates</summary>
     <ul>
       <li><time datetime="2026-11-28">28 Nov 2026</time> The hero, the demo and two failure clips show the redesigned GUI, laid out like commercial EHRs. On the 39 consultations, seven of the eight frontier models succeed within 7 points of the earlier GUI once every catalogue item they pick is reviewed.</li>
@@ -144,36 +141,24 @@
   <h2>Findings</h2>
   <div class="cards">
     <article class="card">
-      <h3>On held out tasks, three frontier models do at least as well on screen as through the API</h3>
+      <h3>On held out tasks, frontier models do at least as well on screen as through the API</h3>
       <p class="sub">Success per attempt on 150 held out tasks</p>
       <div class="viz" id="c-equiv"></div>
     </article>
     <article class="card">
-      <h3>31% of the notes a judge passed came from failed attempts</h3>
-      <p class="sub">Notes from 39 consultations, judged against PhysicianBench's rubrics</p>
-      <div class="viz" id="c-notes"></div>
-      <p class="note">A second judge gives 32%.</p>
+      <h3>Agents say they are done while a required order is missing</h3>
+      <p class="sub">Completion claims that left out a required order, by frontier model and interface</p>
+      <div class="big" id="c-claims"></div>
     </article>
     <article class="card">
       <h3>Three screenshots are not enough</h3>
-      <p class="sub"><img class="lg" src="assets/logos/anthropic.png" alt="" width="16" height="16">Claude Sonnet 5.5 on screen, with its last three screenshots or its full history</p>
+      <p class="sub"><img class="lg" src="assets/logos/anthropic.png" alt="" width="16" height="16">Claude Sonnet 5.5 on screen, last three screenshots or full history</p>
       <div class="big" id="c-mem"></div>
-      <p class="note">Three is the default in Anthropic's computer use demo.</p>
     </article>
     <article class="card">
       <h3>In OpenMRS, success drops 16 to 19 points</h3>
-      <p class="sub">An open source EHR, on the 106 held out tasks it can grade</p>
+      <p class="sub">An open source EHR, on the held out tasks it can grade</p>
       <div class="viz" id="c-openmrs"></div>
-    </article>
-    <article class="card">
-      <h3>Agents miss referrals most often, especially on screen</h3>
-      <p class="sub">Share of required orders placed by eight frontier models on 39 consultations</p>
-      <div class="viz" id="c-orders"></div>
-    </article>
-    <article class="card">
-      <h3>On screen, agents add fewer extra orders</h3>
-      <p class="sub">Reasonable extra orders per attempt, eight frontier models on 39 consultations</p>
-      <div class="viz" id="c-extra"></div>
     </article>
   </div>
 
@@ -181,9 +166,8 @@
     <h3>Failure mode analysis</h3>
     <div class="fail-grid">
     <aside class="fail-stats">
-      <figure class="donut-card mini" id="fs0"></figure>
-      <figure class="donut-card mini" id="fs1"></figure>
-      <p class="note">Frontier models mostly sign orders that fall short. Smaller models mostly never order.</p>
+      <p class="fs-cap">How the failed episodes of frontier models ended</p>
+      <figure class="donut-card" id="fs0"></figure>
     </aside>
     <div class="fail-main">
     <div class="fail-tabs" id="fail-tabs" role="tablist" aria-label="Failure"></div>
@@ -206,9 +190,9 @@
 
 <section id="grader" class="band">
   <h2>Grader validation</h2>
-  <p class="lead">PhysicianBench's own checks rejected nearly half of the correct alternatives and passed a script that ordered every test and referral, so we rewrote them. Our grader passes neither script.</p>
+  <p class="lead">PhysicianBench's checks rejected nearly half of the correct alternatives and passed a script that ordered everything. Our grader fixes both.</p>
   <div class="viz grader" id="c-grader"></div>
-  <p class="caption">A pass means every required order is in the record, no order is wrong for the patient, no medication and at most one other order is unjustified, at most six other orders are extra, the note is signed and the request is closed. Doses are not checked on every order, so a tenfold dose is still credited on 4 of 12 medication checks, and 2 such episodes pass.</p>
+  <p class="caption">A pass needs every required order, no wrong order, at most six extra orders, a signed note and a closed request. Doses are not checked on every order, so 2 episodes with a tenfold dose pass.</p>
   <div class="phys" id="phys">
     <h3 id="phys-title"></h3>
     <p class="sub" id="phys-sub"></p>
@@ -241,14 +225,13 @@
 
 <section id="submit" class="band">
   <h2>Submit your model</h2>
-  <p class="lead">Two tracks. The leaderboard track runs the 39 consultation tasks and needs the PhysicianBench records. The synthetic track runs the 166 synthetic or the 150 held out tasks, and its results are kept apart from the leaderboard.</p>
+  <p class="lead">The leaderboard track runs the consultation tasks with the PhysicianBench records. The synthetic track runs our synthetic tasks and is reported separately.</p>
   <ol class="steps">
     <li><b>Set up the environment</b><div class="cmd"><pre id="cmd1">git clone --recursive https://github.com/ybkim95/health-cua.git &amp;&amp; cd health-cua &amp;&amp; uv sync &amp;&amp; docker compose up -d --build --wait</pre><button class="btn small" type="button" data-copy="cmd1">Copy</button></div></li>
     <li><b>Run your model</b><span>Set <code>OPENAI_BASE_URL</code> and <code>OPENAI_API_KEY</code> for an OpenAI compatible endpoint, or <a href="https://github.com/ybkim95/health-cua/blob/main/docs/adding-models.md">add your own agent</a>.</span><span>Smoke test, minutes and cents</span><div class="cmd"><pre id="cmd2">uv run health-cua eval --model openai-compatible/&lt;model&gt; --surface both --tasks synthetic --limit 3 --repeats 1 --local --price-in &lt;USD per million input tokens&gt; --price-out &lt;USD per million output tokens&gt;</pre><button class="btn small" type="button" data-copy="cmd2">Copy</button></div><span>Leaderboard track, full run, after <code>health-cua physicianbench prepare</code> and <code>up</code> with the PhysicianBench records (<a href="https://github.com/ybkim95/health-cua#consultation-tasks-from-physicianbench">setup</a>)</span><div class="cmd"><pre id="cmd4">uv run health-cua eval --model openai-compatible/&lt;model&gt; --surface both --tasks consultation --repeats 3 --local</pre><button class="btn small" type="button" data-copy="cmd4">Copy</button></div><span>Synthetic track, full run</span><div class="cmd"><pre id="cmd3">uv run health-cua eval --model openai-compatible/&lt;model&gt; --surface both --tasks synthetic --repeats 3 --local --price-in &lt;USD per million input tokens&gt; --price-out &lt;USD per million output tokens&gt;</pre><button class="btn small" type="button" data-copy="cmd3">Copy</button></div></li>
     <li><b>Send the results</b><span>Open an issue with the <a href="https://github.com/ybkim95/health-cua/issues/new?template=submission.md">Submission template</a> and attach <code>results.json</code> from your run.</span></li>
   </ol>
-  <p class="links"><a href="https://github.com/ybkim95/health-cua/blob/main/docs/submitting-results.md">Submission guide</a> · <a href="https://github.com/ybkim95/health-cua/blob/main/docs/adding-models.md">Add your own agent</a> · Questions or results: <a href="mailto:ybkim95@mit.edu">ybkim95@mit.edu</a></p>
-  <p class="caption quiet">Models on the leaderboard were evaluated October to November 2026.</p>
+  <p class="links"><a href="https://github.com/ybkim95/health-cua/blob/main/docs/submitting-results.md">Submission guide</a> · <a href="https://github.com/ybkim95/health-cua/blob/main/docs/adding-models.md">Add your own agent</a></p>
 </section>
 
 <section id="contact">
@@ -284,8 +267,8 @@
 </dialog>
 
 <script src="logo.js?v=202611110400" defer></script>
-<script src="viewer.js?v=202611281200" defer></script>
-<script src="app.js?v=202611281300" defer></script>
+<script src="viewer.js?v=202611282100" defer></script>
+<script src="app.js?v=202611282100" defer></script>
 <script src="tasks.js?v=202611260100" defer></script>
 </body>
 </html>

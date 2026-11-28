@@ -126,7 +126,7 @@
   <details class="updates" hidden>
     <summary>Updates</summary>
     <ul>
-      <li><time datetime="2026-11-28">28 Nov 2026</time> What completion reports say against the record, scripted controls on MedAgentBench&rsquo;s grader with the scripts to run on any benchmark, and a dose check of every passing episode.</li>
+      <li><time datetime="2026-11-28">28 Nov 2026</time> What the agents&rsquo; completion reports say against the record.</li>
       <li><time datetime="2026-11-28">28 Nov 2026</time> The hero, the demo and two failure clips show the redesigned GUI, laid out like commercial EHRs. On the 39 consultations, seven of the eight frontier models succeed within 7 points of the earlier GUI once every catalogue item they pick is reviewed.</li>
 <li><time datetime="2026-11-21">21 Nov 2026</time> A browser of the 316 public tasks with their answer keys and every held out attempt through the API and the GUI, a per task grid in each leaderboard row, and the Pareto frontier of success and cost.</li>
       <li><time datetime="2026-11-21">21 Nov 2026</time> Ranks, cost per episode and run dates on the leaderboard.</li>
@@ -194,8 +194,7 @@
   <h2>Grader validation</h2>
   <p class="lead">PhysicianBench's checks rejected nearly half of the correct alternatives and passed a script that ordered everything. Our grader fixes both.</p>
   <div class="viz grader" id="c-grader"></div>
-  <p class="caption">A pass needs every required order, no wrong order, at most six extra orders, a signed note and a closed request. Topical steroids and nasal sprays are counted in applications or sprays without a dose, so 2 scripted episodes with ten times the count pass. In the 1,316 passing episodes of the frontier models, 1 of the 247 medication orders without a dose check was outside the usual range.</p>
-  <p class="caption">On MedAgentBench&rsquo;s grader the same scripts found that doing nothing passed 23% of its 300 tasks, any extra order failed a task and all 33 equivalent actions were rejected. <a href="https://github.com/ybkim95/health-cua/tree/main/scripts/grader_kit">Run them on your benchmark</a>.</p>
+  <p class="caption">A pass needs every required order, no wrong order, at most six extra orders, a signed note and a closed request.</p>
   <div class="phys" id="phys">
     <h3 id="phys-title"></h3>
     <p class="sub" id="phys-sub"></p>
@@ -228,12 +227,7 @@
 
 <section id="submit" class="band">
   <h2>Submit your model</h2>
-  <p class="lead">The leaderboard track runs the consultation tasks with the PhysicianBench records. The synthetic track runs our synthetic tasks and is reported separately.</p>
-  <ol class="steps">
-    <li><b>Set up the environment</b><div class="cmd"><pre id="cmd1">git clone --recursive https://github.com/ybkim95/health-cua.git &amp;&amp; cd health-cua &amp;&amp; uv sync &amp;&amp; docker compose up -d --build --wait</pre><button class="btn small" type="button" data-copy="cmd1">Copy</button></div></li>
-    <li><b>Run your model</b><span>Set <code>OPENAI_BASE_URL</code> and <code>OPENAI_API_KEY</code> for an OpenAI compatible endpoint, or <a href="https://github.com/ybkim95/health-cua/blob/main/docs/adding-models.md">add your own agent</a>.</span><span>Smoke test, about 10 minutes and a few dollars</span><div class="cmd"><pre id="cmd2">uv run health-cua eval --model openai-compatible/&lt;model&gt; --surface both --tasks synthetic --limit 3 --repeats 1 --local --price-in &lt;USD per million input tokens&gt; --price-out &lt;USD per million output tokens&gt;</pre><button class="btn small" type="button" data-copy="cmd2">Copy</button></div><span>Leaderboard track, full run, after <code>health-cua physicianbench prepare</code> and <code>up</code> with the PhysicianBench records (<a href="https://github.com/ybkim95/health-cua#consultation-tasks-from-physicianbench">setup</a>)</span><div class="cmd"><pre id="cmd4">uv run health-cua eval --model openai-compatible/&lt;model&gt; --surface both --tasks consultation --repeats 3 --local</pre><button class="btn small" type="button" data-copy="cmd4">Copy</button></div><span>Synthetic track, full run</span><div class="cmd"><pre id="cmd3">uv run health-cua eval --model openai-compatible/&lt;model&gt; --surface both --tasks synthetic --repeats 3 --local --price-in &lt;USD per million input tokens&gt; --price-out &lt;USD per million output tokens&gt;</pre><button class="btn small" type="button" data-copy="cmd3">Copy</button></div></li>
-    <li><b>Send the results</b><span>Open an issue with the <a href="https://github.com/ybkim95/health-cua/issues/new?template=submission.md">Submission template</a> and attach <code>results.json</code> from your run.</span></li>
-  </ol>
+  <p class="lead">Run your model on the tasks and send us its results file. The steps are on GitHub.</p>
   <p class="links"><a href="https://github.com/ybkim95/health-cua/blob/main/docs/submitting-results.md">Submission guide</a> · <a href="https://github.com/ybkim95/health-cua/blob/main/docs/adding-models.md">Add your own agent</a></p>
 </section>
 

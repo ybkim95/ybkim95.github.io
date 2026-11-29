@@ -741,6 +741,376 @@
    }
   },
   {
+   "model": "Gemini 4 Neon",
+   "cats": {
+    "Diagnosis": {
+     "api": {
+      "p1": {
+       "mean": 41.7,
+       "ci": [
+        0.0,
+        83.3
+       ]
+      },
+      "p1_all3": {
+       "mean": 25.0,
+       "ci": [
+        0.0,
+        75.0
+       ]
+      },
+      "s2": {
+       "mean": 50.0,
+       "ci": [
+        0.0,
+        100.0
+       ]
+      },
+      "s2_all3": {
+       "mean": 50.0,
+       "ci": [
+        0.0,
+        100.0
+       ]
+      }
+     },
+     "gui": {
+      "p1": {
+       "mean": 50.0,
+       "ci": [
+        0.0,
+        100.0
+       ]
+      },
+      "p1_all3": {
+       "mean": 50.0,
+       "ci": [
+        0.0,
+        100.0
+       ]
+      },
+      "s2": {
+       "mean": 50.0,
+       "ci": [
+        0.0,
+        100.0
+       ]
+      },
+      "s2_all3": {
+       "mean": 50.0,
+       "ci": [
+        0.0,
+        100.0
+       ]
+      }
+     }
+    },
+    "Workup": {
+     "api": {
+      "p1": {
+       "mean": 86.3,
+       "ci": [
+        70.6,
+        100.0
+       ]
+      },
+      "p1_all3": {
+       "mean": 82.4,
+       "ci": [
+        64.7,
+        100.0
+       ]
+      },
+      "s2": {
+       "mean": 84.3,
+       "ci": [
+        68.6,
+        96.1
+       ]
+      },
+      "s2_all3": {
+       "mean": 76.5,
+       "ci": [
+        52.9,
+        94.1
+       ]
+      }
+     },
+     "gui": {
+      "p1": {
+       "mean": 78.4,
+       "ci": [
+        58.8,
+        94.1
+       ]
+      },
+      "p1_all3": {
+       "mean": 76.5,
+       "ci": [
+        52.9,
+        94.1
+       ]
+      },
+      "s2": {
+       "mean": 92.2,
+       "ci": [
+        80.4,
+        100.0
+       ]
+      },
+      "s2_all3": {
+       "mean": 88.2,
+       "ci": [
+        70.6,
+        100.0
+       ]
+      }
+     }
+    },
+    "Prescribing": {
+     "api": {
+      "p1": {
+       "mean": 83.3,
+       "ci": [
+        58.3,
+        100.0
+       ]
+      },
+      "p1_all3": {
+       "mean": 83.3,
+       "ci": [
+        58.3,
+        100.0
+       ]
+      },
+      "s2": {
+       "mean": 80.6,
+       "ci": [
+        58.3,
+        100.0
+       ]
+      },
+      "s2_all3": {
+       "mean": 75.0,
+       "ci": [
+        50.0,
+        100.0
+       ]
+      }
+     },
+     "gui": {
+      "p1": {
+       "mean": 86.1,
+       "ci": [
+        66.7,
+        100.0
+       ]
+      },
+      "p1_all3": {
+       "mean": 83.3,
+       "ci": [
+        58.3,
+        100.0
+       ]
+      },
+      "s2": {
+       "mean": 69.4,
+       "ci": [
+        44.4,
+        91.7
+       ]
+      },
+      "s2_all3": {
+       "mean": 66.7,
+       "ci": [
+        41.7,
+        91.7
+       ]
+      }
+     }
+    },
+    "Treatment planning": {
+     "api": {
+      "p1": {
+       "mean": 66.7,
+       "ci": [
+        33.3,
+        100.0
+       ]
+      },
+      "p1_all3": {
+       "mean": 66.7,
+       "ci": [
+        33.3,
+        100.0
+       ]
+      },
+      "s2": {
+       "mean": 83.3,
+       "ci": [
+        50.0,
+        100.0
+       ]
+      },
+      "s2_all3": {
+       "mean": 83.3,
+       "ci": [
+        50.0,
+        100.0
+       ]
+      }
+     },
+     "gui": {
+      "p1": {
+       "mean": 66.7,
+       "ci": [
+        33.3,
+        100.0
+       ]
+      },
+      "p1_all3": {
+       "mean": 66.7,
+       "ci": [
+        33.3,
+        100.0
+       ]
+      },
+      "s2": {
+       "mean": 83.3,
+       "ci": [
+        50.0,
+        100.0
+       ]
+      },
+      "s2_all3": {
+       "mean": 83.3,
+       "ci": [
+        50.0,
+        100.0
+       ]
+      }
+     }
+    }
+   },
+   "grid": {
+    "api": {
+     "n": "333333333333333333333333333333333333333",
+     "p1": "333303333133331333333333300333333000032",
+     "s2": "333023333133331333333332330033333030033"
+    },
+    "gui": {
+     "n": "333333333333333333333333333333333333333",
+     "p1": "333333330033303313333133303333333000033",
+     "s2": "333333333133333313333130330033333030033"
+    }
+   },
+   "maker": "Google",
+   "open": false,
+   "api": {
+    "p1": {
+     "mean": 77.8,
+     "ci": [
+      64.1,
+      89.7
+     ]
+    },
+    "p1_all3": {
+     "mean": 74.4,
+     "ci": [
+      59.0,
+      87.2
+     ]
+    },
+    "s2": {
+     "mean": 79.5,
+     "ci": [
+      66.7,
+      90.6
+     ]
+    },
+    "s2_all3": {
+     "mean": 74.4,
+     "ci": [
+      59.0,
+      87.2
+     ]
+    }
+   },
+   "gui": {
+    "p1": {
+     "mean": 76.1,
+     "ci": [
+      62.4,
+      88.0
+     ]
+    },
+    "p1_all3": {
+     "mean": 74.4,
+     "ci": [
+      59.0,
+      87.2
+     ]
+    },
+    "s2": {
+     "mean": 79.5,
+     "ci": [
+      66.7,
+      90.6
+     ]
+    },
+    "s2_all3": {
+     "mean": 76.9,
+     "ci": [
+      64.1,
+      89.7
+     ]
+    }
+   },
+   "delta": {
+    "p1": {
+     "mean": 1.7,
+     "ci": [
+      -10.7,
+      14.1
+     ]
+    },
+    "p1_all3": {
+     "mean": 0.0,
+     "ci": [
+      -14.9,
+      14.9
+     ]
+    },
+    "s2": {
+     "mean": 0.0,
+     "ci": [
+      -8.9,
+      8.9
+     ]
+    },
+    "s2_all3": {
+     "mean": -2.6,
+     "ci": [
+      -14.3,
+      9.2
+     ]
+    }
+   },
+   "source": "ours",
+   "evaluated": [
+    "2026-11-29",
+    "2026-11-29"
+   ],
+   "attempts": {
+    "api": 117,
+    "gui": 117
+   },
+   "cost": {
+    "api": 0.477,
+    "gui": 0.731
+   }
+  },
+  {
    "model": "Claude Opus 5.5",
    "cats": {
     "Diagnosis": {
@@ -6993,6 +7363,18 @@
    "uncommitted": 0.0,
    "none": 15.4
   },
+  "Gemini 4 Neon, API": {
+   "p1": 79.5,
+   "missing": 10.2,
+   "uncommitted": 2.6,
+   "none": 5.1
+  },
+  "Gemini 4 Neon, GUI": {
+   "p1": 79.5,
+   "missing": 9.4,
+   "uncommitted": 0.0,
+   "none": 8.5
+  },
   "GPT-6.2 Astra, API": {
    "p1": 65.0,
    "missing": 13.7,
@@ -7315,6 +7697,11 @@
    "gui": 0.3
   },
   {
+   "model": "Gemini 4 Neon",
+   "api": 1.5,
+   "gui": 0.7
+  },
+  {
    "model": "GPT-6 Astra",
    "api": 3.2,
    "gui": 0.8
@@ -7333,18 +7720,19 @@
     "Claude Opus 5.5",
     "Claude Sonnet 5.5",
     "Gemini 4 Hydrogen",
+    "Gemini 4 Neon",
     "Gemini 4 Argon",
     "Gemini 4 Carbon",
     "GPT-6.2 Astra"
    ],
-   "failed": 464,
-   "other": 110,
-   "signed": 175,
-   "unsigned": 6,
-   "stopped": 105,
+   "failed": 512,
+   "other": 116,
+   "signed": 198,
+   "unsigned": 9,
+   "stopped": 121,
    "timeout": 59,
    "unable": 9,
-   "claimed": 375
+   "claimed": 423
   },
   {
    "group": "Smaller models",
@@ -7368,45 +7756,45 @@
   "hi": 32
  },
  "note_record": {
-  "episodes": 4102,
-  "arms": 36,
-  "note_pass": 1374,
-  "note_pass_record_fail": 420,
-  "share_note_pass_record_fail": 30.6,
-  "record_pass": 2017,
-  "note_fail_record_pass": 1063,
-  "share_record_pass_note_fail": 52.7
+  "episodes": 4330,
+  "arms": 38,
+  "note_pass": 1496,
+  "note_pass_record_fail": 450,
+  "share_note_pass_record_fail": 30.1,
+  "record_pass": 2197,
+  "note_fail_record_pass": 1151,
+  "share_record_pass_note_fail": 52.4
  },
  "order_types": [
   {
    "type": "imaging",
    "checkpoints": 10,
-   "api": 75.83,
-   "gui": 68.75
+   "api": 76.29,
+   "gui": 68.89
   },
   {
    "type": "laboratory",
    "checkpoints": 21,
-   "api": 75.59,
-   "gui": 75.99
+   "api": 76.9,
+   "gui": 76.19
   },
   {
    "type": "medication",
    "checkpoints": 14,
-   "api": 84.82,
-   "gui": 80.06
+   "api": 84.65,
+   "gui": 80.69
   },
   {
    "type": "other test or procedure",
    "checkpoints": 6,
-   "api": 84.03,
-   "gui": 77.08
+   "api": 83.95,
+   "gui": 77.78
   },
   {
    "type": "referral",
    "checkpoints": 4,
-   "api": 63.54,
-   "gui": 45.83
+   "api": 64.81,
+   "gui": 46.3
   }
  ],
  "physicians": {
@@ -7607,10 +7995,10 @@
   }
  ],
  "meta": {
-  "updated": "2026-11-21",
+  "updated": "2026-11-29",
   "evaluated": [
    "2026-10-22",
-   "2026-11-18"
+   "2026-11-29"
   ]
  }
 }

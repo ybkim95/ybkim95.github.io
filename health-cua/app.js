@@ -143,7 +143,7 @@ document.querySelectorAll('[data-copy]').forEach((b) => {
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && n.classList.contains('open')) { set(false); b.focus(); } });
 })();
 
-fetch('data/results.json?v=202611282100').then((r) => r.json()).then((R) => {
+fetch('data/results.json?v=202611291100').then((r) => r.json()).then((R) => {
   LBT = R.lb_tasks || [];
   board(R.leaderboard, R.categories);
   findings(R);
@@ -243,6 +243,7 @@ const day = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${d
 function setup(m) {
   const hist = 'the API agent keeps 200,000 characters of tool output, the GUI agent its full history';
   if (m.startsWith('Claude')) return 'Anthropic API, full history through both interfaces.';
+  if (m === 'Gemini 4 Neon') return `OpenRouter with Google Vertex AI as provider, thinking level low, ${hist}.`;
   if (m.startsWith('Gemini')) return `Vertex AI, thinking level low, ${hist}.`;
   if (m === 'GPT-6 Astra' || m === 'GPT-6.2 Astra') return `OpenRouter with OpenAI as provider, medium reasoning effort, ${hist}.`;
   if (m.startsWith('GPT')) return `OpenAI API, low reasoning effort, ${hist}.`;

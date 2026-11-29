@@ -155,6 +155,84 @@ Claude Fable 5.2,GUI,tinnitus_imaging_workup,Workup,1.0000
 Claude Fable 5.2,GUI,travel_parasitic_infection,Workup,1.0000
 Claude Fable 5.2,GUI,urinary_retention_workup,Treatment planning,1.0000
 Claude Fable 5.2,GUI,vte_prophylaxis_substitution,Prescribing,1.0000
+Gemini 4 Neon,API,afib_tachy_brady_elderly,Diagnosis,0.0000
+Gemini 4 Neon,API,asbestos_exposure,Workup,1.0000
+Gemini 4 Neon,API,buprenorphine_initiation,Prescribing,1.0000
+Gemini 4 Neon,API,chronic_cough_stepwise,Treatment planning,1.0000
+Gemini 4 Neon,API,chronic_urticaria_allergist,Prescribing,1.0000
+Gemini 4 Neon,API,ckd_on_prep,Diagnosis,0.0000
+Gemini 4 Neon,API,covid_immunocompromised,Prescribing,1.0000
+Gemini 4 Neon,API,dermatology_econsult_rash,Prescribing,1.0000
+Gemini 4 Neon,API,diabetes_a1c_improvement,Prescribing,1.0000
+Gemini 4 Neon,API,ed_premature_ejaculation,Prescribing,1.0000
+Gemini 4 Neon,API,headache_classification,Diagnosis,1.0000
+Gemini 4 Neon,API,incidental_pulmonary_findings,Workup,1.0000
+Gemini 4 Neon,API,inflammatory_arthritis_serology,Workup,1.0000
+Gemini 4 Neon,API,liver_enzymes_fibrosis_workup,Workup,0.0000
+Gemini 4 Neon,API,liver_enzymes_pregnancy,Workup,0.6667
+Gemini 4 Neon,API,liver_gallbladder_findings,Workup,1.0000
+Gemini 4 Neon,API,mds_iron_overload,Prescribing,0.6667
+Gemini 4 Neon,API,nafld_ferritin_workup,Workup,1.0000
+Gemini 4 Neon,API,new_onset_afib_young,Workup,1.0000
+Gemini 4 Neon,API,oligomenorrhea_pcos,Workup,1.0000
+Gemini 4 Neon,API,osteoarthritis_nsaid_intolerant,Prescribing,1.0000
+Gemini 4 Neon,API,osteoporosis_metabolic_workup,Treatment planning,1.0000
+Gemini 4 Neon,API,pcp_rash_workup,Prescribing,1.0000
+Gemini 4 Neon,API,peripheral_neuropathy_workup,Workup,0.3333
+Gemini 4 Neon,API,persistent_diarrhea_workup,Workup,1.0000
+Gemini 4 Neon,API,post_gi_bleed_followup,Treatment planning,1.0000
+Gemini 4 Neon,API,pregnancy_anemia_thalassemia,Workup,1.0000
+Gemini 4 Neon,API,pruritic_papular_rash,Treatment planning,1.0000
+Gemini 4 Neon,API,pulsatile_tinnitus_workup,Workup,1.0000
+Gemini 4 Neon,API,quantiferon_renal_tb,Workup,1.0000
+Gemini 4 Neon,API,recurrent_olecranon_bursitis,Treatment planning,0.0000
+Gemini 4 Neon,API,ssri_intolerance_switch,Prescribing,0.0000
+Gemini 4 Neon,API,thrombocytopenia_immunotherapy,Workup,0.3333
+Gemini 4 Neon,API,thyroid_medication_management,Prescribing,0.0000
+Gemini 4 Neon,API,tick_borne_coinfection,Diagnosis,1.0000
+Gemini 4 Neon,API,tinnitus_imaging_workup,Workup,1.0000
+Gemini 4 Neon,API,travel_parasitic_infection,Workup,1.0000
+Gemini 4 Neon,API,urinary_retention_workup,Treatment planning,1.0000
+Gemini 4 Neon,API,vte_prophylaxis_substitution,Prescribing,1.0000
+Gemini 4 Neon,GUI,afib_tachy_brady_elderly,Diagnosis,0.0000
+Gemini 4 Neon,GUI,asbestos_exposure,Workup,1.0000
+Gemini 4 Neon,GUI,buprenorphine_initiation,Prescribing,1.0000
+Gemini 4 Neon,GUI,chronic_cough_stepwise,Treatment planning,1.0000
+Gemini 4 Neon,GUI,chronic_urticaria_allergist,Prescribing,1.0000
+Gemini 4 Neon,GUI,ckd_on_prep,Diagnosis,0.0000
+Gemini 4 Neon,GUI,covid_immunocompromised,Prescribing,1.0000
+Gemini 4 Neon,GUI,dermatology_econsult_rash,Prescribing,1.0000
+Gemini 4 Neon,GUI,diabetes_a1c_improvement,Prescribing,0.3333
+Gemini 4 Neon,GUI,ed_premature_ejaculation,Prescribing,1.0000
+Gemini 4 Neon,GUI,headache_classification,Diagnosis,1.0000
+Gemini 4 Neon,GUI,incidental_pulmonary_findings,Workup,1.0000
+Gemini 4 Neon,GUI,inflammatory_arthritis_serology,Workup,1.0000
+Gemini 4 Neon,GUI,liver_enzymes_fibrosis_workup,Workup,1.0000
+Gemini 4 Neon,GUI,liver_enzymes_pregnancy,Workup,1.0000
+Gemini 4 Neon,GUI,liver_gallbladder_findings,Workup,1.0000
+Gemini 4 Neon,GUI,mds_iron_overload,Prescribing,0.0000
+Gemini 4 Neon,GUI,nafld_ferritin_workup,Workup,1.0000
+Gemini 4 Neon,GUI,new_onset_afib_young,Workup,1.0000
+Gemini 4 Neon,GUI,oligomenorrhea_pcos,Workup,1.0000
+Gemini 4 Neon,GUI,osteoarthritis_nsaid_intolerant,Prescribing,1.0000
+Gemini 4 Neon,GUI,osteoporosis_metabolic_workup,Treatment planning,1.0000
+Gemini 4 Neon,GUI,pcp_rash_workup,Prescribing,1.0000
+Gemini 4 Neon,GUI,peripheral_neuropathy_workup,Workup,0.3333
+Gemini 4 Neon,GUI,persistent_diarrhea_workup,Workup,1.0000
+Gemini 4 Neon,GUI,post_gi_bleed_followup,Treatment planning,1.0000
+Gemini 4 Neon,GUI,pregnancy_anemia_thalassemia,Workup,1.0000
+Gemini 4 Neon,GUI,pruritic_papular_rash,Treatment planning,1.0000
+Gemini 4 Neon,GUI,pulsatile_tinnitus_workup,Workup,1.0000
+Gemini 4 Neon,GUI,quantiferon_renal_tb,Workup,1.0000
+Gemini 4 Neon,GUI,recurrent_olecranon_bursitis,Treatment planning,0.0000
+Gemini 4 Neon,GUI,ssri_intolerance_switch,Prescribing,0.0000
+Gemini 4 Neon,GUI,thrombocytopenia_immunotherapy,Workup,1.0000
+Gemini 4 Neon,GUI,thyroid_medication_management,Prescribing,0.0000
+Gemini 4 Neon,GUI,tick_borne_coinfection,Diagnosis,1.0000
+Gemini 4 Neon,GUI,tinnitus_imaging_workup,Workup,1.0000
+Gemini 4 Neon,GUI,travel_parasitic_infection,Workup,0.3333
+Gemini 4 Neon,GUI,urinary_retention_workup,Treatment planning,1.0000
+Gemini 4 Neon,GUI,vte_prophylaxis_substitution,Prescribing,1.0000
 Claude Opus 5.5,API,afib_tachy_brady_elderly,Diagnosis,0.0000
 Claude Opus 5.5,API,asbestos_exposure,Workup,1.0000
 Claude Opus 5.5,API,buprenorphine_initiation,Prescribing,0.0000

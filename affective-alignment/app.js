@@ -356,6 +356,6 @@ function drawAll() {
   if (!DATA) return;
   drawMap(DATA); drawReact(DATA); drawShift(DATA); drawTable("#tbl", DATA.mem, -45, 8); drawTable("#tbl-psy", DATA.psy, -8, 14, -1); drawTable("#tbl-ses", DATA.ses, -45, 8); drawCons(DATA, consMode);
 }
-fetch("data.json").then(r => r.json()).then(d => { DATA = d; drawAll(); });
+fetch("data.json?v=23").then(r => r.json()).then(d => { DATA = d; drawAll(); });
 let lastW = innerWidth, rt;
 addEventListener("resize", () => { if (Math.abs(innerWidth - lastW) < 8) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(drawAll, 150); });

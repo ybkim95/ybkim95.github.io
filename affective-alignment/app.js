@@ -354,7 +354,7 @@ if ("IntersectionObserver" in window && !reduce) {
 let DATA = null;
 function drawAll() {
   if (!DATA) return;
-  drawMap(DATA); drawReact(DATA); drawShift(DATA); drawTable("#tbl", DATA.mem, -45, 8); drawTable("#tbl-psy", DATA.psy, -8, 14, -1); drawCons(DATA, consMode);
+  drawMap(DATA); drawReact(DATA); drawShift(DATA); drawTable("#tbl", DATA.mem, -45, 8); drawTable("#tbl-psy", DATA.psy, -8, 14, -1); drawTable("#tbl-ses", DATA.ses, -45, 8); drawCons(DATA, consMode);
 }
 fetch("data.json").then(r => r.json()).then(d => { DATA = d; drawAll(); });
 let lastW = innerWidth, rt;

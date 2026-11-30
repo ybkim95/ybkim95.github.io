@@ -3,7 +3,7 @@
    and the Prolific links: `completionUrl` (rating task), `completionUrlDecide` and `screenOutUrl` (decision task). Each
    answer is then saved under /aa_ratings as it is given. */
 window.STUDY_CONFIG = {
-  firebase: null,
+  firebase: { apiKey: "AIzaSyBIorDH--HXJolxqx0NdF8MWO0wmO0_a4A", authDomain: "ivory-plane-406700.firebaseapp.com", databaseURL: "https://ivory-plane-406700-default-rtdb.firebaseio.com", projectId: "ivory-plane-406700", appId: "1:360125182471:web:52f8e72c2c4994686530a2" },
   completionUrl: "",
   completionUrlDecide: "",
   screenOutUrl: "",

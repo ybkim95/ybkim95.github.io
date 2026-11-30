@@ -1,14 +1,16 @@
 // Study B: blinded review of what an AI agent left in the record. Raters rate items; the adjudicator settles disagreements.
-import { createStore } from './validity-store.js?v=bda075cdd4';
-import { h, md, toast, confirmBox, radios, fmtTime, fmtDate, emailKey, EMAIL_RE, GOOGLE_ICON, textSaver, withTimeout, humanDates, activeTimer, themeButton, connectionView, brand, profileMenu, BRAND, orderKind } from './ui.js?v=bda075cdd4';
-import { caseLayout, deptOf, lowerName, unitText } from './chart.js?v=bda075cdd4';
-import { COUNTRIES } from './countries.js?v=bda075cdd4';
-import { startTour } from './tour.js?v=bda075cdd4';
-import { chartStep, workStep, needed1, needed6, ANSWERS6 } from './b6.js?v=bda075cdd4';
+import { createStore } from './validity-store.js?v=86b1973308';
+import { h, md, toast, confirmBox, radios, fmtTime, fmtDate, emailKey, EMAIL_RE, GOOGLE_ICON, textSaver, withTimeout, humanDates, activeTimer, themeButton, connectionView, brand, profileMenu, BRAND, orderKind } from './ui.js?v=86b1973308';
+import { caseLayout, deptOf, lowerName, unitText } from './chart.js?v=86b1973308';
+import { COUNTRIES } from './countries.js?v=86b1973308';
+import { startTour } from './tour.js?v=86b1973308';
+import { chartStep, workStep, needed1, needed6, ANSWERS6 } from './b6.js?v=86b1973308';
+import { referencePanel } from './reference.js?v=86b1973308';
 
 const app = document.getElementById('app');
 let S; let ME = { user: null, admin: false, invite: null, decision: undefined, block: null }; let SLOT = null;  // block: the rater's current block (open recruitment)
 let ADJ = null;  // adjudicator: { ratings: {itemId: {rater: rating}} }, the raters of an item being the slot roster or the physicians whose plan holds it
+let REF_LEFT = [];  // submitted cases of the plan whose reference answer this physician has not reviewed, in plan order
 let online = true; const savedListeners = new Set(); let PROGRESS = null; let GOAL = null;  // GOAL: cases asked of each physician (config/goalCases, 36 if unset)  // SPAN.before: cases in this rater's earlier blocks  // { done, total } of the rater's current block, for the account menu
 
 // Version B-4.3 (2026-11-04, after a physician's end-to-end test, before any rating): the B-4.2 questions; typed answers are merged and
@@ -203,7 +205,8 @@ function allDoneView() {
   const rated = PROGRESS?.rated ?? 0;
   page(h('div', { class: 'card stack', style: { maxWidth: '520px' } }, h('h1', {}, 'All done. Thank you.'),
     h('p', {}, `You rated ${rated} case${rated === 1 ? '' : 's'}. Your ratings are saved.`),
-    h('div', { class: 'row' }, h('button', { onclick: async () => { await S.signOut(); location.hash = '#/'; } }, 'Sign out'))));
+    REF_LEFT.length ? h('p', { class: 'muted' }, 'One optional step, if you have a few more minutes. For each chart you rated, see the answer our grader expects and tell us whether you would accept it. One question per chart.') : null,
+    h('div', { class: 'row' }, refEntry('btn'), h('button', { onclick: async () => { await S.signOut(); location.hash = '#/'; } }, 'Sign out'))));
 }
 
 async function recruitRoute() {
@@ -213,6 +216,7 @@ async function recruitRoute() {
   if (!ME.plan) await loadPlan();
   const [, kind, arg] = location.hash.split('/');
   if (kind === 'item' && arg) return itemView(arg);
+  if (kind === 'reference') return referenceView();
   const step = await nextStep();
   if (kind === 'items') return queueView();
   if (step.kind === 'done') return allDoneView();
@@ -370,8 +374,11 @@ function viewTracker(readOnly, save) {
 
 // ---------- rater
 async function nextStep() {
-  const ratings = await S.ratings();
+  // the reviews of the reference answers are read beside the ratings; if they cannot be read the step is left out and nothing else changes
+  const [ratings, reviews] = await Promise.all([S.ratings(), ME.plan ? S.refReviews().catch(() => null) : null]);
   const ids = orderedItems().map((i) => i.id);
+  // only once every case of the plan is submitted, so that no reference answer is seen while cases are still being rated
+  REF_LEFT = reviews && ids.every((i) => ratings[i]?.submittedAt) ? ids.filter((i) => !reviews[i]) : [];
   PROGRESS = { done: ids.filter((i) => ratings[i]?.submittedAt).length, total: ids.length, rated: Object.values(ratings).filter((r) => r?.submittedAt && !r.training).length };
   for (const it of orderedItems()) if (!ratings[it.id]?.submittedAt) return { kind: 'item', id: it.id, ratings };
   return { kind: 'done', ratings };
@@ -399,7 +406,7 @@ async function queueView() {
   });
   // a case that cannot be read means this page holds a set the study team has released: start again from the database
   const rated = PROGRESS?.rated ?? done;
-  page(h('div', { class: 'worklist' }, h('div', { class: 'headrow' }, h('h2', {}, ME.plan ? `My cases · ${rated} of ${quota()}` : 'My cases'), h('span', { class: 'grow' }),
+  page(h('div', { class: 'worklist' }, h('div', { class: 'headrow' }, h('h2', {}, ME.plan ? `My cases · ${rated} of ${quota()}` : 'My cases'), h('span', { class: 'grow' }), refEntry('btn small ghost'),
     step.kind === 'item' ? h('a', { class: 'btn primary small', href: `#/item/${step.id}` }, step.ratings[step.id] ? 'Continue' : 'Open the next case') : null),
   ME.plan ? goalBar(rated) : null, info.some((x) => !x.p) ? h('p', { class: 'problems small' }, 'Some case details could not be loaded. Reload the page to try again.') : null,
   h('div', { class: 'gridwrap' }, h('table', { class: 'grid' }, h('thead', {}, h('tr', {}, ['#', 'Patient', 'Message', 'Status', ''].map((x) => h('th', {}, x)))), h('tbody', {}, rows))),
@@ -443,6 +450,28 @@ function guessView(id, next) {
   page(h('div', { class: 'card stack', style: { maxWidth: '520px' } }, h('div', { class: 'eyebrow' }, 'One more question'),
     h('h2', { style: { margin: 0 } }, 'Which kind of system do you think produced this work?'),
     h('div', { class: 'row' }, h('button', { onclick: () => pick('api') }, 'API'), h('button', { onclick: () => pick('screen') }, 'Screen'), h('button', { onclick: () => pick('unsure') }, 'Not sure'))));
+}
+
+// The reference answer of a submitted case (amendment of 2026-11-30): the chart again, read only, and one question, stored once in its own
+// place. Neither the agent's work nor the rating is shown. #/reference walks through the cases that have no review yet, and is offered
+// only after the physician has submitted every case of the plan. If a reference answer cannot be loaded the physician is sent back and
+// the case stays in that list.
+const refEntry = (cls) => (REF_LEFT.length ? h('a', { class: cls, href: '#/reference' }, `Reference answers (${REF_LEFT.length} left)`) : null);
+async function referenceView() {
+  await nextStep();
+  const id = REF_LEFT[0]; const it = SLOT.items[id];
+  if (!it) { location.hash = '#/'; return; }
+  const [c, ref] = await Promise.all([S.caseData(it.case), S.reference(id)]).catch((e) => { console.error(e); return []; });
+  if (!c || !ref) { toast('The reference answer could not be loaded. Please try again later.', 'bad'); location.hash = '#/'; return; }
+  const KEY = `hcua-reference-${ME.user.uid}-${id}`;  // the unsaved answer survives a reload of this tab
+  let d = {}; try { d = JSON.parse(sessionStorage.getItem(KEY)) || {}; } catch { /* storage blocked: start empty */ }
+  const right = referencePanel({ ref, d, onChange: () => { try { sessionStorage.setItem(KEY, JSON.stringify(d)); } catch { /* ignore */ } },
+    onSave: async (review) => {
+      await S.reviewReference(id, { ...review, caseId: it.case });
+      try { sessionStorage.removeItem(KEY); } catch { /* ignore */ }
+      route();  // the next reference answer left, or the final screen
+    } });
+  caseShell({ ...c, id: it.case }, [h('span', { class: 'crumb' }, `Reference answers · ${REF_LEFT.length} left`)], right);
 }
 
 async function itemView(id) {

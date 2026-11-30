@@ -1,9 +1,9 @@
 // Study team page (admin.html): applications arrive live; one click approves a physician for the episode review (Study B) or rejects;
 // block progress and the JSON download. (2026-11-06: the site serves Study B only; Study A' keeps its code and database root.) The database rules let only the addresses in
 // hcua_validity/admins (and hcua_task_review/admins for Study A') read or write any of this.
-import { FIREBASE_CONFIG, VALIDITY_ROOT as V } from './config.js?v=bda075cdd4';
-import { COUNTRIES } from './countries.js?v=bda075cdd4';
-import { h, toast, confirmBox, fmtTime, emailKey, GOOGLE_ICON, withTimeout, themeButton, connectionView, brand, profileMenu } from './ui.js?v=bda075cdd4';
+import { FIREBASE_CONFIG, VALIDITY_ROOT as V } from './config.js?v=86b1973308';
+import { COUNTRIES } from './countries.js?v=86b1973308';
+import { h, toast, confirmBox, fmtTime, emailKey, GOOGLE_ICON, withTimeout, themeButton, connectionView, brand, profileMenu } from './ui.js?v=86b1973308';
 
 const SDK = 'https://www.gstatic.com/firebasejs/10.14.1';
 const app = document.getElementById('app');
@@ -77,7 +77,7 @@ function applicationsCard() {
 
 
 const download = (root) => h('button', { class: 'small', onclick: async () => {
-      const nodes = root === V ? ['config', 'applicants', 'decisions', 'assign', 'plan', 'design', 'guesses', 'blocks', 'claims', 'current', 'profiles', 'ratings', 'adjudications', 'invites', 'slots', 'raters'] : ['config', 'blocks', 'claims', 'current', 'profiles', 'ratings', 'invites', 'slots'];
+      const nodes = root === V ? ['config', 'applicants', 'decisions', 'assign', 'plan', 'design', 'guesses', 'referenceReviews', 'blocks', 'claims', 'current', 'profiles', 'ratings', 'adjudications', 'invites', 'slots', 'raters'] : ['config', 'blocks', 'claims', 'current', 'profiles', 'ratings', 'invites', 'slots'];
       const data = { exportedAt: new Date().toISOString(), ...Object.fromEntries(await Promise.all(nodes.map(async (p) => [p, await val(`${root}/${p}`)]))) };
       const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' })), download: `${root}-export-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '')}.json` });
       document.body.append(a); a.click(); a.remove();
@@ -85,7 +85,7 @@ const download = (root) => h('button', { class: 'small', onclick: async () => {
 
 // B-6: each physician's 36 (12 anchors, 24 rotating), the coverage of the 120 results, and the anchors each physician has done
 async function coverageCard() {
-  const [assign, plans, ratings, design, items] = await Promise.all(['assign', 'plan', 'ratings', 'design', 'items'].map((p) => val(`${V}/${p}`).catch(() => null)));
+  const [assign, plans, ratings, design, items, refs] = await Promise.all(['assign', 'plan', 'ratings', 'design', 'items', 'referenceReviews'].map((p) => val(`${V}/${p}`).catch(() => null)));
   const sub = (uid, i) => !!ratings?.[uid]?.[i]?.submittedAt;
   const anchorCases = new Set(Object.values(design?.anchorCases || {}));
   const median = (xs) => { const s = [...xs].sort((x, y) => x - y); return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : null; };
@@ -105,9 +105,9 @@ async function coverageCard() {
     h('div', { class: 'tablewrap' }, h('table', {}, h('thead', {}, h('tr', {}, ['Results', 'Rated 0 times', 'Once', 'Twice', '3 or more'].map((x) => h('th', {}, x)))),
       h('tbody', {}, h('tr', {}, h('td', { class: 'num' }, String(ids.length)), h('td', { class: 'num' }, n((t) => t === 0)), h('td', { class: 'num' }, n((t) => t === 1)),
         h('td', { class: 'num' }, n((t) => t === 2)), h('td', { class: 'num' }, n((t) => t >= 3)))))),
-    h('div', { class: 'tablewrap' }, h('table', {}, h('thead', {}, h('tr', {}, ['Physician', 'Number', 'Rated', 'Anchors done', 'Median minutes per case'].map((x) => h('th', {}, x)))),
+    h('div', { class: 'tablewrap' }, h('table', {}, h('thead', {}, h('tr', {}, ['Physician', 'Number', 'Rated', 'Anchors done', 'Reference answers', 'Median minutes per case'].map((x) => h('th', {}, x)))),
       h('tbody', {}, uids.sort((x, y) => assign[x] - assign[y]).map((u) => h('tr', {}, h('td', {}, apps[u]?.name || u), h('td', { class: 'num' }, String(assign[u])),
-        h('td', { class: 'num' }, `${PROG[u].rated} of ${PROG[u].of}`), h('td', { class: 'num' }, `${PROG[u].anchors} of 12`),
+        h('td', { class: 'num' }, `${PROG[u].rated} of ${PROG[u].of}`), h('td', { class: 'num' }, `${PROG[u].anchors} of 12`), h('td', { class: 'num' }, `${Object.keys(refs?.[u] || {}).length} of ${PROG[u].rated}`),
         h('td', { class: 'num' }, PROG[u].minutes === null ? '' : PROG[u].minutes.toFixed(1))))))));
 }
 

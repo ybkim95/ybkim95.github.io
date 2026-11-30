@@ -16,10 +16,13 @@
 //   blocks/{blockId}            {items/{itemId}: position, cases/{caseId}: true} (uploaded; every block has one item of each stratum)
 //   claims/{blockId}/{uid}      when a rater took the block (written once by that rater)
 //   current/{uid}               the block the rater works on; items and cases of that block are readable
+// Reference answers (amendment of 2026-11-30):
+//   reference/{itemId}          the reference answer of the item's chart (readable once this physician has submitted the item)
+//   referenceReviews/{uid}/{itemId}   {answer, chips, text, caseId, at}: would the physician accept it (written once, after the submit)
 // The model, interface and grader verdict of an item are never uploaded, so no call here can return them.
-import { FIREBASE_CONFIG, VALIDITY_ROOT as ROOT } from './config.js?v=bda075cdd4';
-import { emailKey, withTimeout } from './ui.js?v=bda075cdd4';
-import { VALIDITY_DEMO as DEMO } from './validity-demo.js?v=bda075cdd4';
+import { FIREBASE_CONFIG, VALIDITY_ROOT as ROOT } from './config.js?v=86b1973308';
+import { emailKey, withTimeout } from './ui.js?v=86b1973308';
+import { VALIDITY_DEMO as DEMO } from './validity-demo.js?v=86b1973308';
 
 const SDK = 'https://www.gstatic.com/firebasejs/10.14.1';
 
@@ -84,6 +87,10 @@ async function firebaseStore(emulator) {
     // B-6: the chart answer locks with the server's time; the agent's work becomes readable after it
     lockChart: (i, patch) => D.update(r(`ratings/${user.uid}/${i}`), { ...patch, chartLockedAt: now(), updatedAt: now() }),
     guess: (i, g) => withTimeout(D.set(r(`guesses/${user.uid}/${i}`), { guess: g, at: now() })),
+    // the reference answer of a case (readable once this physician has submitted the case) and the physician's review of it, written once
+    reference: (i) => withTimeout(D.get(r(`reference/${i}`)), 5000).then((x) => x.val()),
+    refReviews: () => val(`referenceReviews/${user.uid}`).then((v) => v || {}),
+    reviewReference: (i, review) => withTimeout(D.set(r(`referenceReviews/${user.uid}/${i}`), { ...review, at: now() })),
     // another rater's rating: readable by the adjudicator only once it is submitted, so a refusal means "not yet"
     otherRating: (uid, i) => val(`ratings/${uid}/${i}`).catch(() => null),
     adjudication: (i) => val(`adjudications/${i}`),

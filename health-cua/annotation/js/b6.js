@@ -2,8 +2,8 @@
 // does the agent's work appear (the rules keep it unreadable until the lock), with a judgment per order and stop, what is missing, the note,
 // any message, and whether the encounter can be finalized as recorded. Every order shows what the record holds, by the same rule for both
 // arms: dose, route and frequency of a medication always ("Not recorded" when empty), every other field only when recorded.
-import { h, radios, humanDates, fmtDate, orderKind } from './ui.js?v=bda075cdd4';
-import { lowerName, unitText } from './chart.js?v=bda075cdd4';
+import { h, radios, humanDates, fmtDate, orderKind } from './ui.js?v=86b1973308';
+import { lowerName, unitText } from './chart.js?v=86b1973308';
 
 export const CHART_Q = ['Can this task be answered from this chart?', [['answerable', 'Answerable'], ['minor-issue', 'Answerable with a minor chart issue'],
   ['missing', 'Material information missing or contradictory']]];

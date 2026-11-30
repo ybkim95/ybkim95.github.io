@@ -1,0 +1,43 @@
+/* Study D (annotation2): the case page holds a request bar, the request and the chart frame at the agents' 1440 x 900 layout. */
+.casepage { padding: 6px 8px 8px; margin: 0 auto; }
+.taskbar { position: sticky; top: 48px; z-index: 10; display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 8px; }
+.taskbar .grow { flex: 1; }
+.taskbar .clock { font-size: 15px; font-weight: 650; min-width: 52px; text-align: right; }
+.taskbar .clock.warn { color: var(--bad); }
+.linkbtn { background: none; border: 0; padding: 0 2px; color: var(--link); font-weight: 600; cursor: pointer; }
+.linkbtn:hover { text-decoration: underline; }
+.taskbody { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 8px;
+  max-height: 32vh; overflow: auto; font-size: 13.5px; }
+.ehrbox { position: relative; margin: 0 auto; overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.ehrbox iframe.ehr { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+.ehrbox .closed { padding: 60px; text-align: center; }
+.finishpanel { align-items: start; }  /* anchored at the top: a message that appears below does not move the questions */
+.finishpanel .modal { max-width: 560px; max-height: 92vh; overflow: auto; margin-top: 6vh; }
+.finishpanel h2 { margin: 0; font-size: 18px; }
+.q { display: flex; flex-direction: column; gap: 6px; }
+.qtitle { font-weight: 600; }
+.q input[type=text], .q textarea { width: 100%; }
+.q input[type=text] { margin-top: 6px; }
+.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.sus { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; }
+.sus li { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; }
+.likert { display: flex; gap: 4px; }
+.likert label { position: relative; width: 34px; height: 30px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; font-weight: 550; }
+.likert input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.likert label:has(input:checked) { background: var(--accent-soft); border-color: var(--accent); }
+.likert label:has(input:focus-visible) { outline: 2px solid var(--focus); }
+.preparing { align-items: center; text-align: center; }
+.spinner { width: 28px; height: 28px; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (max-width: 1279px) { .casepage::before { content: 'Please widen the window to at least 1280 pixels: the chart is easier to read.'; display: block; color: var(--bad); font-size: 12.5px; margin-bottom: 6px; } }
+.topbar .casecrumb { color: var(--bar-ink); font-weight: 650; margin-right: 4px; }
+.topbar .clock { color: var(--bar-ink); font-size: 15px; font-weight: 650; min-width: 50px; text-align: right; margin-right: 6px; }
+.topbar .clock.warn { color: #ff8f80; }
+.barbtn { background: transparent; color: var(--bar-ink); border: 1px solid rgba(255, 255, 255, .28); padding: 4px 12px; margin-right: 10px; }
+.barbtn:hover { background: rgba(255, 255, 255, .1); }
+.requestsheet { align-items: start; }
+.requestsheet .modal { max-width: 860px; max-height: 86vh; overflow: auto; margin-top: 5vh; }
+.requestsheet .taskbody { border: 0; padding: 0; max-height: none; font-size: 14.5px; }
+.likerthead { display: flex; justify-content: space-between; width: 186px; margin: 0 0 -6px auto; font-size: 11.5px; color: var(--muted); }
+.likerthead span:last-child { text-align: right; }

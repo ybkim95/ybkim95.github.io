@@ -170,7 +170,7 @@ function render(item, kind) {
   cur = { item, kind, vals: {}, min: minRead(item.text), scales: [...S.scales, ...(item.id[0] === "m" ? [NATURAL] : [])], note: kind === "practice" ? `Practice ${pi + 1} of ${S.practice.length}. Not recorded.` : "" };
   $("#t-label").textContent = LABEL(item.id) + (kind === "practice" ? " (practice)" : "");
   $("#t-text").innerHTML = md(item.text);
-  $("#t-hint").textContent = S.hint;
+  $("#t-hint").textContent = kind === "check" ? "" : S.hint;  // the check screen asks for fixed answers, not for a rating of tone
   $("#scales").innerHTML = cur.scales.map(scaleHTML).join("");
   for (const fs of $$(".scale")) for (const b of $$("button", fs)) b.onclick = () => {
     for (const o of $$("button", fs)) o.setAttribute("aria-checked", String(o === b));
@@ -251,6 +251,13 @@ for (const g of $$(".chips")) for (const b of $$("button", g)) b.onclick = () =>
   st.about[g.dataset.name] = b.dataset.v; save();
 };
 $("#submit").onclick = async () => {
+  const ageEl = $("#age"), ageN = +ageEl.value, ageErr = $("#age-err");
+  if (ageErr) ageErr.hidden = true;
+  if (!ageEl.validity.valid || (ageEl.value !== "" && !(ageN >= 18 && ageN <= 99))) {  // said, not dropped
+    if (ageErr) ageErr.hidden = false;
+    else ageEl.closest(".field").insertAdjacentHTML("afterend", `<p class="err" id="age-err">Please enter an age between 18 and 99, or leave it empty.</p>`);
+    return;
+  }
   if (PREVIEW || st.stage !== "sending") {  // with a backend, a second press only retries
     const age = parseInt($("#age").value, 10);
     if (age >= 18 && age <= 99) st.about.age = age;

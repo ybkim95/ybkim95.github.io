@@ -88,12 +88,14 @@ function record(k, v) {  // one answer: kept in the browser and, with a backend,
 /* screen helpers */
 function show(html, wide) { box.innerHTML = html; main.classList.toggle("wide", !!wide); scrollTo(0, 0); t0 = performance.now(); return box; }
 const nextBtn = (label = "Continue") => `<div class="row end"><p class="note" id="d-note"></p><button type="button" class="btn primary" id="d-next" disabled>${label}</button></div>`;
-const waitClick = () => new Promise(r => { $("#d-next").onclick = r; });
+// a click counts only while the screen's own condition holds, so a required field can never go through empty
+const waitClick = (ok = () => true) => new Promise(r => { $("#d-next").onclick = () => { if (ok()) r(); }; });
 // Continue opens after `ms` on the page; the clock is performance.now(), as for the reading time of the rating task
 function openAfter(ms, ready = () => true, note = "", short = "", always = true) {
+  const btn = $("#d-next");  // a timer left over from an earlier screen must not open the button of the next one
   const tick = () => {
     const left = ms - (performance.now() - t0), ok = ready();
-    if (!$("#d-next")) return;
+    if ($("#d-next") !== btn) return;
     $("#d-next").disabled = !ok || left > 0;
     $("#d-note").textContent = left > 0 ? (always || ok ? note.replace("{s}", Math.ceil(left / 1000)) : "") : ok ? "" : short;
     if (left > 0) setTimeout(tick, 250);
@@ -116,7 +118,7 @@ async function answer(minMs = 0, rec = true, extra = () => true, short = "") {
     for (const o of $$("button", fs)) o.setAttribute("aria-checked", String(o === b));
     vals[fs.dataset.k] = isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v; tick();
   };
-  await waitClick();
+  await waitClick(() => Object.keys(vals).length === need && extra());
   if (rec) for (const [k, v] of Object.entries(vals)) record(k, v);
   return vals;
 }
@@ -141,7 +143,8 @@ const mine = () => `<p class="lead">Earlier you wrote:</p><blockquote class="own
 const steps = [];
 steps.push(async () => {  // consent
   show(`<h1>${D.title}</h1><div class="prose">${D.consent.map(([h, t]) => `<p><b>${h}.</b> ${inline(t)}</p>`).join("")}</div>` +
-    D.consent_questions.map((q, i) => words("consent" + (i + 1), q, [["yes", "Yes"], ["no", "No"]])).join("") + nextBtn());
+    // questions 2 and 3 are about the participant's own text, which only the recall arm has (consent.md)
+    D.consent_questions.slice(0, ARM === "recall" ? 3 : 1).map((q, i) => words("consent" + (i + 1), q + (i ? " This choice does not affect participation or payment." : ""), [["yes", "Yes"], ["no", "No"]])).join("") + nextBtn());
   const v = await answer(0, false);
   if (v.consent1 !== "yes") return "declined";  // nothing is stored for someone who does not agree
   if (FB) {  // a session id nobody can guess, then the session's start
@@ -149,22 +152,27 @@ steps.push(async () => {  // consent
     put("start", { task: "decide", version: D.version, cell: st.cell, deck: st.deck, pid: clean(PID), studyId: clean(SID), sessionId: clean(SES),
       order: st.order.map(i => ROWS[i].id), consentAt: NOW });
   }
-  for (const k of ["consent1", "consent2", "consent3"]) record(k, v[k]);
+  for (const k of Object.keys(v)) record(k, v[k]);
 });
 steps.push(async () => {  // about you
   const [risk, attn] = D.pre;
   show(`<h1>A little about you</h1>
-    <label class="field"><span>Age</span><input type="number" id="age" min="18" max="99" inputmode="numeric"></label>` +
+    <label class="field"><span>Age</span><input type="number" id="age" min="18" max="99" inputmode="numeric"></label>
+    <p class="err" id="age-err" hidden>Please enter an age between 18 and 99, or leave it empty.</p>` +
     words("gender", "Gender", [["woman", "Woman"], ["man", "Man"], ["nonbinary", "Non-binary"], ["other", "Another gender"], ["na", "Prefer not to say"]]) +
     words("education", "Highest level of education", [["lt_hs", "Less than high school"], ["hs", "High school"], ["some_college", "Some college"], ["bachelor", "Bachelor's degree"], ["master", "Master's degree"], ["doctorate", "Doctorate or professional degree"], ["na", "Prefer not to say"]]) +
     scale(risk.id, risk.text, 11, risk.scale[0], "", risk.scale[10], 0) +
     words(attn.id, attn.text, attn.scale.split(", ").map(o => [o, o])) + nextBtn());
-  await answer();
+  await answer(0, true, () => {  // an age outside 18 to 99 is said, not dropped
+    const a = $("#age", box), n = +a.value, ok = a.validity.valid && (a.value === "" || (n >= 18 && n <= 99));
+    $("#age-err").hidden = ok; return ok;
+  });
   const age = parseInt($("#age", box).value, 10); if (age >= 18 && age <= 99) record("age", age);
 });
 steps.push(async () => {  // instructions and the three questions about them, at most twice
   const ins = `<div class="prose">${md(D.instructions)}${ARM === "advice" ? md(D.advice_paragraph) : ""}</div>`;
-  for (let attempt = 1; attempt <= 2; attempt++) {
+  for (let attempt = st.attempt || 1; attempt <= 2; attempt++) {
+    st.attempt = attempt; save();  // a reload does not give a new first attempt
     show(`<h1>How the choices work</h1>${attempt === 2 ? `<p class="err">One or more answers were not correct. Please read the instructions again.</p>` : ""}${ins}${nextBtn()}`);
     openAfter(Math.min(20000, wc(D.instructions) * 100), () => true, "You can continue in {s} seconds."); await waitClick();  // time to read
     show(D.comprehension.map((c, i) => words("comp" + (i + 1), c.q, st.comp[i].map(j => [String(j), c.options[j]]))).join("") + nextBtn());
@@ -186,22 +194,27 @@ const trial = async (key, lead, stem, a, b, q, label, ms = 1500) => {
 const mood = sfx => [
   ...(ARM === "recall" ? [async () => {
     show(`<label class="field"><span>${D.one_word.text}</span><input type="text" id="word" maxlength="30" autocomplete="off"></label>${nextBtn()}`);
-    const tick = openAfter(0, () => /^\S+$/.test($("#word").value.trim())); $("#word").oninput = tick;
-    await waitClick(); record(D.one_word.id + sfx, $("#word").value.trim());
+    const one = () => /^\S+$/.test($("#word").value.trim());
+    const tick = openAfter(0, one); $("#word").oninput = tick;
+    await waitClick(one); record(D.one_word.id + sfx, $("#word").value.trim());
   }] : []), ...feel(sfx), stai(sfx), discrete(sfx)];
 steps.push(() => trial("practice", `<p class="lead">This is a practice screen. It is not paid.</p>`, D.practice.stem, D.practice.a, D.practice.b, D.practice.q, "Practice"));
 if (ARM === "recall") {
   steps.push(() => page("A short text", `<p>${D.recall_intro}</p>`));
   steps.push(async () => {  // the writing task: at least 300 characters, no pasting, two minutes on the page
-    show(`<p class="ask">${esc(D.prompts[COND])}</p><textarea id="own" rows="9" maxlength="3000" spellcheck="true"></textarea><p class="note" id="wc">0 words</p>${nextBtn()}`);
-    let pastes = 0; const ta = $("#own");
-    ta.onpaste = e => { e.preventDefault(); pastes++; };
-    ta.ondrop = e => e.preventDefault();
-    const n = () => (ta.value.trim().match(/\S+/g) || []).length;
-    const tick = openAfter(120000, () => ta.value.trim().length >= 300, "You can continue in {s} seconds.", "Please write a little more, about 100 words.");
-    ta.oninput = () => { $("#wc").textContent = `${n()} words`; tick(); };
-    await waitClick();
-    record("text", ta.value.trim()); record("word_count", n()); record("paste_attempts", pastes);
+    show(`<p class="ask">${esc(D.prompts[COND])}</p><textarea id="own" rows="9" maxlength="3000" spellcheck="true"></textarea><p class="note" id="wc">0 words</p><p class="err" id="nopaste" hidden>Pasting is turned off on this page. Please type your text.</p>${nextBtn()}`);
+    const ta = $("#own");
+    // the draft, the paste count and the start of the two minutes stay in the browser, so a reload loses none of them
+    st.write_at = st.write_at || Date.now(); st.pastes = st.pastes || 0; ta.value = st.draft || "";
+    const block = e => { e.preventDefault(); $("#nopaste").hidden = false; };
+    ta.onpaste = e => { block(e); st.pastes++; save(); };
+    ta.ondrop = block;
+    const n = () => (ta.value.trim().match(/\S+/g) || []).length, long = () => ta.value.trim().length >= 300;
+    const tick = openAfter(Math.max(0, 120000 - (Date.now() - st.write_at)), long, "You can continue in {s} seconds.", "Please write a little more, about 100 words.");
+    ta.oninput = () => { st.draft = ta.value; save(); $("#wc").textContent = `${n()} words`; tick(); };
+    $("#wc").textContent = `${n()} words`;
+    await waitClick(long);
+    record("text", ta.value.trim()); record("word_count", n()); record("paste_attempts", st.pastes);
   });
   if (st.mc) steps.push(...mood("_1"));  // pilot only
   steps.push(() => page("The choices", `<p>${D.trial_intro}</p>`));
@@ -231,8 +244,9 @@ steps.push(async () => {  // exit questions
 });
 steps.push(async () => {  // mood repair; the text is not stored, only its length
   show(`<p class="ask">${D.repair[0]}</p><textarea id="rep" rows="4" maxlength="1000"></textarea>${nextBtn()}`);
-  $("#rep").oninput = openAfter(45000, () => $("#rep").value.trim().length >= 40, "You can continue in {s} seconds.", "Please write a sentence or two.");
-  await waitClick(); record("repair_chars", $("#rep").value.trim().length);
+  const enough = () => $("#rep").value.trim().length >= 40;
+  $("#rep").oninput = openAfter(45000, enough, "You can continue in {s} seconds.", "Please write a sentence or two.");
+  await waitClick(enough); record("repair_chars", $("#rep").value.trim().length);
 });
 steps.push(async () => {
   show(`<p class="ask">${D.repair[1]}</p><img class="calm" src="data/calm.jpg" width="1280" height="720" alt="A still lake with mountains at sunset">`);

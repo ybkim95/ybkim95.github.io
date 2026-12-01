@@ -1,9 +1,9 @@
 // Study D: physicians do the consultation tasks in the same EHR the AI agents used (GUI v3), one block of cases at a time.
 // The chart opens in a frame served by the study console only to approved accounts; this page holds the task, the clock and three
 // questions at the end of each case. Nothing about the expected answer or the agents is shown.
-import { createStore } from './baseline-store.js?v=c6b67dfa86';
-import { h, md, toast, radios, connectionView, brand, profileMenu, themeButton, GOOGLE_ICON, BRAND } from './ui.js?v=c6b67dfa86';
-import { COUNTRIES } from './countries.js?v=c6b67dfa86';
+import { createStore } from './baseline-store.js?v=b9ee7e7bed';
+import { h, md, toast, radios, connectionView, brand, profileMenu, themeButton, GOOGLE_ICON, BRAND } from './ui.js?v=b9ee7e7bed';
+import { COUNTRIES } from './countries.js?v=b9ee7e7bed';
 
 const app = document.getElementById('app');
 let S; let ME = { user: null, decision: undefined }; let PLAN = null;  // PLAN: {k, blocks: [id], cases: {blockId: [code]}}
@@ -96,7 +96,7 @@ function rejectedView() {
 }
 
 // ---------- the plan: blocks in order, cases in order
-let ATT = {}; let SURV = {};
+let ATT = {}; let SURV = {}; let CURRENT = null;
 async function loadPlan() {
   const k = await S.assignment();
   const plan = await S.plan(k);
@@ -113,7 +113,8 @@ function where() {  // the first block not finished: its next case, or its quest
     if (next) return { kind: 'case', block: b, bi: i, code: next };
     if (!SURV[b]?.submittedAt) return { kind: 'survey', block: b, bi: i };
     if (i === PLAN.blocks.length - 1) return { kind: 'done' };
-    if (!PLAN.cases[PLAN.blocks[i + 1]].some((c) => ATT[c]?.startedAt)) return { kind: 'between', block: PLAN.blocks[i + 1], bi: i + 1 };
+    const nb = PLAN.blocks[i + 1];  // the next block waits for the physician's choice until it is current or one of its cases has started
+    if (CURRENT !== nb && !PLAN.cases[nb].some((c) => ATT[c]?.startedAt)) return { kind: 'between', block: nb, bi: i + 1 };
   }
   return { kind: PLAN.blocks.length ? 'done' : 'noplan' };
 }
@@ -196,6 +197,7 @@ let CLEANUP = null; let STATE = null;
 // the end of a case: how it ended, the interface, references; the chart closes on submit (or at once when time is up)
 async function finishPanel(w, c, timeUp) {
   if (document.querySelector('.finishpanel')) return;
+  document.querySelector('.requestsheet')?.remove();  // the request may be open when time runs out
   const ans = { status: timeUp ? 'timeout' : null, interface: null, interfaceWhere: '', lookedUp: {}, summary: '' };
   let closed = false;
   if (timeUp) {
@@ -258,7 +260,7 @@ function surveyView(w) {
 
 function betweenView(w) {
   page(h('div', { class: 'card stack', style: { maxWidth: '560px' } }, h('h1', {}, `Thank you. Block ${w.bi} is done.`),
-    h('p', {}, `Your answers are saved. If you have time for another block of 8 cases (about 2 hours), you can start it now or come back later.`),
+    h('p', {}, `Your answers are saved. If you have time for another block of ${PLAN.cases[w.block].length} cases (about 2 hours), you can start it now or come back later.`),
     h('div', { class: 'row' }, h('button', { class: 'primary', onclick: async () => { await S.setCurrent(w.block); route(); } }, `Start block ${w.bi + 1}`),
       h('button', { onclick: async () => { await S.signOut(); location.hash = '#/'; } }, 'Sign out'))));
 }
@@ -275,16 +277,18 @@ function noPlanView() {
 let UNWATCH = null;
 async function route() {
   CLEANUP?.(); CLEANUP = null;
+  document.querySelectorAll('.modal-back').forEach((m) => m.remove());  // no window of a case outlives it
   if (!ME.user) return signinView();
   if (ME.decision === undefined) return page(h('p', { class: 'muted' }, 'Loading…'));
   if (!ME.decision) { const a = await S.applicant(); return a ? waitingView(a) : applyView(); }
   if (ME.decision.status !== 'approved') return rejectedView();
   if (!PLAN) { await loadPlan(); [ATT, SURV] = await Promise.all([S.attempts(), S.surveys()]); }
+  CURRENT = await S.current();
   const w = where();
   if (w.kind === 'noplan') return noPlanView();
   if (w.kind === 'done') return doneView();
   if (w.kind === 'between') return betweenView(w);
-  if (w.kind === 'case' && (await S.current()) !== w.block) await S.setCurrent(w.block);
+  if (w.kind === 'case' && CURRENT !== w.block) { await S.setCurrent(w.block); CURRENT = w.block; }
   if (w.kind === 'survey') return surveyView(w);
   if (!(await S.profile())?.howRead) return howView(() => readyView(w));
   if (ATT[w.code]?.startedAt) return caseView(w);  // a case already started reopens at once: the clock has been running

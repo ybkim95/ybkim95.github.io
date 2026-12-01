@@ -7663,6 +7663,11 @@
    "model": "Gemini 4 Argon",
    "api": 76.0,
    "gui": 85.3
+  },
+  {
+   "model": "Gemini 4 Hydrogen",
+   "api": 88.0,
+   "gui": 81.3
   }
  ],
  "extra_orders": [
@@ -7995,7 +8000,7 @@
   }
  ],
  "meta": {
-  "updated": "2026-11-29",
+  "updated": "2026-12-01",
   "evaluated": [
    "2026-10-22",
    "2026-11-29"

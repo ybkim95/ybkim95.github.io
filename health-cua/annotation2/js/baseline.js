@@ -1,9 +1,9 @@
 // Study D: physicians do the consultation tasks in the same EHR the AI agents used (GUI v3), one block of cases at a time.
 // The chart opens in a frame served by the study console only to approved accounts; this page holds the task, the clock and three
 // questions at the end of each case. Nothing about the expected answer or the agents is shown.
-import { createStore } from './baseline-store.js?v=4bc7652c2c';
-import { h, md, toast, radios, connectionView, brand, profileMenu, themeButton, GOOGLE_ICON, BRAND } from './ui.js?v=4bc7652c2c';
-import { COUNTRIES } from './countries.js?v=4bc7652c2c';
+import { createStore } from './baseline-store.js?v=058ec2a5c8';
+import { h, md, toast, radios, connectionView, brand, profileMenu, themeButton, GOOGLE_ICON, BRAND } from './ui.js?v=058ec2a5c8';
+import { COUNTRIES } from './countries.js?v=058ec2a5c8';
 
 const app = document.getElementById('app');
 let S; let ME = { user: null, decision: undefined }; let PLAN = null;  // PLAN: {k, blocks: [id], cases: {blockId: [code]}}
@@ -209,14 +209,14 @@ async function finishPanel(w, c, timeUp) {
   const submit = h('button', { class: 'primary', onclick: async () => {
     const miss = [!ans.status && 'how the case ended', !ans.interface && 'whether the interface got in your way', ans.interface && ans.interface !== 'none' && !ans.interfaceWhere.trim() && 'where the interface got in your way', !Object.keys(ans.lookedUp).length && 'what you looked up'].filter(Boolean);
     if (miss.length) { err.textContent = `Please answer ${miss.length < 2 ? miss[0] : `${miss.slice(0, -1).join(', ')} and ${miss.at(-1)}`}.`; return; }
-    submit.disabled = true; err.textContent = ''; submit.textContent = 'Saving… (up to a minute)';
+    submit.disabled = true; if (back) back.disabled = true; err.textContent = ''; submit.textContent = 'Saving… (up to a minute)';
     try {
       const r = closed ? { status: 'TIMEOUT' } : await S.closeChart(c.session, ans.status, ans.summary);
       await S.submitAttempt(w.code, { status: ans.status, summary: ans.summary.slice(0, 4000), interface: ans.interface, interfaceWhere: ans.interfaceWhere.trim().slice(0, 400),
         lookedUp: ans.lookedUp, activeMs: STATE?.active() || 0, hiddenMs: STATE?.hidden() || 0, consoleStatus: r.status || '' });
       ATT[w.code] = { ...ATT[w.code], submittedAt: Date.now() };
       CLEANUP?.(); panel.remove(); route();
-    } catch (e) { submit.disabled = false; submit.textContent = timeUp ? 'Submit' : 'Submit and close the chart'; err.textContent = `Not saved: ${e.message}`; }
+    } catch (e) { submit.disabled = false; if (back) back.disabled = false; submit.textContent = timeUp ? 'Submit' : 'Submit and close the chart'; err.textContent = `Not saved: ${e.message}`; }
   } }, timeUp ? 'Submit' : 'Submit and close the chart');
   const back = timeUp ? null : h('button', { onclick: () => panel.remove() }, 'Back to the chart');
   const panel = h('div', { class: 'modal-back finishpanel' }, h('div', { class: 'modal stack', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Finish the case' },

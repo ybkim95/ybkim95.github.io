@@ -13,8 +13,8 @@
 //   surveys/{uid}/{blockId}      System Usability Scale after a block (own; locked once submitted)
 //   profiles/{uid}               {howRead} (own)
 // No chart content is ever stored here: the chart opens only inside the console's frame.
-import { FIREBASE_CONFIG, BASELINE_ROOT as ROOT, CONSOLE_URL } from './config.js?v=058ec2a5c8';
-import { withTimeout } from './ui.js?v=058ec2a5c8';
+import { FIREBASE_CONFIG, BASELINE_ROOT as ROOT, CONSOLE_URL } from './config.js?v=c6b67dfa86';
+import { withTimeout } from './ui.js?v=c6b67dfa86';
 
 const SDK = 'https://www.gstatic.com/firebasejs/10.14.1';
 
@@ -33,6 +33,8 @@ async function consoleCall(base, token, path, body) {
     r = await fetch(`${base}${path}`, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   } catch { throw Object.assign(new Error('The study chart does not answer. Check your connection and try again.'), { code: 'network' }); }
   const j = await r.json().catch(() => ({}));
+  // 502, 504 and 524 come from the network in front of the chart (a reset can take about a minute): the case is kept, try again
+  if ([502, 504, 524].includes(r.status)) throw Object.assign(new Error('The chart is taking longer than usual to open. Please press Try again in a minute; your case is kept.'), { code: r.status });
   if (!r.ok) throw Object.assign(new Error(j.detail || `The study chart answered ${r.status}.`), { code: r.status });
   return j;
 }

@@ -1,9 +1,9 @@
 // Study D: physicians do the consultation tasks in the same EHR the AI agents used (GUI v3), one block of cases at a time.
 // The chart opens in a frame served by the study console only to approved accounts; this page holds the task, the clock and three
 // questions at the end of each case. Nothing about the expected answer or the agents is shown.
-import { createStore } from './baseline-store.js?v=058ec2a5c8';
-import { h, md, toast, radios, connectionView, brand, profileMenu, themeButton, GOOGLE_ICON, BRAND } from './ui.js?v=058ec2a5c8';
-import { COUNTRIES } from './countries.js?v=058ec2a5c8';
+import { createStore } from './baseline-store.js?v=c6b67dfa86';
+import { h, md, toast, radios, connectionView, brand, profileMenu, themeButton, GOOGLE_ICON, BRAND } from './ui.js?v=c6b67dfa86';
+import { COUNTRIES } from './countries.js?v=c6b67dfa86';
 
 const app = document.getElementById('app');
 let S; let ME = { user: null, decision: undefined }; let PLAN = null;  // PLAN: {k, blocks: [id], cases: {blockId: [code]}}
@@ -31,13 +31,17 @@ function signinView(msg) {
     h('p', { class: 'small muted' }, 'You apply in about two minutes after signing in, and the study team approves each physician.'))));
 }
 
-const INFO = `**What you do.** Each case is a consultation request in a simulated EHR. You read the chart and do what the request asks: orders, a note or a message, as you would in your own EHR. The charts are de-identified patient records; please do not copy anything out of them.
+const INFO = `**What you do.** Each case is a consultation request in a simulated EHR. You read the chart and do what the request asks: orders, a note or a message, as you would in your own EHR.
+
+**The charts.** They are de-identified Stanford patient records. The data provider's research agreement must cover you before you open a case, so after you apply the study team contacts you about this step. Please do not copy anything out of the charts.
+
+**What is recorded.** Your answers, what you enter and sign in the study EHR, the pages you open in it, and your time. There is no screen or camera recording. Your name and address are kept apart from your answers.
 
 **Time.** A block is 8 cases, about 2 hours. Each case has 30 minutes. You can stop between cases and come back later. After your first block you can do up to two more.
 
 **What you need.** A desktop or laptop computer and a browser window at least 1280 pixels wide.
 
-**Contact.** ${CONTACT}`;
+**Taking part is voluntary.** You can stop at any time. To withdraw your answers, write to ${CONTACT}.`;
 const STAGES = [['attending', 'Attending or consultant'], ['fellow', 'Fellow'], ['resident', 'Resident (PGY-2 or later)'], ['other', 'Other']];
 
 function applyView() {
@@ -82,7 +86,7 @@ function applyView() {
 
 function waitingView(a) {
   page(h('div', { class: 'card stack', style: { maxWidth: '560px' } }, h('div', { class: 'eyebrow' }, 'Application sent'), h('h1', {}, `Thank you, ${a.name}`),
-    h('p', {}, 'The study team reviews each application. As soon as yours is approved, this page opens your first case by itself.'),
+    h('p', {}, 'The study team reviews each application and contacts you about access to the records. As soon as you are approved, this page opens your first case by itself.'),
     h('p', { class: 'muted' }, 'You can leave this page open, or come back later with the same Google account (', h('strong', {}, ME.user.email), ').'),
     h('p', { class: 'small muted' }, h('strong', {}, 'Contact.'), ` ${CONTACT}`)));
 }

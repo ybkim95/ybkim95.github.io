@@ -18,7 +18,7 @@
 .q { display: flex; flex-direction: column; gap: 6px; }
 .qtitle { font-weight: 600; }
 .q input[type=text], .q textarea { width: 100%; }
-.q input[type=text] { margin-top: 6px; }
+.q input[type=text], .q textarea[placeholder] { margin-top: 6px; }
 .steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
 .sus { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; }
 .sus li { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; }

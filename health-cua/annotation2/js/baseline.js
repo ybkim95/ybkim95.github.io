@@ -1,9 +1,9 @@
 // Study D: physicians do the consultation tasks in the same EHR the AI agents used (GUI v3), one block of cases at a time.
 // The chart opens in a frame served by the study console only to approved accounts; this page holds the task, the clock and three
 // questions at the end of each case. Nothing about the expected answer or the agents is shown.
-import { createStore } from './baseline-store.js?v=b9ee7e7bed';
-import { h, md, toast, radios, connectionView, brand, profileMenu, themeButton, GOOGLE_ICON, BRAND } from './ui.js?v=b9ee7e7bed';
-import { COUNTRIES } from './countries.js?v=b9ee7e7bed';
+import { createStore } from './baseline-store.js?v=5327d6a6fb';
+import { h, md, toast, radios, connectionView, brand, profileMenu, themeButton, GOOGLE_ICON, BRAND } from './ui.js?v=5327d6a6fb';
+import { COUNTRIES } from './countries.js?v=5327d6a6fb';
 
 const app = document.getElementById('app');
 let S; let ME = { user: null, decision: undefined }; let PLAN = null;  // PLAN: {k, blocks: [id], cases: {blockId: [code]}}
@@ -149,9 +149,16 @@ function clockText(ms) { const s = Math.max(0, Math.ceil(ms / 1000)); return `${
 async function caseView(w) {
   const n = PLAN.cases[w.block].indexOf(w.code) + 1; const total = PLAN.cases[w.block].length;
   page(h('div', { class: 'card stack preparing', style: { maxWidth: '520px' } }, h('div', { class: 'spinner', 'aria-hidden': 'true' }), h('h1', {}, `Case ${n} of ${total}`),
-    h('p', { class: 'muted' }, 'Opening the chart. This takes up to a minute.')));
-  let c;
-  try { c = await S.openChart(w.code); } catch (e) {
+    h('p', { class: 'muted' }, 'Opening the chart. This usually takes about a minute.')));
+  let c; const t0 = Date.now();
+  try {
+    for (;;) {  // the console answers "preparing" while the chart resets; ask again every few seconds
+      c = await S.openChart(w.code);
+      if (!c.preparing) break;
+      if (Date.now() - t0 > 300000) throw new Error('The chart is taking longer than usual to open. Please try again in a few minutes; your case is kept.');
+      await new Promise((ok) => setTimeout(ok, 4000));
+    }
+  } catch (e) {
     return page(h('div', { class: 'card stack', style: { maxWidth: '560px' } }, h('h1', {}, 'The chart did not open'), h('p', {}, e.message),
       h('div', { class: 'row' }, h('button', { class: 'primary', onclick: () => caseView(w) }, 'Try again'), h('a', { class: 'btn', href: '#/' }, 'Back'))));
   }
@@ -205,7 +212,7 @@ async function finishPanel(w, c, timeUp) {
     try { await S.closeChart(c.session, 'unable', ''); closed = true; } catch (e) { console.error(e); }
   }
   const err = h('div', { class: 'problems' });
-  const where = h('input', { type: 'text', maxlength: 400, placeholder: 'Where, in a few words', hidden: true, oninput: (e) => { ans.interfaceWhere = e.target.value; } });
+  const where = h('textarea', { rows: 2, maxlength: 400, placeholder: 'Where, in a few words', hidden: true, oninput: (e) => { ans.interfaceWhere = e.target.value; } });
   const LOOK = [['nothing', 'Nothing'], ['drug', 'Drug reference'], ['guideline', 'Guideline or UpToDate'], ['web', 'Web search'], ['other', 'Other']];
   const looks = h('div', { class: 'choice' }, LOOK.map(([k, l]) => h('label', {}, h('input', { type: 'checkbox', value: k, onchange: (e) => {
     if (k === 'nothing' && e.target.checked) { ans.lookedUp = { nothing: true }; looks.querySelectorAll('input').forEach((x) => { x.checked = x.value === 'nothing'; }); return; }

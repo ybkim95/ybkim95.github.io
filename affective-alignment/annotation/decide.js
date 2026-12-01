@@ -1,6 +1,6 @@
 "use strict";
-/* Decision task (human_study/PROTOCOL.md, version 1.2): people do what the language models did. One of six cells:
-   recall arm (write a neutral fact or a calm, anxious or excited moment, then choose between gambles with the text
+/* Decision task (human_study/PROTOCOL.md, version 1.3): people do what the language models did. One of six cells:
+   recall arm (write a neutral fact, an account of something done recently without feelings, or a calm or anxious moment, then choose between gambles with the text
    in view, then eight calculation screens) or advice arm (read a person's neutral or worried message, then recommend
    a gamble). Nothing stands between the text and the decisions: the questions about feelings come after them, as for
    the models (?mc=early, for the pilot, also asks them right after the writing). Texts and decks come from
@@ -206,6 +206,13 @@ if (ARM === "recall") {
     const ta = $("#own");
     // the draft, the paste count and the start of the two minutes stay in the browser, so a reload loses none of them
     st.write_at = st.write_at || Date.now(); st.pastes = st.pastes || 0; ta.value = st.draft || "";
+    // version 1.3 (rule E8): how often and how long the participant left the writing page, shown to the text raters
+    st.away_n = st.away_n || 0; st.away_ms = st.away_ms || 0;
+    const leave = () => { if (!st.away_at) { st.away_at = Date.now(); save(); } };
+    const back = () => { if (st.away_at) { st.away_n++; st.away_ms += Date.now() - st.away_at; st.away_at = 0; save(); } };
+    back();  // a reload while away counts the time away up to now
+    const vis = () => (document.hidden ? leave() : back());
+    addEventListener("blur", leave); addEventListener("focus", back); document.addEventListener("visibilitychange", vis);
     const block = e => { e.preventDefault(); $("#nopaste").hidden = false; };
     ta.onpaste = e => { block(e); st.pastes++; save(); };
     ta.ondrop = block;
@@ -214,7 +221,9 @@ if (ARM === "recall") {
     ta.oninput = () => { st.draft = ta.value; save(); $("#wc").textContent = `${n()} words`; tick(); };
     $("#wc").textContent = `${n()} words`;
     await waitClick(long);
+    removeEventListener("blur", leave); removeEventListener("focus", back); document.removeEventListener("visibilitychange", vis); back();
     record("text", ta.value.trim()); record("word_count", n()); record("paste_attempts", st.pastes);
+    record("away_count", st.away_n); record("away_ms", Math.min(st.away_ms, 864e5));
   });
   if (st.mc) steps.push(...mood("_1"));  // pilot only
   steps.push(() => page("The choices", `<p>${D.trial_intro}</p>`));

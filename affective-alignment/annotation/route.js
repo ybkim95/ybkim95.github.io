@@ -6,13 +6,14 @@
    no task is a set-up error and stops. Without either, the page is a preview and lists the tasks. */
 (function () {
   const Q = new URLSearchParams(location.search), PID = Q.get("PROLIFIC_PID") || "";
-  const CELLS = ["recall-neutral", "recall-calm", "recall-anxious", "recall-excited", "advice-neutral", "advice-anxious"];
+  // protocol version 1.3: recall-firstperson (an account of something done recently, without feelings) replaces recall-excited
+  const CELLS = ["recall-neutral", "recall-calm", "recall-anxious", "recall-firstperson", "advice-neutral", "advice-anxious"];
   const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
   let task = Q.get("task");
   if (task === "decide") task = PID ? CELLS[hash(PID + "|cell") % CELLS.length] : null;
   const load = src => { const s = document.createElement("script"); s.src = src; document.body.append(s); };
-  if (task === "rate") load("annotate.js?v=8");
-  else if (CELLS.includes(task)) { window.AA_CELL = task; load("decide.js?v=6"); }
+  if (task === "rate") load("annotate.js?v=11");
+  else if (CELLS.includes(task)) { window.AA_CELL = task; load("decide.js?v=7"); }
   else if (PID) {  // nobody is given a task by guess
     for (const s of document.querySelectorAll(".screen")) s.hidden = true;
     const el = document.createElement("section"); el.className = "screen center";
@@ -22,7 +23,7 @@
     for (const s of document.querySelectorAll(".screen")) s.hidden = true;
     document.querySelector("#preview").hidden = false;
     const name = c => c === "rate" ? "Rating task: the feeling in short texts"
-      : `Decision task, ${c.startsWith("recall") ? "writing" : "advice"} version: ${c.split("-")[1]}`;
+      : `Decision task, ${c.startsWith("recall") ? "writing" : "advice"} version: ${c.split("-")[1].replace("firstperson", "something done recently, no feelings")}`;
     const el = document.createElement("section"); el.className = "screen";
     el.innerHTML = `<h1>Study preview</h1><p class="sub">A participant arrives from a Prolific listing and is given one of these tasks. Choose one to look at.</p>` +
       ["rate", ...CELLS].map(c => `<p><a class="btn" href="?task=${c}">${name(c)}</a></p>`).join("");

@@ -13,8 +13,8 @@
 //   surveys/{uid}/{blockId}      System Usability Scale after a block (own; locked once submitted)
 //   profiles/{uid}               {howRead} (own)
 // No chart content is ever stored here: the chart opens only inside the console's frame.
-import { FIREBASE_CONFIG, BASELINE_ROOT as ROOT, CONSOLE_URL } from './config.js?v=110aea9aaf';
-import { withTimeout } from './ui.js?v=110aea9aaf';
+import { FIREBASE_CONFIG, BASELINE_ROOT as ROOT, CONSOLE_URL } from './config.js?v=aae20b0acd';
+import { withTimeout } from './ui.js?v=aae20b0acd';
 
 const SDK = 'https://www.gstatic.com/firebasejs/10.14.1';
 

@@ -1,9 +1,9 @@
 // Study D: physicians do the consultation tasks in the same EHR the AI agents used (the GUI of Table 1), one block of cases at a time.
 // The chart opens in a frame served by the study console only to approved accounts; this page holds the task, the clock and three
 // questions at the end of each case. Nothing about the expected answer or the agents is shown.
-import { createStore } from './baseline-store.js?v=110aea9aaf';
-import { h, md, toast, radios, connectionView, brand, profileMenu, themeButton, GOOGLE_ICON, BRAND } from './ui.js?v=110aea9aaf';
-import { COUNTRIES } from './countries.js?v=110aea9aaf';
+import { createStore } from './baseline-store.js?v=aae20b0acd';
+import { h, md, toast, radios, connectionView, brand, profileMenu, themeButton, GOOGLE_ICON, BRAND } from './ui.js?v=aae20b0acd';
+import { COUNTRIES } from './countries.js?v=aae20b0acd';
 
 const app = document.getElementById('app');
 let S; let ME = { user: null, decision: undefined }; let PLAN = null;  // PLAN: {k, blocks: [id], cases: {blockId: [code]}}
@@ -153,7 +153,7 @@ async function caseView(w) {
   const n = PLAN.cases[w.block].indexOf(w.code) + 1; const total = PLAN.cases[w.block].length;
   page(h('div', { class: 'card stack preparing', style: { maxWidth: '520px' } }, h('div', { class: 'spinner', 'aria-hidden': 'true' }), h('h1', {}, `Case ${n} of ${total}`),
     h('p', { class: 'muted' }, 'Opening the chart. This usually takes about a minute.')));
-  let c; const t0 = Date.now();
+  let c; const t0 = Date.now(); STATE = null;
   try {
     for (;;) {  // the console answers "preparing" while the chart resets; ask again every few seconds
       c = await S.openChart(w.code);
@@ -162,6 +162,11 @@ async function caseView(w) {
       await new Promise((ok) => setTimeout(ok, 4000));
     }
   } catch (e) {
+    // the console already closed this case (its 30 minutes ran out while the page was away): ask the time-up questions, no chart
+    if (e.code === 409 && /already submitted/i.test(e.message) && ATT[w.code]?.session && !submitted(w.code)) {
+      page(h('div', { class: 'card stack', style: { maxWidth: '520px' } }, h('h1', {}, `Case ${n} of ${total}`), h('p', { class: 'muted' }, 'Time is up for this case.')));
+      return finishPanel(w, { session: ATT[w.code].session }, true);
+    }
     return page(h('div', { class: 'card stack', style: { maxWidth: '560px' } }, h('h1', {}, 'The chart did not open'), h('p', {}, e.message),
       h('div', { class: 'row' }, h('button', { class: 'primary', onclick: () => caseView(w) }, 'Try again'), h('a', { class: 'btn', href: '#/' }, 'Back'))));
   }
@@ -233,7 +238,7 @@ async function finishPanel(w, c, timeUp) {
     try {
       const r = closed ? { status: 'TIMEOUT' } : await S.closeChart(c.session, ans.status, ans.summary);
       await S.submitAttempt(w.code, { status: ans.status, summary: ans.summary.slice(0, 4000), interface: ans.interface, interfaceWhere: ans.interfaceWhere.trim().slice(0, 400),
-        lookedUp: ans.lookedUp, activeMs: STATE?.active() || 0, hiddenMs: STATE?.hidden() || 0, consoleStatus: r.status || '' });
+        lookedUp: ans.lookedUp, activeMs: STATE?.active() || ATT[w.code]?.activeMs || 0, hiddenMs: STATE?.hidden() || ATT[w.code]?.hiddenMs || 0, consoleStatus: r.status || '' });
       ATT[w.code] = { ...ATT[w.code], submittedAt: Date.now() };
       CLEANUP?.(); panel.remove(); route();
     } catch (e) { submit.disabled = false; if (back) back.disabled = false; submit.textContent = timeUp ? 'Submit' : 'Submit and close the chart'; err.textContent = `Not saved: ${e.message}`; }

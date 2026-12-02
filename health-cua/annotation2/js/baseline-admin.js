@@ -1,9 +1,9 @@
 // Study team page of annotation2 (Study D): applications arrive live; one click approves or rejects; each physician's progress and
 // the JSON download. The database rules let only the addresses in hcua_baseline/admins read or write any of this. Approve a physician
 // only after their access to the Stanford records is confirmed: approval opens their first case at once.
-import { FIREBASE_CONFIG, BASELINE_ROOT as R } from './config.js?v=2ef53e7b77';
-import { COUNTRIES } from './countries.js?v=2ef53e7b77';
-import { h, toast, confirmBox, fmtTime, emailKey, GOOGLE_ICON, withTimeout, themeButton, connectionView, brand, profileMenu } from './ui.js?v=2ef53e7b77';
+import { FIREBASE_CONFIG, BASELINE_ROOT as R } from './config.js?v=bb49985ebd';
+import { COUNTRIES } from './countries.js?v=bb49985ebd';
+import { h, toast, confirmBox, fmtTime, emailKey, GOOGLE_ICON, withTimeout, themeButton, connectionView, brand, profileMenu } from './ui.js?v=bb49985ebd';
 
 const SDK = 'https://www.gstatic.com/firebasejs/10.14.1';
 const STUDY = /baseline-admin\.html$/.test(location.pathname) ? 'baseline.html' : './';  // published as index.html

@@ -1,9 +1,9 @@
 // Study D: physicians do the consultation tasks in the same EHR the AI agents used (GUI v3), one block of cases at a time.
 // The chart opens in a frame served by the study console only to approved accounts; this page holds the task, the clock and three
 // questions at the end of each case. Nothing about the expected answer or the agents is shown.
-import { createStore } from './baseline-store.js?v=2ef53e7b77';
-import { h, md, toast, radios, connectionView, brand, profileMenu, themeButton, GOOGLE_ICON, BRAND } from './ui.js?v=2ef53e7b77';
-import { COUNTRIES } from './countries.js?v=2ef53e7b77';
+import { createStore } from './baseline-store.js?v=bb49985ebd';
+import { h, md, toast, radios, connectionView, brand, profileMenu, themeButton, GOOGLE_ICON, BRAND } from './ui.js?v=bb49985ebd';
+import { COUNTRIES } from './countries.js?v=bb49985ebd';
 
 const app = document.getElementById('app');
 let S; let ME = { user: null, decision: undefined }; let PLAN = null;  // PLAN: {k, blocks: [id], cases: {blockId: [code]}}
@@ -130,7 +130,7 @@ function progress() {
 function howView(onStart) {
   page(h('div', { class: 'card stack', style: { maxWidth: '640px' } }, h('div', { class: 'eyebrow' }, 'Before your first case'), h('h1', {}, 'How a case works'),
     h('ol', { class: 'steps' },
-      h('li', {}, h('strong', {}, 'Start. '), 'The request and the chart open, and the 30-minute clock starts.'),
+      h('li', {}, h('strong', {}, 'Start. '), 'The request and the chart open. You have 30 minutes; the time left appears when 10 minutes remain.'),
       h('li', {}, h('strong', {}, 'Work in the chart '), 'as you would in your own EHR. The request opens first; the Request button at the top shows it again.'),
       h('li', {}, h('strong', {}, 'Finish. '), 'Tell us how the case ended and answer two short questions. The chart then closes.')),
     h('p', { class: 'muted' }, 'You can use the references you normally use. Take breaks between cases, not during one.'),
@@ -166,8 +166,9 @@ async function caseView(w) {
   }
   if (!ATT[w.code]?.startedAt) { await S.markStarted(w.code, { session: c.session, block: w.block, pos: n }).catch(() => {}); ATT[w.code] = { ...ATT[w.code], startedAt: Date.now() }; }
   const ends = c.startedAt + c.capSeconds * 1000;
-  // one bar: case, request, clock, Finish; the chart takes the rest of the window at the agents' layout, scaled to fit
-  const clock = h('span', { class: 'clock mono', role: 'timer', 'aria-live': 'off', title: 'Time left' }, clockText(ends - Date.now()));
+  // one slim bar (case, Request, Finish) over the chart, which fills the rest of the window at the agents' layout, scaled as a whole;
+  // the time left shows only in the last 10 minutes, so no clock runs beside the work
+  const clock = h('span', { class: 'clock mono', role: 'timer', 'aria-live': 'off', hidden: true }, '');
   const frame = h('iframe', { class: 'ehr', title: 'Patient chart', src: S.mode === 'demo' ? 'demo-chart.html' : `${S.consoleBase}${c.frame}`, width: VIEW_W, height: VIEW_H, referrerpolicy: 'no-referrer' });
   const box = h('div', { class: 'ehrbox' }, frame);
   // the request the agents received: a sheet over the chart, open when the case starts and again from the bar
@@ -176,15 +177,18 @@ async function caseView(w) {
     h('div', { class: 'row' }, h('button', { class: 'primary', onclick: () => { sheet.remove(); frame.focus(); } }, 'Go to the chart'))));
   const showRequest = () => { if (!sheet.isConnected) document.body.append(sheet); sheet.querySelector('button.primary').focus(); };
   const finish = h('button', { class: 'primary', onclick: () => finishPanel(w, c, false) }, 'Finish');
-  const extra = [h('span', { class: 'crumb casecrumb' }, `Case ${n} of ${total}`), h('button', { class: 'barbtn', onclick: showRequest }, 'Request'),
-    h('span', { class: 'crumb' }, 'Time left'), clock, finish];
-  app.replaceChildren(topbar(extra), h('main', { class: 'casepage' }, box));
+  const narrow = h('span', { class: 'small muted', hidden: true }, 'A wider window shows the chart larger.');
+  const bar = h('header', { class: 'casebar' }, h('strong', {}, `Case ${n} of ${total}`), h('button', { class: 'small', onclick: showRequest }, 'Request'), narrow,
+    h('span', { class: 'grow' }), clock, finish);
+  app.replaceChildren(...(S.mode === 'demo' ? [h('div', { class: 'demo-banner' }, 'Demo: no patient record, stored only in this browser. Nothing here is part of the study.')] : []),
+    bar, h('main', { class: 'casepage' }, box));
   if (!ATT[w.code]?.seenRequest) { showRequest(); ATT[w.code] = { ...ATT[w.code], seenRequest: true }; }
   // the whole chart fits the window (no second scroll bar around it): scaled by width and by the height under the bar
   function fit() {
-    const room = window.innerHeight - box.getBoundingClientRect().top - window.scrollY - 10;
-    const s = Math.min(1, (box.parentElement.clientWidth - 16) / VIEW_W, Math.max(room, 320) / VIEW_H);
-    frame.style.transform = `scale(${s})`; box.style.height = `${Math.round(VIEW_H * s)}px`; box.style.width = `${Math.round(VIEW_W * s)}px`;
+    const room = window.innerHeight - box.parentElement.getBoundingClientRect().top - window.scrollY;
+    const s = Math.min(box.parentElement.clientWidth / VIEW_W, Math.max(room, 320) / VIEW_H);
+    frame.style.transform = `scale(${s})`; box.style.height = `${Math.floor(VIEW_H * s)}px`; box.style.width = `${Math.floor(VIEW_W * s)}px`;
+    narrow.hidden = s >= 0.85;
   }
   fit(); window.addEventListener('resize', fit);
   // active time: the page is visible and the physician is in the chart or used this page in the last minute
@@ -192,10 +196,10 @@ async function caseView(w) {
   const bump = () => { last = Date.now(); };
   ['mousemove', 'keydown', 'pointerdown', 'wheel'].forEach((e) => window.addEventListener(e, bump, { passive: true }));
   const tick = setInterval(() => {
-    const left = ends - Date.now(); clock.textContent = clockText(left);
+    const left = ends - Date.now(); if (warned) clock.textContent = `${clockText(left)} left`;
     if (document.visibilityState !== 'visible') hidden += 1000; else if (document.activeElement === frame || Date.now() - last < 60000) active += 1000;
     if (++unsaved >= 15) { unsaved = 0; S.saveAttempt(w.code, { activeMs: active, hiddenMs: hidden }).catch(() => {}); }
-    if (!warned && left <= 10 * 60000) { warned = true; clock.classList.add('warn'); toast('10 minutes left.'); }
+    if (!warned && left <= 10 * 60000) { warned = true; clock.hidden = false; clock.textContent = `${clockText(left)} left`; toast('10 minutes left.'); }
     if (!over && left <= 0) { over = true; finishPanel(w, c, true); }
   }, 1000);
   CLEANUP = () => { clearInterval(tick); window.removeEventListener('resize', fit); ['mousemove', 'keydown', 'pointerdown', 'wheel'].forEach((e) => window.removeEventListener(e, bump)); };
@@ -269,7 +273,7 @@ function surveyView(w) {
 
 function betweenView(w) {
   page(h('div', { class: 'card stack', style: { maxWidth: '560px' } }, h('h1', {}, `Thank you. Block ${w.bi} is done.`),
-    h('p', {}, `Your answers are saved. If you have time for another block of ${PLAN.cases[w.block].length} cases (about 2 hours), you can start it now or come back later.`),
+    h('p', {}, `Your answers are saved. If you have time for another block of ${PLAN.cases[w.block].length} cases (${PLAN.cases[w.block].length >= 6 ? `about ${Math.round(PLAN.cases[w.block].length / 4)} hours` : 'under an hour'}), you can start it now or come back later.`),
     h('div', { class: 'row' }, h('button', { class: 'primary', onclick: async () => { await S.setCurrent(w.block); route(); } }, `Start block ${w.bi + 1}`),
       h('button', { onclick: async () => { await S.signOut(); location.hash = '#/'; } }, 'Sign out'))));
 }

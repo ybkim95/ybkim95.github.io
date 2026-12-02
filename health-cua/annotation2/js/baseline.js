@@ -1,13 +1,14 @@
 // Study D: physicians do the consultation tasks in the same EHR the AI agents used (GUI v3), one block of cases at a time.
 // The chart opens in a frame served by the study console only to approved accounts; this page holds the task, the clock and three
 // questions at the end of each case. Nothing about the expected answer or the agents is shown.
-import { createStore } from './baseline-store.js?v=5327d6a6fb';
-import { h, md, toast, radios, connectionView, brand, profileMenu, themeButton, GOOGLE_ICON, BRAND } from './ui.js?v=5327d6a6fb';
-import { COUNTRIES } from './countries.js?v=5327d6a6fb';
+import { createStore } from './baseline-store.js?v=104a7535ec';
+import { h, md, toast, radios, connectionView, brand, profileMenu, themeButton, GOOGLE_ICON, BRAND } from './ui.js?v=104a7535ec';
+import { COUNTRIES } from './countries.js?v=104a7535ec';
 
 const app = document.getElementById('app');
 let S; let ME = { user: null, decision: undefined }; let PLAN = null;  // PLAN: {k, blocks: [id], cases: {blockId: [code]}}
 const CONTACT = 'ybkim95@media.mit.edu';
+const TEAM = /baseline\.html$/.test(location.pathname) ? 'baseline-admin.html' : 'admin.html';  // published as admin.html
 const VIEW_W = 1440; const VIEW_H = 900;  // the agents' viewport; the chart is shown at this layout, scaled to the window
 
 // ---------- shell
@@ -16,7 +17,7 @@ function topbar(extra = []) {
   const lines = [['Study', 'Cases in the EHR'], ...(p ? [['This block', `${p.done} of ${p.total} cases`]] : [])];
   return h('div', {}, S.mode === 'demo' ? h('div', { class: 'demo-banner' }, 'Demo: no patient record, stored only in this browser. Nothing here is part of the study.') : null,
     h('header', { class: 'topbar' }, brand(), h('span', { class: 'grow' }), ...extra, themeButton(),
-      profileMenu(ME.user, { lines, onSignOut: S.mode === 'demo' ? null : async () => { await S.signOut(); location.hash = '#/'; } })));
+      profileMenu(ME.user, { lines, links: ME.admin ? [['Study team', `${TEAM}${location.search}`]] : [], onSignOut: S.mode === 'demo' ? null : async () => { await S.signOut(); location.hash = '#/'; } })));
 }
 function page(children, wide = false, extra = []) { app.replaceChildren(topbar(extra), h('main', { class: `page${wide ? ' wide' : ''}` }, children)); }
 
@@ -88,7 +89,8 @@ function waitingView(a) {
   page(h('div', { class: 'card stack', style: { maxWidth: '560px' } }, h('div', { class: 'eyebrow' }, 'Application sent'), h('h1', {}, `Thank you, ${a.name}`),
     h('p', {}, 'The study team reviews each application and contacts you about access to the records. As soon as you are approved, this page opens your first case by itself.'),
     h('p', { class: 'muted' }, 'You can leave this page open, or come back later with the same Google account (', h('strong', {}, ME.user.email), ').'),
-    h('p', { class: 'small muted' }, h('strong', {}, 'Contact.'), ` ${CONTACT}`)));
+    h('p', { class: 'small muted' }, h('strong', {}, 'Contact.'), ` ${CONTACT}`),
+    ME.admin ? h('div', { class: 'row' }, h('a', { class: 'btn primary', href: `${TEAM}${location.search}` }, 'Open the study team page')) : null));
 }
 function rejectedView() {
   page(h('div', { class: 'card stack', style: { maxWidth: '560px' } }, h('h1', {}, 'Thank you for your interest'),
@@ -305,8 +307,9 @@ async function route() {
 async function boot() {
   try { S = await createStore(); } catch (e) { return connectionView(app, e); }
   S.onAuth(async (u) => {
-    ME = { user: u, decision: undefined }; PLAN = null; UNWATCH?.();
+    ME = { user: u, decision: undefined, admin: false }; PLAN = null; UNWATCH?.();
     if (!u) return route();
+    ME.admin = await S.isAdmin().catch(() => false);  // the study team sees a link to its page
     route();
     UNWATCH = S.watchDecision((d) => { const was = ME.decision; ME.decision = d; if (was === undefined || (was?.status !== d?.status)) route().catch((e) => connectionView(app, e)); });
   });

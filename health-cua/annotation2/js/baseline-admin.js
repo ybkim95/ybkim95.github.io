@@ -1,9 +1,9 @@
 // Study team page of annotation2 (Study D): applications arrive live; one click approves or rejects; each physician's progress and
 // the JSON download. The database rules let only the addresses in hcua_baseline/admins read or write any of this. Approve a physician
 // only after their access to the Stanford records is confirmed: approval opens their first case at once.
-import { FIREBASE_CONFIG, BASELINE_ROOT as R } from './config.js?v=104a7535ec';
-import { COUNTRIES } from './countries.js?v=104a7535ec';
-import { h, toast, confirmBox, fmtTime, emailKey, GOOGLE_ICON, withTimeout, themeButton, connectionView, brand, profileMenu } from './ui.js?v=104a7535ec';
+import { FIREBASE_CONFIG, BASELINE_ROOT as R } from './config.js?v=2ef53e7b77';
+import { COUNTRIES } from './countries.js?v=2ef53e7b77';
+import { h, toast, confirmBox, fmtTime, emailKey, GOOGLE_ICON, withTimeout, themeButton, connectionView, brand, profileMenu } from './ui.js?v=2ef53e7b77';
 
 const SDK = 'https://www.gstatic.com/firebasejs/10.14.1';
 const STUDY = /baseline-admin\.html$/.test(location.pathname) ? 'baseline.html' : './';  // published as index.html
@@ -55,10 +55,7 @@ function applicationsCard() {
   const rows = Object.entries(apps).sort((a, b) => (b[1].appliedAt || 0) - (a[1].appliedAt || 0)).map(([uid, a]) => {
     const d = decisions[uid]; const team = admins.has(emailKey(a.email));
     const status = !d ? h('span', { class: 'pill accent' }, 'Waiting') : d.status === 'approved' ? h('span', { class: 'pill ok' }, 'Approved') : h('span', { class: 'pill' }, 'Rejected');
-    const approve = async () => {
-      if (team && !(await confirmBox('Approve a study team account?', `${a.email} is on the study team. Approving it gives this account the next real plan, and its cases count as a physician's.`, 'Approve anyway', true))) return;
-      decide(uid, 'approved');
-    };
+    const approve = () => decide(uid, 'approved');
     const actions = !d ? h('div', { class: 'row' }, h('button', { class: 'small primary', onclick: approve }, 'Approve'),
       h('button', { class: 'small danger', onclick: async () => { if (await confirmBox('Reject this application?', `${a.name} (${a.email})`, 'Reject', true)) decide(uid, 'rejected'); } }, 'Reject'))
       : h('button', { class: 'small ghost', onclick: async () => {
@@ -66,7 +63,7 @@ function applicationsCard() {
         D.remove(ref(`${R}/decisions/${uid}`)).catch((e) => toast(e.message, 'bad'));
       } }, 'Undo');
     const p = PROG[uid];
-    return h('tr', {}, h('td', {}, h('strong', {}, a.name), h('div', { class: 'small muted' }, a.email), team ? h('div', { class: 'small', style: { color: 'var(--bad)' } }, 'Study team account') : null),
+    return h('tr', {}, h('td', {}, h('strong', {}, a.name), h('div', { class: 'small muted' }, a.email), team ? h('div', { class: 'small muted' }, 'Study team account: team plan, not study data') : null),
       h('td', {}, d ? status : actions, d ? actions : null), h('td', {}, a.specialty), h('td', {}, STAGE[a.stage] || a.stage), h('td', { class: 'nw num' }, a.yearsSinceGraduation ?? ''),
       h('td', {}, a.ehrs), h('td', {}, a.place), h('td', { title: a.country || '' }, COUNTRY[a.country] || a.country || ''),
       h('td', { class: 'nw num' }, p ? `${p.done} of ${p.of}` : d?.status === 'approved' ? 'not opened' : ''), h('td', { class: 'nw small' }, a.appliedAt ? fmtTime(a.appliedAt) : ''));
@@ -98,12 +95,12 @@ async function progressCard() {
     const last = Math.max(0, ...Object.values(att).map((x) => x.updatedAt || 0));
     PROG[u] = { done: done.length, of: codes.length };
     const mins = median(done.map((c) => (att[c].activeMs || 0) / 60000));
-    return h('tr', {}, h('td', {}, apps[u]?.name || u), h('td', { class: 'num' }, String(assign[u])), h('td', { class: 'num' }, `${blocksDone} of ${bs.length}`),
+    return h('tr', {}, h('td', {}, apps[u]?.name || (assign[u] === 99 ? 'Study team' : u)), h('td', { class: 'num' }, assign[u] === 99 ? 'team (not study data)' : String(assign[u])), h('td', { class: 'num' }, `${blocksDone} of ${bs.length}`),
       h('td', { class: 'num' }, `${done.length} of ${codes.length}`), h('td', {}, current?.[u] || ''), h('td', { class: 'num' }, mins === null ? '' : mins.toFixed(1)),
       h('td', { class: 'nw small' }, last ? fmtTime(last) : ''));
   });
   return h('div', { class: 'card stack' }, h('div', { class: 'spread' }, h('div', { class: 'eyebrow' }, 'Progress'), download()),
-    h('h2', { style: { margin: 0 } }, `${uids.length} physician${uids.length === 1 ? '' : 's'} started`),
+    h('h2', { style: { margin: 0 } }, ((n) => `${n} physician${n === 1 ? '' : 's'} started`)(uids.filter((u) => assign[u] !== 99).length)),
     h('div', { class: 'tablewrap' }, h('table', {}, h('thead', {}, h('tr', {}, ['Physician', 'Plan', 'Blocks done', 'Cases submitted', 'Current block', 'Median active minutes', 'Last activity'].map((x) => h('th', {}, x)))),
       h('tbody', {}, rows.length ? rows : h('tr', {}, h('td', { colspan: 7, class: 'muted' }, 'No physician has started yet.'))))));
 }

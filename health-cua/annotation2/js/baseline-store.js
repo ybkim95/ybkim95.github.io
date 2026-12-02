@@ -13,8 +13,8 @@
 //   surveys/{uid}/{blockId}      System Usability Scale after a block (own; locked once submitted)
 //   profiles/{uid}               {howRead} (own)
 // No chart content is ever stored here: the chart opens only inside the console's frame.
-import { FIREBASE_CONFIG, BASELINE_ROOT as ROOT, CONSOLE_URL } from './config.js?v=104a7535ec';
-import { withTimeout } from './ui.js?v=104a7535ec';
+import { FIREBASE_CONFIG, BASELINE_ROOT as ROOT, CONSOLE_URL } from './config.js?v=2ef53e7b77';
+import { withTimeout } from './ui.js?v=2ef53e7b77';
 
 const SDK = 'https://www.gstatic.com/firebasejs/10.14.1';
 
@@ -76,9 +76,12 @@ async function firebaseStore(emulator, consoleBase) {
     applicant: () => val(`applicants/${user.uid}`).catch(denied),
     apply: (a) => withTimeout(D.set(r(`applicants/${user.uid}`), { ...a, email: user.email, licensed: true, consent: 'D1', appliedAt: now() })),
     watchDecision: (cb) => D.onValue(r(`decisions/${user.uid}`), (s) => cb(s.val()), () => cb(null)),
-    async assignment() {
+    // the study team goes straight in, on team plan 99 (one round, all 39 cases): no application, no real plan, not study data
+    teamEntry: () => withTimeout(D.set(r(`decisions/${user.uid}`), { status: 'approved', at: now(), by: user.email })),
+    async assignment(team) {
       const mine = await val(`assign/${user.uid}`);
       if (mine !== null) return mine;
+      if (team) { await withTimeout(D.set(r(`assign/${user.uid}`), 99)); return 99; }
       const t = await withTimeout(D.runTransaction(r('assignNext'), (n) => (n || 0) + 1));
       const k = t.snapshot.val() - 1;
       await withTimeout(D.set(r(`assign/${user.uid}`), k));
@@ -122,7 +125,7 @@ function demoStore() {
     applicant: async () => st.applicant || null,
     async apply(a) { st.applicant = { ...a, appliedAt: t() }; save(); setTimeout(() => decisionCb?.({ status: 'approved' }), 1200); },  // the demo approves itself
     watchDecision(cb) { decisionCb = cb; setTimeout(() => cb(st.applicant ? { status: 'approved' } : null), 0); return () => {}; },
-    assignment: async () => 0, plan: async () => PLAN, block: async (b) => structuredClone(BLOCKS[b]),
+    async teamEntry() {}, assignment: async () => 0, plan: async () => PLAN, block: async (b) => structuredClone(BLOCKS[b]),
     current: async () => st.current || null, async setCurrent(b) { st.current = b; save(); },
     attempts: async () => structuredClone(st.attempts || {}),
     async markStarted(code, x) { Object.assign(at(code), x, { startedAt: t() }); save(); },

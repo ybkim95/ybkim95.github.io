@@ -1,9 +1,9 @@
 // Study D: physicians do the consultation tasks in the same EHR the AI agents used (GUI v3), one block of cases at a time.
 // The chart opens in a frame served by the study console only to approved accounts; this page holds the task, the clock and three
 // questions at the end of each case. Nothing about the expected answer or the agents is shown.
-import { createStore } from './baseline-store.js?v=104a7535ec';
-import { h, md, toast, radios, connectionView, brand, profileMenu, themeButton, GOOGLE_ICON, BRAND } from './ui.js?v=104a7535ec';
-import { COUNTRIES } from './countries.js?v=104a7535ec';
+import { createStore } from './baseline-store.js?v=2ef53e7b77';
+import { h, md, toast, radios, connectionView, brand, profileMenu, themeButton, GOOGLE_ICON, BRAND } from './ui.js?v=2ef53e7b77';
+import { COUNTRIES } from './countries.js?v=2ef53e7b77';
 
 const app = document.getElementById('app');
 let S; let ME = { user: null, decision: undefined }; let PLAN = null;  // PLAN: {k, blocks: [id], cases: {blockId: [code]}}
@@ -90,7 +90,7 @@ function waitingView(a) {
     h('p', {}, 'The study team reviews each application and contacts you about access to the records. As soon as you are approved, this page opens your first case by itself.'),
     h('p', { class: 'muted' }, 'You can leave this page open, or come back later with the same Google account (', h('strong', {}, ME.user.email), ').'),
     h('p', { class: 'small muted' }, h('strong', {}, 'Contact.'), ` ${CONTACT}`),
-    ME.admin ? h('div', { class: 'row' }, h('a', { class: 'btn primary', href: `${TEAM}${location.search}` }, 'Open the study team page')) : null));
+));
 }
 function rejectedView() {
   page(h('div', { class: 'card stack', style: { maxWidth: '560px' } }, h('h1', {}, 'Thank you for your interest'),
@@ -100,7 +100,7 @@ function rejectedView() {
 // ---------- the plan: blocks in order, cases in order
 let ATT = {}; let SURV = {}; let CURRENT = null;
 async function loadPlan() {
-  const k = await S.assignment();
+  const k = await S.assignment(ME.admin);
   const plan = await S.plan(k);
   if (!plan) { PLAN = { k, blocks: [] }; return; }
   const blocks = Object.entries(plan.blocks).sort((a, b) => a[1] - b[1]).map(([b]) => b);
@@ -289,6 +289,7 @@ async function route() {
   document.querySelectorAll('.modal-back').forEach((m) => m.remove());  // no window of a case outlives it
   if (!ME.user) return signinView();
   if (ME.decision === undefined) return page(h('p', { class: 'muted' }, 'Loading…'));
+  if (!ME.decision && ME.admin) { await S.teamEntry(); return page(h('p', { class: 'muted' }, 'Loading…')); }  // the decision watch routes on
   if (!ME.decision) { const a = await S.applicant(); return a ? waitingView(a) : applyView(); }
   if (ME.decision.status !== 'approved') return rejectedView();
   if (!PLAN) { await loadPlan(); [ATT, SURV] = await Promise.all([S.attempts(), S.surveys()]); }

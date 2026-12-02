@@ -1,9 +1,9 @@
-// Study D: physicians do the consultation tasks in the same EHR the AI agents used (GUI v3), one block of cases at a time.
+// Study D: physicians do the consultation tasks in the same EHR the AI agents used (the GUI of Table 1), one block of cases at a time.
 // The chart opens in a frame served by the study console only to approved accounts; this page holds the task, the clock and three
 // questions at the end of each case. Nothing about the expected answer or the agents is shown.
-import { createStore } from './baseline-store.js?v=bb49985ebd';
-import { h, md, toast, radios, connectionView, brand, profileMenu, themeButton, GOOGLE_ICON, BRAND } from './ui.js?v=bb49985ebd';
-import { COUNTRIES } from './countries.js?v=bb49985ebd';
+import { createStore } from './baseline-store.js?v=110aea9aaf';
+import { h, md, toast, radios, connectionView, brand, profileMenu, themeButton, GOOGLE_ICON, BRAND } from './ui.js?v=110aea9aaf';
+import { COUNTRIES } from './countries.js?v=110aea9aaf';
 
 const app = document.getElementById('app');
 let S; let ME = { user: null, decision: undefined }; let PLAN = null;  // PLAN: {k, blocks: [id], cases: {blockId: [code]}}
@@ -132,6 +132,7 @@ function howView(onStart) {
     h('ol', { class: 'steps' },
       h('li', {}, h('strong', {}, 'Start. '), 'The request and the chart open. You have 30 minutes; the time left appears when 10 minutes remain.'),
       h('li', {}, h('strong', {}, 'Work in the chart '), 'as you would in your own EHR. The request opens first; the Request button at the top shows it again.'),
+      h('li', {}, h('strong', {}, 'Sign what you enter. '), 'An order, prescription or note counts only once signed: Save Draft, then Complete review, then Sign. Route for signature does not sign.'),
       h('li', {}, h('strong', {}, 'Finish. '), 'Tell us how the case ended and answer two short questions. The chart then closes.')),
     h('p', { class: 'muted' }, 'You can use the references you normally use. Take breaks between cases, not during one.'),
     h('div', { class: 'row' }, h('button', { class: 'primary', onclick: async () => { await S.saveProfile({ howRead: true }).catch(() => {}); onStart(); } }, 'Continue'))));

@@ -13,8 +13,8 @@
 //   surveys/{uid}/{blockId}      System Usability Scale after a block (own; locked once submitted)
 //   profiles/{uid}               {howRead} (own)
 // No chart content is ever stored here: the chart opens only inside the console's frame.
-import { FIREBASE_CONFIG, BASELINE_ROOT as ROOT, CONSOLE_URL } from './config.js?v=aae20b0acd';
-import { withTimeout } from './ui.js?v=aae20b0acd';
+import { FIREBASE_CONFIG, BASELINE_ROOT as ROOT, CONSOLE_URL } from './config.js?v=b35ee53b27';
+import { withTimeout } from './ui.js?v=b35ee53b27';
 
 const SDK = 'https://www.gstatic.com/firebasejs/10.14.1';
 
@@ -137,7 +137,7 @@ function demoStore() {
     async openChart(code) {
       await new Promise((ok) => setTimeout(ok, 600));
       const a = at(code); a.demoStart = a.demoStart || t(); save();
-      return { session: `demo-${code}`, frame: 'demo-chart.html', startedAt: a.demoStart, capSeconds: 1800,
+      return { session: `demo-${code}`, frame: 'demo-chart.html', startedAt: a.demoStart, capSeconds: 0,
         instruction: 'This is the demo. In the study, the task appears here: the same message and request the AI agents received. Work in the chart below as you would in your own EHR, and press Finish when you are done.' };
     },
     async closeChart() { return { status: 'COMPLETED' }; },

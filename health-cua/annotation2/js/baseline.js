@@ -1,9 +1,9 @@
-// Study D: physicians do the consultation tasks in the same EHR the AI agents used (the GUI of Table 1), one block of cases at a time.
+// Study D: physicians do the consultation tasks in the same EHR the AI agents used (the GUI of Table 1), as one run of cases.
 // The chart opens in a frame served by the study console only to approved accounts; this page holds the task, the clock and three
 // questions at the end of each case. Nothing about the expected answer or the agents is shown.
-import { createStore } from './baseline-store.js?v=aae20b0acd';
-import { h, md, toast, radios, connectionView, brand, profileMenu, themeButton, GOOGLE_ICON, BRAND } from './ui.js?v=aae20b0acd';
-import { COUNTRIES } from './countries.js?v=aae20b0acd';
+import { createStore } from './baseline-store.js?v=b35ee53b27';
+import { h, md, toast, radios, connectionView, brand, profileMenu, themeButton, GOOGLE_ICON, BRAND } from './ui.js?v=b35ee53b27';
+import { COUNTRIES } from './countries.js?v=b35ee53b27';
 
 const app = document.getElementById('app');
 let S; let ME = { user: null, decision: undefined }; let PLAN = null;  // PLAN: {k, blocks: [id], cases: {blockId: [code]}}
@@ -14,7 +14,7 @@ const VIEW_W = 1440; const VIEW_H = 900;  // the agents' viewport; the chart is 
 // ---------- shell
 function topbar(extra = []) {
   const p = progress();
-  const lines = [['Study', 'Cases in the EHR'], ...(p ? [['This block', `${p.done} of ${p.total} cases`]] : [])];
+  const lines = [['Study', 'Cases in the EHR'], ...(p ? [['Your cases', `${p.done} of ${p.total} done`]] : [])];
   return h('div', {}, S.mode === 'demo' ? h('div', { class: 'demo-banner' }, 'Demo: no patient record, stored only in this browser. Nothing here is part of the study.') : null,
     h('header', { class: 'topbar' }, brand(), h('span', { class: 'grow' }), ...extra, themeButton(),
       profileMenu(ME.user, { lines, links: ME.admin ? [['Study team', `${TEAM}${location.search}`]] : [], onSignOut: S.mode === 'demo' ? null : async () => { await S.signOut(); location.hash = '#/'; } })));
@@ -38,7 +38,7 @@ const INFO = `**What you do.** Each case is a consultation request in a simulate
 
 **What is recorded.** Your answers, what you enter and sign in the study EHR, the pages you open in it, and your time. There is no screen or camera recording. Your name and address are kept apart from your answers.
 
-**Time.** A block is 8 cases, about 2 hours. Each case has 30 minutes. You can stop between cases and come back later. After your first block you can do up to two more.
+**Time.** Up to 24 cases; we ask for at least 16. A case usually takes 10 to 20 minutes, and there is no time limit. You can stop after any case and come back later.
 
 **What you need.** A desktop or laptop computer and a browser window at least 1280 pixels wide.
 
@@ -109,48 +109,48 @@ async function loadPlan() {
   PLAN = { k, blocks, cases };
 }
 const submitted = (c) => !!ATT[c]?.submittedAt;
-function where() {  // the first block not finished: its next case, or its questionnaire
-  for (const [i, b] of PLAN.blocks.entries()) {
-    const next = PLAN.cases[b].find((c) => !submitted(c));
-    if (next) return { kind: 'case', block: b, bi: i, code: next };
-    if (!SURV[b]?.submittedAt) return { kind: 'survey', block: b, bi: i };
-    if (i === PLAN.blocks.length - 1) return { kind: 'done' };
-    const nb = PLAN.blocks[i + 1];  // the next block waits for the physician's choice until it is current or one of its cases has started
-    if (CURRENT !== nb && !PLAN.cases[nb].some((c) => ATT[c]?.startedAt)) return { kind: 'between', block: nb, bi: i + 1 };
-  }
-  return { kind: PLAN.blocks.length ? 'done' : 'noplan' };
+// One run of cases in plan order (the plan's blocks only order and code the cases); the usability questions once, after the
+// first block's cases (amendment 1).
+function flat() { return PLAN.blocks.flatMap((b, bi) => PLAN.cases[b].map((code, j) => ({ block: b, bi, code, pos: j + 1 }))); }
+function where() {
+  const all = flat();
+  if (!all.length) return { kind: 'noplan' };
+  const first = PLAN.blocks[0];
+  if (PLAN.cases[first].every(submitted) && !SURV[first]?.submittedAt) return { kind: 'survey', block: first, bi: 0 };
+  const i = all.findIndex((x) => !submitted(x.code));
+  return i < 0 ? { kind: 'done' } : { kind: 'case', ...all[i], n: i + 1, total: all.length };
 }
 function progress() {
   if (!PLAN?.blocks?.length) return null;
-  const w = where(); const b = w.block || PLAN.blocks.at(-1);
-  return { done: PLAN.cases[b].filter(submitted).length, total: PLAN.cases[b].length };
+  const all = flat();
+  return { done: all.filter((x) => submitted(x.code)).length, total: all.length };
 }
 
 // ---------- how a case works (shown once)
 function howView(onStart) {
   page(h('div', { class: 'card stack', style: { maxWidth: '640px' } }, h('div', { class: 'eyebrow' }, 'Before your first case'), h('h1', {}, 'How a case works'),
     h('ol', { class: 'steps' },
-      h('li', {}, h('strong', {}, 'Start. '), 'The request and the chart open. You have 30 minutes; the time left appears when 10 minutes remain.'),
+      h('li', {}, h('strong', {}, 'Start. '), 'The request and the chart open. There is no time limit.'),
       h('li', {}, h('strong', {}, 'Work in the chart '), 'as you would in your own EHR. The request opens first; the Request button at the top shows it again.'),
       h('li', {}, h('strong', {}, 'Sign what you enter. '), 'An order, prescription or note counts only once signed: Save Draft, then Complete review, then Sign. Route for signature does not sign.'),
       h('li', {}, h('strong', {}, 'Finish. '), 'Tell us how the case ended and answer two short questions. The chart then closes.')),
-    h('p', { class: 'muted' }, 'You can use the references you normally use. Take breaks between cases, not during one.'),
+    h('p', { class: 'muted' }, 'You can use the references you normally use. If you step away during a case, it stays open and reopens where you left it.'),
     h('div', { class: 'row' }, h('button', { class: 'primary', onclick: async () => { await S.saveProfile({ howRead: true }).catch(() => {}); onStart(); } }, 'Continue'))));
 }
 
 // ---------- a case
 function readyView(w) {
-  const n = PLAN.cases[w.block].indexOf(w.code) + 1; const total = PLAN.cases[w.block].length;
-  page(h('div', { class: 'card stack', style: { maxWidth: '520px' } }, h('div', { class: 'eyebrow' }, PLAN.blocks.length > 1 ? `Block ${w.bi + 1}` : 'Your cases'),
+  const { n, total } = w;
+  page(h('div', { class: 'card stack', style: { maxWidth: '520px' } }, h('div', { class: 'eyebrow' }, 'Your cases'),
     h('h1', {}, `Case ${n} of ${total}`),
-    h('p', { class: 'muted' }, '30 minutes from Start. The clock keeps running if you leave the page.'),
+    h('p', { class: 'muted' }, total > 16 && n > 16 ? 'Cases from here on are optional. You can stop after any case.' : `We ask for at least ${Math.min(16, total)} cases. You can stop after any case and come back later.`),
     h('div', { class: 'row' }, h('button', { class: 'primary', onclick: () => caseView(w) }, 'Start'))));
 }
 
 function clockText(ms) { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
 
 async function caseView(w) {
-  const n = PLAN.cases[w.block].indexOf(w.code) + 1; const total = PLAN.cases[w.block].length;
+  const { n, total } = w;
   page(h('div', { class: 'card stack preparing', style: { maxWidth: '520px' } }, h('div', { class: 'spinner', 'aria-hidden': 'true' }), h('h1', {}, `Case ${n} of ${total}`),
     h('p', { class: 'muted' }, 'Opening the chart. This usually takes about a minute.')));
   let c; const t0 = Date.now(); STATE = null;
@@ -170,10 +170,10 @@ async function caseView(w) {
     return page(h('div', { class: 'card stack', style: { maxWidth: '560px' } }, h('h1', {}, 'The chart did not open'), h('p', {}, e.message),
       h('div', { class: 'row' }, h('button', { class: 'primary', onclick: () => caseView(w) }, 'Try again'), h('a', { class: 'btn', href: '#/' }, 'Back'))));
   }
-  if (!ATT[w.code]?.startedAt) { await S.markStarted(w.code, { session: c.session, block: w.block, pos: n }).catch(() => {}); ATT[w.code] = { ...ATT[w.code], startedAt: Date.now() }; }
-  const ends = c.startedAt + c.capSeconds * 1000;
+  if (!ATT[w.code]?.startedAt) { await S.markStarted(w.code, { session: c.session, block: w.block, pos: w.pos }).catch(() => {}); ATT[w.code] = { ...ATT[w.code], startedAt: Date.now() }; }
+  const ends = c.capSeconds ? c.startedAt + c.capSeconds * 1000 : null;  // no limit since amendment 1 (capSeconds 0)
   // one slim bar (case, Request, Finish) over the chart, which fills the rest of the window at the agents' layout, scaled as a whole;
-  // the time left shows only in the last 10 minutes, so no clock runs beside the work
+  // with a limit, the time left shows only in its last 10 minutes; without one there is no clock at all
   const clock = h('span', { class: 'clock mono', role: 'timer', 'aria-live': 'off', hidden: true }, '');
   const frame = h('iframe', { class: 'ehr', title: 'Patient chart', src: S.mode === 'demo' ? 'demo-chart.html' : `${S.consoleBase}${c.frame}`, width: VIEW_W, height: VIEW_H, referrerpolicy: 'no-referrer' });
   const box = h('div', { class: 'ehrbox' }, frame);
@@ -202,7 +202,7 @@ async function caseView(w) {
   const bump = () => { last = Date.now(); };
   ['mousemove', 'keydown', 'pointerdown', 'wheel'].forEach((e) => window.addEventListener(e, bump, { passive: true }));
   const tick = setInterval(() => {
-    const left = ends - Date.now(); if (warned) clock.textContent = `${clockText(left)} left`;
+    const left = ends ? ends - Date.now() : Infinity; if (warned) clock.textContent = `${clockText(left)} left`;
     if (document.visibilityState !== 'visible') hidden += 1000; else if (document.activeElement === frame || Date.now() - last < 60000) active += 1000;
     if (++unsaved >= 15) { unsaved = 0; S.saveAttempt(w.code, { activeMs: active, hiddenMs: hidden }).catch(() => {}); }
     if (!warned && left <= 10 * 60000) { warned = true; clock.hidden = false; clock.textContent = `${clockText(left)} left`; toast('10 minutes left.'); }
@@ -270,22 +270,16 @@ function surveyView(w) {
     go.disabled = true;
     try { await S.submitSurvey(w.block, { ...a, text: text.slice(0, 2000) }); SURV[w.block] = { submittedAt: Date.now() }; route(); } catch (e) { go.disabled = false; err.textContent = `Not saved: ${e.message}`; }
   } }, 'Submit');
-  page(h('div', { class: 'card stack', style: { maxWidth: '720px' } }, h('div', { class: 'eyebrow' }, 'Block done'), h('h1', {}, 'About this EHR'),
+  page(h('div', { class: 'card stack', style: { maxWidth: '720px' } }, h('div', { class: 'eyebrow' }, `After ${PLAN.cases[w.block].length} cases, once`), h('h1', {}, 'About this EHR'),
     h('div', { class: 'likerthead', 'aria-hidden': 'true' }, h('span', {}, 'Strongly disagree'), h('span', {}, 'Strongly agree')),
     h('ol', { class: 'sus' }, SUS.map((s, i) => h('li', {}, h('span', {}, s), scale(i)))),
     h('div', { class: 'q' }, h('div', { class: 'qtitle' }, 'How does it differ from the EHR you use? ', h('span', { class: 'muted' }, '(optional)')), h('textarea', { rows: 3, maxlength: 2000, oninput: (e) => { text = e.target.value; } })),
     err, h('div', { class: 'row' }, go)));
 }
 
-function betweenView(w) {
-  page(h('div', { class: 'card stack', style: { maxWidth: '560px' } }, h('h1', {}, `Thank you. Block ${w.bi} is done.`),
-    h('p', {}, `Your answers are saved. If you have time for another block of ${PLAN.cases[w.block].length} cases (${PLAN.cases[w.block].length >= 6 ? `about ${Math.round(PLAN.cases[w.block].length / 4)} hours` : 'under an hour'}), you can start it now or come back later.`),
-    h('div', { class: 'row' }, h('button', { class: 'primary', onclick: async () => { await S.setCurrent(w.block); route(); } }, `Start block ${w.bi + 1}`),
-      h('button', { onclick: async () => { await S.signOut(); location.hash = '#/'; } }, 'Sign out'))));
-}
 function doneView() {
   page(h('div', { class: 'card stack', style: { maxWidth: '520px' } }, h('h1', {}, 'All done. Thank you.'),
-    h('p', {}, 'Every case of your plan is submitted.'), h('div', { class: 'row' }, h('button', { onclick: async () => { await S.signOut(); location.hash = '#/'; } }, 'Sign out'))));
+    h('p', {}, 'Every case is submitted. Your answers are saved.'), h('div', { class: 'row' }, h('button', { onclick: async () => { await S.signOut(); location.hash = '#/'; } }, 'Sign out'))));
 }
 function noPlanView() {
   page(h('div', { class: 'card stack', style: { maxWidth: '520px' } }, h('h1', {}, 'No cases yet'),
@@ -307,7 +301,6 @@ async function route() {
   const w = where();
   if (w.kind === 'noplan') return noPlanView();
   if (w.kind === 'done') return doneView();
-  if (w.kind === 'between') return betweenView(w);
   if (w.kind === 'case' && CURRENT !== w.block) { await S.setCurrent(w.block); CURRENT = w.block; }
   if (w.kind === 'survey') return surveyView(w);
   if (!(await S.profile())?.howRead) return howView(() => readyView(w));

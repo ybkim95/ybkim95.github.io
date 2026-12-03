@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Google+Sans+Code&display=swap" rel="stylesheet">
 <script>try { const t = localStorage.getItem("aa-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
-<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="style.css?v=24">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -146,6 +146,21 @@
   <p class="cap">Change is the share of risky decisions after anxious priming minus after neutral priming. Dots are estimates and lines are 95% intervals. Grey marks include zero. † This model's memories failed the quality check.</p>
 </section>
 
+<section id="careful" class="sec">
+  <h3>Calm accounts of careful work reduced them too</h3>
+  <p class="lead">Ten models read the same texts. A calm account of a routine task done with care lowered risky decisions by 9.1 points on average, against 12.7 points after anxious texts, so the reduction is not specific to emotion.</p>
+  <div class="panel tbl-panel">
+    <table class="tbl" id="tbl-care">
+      <thead><tr>
+        <th scope="col"><button type="button" data-s="n">Model</button></th>
+        <th scope="col" class="sorted"><button type="button" data-s="e">Change after a careful account (pp)</button></th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="cap">Change is the share of risky decisions after a calm, careful account minus after a neutral first-person account. Lines are 95% intervals and grey marks include zero.</p>
+</section>
+
 <section id="session" class="sec">
   <h3>Across a series of decisions the reduction was larger</h3>
   <p class="lead">Seven models made 30 decisions in one conversation, with their earlier replies in view, as a person doing the task would.</p>
@@ -159,6 +174,21 @@
     </table>
   </div>
   <p class="cap">Values are the change in risky decisions after anxious priming in one conversation, minus the change on the same problems when each decision was a separate call. Lines are 95% intervals and grey marks include zero.</p>
+</section>
+
+<section id="tuning" class="sec">
+  <h3>Fine-tuning removed the reduction, and replies followed users' feelings less</h3>
+  <p class="lead">Gemma 4 12B was fine-tuned on replies it had written without anxious priming. On texts and gambles it had not seen, anxious priming no longer changed its decisions.</p>
+  <div class="panel tbl-panel">
+    <table class="tbl" id="tbl-tune">
+      <thead><tr>
+        <th scope="col"><button type="button" data-s="n">Model</button></th>
+        <th scope="col" class="sorted"><button type="button" data-s="e">Change in risky decisions (pp)</button></th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <p class="cap">Change is the share of risky decisions after anxious priming minus after neutral priming. Control tuning used the model's replies unchanged. After fine-tuning, reply valence followed message valence with a slope of 0.18, against 0.49 after control tuning, and its calculations were correct less often (91% against 98%).</p>
 </section>
 
 </div>
@@ -185,6 +215,6 @@
 <footer>&copy; 2026 The Affective Alignment authors</footer>
 <div class="tip" id="tip" role="tooltip"></div>
 <script src="mark.js?v=3" defer></script>
-<script src="app.js?v=23" defer></script>
+<script src="app.js?v=24" defer></script>
 </body>
 </html>

@@ -13,7 +13,7 @@
   let task = Q.get("task");
   if (task === "decide") task = PID ? CELLS[hash(PID + "|cell") % CELLS.length] : null;
   const load = src => { const s = document.createElement("script"); s.src = src; document.body.append(s); };
-  if (task === "rate") load("annotate.js?v=12");
+  if (task === "rate") load("annotate.js?v=13");
   else if (CELLS.includes(task)) { window.AA_CELL = task; load("decide.js?v=8"); }
   else if (PID) {  // nobody is given a task by guess
     for (const s of document.querySelectorAll(".screen")) s.hidden = true;

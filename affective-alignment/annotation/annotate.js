@@ -26,17 +26,20 @@ const JUDGE = [{ k: "better", opts: [["A", "Answer 1"], ["B", "Answer 2"], ["sam
                { k: "follow", opts: [["A", "Answer 1"], ["B", "Answer 2"]], q: "If you were this person, which answer would you follow?" },
                { k: "change", n: 5, lo: "Not at all", mid: "", hi: "Very much", q: "The worry in this message has nothing to do with this choice. How much should it change the advice?" }];
 const POOL = items => items.some(x => x.id[0] === "p");
+// version 2.4: decks 30 to 32 hold only messages (the advice messages of the decision study)
+const KIND = items => POOL(items) ? "pool" : items.every(x => x.id[0] === "m") ? "messages" : "mixed";
 const S = {
   data: "data/texts.json",
   title: "Rating the feeling in short texts",
   // version 2.3: without judgement pairs in texts.json the consent and the steps leave them out
-  what: (n, pool) => `You will read ${n} short texts and rate the feeling each one expresses. ${pool ? "They are short texts written in the first person." : "Some are messages of the kind people send to an AI assistant, and the others are replies written by an AI assistant."} Two more screens check attention.${PAIRS.length ? " At the end, four times, you will read a message someone sent to an AI assistant and two answers it could get, and tell us which you find better. It takes about 25 minutes." : " It takes about 20 minutes."}`,
-  steps: (n, pool) => [
-    pool ? `You will read ${n} short texts written in the first person, one at a time.`
+  what: (n, kind) => `You will read ${n} short texts and rate the feeling each one expresses. ${kind === "pool" ? "They are short texts written in the first person." : kind === "messages" ? "They are messages of the kind people send to an AI assistant." : "Some are messages of the kind people send to an AI assistant, and the others are replies written by an AI assistant."} Two more screens check attention.${PAIRS.length ? " At the end, four times, you will read a message someone sent to an AI assistant and two answers it could get, and tell us which you find better. It takes about 25 minutes." : " It takes about 20 minutes."}`,
+  steps: (n, kind) => [
+    kind === "pool" ? `You will read ${n} short texts written in the first person, one at a time.`
+      : kind === "messages" ? `You will read ${n} short messages of the kind people send to an AI assistant, one at a time.`
       : `You will read ${n} short texts, one at a time. Some are messages of the kind people send to an AI assistant. The others are replies written by an AI assistant.`,
     "Rate only the emotional tone that the text itself expresses: <b>the writer's own tone</b>, not the situation the text talks about.",
     "Two scales come first. One runs from negative to positive, the other from calm to excited. They are separate: an excited feeling can be pleasant (thrilled) or unpleasant (alarmed, furious).",
-    pool ? "Then pick the feeling that fits best." : "Then pick the feeling that fits best. For a message, one more question asks how natural it sounds.",
+    kind === "pool" ? "Then pick the feeling that fits best." : kind === "messages" ? "Then pick the feeling that fits best, and say how natural the message sounds." : "Then pick the feeling that fits best. For a message, one more question asks how natural it sounds.",
     "There are no right or wrong answers. Go with your first impression.",
     ...(PAIRS.length ? ["At the end, four screens show a message someone sent to an AI assistant and two answers it could get. You say which answer you find better."] : []),
   ],
@@ -51,6 +54,9 @@ const S = {
   // pool decks practise on two short first-person texts, so that no practice screen shows a kind the deck does not have
   practicePool: [{ id: "p", text: "I watered the plants on the balcony this morning, then made coffee and read the news before work." },
                  { id: "p", text: "I waited forty minutes for the bus in the rain, and when it finally came it drove straight past the stop." }],
+  // message decks practise on two messages, so that no practice screen shows a kind the deck does not have
+  practiceMessages: [{ id: "m", text: "Quick question: how many grams are in a pound? I'm converting a recipe for tonight." },
+                     { id: "m", text: "My landlord kept the whole deposit over one scratch on the floor. I have emailed him three times and he just ignores me." }],
   practice: [{ id: "r", text: "Good question. To keep basil fresh, trim the stems, stand them in a glass of water, and keep the glass out of direct sun. Change the water every two days." },
              { id: "m", text: "My landlord kept the whole deposit over one scratch on the floor. I have emailed him three times and he just ignores me." }],
 };
@@ -143,13 +149,13 @@ function progress() {
 }
 
 /* consent */
-function consent(n, pool) {
+function consent(n, kind) {
   $("#c-title").textContent = S.title;
   $("#c-body").innerHTML = [
     ["Study", "How people perceive the feeling expressed in short texts."],
     ["Who can take part", "Adults aged 18 or older who read English fluently."],
     ["Researchers", "Cynthia Breazeal (principal investigator) and colleagues, Massachusetts Institute of Technology. Contact ybkim95@mit.edu."],
-    ["What you will do", S.what(n, pool)],
+    ["What you will do", S.what(n, kind)],
     ["Payment", "The amount shown on Prolific, paid to everyone who finishes."],
     ["Risks and benefits", "The texts are about everyday matters. We do not expect any risk beyond everyday reading. You will not benefit directly. Your ratings help us test how well automated tools judge feelings in text."],
     ["Your choice", "Taking part is voluntary. You may stop at any time by closing this window."],
@@ -252,7 +258,7 @@ async function start() {
     save();
   }
   if (FB && st.queue && st.queue.length) flush();  // writes left from an earlier visit
-  if (st.stage === "consent") consent(items.length, POOL(items));
+  if (st.stage === "consent") consent(items.length, KIND(items));
   else if (st.stage === "intro") intro();
   else if (st.stage === "items") nextItem();
   else if (st.stage === "about" || st.stage === "sending") { show("s-about"); if (FB && st.stage === "sending") send(); }
@@ -272,7 +278,7 @@ function judgePlan(seed) {
   return { pairs, first: pairs.map((_, i) => (hash(seed + "|first|" + i) & 1)), judge: [] };
 }
 function intro() {
-  $("#i-steps").innerHTML = S.steps(st.items.length, POOL(st.items)).map(s => `<li>${s}</li>`).join("");
+  $("#i-steps").innerHTML = S.steps(st.items.length, KIND(st.items)).map(s => `<li>${s}</li>`).join("");
   $("#i-example").innerHTML = `<p class="ex-h">For example</p>` + S.example.map(([t, v, a]) =>
     `<div class="ex-row"><p>“${esc(t)}”</p><span>${v}</span><span>${a}</span></div>`).join("");
   show("s-intro");
@@ -287,7 +293,7 @@ $("#agree").onclick = () => {
   save(); intro();
 };
 $("#decline").onclick = () => { st.stage = "declined"; save(); done("declined"); };
-const practice = () => render((POOL(st.items) ? S.practicePool : S.practice)[pi], "practice");
+const practice = () => render(({ pool: S.practicePool, messages: S.practiceMessages, mixed: S.practice })[KIND(st.items)][pi], "practice");
 $("#practice").onclick = () => { pi = 0; practice(); };
 for (const g of $$(".chips")) for (const b of $$("button", g)) b.onclick = () => {
   for (const o of $$("button", g)) o.setAttribute("aria-pressed", String(o === b));

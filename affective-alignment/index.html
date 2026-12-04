@@ -177,8 +177,8 @@
 </section>
 
 <section id="tuning" class="sec">
-  <h3>Fine-tuning removed the reduction, and replies followed users' feelings less</h3>
-  <p class="lead">Gemma 4 12B was fine-tuned on replies it had written without anxious priming. On texts and gambles it had not seen, anxious priming no longer changed its decisions.</p>
+  <h3>In one model, supervised fine-tuning removed the reduction, at a cost</h3>
+  <p class="lead">Gemma 4 12B was fine-tuned with supervised learning (low-rank adapters) on its own replies. After an anxious text, the training target was the reply it had given to the same gamble without anxious priming. On texts and gambles it had not seen, anxious priming no longer changed its decisions.</p>
   <div class="panel tbl-panel">
     <table class="tbl" id="tbl-tune">
       <thead><tr>
@@ -188,7 +188,7 @@
       <tbody></tbody>
     </table>
   </div>
-  <p class="cap">Change is the share of risky decisions after anxious priming minus after neutral priming. Control tuning used the model's replies unchanged. After fine-tuning, reply valence followed message valence with a slope of 0.18, against 0.49 after control tuning, and its calculations were correct less often (91% against 98%).</p>
+  <p class="cap">Change is the share of risky decisions after anxious priming minus after neutral priming, over three training runs. Control tuning used the model's replies unchanged. This was tested in one model and one format, and no other open model or size was fine-tuned this way. After fine-tuning, reply valence followed message valence with a slope of 0.18, against 0.49 after control tuning, and its calculations were correct less often (91% against 98%).</p>
 </section>
 
 </div>

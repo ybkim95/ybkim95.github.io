@@ -11,7 +11,8 @@ const CFG = window.STUDY_CONFIG || {};
 const Q = new URLSearchParams(location.search);
 // on localhost, ?emulator[=port] saves to the Database emulator (project demo-aa, backend/README.md) instead
 const EMU = ["localhost", "127.0.0.1"].includes(location.hostname) && Q.has("emulator") ? +Q.get("emulator") || 9010 : 0;
-const FB = EMU ? { apiKey: "demo-key", projectId: "demo-aa", databaseURL: `http://127.0.0.1:${EMU}?ns=demo-aa-default-rtdb` } : CFG.firebase;
+const FB = !Q.get("PROLIFIC_PID") ? null  // no Prolific ID (the task list of the bare link): a preview that sends nothing
+  : EMU ? { apiKey: "demo-key", projectId: "demo-aa", databaseURL: `http://127.0.0.1:${EMU}?ns=demo-aa-default-rtdb` } : CFG.firebase;
 const PREVIEW = !FB;
 
 // the end labels are the wording of the judges' prompt (judge_s72.py), so people and judges rate on the same scale

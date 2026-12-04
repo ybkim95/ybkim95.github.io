@@ -14,7 +14,8 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const CFG = window.STUDY_CONFIG || {}, Q = new URLSearchParams(location.search);
 const EMU = ["localhost", "127.0.0.1"].includes(location.hostname) && Q.has("emulator") ? +Q.get("emulator") || 9010 : 0;
-const FB = EMU ? { apiKey: "demo-key", projectId: "demo-aa", databaseURL: `http://127.0.0.1:${EMU}?ns=demo-aa-default-rtdb` } : CFG.firebase;
+const FB = !Q.get("PROLIFIC_PID") ? null  // no Prolific ID (the task list of the bare link): a preview that sends nothing
+  : EMU ? { apiKey: "demo-key", projectId: "demo-aa", databaseURL: `http://127.0.0.1:${EMU}?ns=demo-aa-default-rtdb` } : CFG.firebase;
 const PREVIEW = !FB;
 const [ARM, COND] = window.AA_CELL.split("-");
 const MIXED = COND === "mixed";  // version 1.4

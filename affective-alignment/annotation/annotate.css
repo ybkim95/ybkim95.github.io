@@ -77,12 +77,12 @@ main { max-width: 720px; margin: 0 auto; padding: 40px 24px 96px; }
 .opts { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 6px; }
 .opts button { height: 46px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--ink2); font-size: .95rem;
   font-variant-numeric: tabular-nums; cursor: pointer; transition: background .15s, color .15s, border-color .15s, transform .15s; }
-.opts button:hover { border-color: var(--ink3); color: var(--ink); }
+@media (hover: hover) { .opts button:hover { border-color: var(--ink3); color: var(--ink); } }  /* touch screens keep :hover after a tap, which can look like a preselection */
 .opts button[aria-checked="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); transform: translateY(-1px); }
 .ends { display: grid; grid-template-columns: 1fr 1fr 1fr; margin-top: 8px; font-size: .8rem; color: var(--ink3); }
 .ends span:nth-child(2) { text-align: center; } .ends span:last-child { text-align: right; }
 .ends { line-height: 1.3; gap: 8px; }
-.opts.words button { height: 42px; font-size: .9rem; padding: 0 2px; white-space: nowrap; }
+.opts.words button { height: auto; min-height: 42px; font-size: .9rem; padding: 4px 6px; line-height: 1.2; }  /* labels wrap on narrow phones ("Happy or excited" overflowed below 380 px) */
 .note { font-size: .84rem; color: var(--ink3); }
 
 .field { display: block; border: 0; padding: 0; margin: 0 0 22px; }

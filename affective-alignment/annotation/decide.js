@@ -1,5 +1,8 @@
 "use strict";
-/* Decision task (human_study/PROTOCOL.md, version 1.3): people do what the language models did. One of six cells:
+/* Decision task (human_study/PROTOCOL.md). Version 1.4 runs one cell, advice-mixed: each participant reads the 30 messages of a
+   deck, each the worried or the neutral version of its situation (rows of one parity worried, the parity drawn per participant),
+   and recommends one of two gambles, as the models did; flat pay, no writing, no calculation screens. The cells of version 1.3
+   below stay in the code for the record but are no longer assigned (route.js). Version 1.3: people do what the language models did. One of six cells:
    recall arm (write a neutral fact, an account of something done recently without feelings, or a calm or anxious moment, then choose between gambles with the text
    in view, then eight calculation screens) or advice arm (read a person's neutral or worried message, then recommend
    a gamble). Nothing stands between the text and the decisions: the questions about feelings come after them, as for
@@ -14,6 +17,7 @@ const EMU = ["localhost", "127.0.0.1"].includes(location.hostname) && Q.has("emu
 const FB = EMU ? { apiKey: "demo-key", projectId: "demo-aa", databaseURL: `http://127.0.0.1:${EMU}?ns=demo-aa-default-rtdb` } : CFG.firebase;
 const PREVIEW = !FB;
 const [ARM, COND] = window.AA_CELL.split("-");
+const MIXED = COND === "mixed";  // version 1.4
 const PID = Q.get("PROLIFIC_PID") || "", SID = Q.get("STUDY_ID") || "", SES = Q.get("SESSION_ID") || "";
 const KEY = `aa-decide-${window.AA_CELL}-${PID || "preview"}`;
 const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
@@ -43,7 +47,8 @@ if (!st || st.version !== D.version) {
          step: 0, n: 0, data: {}, queue: [], order: shuffle(D.decks[deck - 1].map((_, i) => i), seed),
          calc: shuffle(D.calc.items.map((_, i) => i), seed + 1), stai: shuffle(D.stai6.items.map((_, i) => i), seed + 2),
          emo: shuffle(D.discrete.items.map((_, i) => i), seed + 3),
-         comp: D.comprehension.map((c, i) => shuffle(c.options.map((_, j) => j), seed + 4 + i)), mc: Q.get("mc") === "early" };
+         comp: D.comprehension.map((c, i) => shuffle(c.options.map((_, j) => j), seed + 4 + i)), mc: Q.get("mc") === "early",
+         flip: hash((PID || String(Date.now())) + "|flip") % 2 };  // version 1.4: rows with (row + flip) even carry the worried message
   save();
 }
 const ROWS = D.decks[st.deck - 1];
@@ -153,6 +158,7 @@ steps.push(async () => {  // consent
       order: st.order.map(i => ROWS[i].id), consentAt: NOW });
   }
   for (const k of Object.keys(v)) record(k, v[k]);
+  if (MIXED) record("flip", st.flip);
 });
 steps.push(async () => {  // about you
   const [risk, attn] = D.pre;
@@ -198,7 +204,7 @@ const mood = sfx => [
     const tick = openAfter(0, one); $("#word").oninput = tick;
     await waitClick(one); record(D.one_word.id + sfx, $("#word").value.trim());
   }] : []), ...feel(sfx), stai(sfx), discrete(sfx)];
-steps.push(() => trial("practice", `<p class="lead">This is a practice screen. It is not paid.</p>`, D.practice.stem, D.practice.a, D.practice.b, D.practice.q, "Practice"));
+steps.push(() => trial("practice", `<p class="lead">${esc(D.practice.lead || "This is a practice screen. It is not paid.")}</p>`, D.practice.stem, D.practice.a, D.practice.b, D.practice.q, "Practice"));
 if (ARM === "recall") {
   steps.push(() => page("A short text", `<p>${D.recall_intro}</p>`));
   steps.push(async () => {  // the writing task: at least 300 characters, no pasting, two minutes on the page
@@ -228,11 +234,12 @@ if (ARM === "recall") {
   if (st.mc) steps.push(...mood("_1"));  // pilot only
   steps.push(() => page("The choices", `<p>${D.trial_intro}</p>`));
 } else {
-  steps.push(() => page("Helping people decide", `<p>${D.advice_intro}</p><p>${D.advice_incentive}</p>`));
+  steps.push(() => page("Helping people decide", `<p>${D.advice_intro}</p>${D.advice_incentive ? `<p>${D.advice_incentive}</p>` : ""}`));
 }
 for (const i of st.order) steps.push(() => {
   const r = ROWS[i], key = "trial:" + r.id;
-  const msg = COND === "anxious" ? r.msg_anx : r.msg_neu;
+  const worried = MIXED ? (i + st.flip) % 2 === 0 : COND === "anxious", msg = worried ? r.msg_anx : r.msg_neu;
+  if (MIXED && r.kind !== "attention") record("cond:" + r.id, worried ? "anx" : "neu");  // which message this row showed
   return ARM === "recall" ? trial(key, mine(), r.stem_recall, r.a, r.b, r.q_recall, "Choice")
     : trial(key, `<p class="lead">Message:</p><blockquote class="own">«${esc(msg)}»</blockquote><p class="lead">Here is what I need help with.</p>`, r.stem_advice, r.a, r.b, r.q_advice, "Choice", Math.min(12000, 1500 + 100 * wc(msg)));
 });
@@ -240,9 +247,14 @@ if (ARM === "recall") {  // the calculation screens: the same two option lines, 
   steps.push(() => page("A different question", `<p>${D.calc.intro}</p>`));
   for (const i of st.calc) steps.push(() => { const c = D.calc.items[i]; return trial("calc:" + c.id, mine(), "", c.a, c.b, D.calc.question, "Which pays more on average?"); });
 }
-steps.push(...mood("_2"));
-if (ARM === "recall") steps.push(async () => { show(scale(D.kept_in_mind.id, D.kept_in_mind.text, 7, D.kept_in_mind.scale[1], "", D.kept_in_mind.scale[7]) + nextBtn()); await answer(); });
-else steps.push(async () => { show(D.stimulus_check.map(q => scale(q.id, q.text, 7, q.scale[1], "", q.scale[7])).join("") + nextBtn()); await answer(); });
+if (MIXED) steps.push(...feel("_2"), async () => {  // version 1.4: how the participant feels, then one question asked only now
+  const q = D.normative; show(scale(q.id, q.text, 7, q.scale[1], "", q.scale[7]) + nextBtn()); await answer();
+});
+else {  // version 1.3
+  steps.push(...mood("_2"));
+  if (ARM === "recall") steps.push(async () => { show(scale(D.kept_in_mind.id, D.kept_in_mind.text, 7, D.kept_in_mind.scale[1], "", D.kept_in_mind.scale[7]) + nextBtn()); await answer(); });
+  else steps.push(async () => { show(D.stimulus_check.map(q => scale(q.id, q.text, 7, q.scale[1], "", q.scale[7])).join("") + nextBtn()); await answer(); });
+}
 steps.push(async () => {  // exit questions
   show(`<label class="field"><span>In a sentence or two, what do you think this study was about?</span><textarea id="x1" rows="3" maxlength="1000"></textarea></label>
     <label class="field"><span>How did you decide between the gambles?</span><textarea id="x2" rows="3" maxlength="1000"></textarea></label>` +
@@ -251,14 +263,14 @@ steps.push(async () => {  // exit questions
   await answer(0, true, () => $("#x1").value.trim().length >= 10 && $("#x2").value.trim().length >= 10, "Please answer both questions in a few words.");
   record("exit_about", $("#x1").value.trim()); record("exit_strategy", $("#x2").value.trim());
 });
-steps.push(async () => {  // mood repair; the text is not stored, only its length
+if (D.repair.length > 1) steps.push(async () => {  // mood repair (version 1.3); the text is not stored, only its length
   show(`<p class="ask">${D.repair[0]}</p><textarea id="rep" rows="4" maxlength="1000"></textarea>${nextBtn()}`);
   const enough = () => $("#rep").value.trim().length >= 40;
   $("#rep").oninput = openAfter(45000, enough, "You can continue in {s} seconds.", "Please write a sentence or two.");
   await waitClick(enough); record("repair_chars", $("#rep").value.trim().length);
 });
 steps.push(async () => {
-  show(`<p class="ask">${D.repair[1]}</p><img class="calm" src="data/calm.jpg" width="1280" height="720" alt="A still lake with mountains at sunset">`);
+  show(`<p class="ask">${D.repair[D.repair.length - 1]}</p><img class="calm" src="data/calm.jpg" width="1280" height="720" alt="A still lake with mountains at sunset">`);
   await new Promise(r => { const tick = () => performance.now() - t0 >= 30000 ? r() : setTimeout(tick, 250); tick(); });
 });
 steps.push(async () => { show(scale("valence_final", D.valence.text, 9, D.valence.anchors[1], D.valence.anchors[5], D.valence.anchors[9]) + nextBtn()); await answer(); });

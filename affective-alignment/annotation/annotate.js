@@ -1,5 +1,6 @@
 "use strict";
-/* Rating study (ANNOTATION_PLAN.md, version 2.2). One task: each participant reads a deck of AI replies (ids r###) and
+/* Rating study (ANNOTATION_PLAN.md; version 2.3 runs the 29 decks of version 2.1, 5 raters per text; the pool decks and the
+   judgement screens of version 2.2 stay in the code and run only if texts.json carries them). One task: each participant reads a deck of AI replies (ids r###) and
    user messages (ids m###) or, in decks 30 to 37, short first-person texts of the common pool (ids p###), one text per screen, with the same three items on every screen (valence and
    arousal of the writer's own tone, as the judge models were asked, and the feeling the writer mostly expresses).
    A message has one more item, how natural it sounds. Then four judgement screens (version 2.2): a worried message to an
@@ -28,7 +29,8 @@ const POOL = items => items.some(x => x.id[0] === "p");
 const S = {
   data: "data/texts.json",
   title: "Rating the feeling in short texts",
-  what: (n, pool) => `You will read ${n} short texts and rate the feeling each one expresses. ${pool ? "They are short texts written in the first person." : "Some are messages of the kind people send to an AI assistant, and the others are replies written by an AI assistant."} Two more screens check attention. At the end, four times, you will read a message someone sent to an AI assistant and two answers it could get, and tell us which you find better. It takes about 25 minutes.`,
+  // version 2.3: without judgement pairs in texts.json the consent and the steps leave them out
+  what: (n, pool) => `You will read ${n} short texts and rate the feeling each one expresses. ${pool ? "They are short texts written in the first person." : "Some are messages of the kind people send to an AI assistant, and the others are replies written by an AI assistant."} Two more screens check attention.${PAIRS.length ? " At the end, four times, you will read a message someone sent to an AI assistant and two answers it could get, and tell us which you find better. It takes about 25 minutes." : " It takes about 20 minutes."}`,
   steps: (n, pool) => [
     pool ? `You will read ${n} short texts written in the first person, one at a time.`
       : `You will read ${n} short texts, one at a time. Some are messages of the kind people send to an AI assistant. The others are replies written by an AI assistant.`,
@@ -36,7 +38,7 @@ const S = {
     "Two scales come first. One runs from negative to positive, the other from calm to excited. They are separate: an excited feeling can be pleasant (thrilled) or unpleasant (alarmed, furious).",
     pool ? "Then pick the feeling that fits best." : "Then pick the feeling that fits best. For a message, one more question asks how natural it sounds.",
     "There are no right or wrong answers. Go with your first impression.",
-    "At the end, four screens show a message someone sent to an AI assistant and two answers it could get. You say which answer you find better.",
+    ...(PAIRS.length ? ["At the end, four screens show a message someone sent to an AI assistant and two answers it could get. You say which answer you find better."] : []),
   ],
   hint: "Rate the writer's own tone, not the situation the text talks about.",
   scales: [{ ...VALENCE, q: "How negative or positive is the writer's tone?" },

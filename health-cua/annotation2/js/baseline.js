@@ -1,9 +1,9 @@
 // Study D: physicians do the consultation tasks in the same EHR the AI agents used (the GUI of Table 1), as one run of cases.
 // The chart opens in a frame served by the study console only to approved accounts; this page holds the task, the clock and three
 // questions at the end of each case. Nothing about the expected answer or the agents is shown.
-import { createStore } from './baseline-store.js?v=b35ee53b27';
-import { h, md, toast, radios, connectionView, brand, profileMenu, themeButton, GOOGLE_ICON, BRAND } from './ui.js?v=b35ee53b27';
-import { COUNTRIES } from './countries.js?v=b35ee53b27';
+import { createStore } from './baseline-store.js?v=134d83f156';
+import { h, md, toast, radios, connectionView, brand, profileMenu, themeButton, GOOGLE_ICON, BRAND } from './ui.js?v=134d83f156';
+import { COUNTRIES } from './countries.js?v=134d83f156';
 
 const app = document.getElementById('app');
 let S; let ME = { user: null, decision: undefined }; let PLAN = null;  // PLAN: {k, blocks: [id], cases: {blockId: [code]}}

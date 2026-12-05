@@ -15,4 +15,4 @@ export const VALIDITY_ROOT = 'hcua_validity';
 export const REVIEW_ROOT = 'hcua_task_review';
 // Study D (physicians in the agents' EHR, annotation2) keeps its own root. The console serves the GUI v3 chart to approved accounts.
 export const BASELINE_ROOT = 'hcua_baseline';
-export const CONSOLE_URL = 'https://findarticles-jefferson-paste-december.trycloudflare.com';  // set at publish (tools/publish.py --console); empty means the chart cannot open yet
+export const CONSOLE_URL = 'https://featuring-portal-equity-employer.trycloudflare.com';  // set at publish (tools/publish.py --console); empty means the chart cannot open yet

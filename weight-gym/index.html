@@ -230,8 +230,8 @@
   <div class="bib">
     <button class="copy" type="button" data-copy="cmd-run">Copy</button>
     <pre id="cmd-run">pip install -e ".[all,llm,inspect]"
-inspect eval weight_gym/inspect_tasks.py@weight_gym_natural --model anthropic/claude-opus-5-5 -T split=private
-inspect eval weight_gym/inspect_tasks.py@weight_gym_open_llm --model openai/gpt-5.2</pre>
+inspect eval weight_gym/inspect_tasks.py@weight_gym_public_benchmarks --model anthropic/claude-opus-5-5
+inspect eval weight_gym/inspect_tasks.py@weight_gym_natural --model openai/gpt-5.2 -T split=private</pre>
   </div>
   <ul class="limits-ul">
     <li><b>Current student size:</b> Local experiments run on 494M <code>Qwen2.5-0.5B-Instruct</code> on Apple M2 Max; the same CLI and <code>Dockerfile</code> run larger 1.5B to 7B+ students on CUDA GPUs.</li>

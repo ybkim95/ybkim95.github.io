@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weight-Gym v2 — Diagnosing Failed Distillation &amp; Learnability Interventions</title>
-<meta name="description" content="Can AI diagnose why a small LLM fails to learn from distillation, and intervene so the same supervision teaches it more?">
+<meta name="description" content="Can AI diagnose why a small LLM fails to learn from distillation, and intervene so the same supervision teaches it more? Zero-hint benchmark from 0.92M transformers to real 494M Qwen2.5-0.5B LLMs.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Weight-Gym v2: Diagnosing Failed Distillation & Learnability Interventions">
-<meta property="og:description" content="From 0.92M transformers to real 494M Qwen2.5-0.5B LLMs: measuring whether white-box diagnosis unlocks post-distillation learnability beyond 4× standard compute.">
+<meta property="og:title" content="Weight-Gym v2: Diagnosing Failed Distillation &amp; Learnability Interventions">
+<meta property="og:description" content="Zero-hint white-box ML R&amp;D benchmark: Opus 5.5 with internal access reaches 75.5% exact match (5.79× ECM at 1.12× FLOPs) vs. 37.5% black-box and 30.7% at 4× standard compute.">
 <meta property="og:url" content="https://ybkim95.github.io/weight-gym/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fcfcfb" media="(prefers-color-scheme: light)">
@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&family=Google+Sans+Code&display=swap" rel="stylesheet">
 <script>try { const t = localStorage.getItem("wg-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,10 +40,10 @@
 <main id="main">
 <section class="hero hero-v2">
   <div class="hero-text">
-    <div class="eyebrow">White-Box Automated ML R&amp;D Benchmark</div>
+    <div class="eyebrow">Zero-Hint White-Box Automated ML R&amp;D Benchmark</div>
     <h1>Weight-Gym</h1>
     <p class="subtitle">Can AI diagnose why a small LLM fails to learn, and intervene so the same distillation teaches it more?</p>
-    <p class="hero-lead">We hand frontier models stalled checkpoints—from 0.92M transformers to real 494M open LLMs (<code>Qwen2.5-0.5B-Instruct</code>)—and test whether diagnosing internals unlocks <b>post-distillation learnability</b> beyond 4× standard compute, without forgetting.</p>
+    <p class="hero-lead">We hand frontier models stalled checkpoints—from 0.92M transformers to real 494M open LLMs (<code>Qwen2.5-0.5B-Instruct</code>)—with <b>zero diagnostic hints</b>, and measure whether white-box diagnosis unlocks <b>post-distillation learnability</b> beyond 4× standard compute.</p>
     <div class="buttons">
       <a class="btn primary" href="#replay">Watch LLM Debug Replay</a>
       <a class="btn" href="#leaderboard">3-Rung Leaderboard</a>
@@ -53,7 +53,7 @@
   <figure class="ecm-card">
     <div class="ecm-head">
       <div>
-        <span class="badge-live" id="hero-badge">Real 494M LLM · model.generate()</span>
+        <span class="badge-live" id="hero-badge">Zero-Hint · 96 Eval Items · Real 494M LLM</span>
         <h3 id="hero-chart-title">Effective Compute Multiplier (Qwen2.5-0.5B)</h3>
       </div>
       <div class="chips" id="hero-sc-tabs"></div>
@@ -65,38 +65,45 @@
       <button class="chip" type="button" data-m="qa_retention" aria-pressed="false">QA Retention</button>
     </div>
     <div class="viz in-view" id="hero-ecm-viz"></div>
-    <figcaption id="hero-ecm-cap">Standard uniform distillation at 0×, 1× (40 steps), 2× (80 steps), and 4× (160 steps) vs. frontier-agent diagnosis + 1× (40 steps).</figcaption>
+    <figcaption id="hero-ecm-cap">Standard uniform distillation at 0×, 1× (40 steps), 2× (80 steps), and 4× (160 steps) vs. zero-hint frontier agents + 1× (40 steps).</figcaption>
   </figure>
 </section>
 
 <section class="stats stats-4" aria-label="Headline numbers">
-  <div class="stat"><b id="kpi-ecm">—</b><span id="kpi-ecm-l">Effective Compute Multiplier on real 494M Qwen2.5-0.5B (model.generate())</span></div>
-  <div class="stat"><b id="kpi-did">—</b><span id="kpi-did-l">Post-distillation Learnability DiD with ~0 immediate target change</span></div>
-  <div class="stat"><b id="kpi-open">—</b><span id="kpi-open-l">Open-ended synthesis gain over fixed heuristic (no predefined menu)</span></div>
-  <div class="stat"><b id="kpi-save">—</b><span id="kpi-save-l">Lower LLM API spend when seeing internals vs. black-box probing</span></div>
+  <div class="stat"><b id="kpi-ecm">—</b><span id="kpi-ecm-l">Mean Effective Compute Multiplier for Opus 5.5 (internal) at 1.12× FLOPs</span></div>
+  <div class="stat"><b id="kpi-gap">—</b><span id="kpi-gap-l">White-box vs. black-box exact-match gap on real 494M LLM generation</span></div>
+  <div class="stat"><b id="kpi-did">—</b><span id="kpi-did-l">Mean post-distillation Learnability DiD with ~0 immediate target gain</span></div>
+  <div class="stat"><b id="kpi-open">—</b><span id="kpi-open-l">Open-ended surgery gain over fixed heuristic (no predefined menu)</span></div>
 </section>
 
 <section id="how">
   <h2>Immediate repair ≠ learnability</h2>
-  <p class="lead">Prior weight-programming benchmarks score immediate accuracy after editing. Weight-Gym v2 decouples immediate change from what actually matters in distillation: <b>how much more the student learns from the exact same subsequent supervision</b>, while preserving base capabilities.</p>
+  <p class="lead">Prior weight-programming benchmarks score immediate accuracy after editing. Weight-Gym v2 decouples immediate change from what actually matters in distillation: <b>how much more the student learns from the exact same subsequent supervision</b>, while preserving base capabilities and reporting exact FLOPs.</p>
   <ol class="steps steps-4">
-    <li><span class="step-n">1</span><p><b>Diagnose.</b> Inspect a stalled checkpoint's weights, activations, per-token loss, and rollouts on a fixed budget.</p></li>
+    <li><span class="step-n">1</span><p><b>Diagnose (Zero Hints).</b> Inspect a stalled checkpoint's weights, activations, per-token NLL/nats, and rollouts with zero prompt coaching.</p></li>
     <li><span class="step-n">2</span><p><b>Intervene.</b> Apply surgical weight conditioning, layer/LoRA placement, fork-token weighting, or curriculum reweighting.</p></li>
-    <li><span class="step-n">3</span><p><b>Fixed Distill.</b> A hidden evaluator scores immediate accuracy, then runs an identical fixed 1× distillation run.</p></li>
-    <li><span class="step-n">4</span><p><b>Verify.</b> Grade held-out generation exact-match, learnability DiD, worst-slice retention, and Effective Compute Multiplier.</p></li>
+    <li><span class="step-n">3</span><p><b>Fixed 1× Distill.</b> A hidden evaluator scores immediate accuracy, then runs an identical 40-step distillation pass.</p></li>
+    <li><span class="step-n">4</span><p><b>Verify.</b> Grade 96 held-out <code>model.generate()</code> items, Learnability DiD, QA retention, exact layer-pass FLOPs, and ECM.</p></li>
   </ol>
 </section>
 
 <section id="replay" class="band">
-  <h2>Watch an AI debug a stalled LLM</h2>
-  <p class="lead">Every trace, PyTorch intervention, and <code>model.generate()</code> output below is recorded verbatim from real runs—zero cherry-picked prompts or synthetic mockups.</p>
+  <h2>Watch frontier models debug a stalled LLM</h2>
+  <p class="lead">Compare <b>Claude Opus 5.5</b>, <b>Sonnet 5.5</b>, and <b>Haiku 5.5</b> across Internal vs. Black-box access. Every Python trace, stdout, and held-out <code>model.generate()</code> completion is recorded verbatim from zero-hint runs.</p>
 
   <div class="replay-shell">
     <div class="replay-bar">
       <div class="seg" id="replay-sc-tabs" role="tablist" aria-label="Scenario"></div>
-      <div class="seg" id="replay-acc-tabs" role="tablist" aria-label="Access">
-        <button type="button" data-acc="internal" aria-pressed="true"><i class="dot in"></i>Internal (sees weights)</button>
-        <button type="button" data-acc="blackbox" aria-pressed="false"><i class="dot bb"></i>Black-box (outputs only)</button>
+      <div class="replay-controls">
+        <div class="seg" id="replay-mdl-tabs" role="tablist" aria-label="Model">
+          <button type="button" data-mdl="claude-opus-5-5" aria-pressed="true">Opus 5.5</button>
+          <button type="button" data-mdl="claude-sonnet-5-5" aria-pressed="false">Sonnet 5.5</button>
+          <button type="button" data-mdl="claude-haiku-5-5" aria-pressed="false">Haiku 5.5</button>
+        </div>
+        <div class="seg" id="replay-acc-tabs" role="tablist" aria-label="Access">
+          <button type="button" data-acc="internal" aria-pressed="true"><i class="dot in"></i>Internal</button>
+          <button type="button" data-acc="blackbox" aria-pressed="false"><i class="dot bb"></i>Black-box</button>
+        </div>
       </div>
     </div>
 
@@ -127,31 +134,31 @@
 
 <section id="findings">
   <h2>Core Findings</h2>
-  <p class="lead">Across 200+ evaluated episodes spanning 0.92M transformers and real 494M Qwen2.5-0.5B LLMs, four sharp empirical conclusions emerge.</p>
+  <p class="lead">Across <b>303 evaluated episodes</b> spanning 0.92M transformers and real 494M <code>Qwen2.5-0.5B-Instruct</code> LLMs, four sharp empirical conclusions emerge.</p>
 
   <div class="cards">
     <article class="card wide">
-      <h3>1. Immediate score and learnability (DiD) invert</h3>
-      <p>Spending the diagnostic budget on extra uniform distillation (<code>extra_distill_180</code>) produces the <b>highest immediate score (0.19)</b>, yet negative learnability DiD (<b>−0.02</b>) and lower retention. Internal-diagnosis interventions produce <b>zero immediate gain (0.03)</b> yet unlock <b>+0.25 to +0.26 DiD</b> and 0.92 retention—2.3× the gain of extra training.</p>
+      <h3>1. Zero-hint white-box debugging separates frontier capability cleanly</h3>
+      <p>With all diagnostic hints removed on 494M <code>Qwen2.5-0.5B-Instruct</code> (96 held-out <code>model.generate()</code> items), <b>Claude Opus 5.5 (internal)</b> sweeps all 3 scenarios—reaching <b>75.5%</b> mean exact match (<b>5.79× ECM</b> at <b>1.12×</b> layer-pass FLOPs) vs. <b>37.5%</b> for Opus black-box (<b>+38.0 pp</b> white-box gap), <b>30.7%</b> for 4× standard compute, <b>26.6–31.2%</b> for Sonnet 5.5, and <b>24.5%</b> for Haiku 5.5. On upper-layer Q/K collapse, both black-box agents and 4× standard compute stall at <b>0.0%</b> while Opus internal hits <b>82.8%</b>.</p>
+      <div class="viz in-view" id="viz-frontier-v2"></div>
+      <p class="key"><i class="dot in"></i>QK-Collapse (Internal-Only) <i class="dot gr"></i>100% Natural Imbalance <i class="dot bb"></i>RMSNorm Saturation</p>
+    </article>
+
+    <article class="card">
+      <h3>2. Immediate score and learnability (DiD) invert</h3>
+      <p>Spending the diagnostic budget on extra uniform training (<code>extra_distill_180</code>) yields the <b>highest immediate score (0.19)</b>, yet negative Learnability DiD (<b>−0.02</b>) and lower retention. White-box interventions leave immediate target score at <b>0.03</b> yet unlock <b>+0.25 to +0.61 DiD</b>—proving that immediate accuracy is the wrong metric for distillation readiness.</p>
       <div class="viz in-view" id="viz-inversion"></div>
-      <p class="key"><i class="dot bb"></i>Immediate Target (before fixed distill) <i class="dot in"></i>Post-Distillation Target (after identical 150-step distill) <i class="dot gr"></i>Base Retention</p>
     </article>
 
     <article class="card">
-      <h3>2. Honest falsification: when do you actually need an LLM?</h3>
-      <p>On single known bottlenecks with calibrated thresholds (Rung 1A), a 15-line non-LLM rule matches Claude at <b>$0</b>. On <b>compound/asymmetric bottlenecks with no predefined menu</b> (Rung 1B) and <b>real pretrained 494M LLMs</b> (Rung 2, where Qwen's natural RMSNorm is ~4.8 so fixed thresholds misfire), internal-access LLMs decisively win.</p>
+      <h3>3. Honest falsification: when do you actually need an LLM?</h3>
+      <p>On single known bottlenecks with calibrated thresholds (Rung 1A), a 15-line <b>$0</b> diagnostic script matches all three Claude models (<code>0.68</code>). The moment tasks become <b>compound/asymmetric with no predefined menu</b> (Rung 1B) or move to <b>real pretrained LLMs</b> with non-standard weight scales (Rung 2), fixed rules collapse while frontier reasoning scales cleanly.</p>
       <div class="viz in-view" id="viz-falsify"></div>
-    </article>
-
-    <article class="card">
-      <h3>3. Probe myopia &amp; white-box cost savings</h3>
-      <p>Short black-box probes suffer from <b>myopia</b>: on <code>dead_mlp</code>, function-preserving revival (<code>B=0</code>) ramps slowly over 7 steps, causing <code>blackbox_probe</code> to pick the wrong fix (+0.42 vs +0.80). Giving Claude internal visibility raises internal-pathology utility by <b>+0.189 [+0.043, +0.392]</b> while cutting API spend by <b>41%–75%</b>.</p>
-      <div class="viz in-view" id="viz-myopia"></div>
     </article>
 
     <article class="card wide">
       <h3>4. Open-ended surgery beats our own hand-crafted oracle</h3>
-      <p>In Rung 1B (<code>asymmetric_skew_l1</code>, <code>apply_intervention()</code> disabled), Claude Sonnet 5.5 inspected column-wise norms of readout <code>U</code> (<code>[11.4, 15.8, 0.94, 0.96]</code>) and layer-1 Q/K singular values, swept norm targets, and synthesized custom column normalization <code>[3, 3, 3, 3]</code>—scoring <b>0.87</b> vs. our own oracle's <b>0.58</b> (overall regime <b>+0.81 vs. +0.64</b>).</p>
+      <p>In Rung 1B (<code>asymmetric_skew_l1</code>, <code>apply_intervention()</code> disabled), Claude Sonnet 5.5 inspected column-wise norms of readout <code>U</code> (<code>[11.4, 15.8, 0.94, 0.96]</code>) and layer-1 Q/K singular values, swept norm targets, and synthesized custom column normalization <code>[3, 3, 3, 3]</code>—scoring <b>0.87</b> vs. our own oracle's <b>0.58</b> (regime mean <b>+0.81 vs. +0.64</b>).</p>
       <pre class="code-mini" id="open-oracle-code"><code>Loading real transcript...</code></pre>
     </article>
   </div>
@@ -159,44 +166,47 @@
 
 <section id="leaderboard" class="band">
   <h2>Unified 3-Rung Leaderboard</h2>
-  <p class="lead">Every rung reports cost-matched baselines, negative controls (<code>cross_apply</code>), retention, and total diagnostic cost.</p>
+  <p class="lead">Every rung reports cost-matched baselines, exact layer-pass FLOPs or diagnostic gradients, negative controls (<code>cross_apply</code>), retention, and estimated API cost per episode.</p>
 
   <div class="lb-head">
     <div class="seg" id="lb-rung-tabs" role="tablist" aria-label="Benchmark Rung">
-      <button type="button" data-r="natural" aria-pressed="true">Rung 2A · Real 494M LLM (generate)</button>
-      <button type="button" data-r="stage2" aria-pressed="false">Rung 2B · Real 494M LLM (4 Regimes)</button>
-      <button type="button" data-r="stage1b" aria-pressed="false">Rung 1B · Compound Open-Ended</button>
-      <button type="button" data-r="stage1" aria-pressed="false">Rung 1A · 15-Task Twins + Natural</button>
-      <button type="button" data-r="v1" aria-pressed="false">Rung 0 · Legacy Backdoor Repair</button>
+      <button type="button" data-r="natural" aria-pressed="true">Rung 2A · Real 494M LLM</button>
+      <button type="button" data-r="stage2" aria-pressed="false">Rung 2B · 494M (4 Regimes)</button>
+      <button type="button" data-r="stage1b" aria-pressed="false">Rung 1B · Compound Open</button>
+      <button type="button" data-r="stage1" aria-pressed="false">Rung 1A · 15-Task Twins</button>
+      <button type="button" data-r="v1" aria-pressed="false">Rung 0 · Legacy v1</button>
     </div>
   </div>
 
   <div class="lb-v2-wrap" id="lb-v2"></div>
+  <div id="lb-xsize"></div>
   <p class="caption" id="lb-v2-cap"></p>
 </section>
 
 <section id="quickstart">
   <h2>Evaluate your frontier model in one command</h2>
-  <p class="lead">Drop-in harness supporting Anthropic, Google Gemini/Vertex, OpenAI, and local vLLM endpoints on Apple Silicon MPS or CUDA.</p>
+  <p class="lead">Drop-in harness supporting Anthropic, OpenAI, Google Gemini/Vertex, and local vLLM endpoints on Apple Silicon MPS, CUDA, or Docker.</p>
   <pre class="bib"><code>git clone https://github.com/ybkim95/weight-gym &amp;&amp; cd weight-gym
-uv venv .venv-llm &amp;&amp; uv pip install --python .venv-llm/bin/python torch transformers peft anthropic
+uv venv .venv-llm &amp;&amp; uv pip install --python .venv-llm/bin/python torch transformers peft accelerate anthropic
 
-# Rung 1A: 15-task transfer-intervention twins + natural rare slice (CPU, ~5 min)
-python scripts/run_transfer_pilot.py agent --model claude-sonnet-5-5 --access blackbox,internal
+# Rung 2A (Flagship): Zero-hint 494M Qwen2.5-0.5B model.generate() + 1x/2x/4x ECM curve
+.venv-llm/bin/python scripts/run_natural_v2.py --agents claude-opus-5-5:internal,claude-opus-5-5:blackbox
 
-# Rung 1B: Compound &amp; asymmetric open-ended weight surgery (NO predefined primitives)
-python scripts/run_open_pilot.py --model claude-sonnet-5-5
+# Cross-scale check on 1.54B Qwen2.5-1.5B-Instruct (28 layers)
+.venv-llm/bin/python scripts/run_natural_v2.py --model-id Qwen/Qwen2.5-1.5B-Instruct --agents claude-opus-5-5:internal
 
-# Rung 2: Real 494M Qwen2.5-0.5B-Instruct autoregressive generation + 1x/2x/4x ECM curve
-.venv-llm/bin/python scripts/run_natural_v1.py --model claude-sonnet-5-5</code></pre>
+# Rung 1A &amp; 1B (numpy-only CPU, ~5 min) + invariant test suite
+pytest tests/test_natural.py tests/test_transfer.py -v
+python scripts/run_transfer_pilot.py agent --model claude-opus-5-5 --access blackbox,internal
+python scripts/run_open_pilot.py --model claude-opus-5-5</code></pre>
 
   <div class="limits">
-    <h3>Method &amp; Honest Limits</h3>
+    <h3>Method, Rigor &amp; Honest Limits</h3>
     <ul>
-      <li><b>Model scale:</b> Rung 2 currently evaluates <code>Qwen2.5-0.5B-Instruct</code> (494M, 24 layers) on Apple M2 Max (32 GB MPS). Scaling the natural stalled checkpoint pool to <code>Qwen3.5-0.8B</code>, <code>Gemma-4-E2B-it</code>, and 3B+ students is next.</li>
-      <li><b>Mix of natural &amp; controlled stalls:</b> Rung 2A's <code>natural_multiskill_imbalance</code> and Rung 1A/2B's <code>rare_slice</code> use 100% untouched pretrained weights; RMSNorm/QK/dead-MLP twins are controlled mechanistic analogs of known transformer pathologies.</li>
-      <li><b>Single frontier model in v2 pilot:</b> Rung 1–2 live LLM numbers currently report <code>Claude Sonnet 5.5</code> (paired <code>blackbox</code> vs. <code>internal</code> / <code>internal_open</code>). Multi-lab runs (Claude Opus, GPT, Gemini, open models) and a private held-out split are in progress.</li>
-      <li><b>Sandbox:</b> Agent code currently runs in a restricted Python namespace; public leaderboard submissions require container isolation.</li>
+      <li><b>Zero-hint enforcement:</b> Automated unit tests (<code>tests/test_natural.py</code>) verify zero threshold hints, zero recommended hyperparameters, zero black-box weight leakage, and strict train/eval prompt separation.</li>
+      <li><b>Exact FLOPs transparency:</b> Standard <code>1×/2×/4×</code> baselines train 8 LoRA layers (<code>1.0×/2.0×/4.0×</code> layer-passes). Agents may choose up to 12 layers (<code>1.12×</code> FLOPs), which is logged and displayed alongside ECM so wider LoRA placement cannot hide compute.</li>
+      <li><b>Model &amp; lab coverage:</b> Currently evaluates three Anthropic capability tiers (<code>Claude Opus 5.5</code>, <code>Sonnet 5.5</code>, <code>Haiku 5.5</code>) on <code>Qwen2.5-0.5B-Instruct</code> (494M, 24 layers, Apple M2 Max MPS) plus 0.92M AG News transformers. Larger 1.5B–3B+ students, cross-lab runs (OpenAI, Gemini, open reasoning models), and a private held-out split are ready via the same <code>--model-id</code> CLI and <code>Dockerfile</code> on CUDA GPUs.</li>
+      <li><b>Negative results reported openly:</b> <code>Sonnet 5.5 (internal)</code> scored 0.0% on RMSNorm saturation when it paired an aggressive <code>lr=0.001</code> with all 7 target modules (whereas <code>Opus 5.5</code> lowered <code>lr=0.0005</code> and hit 67.2%), and on Rung 1A single known defects a $0 15-line rule matches frontier LLMs.</li>
     </ul>
   </div>
 </section>
@@ -213,6 +223,6 @@ python scripts/run_open_pilot.py --model claude-sonnet-5-5
 </main>
 
 <div class="tip" id="tip" role="tooltip" hidden></div>
-<script src="app_v2.js?v=1"></script>
+<script src="app_v2.js?v=4"></script>
 </body>
 </html>

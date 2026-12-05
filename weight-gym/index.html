@@ -3,235 +3,213 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weight-Gym v2 — Diagnosing Failed Distillation &amp; Learnability Interventions</title>
-<meta name="description" content="Can AI diagnose why a small LLM fails to learn from distillation, and intervene so the same supervision teaches it more? Zero-hint white-box benchmark across 372 episodes, 3 organizations, and Inspect AI.">
+<title>Weight-Gym — Diagnosing Failed Distillation</title>
+<meta name="description" content="Can AI figure out why a small language model stopped learning—and fix it before distillation?">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Weight-Gym v2: Diagnosing Failed Distillation &amp; Learnability Interventions">
-<meta property="og:description" content="Across 7 real 494M LLM scenarios (5 100% real training-failure checkpoints), Opus 5.5 (internal) beats 4× compute by +20.5 pp [+3.8, +43.5] and black-box by +28.3 pp [+8.0, +51.6].">
+<meta property="og:title" content="Weight-Gym: Diagnosing Failed Distillation">
+<meta property="og:description" content="Across 7 stalled Qwen2.5-0.5B checkpoints, seeing the weights doubles post-distillation accuracy and beats 4× training using less total compute.">
 <meta property="og:url" content="https://ybkim95.github.io/weight-gym/">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#fcfcfb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131312" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://ybkim95.github.io/weight-gym/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&family=Google+Sans+Code&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Google+Sans+Code&display=swap" rel="stylesheet">
 <script>try { const t = localStorage.getItem("wg-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=21">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+
 <header class="top">
-  <a class="brand" href="#"><img src="favicon.svg" alt="" width="24" height="24"><span class="brand-name">Weight-Gym</span><span class="ver-pill">v2</span></a>
+  <a class="brand" href="#"><img src="favicon.svg" alt="" width="22" height="22">Weight-Gym</a>
   <nav aria-label="Sections">
-    <a href="#replay">Replay</a>
-    <a href="#findings">Findings</a>
     <a href="#leaderboard">Leaderboard</a>
-    <a href="#quickstart">Inspect AI</a>
+    <a href="#demo">Demo</a>
+    <a href="#findings">Findings</a>
+    <a href="#run">Run</a>
     <a href="#cite">Cite</a>
   </nav>
-  <button class="theme" type="button" id="theme" aria-label="Switch theme">
+  <button class="theme" type="button" id="theme" aria-label="Switch color theme">
     <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
     <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
   </button>
 </header>
 
 <main id="main">
-<section class="hero hero-v2">
-  <div class="hero-text">
-    <div class="eyebrow">Zero-Hint White-Box Automated ML R&amp;D · Inspect AI</div>
-    <h1>Weight-Gym</h1>
-    <p class="subtitle">Can AI diagnose why a small LLM fails to learn, and intervene so the same distillation teaches it more?</p>
-    <p class="hero-lead">Across <b>372 evaluated episodes</b> and <b>3 organizations</b> (Anthropic, Google, Alibaba), we hand models stalled checkpoints—including <b>100% real training-failure LLMs</b>—with <b>zero hints</b>, measuring post-distillation learnability beyond 4× compute.</p>
-    <div class="buttons">
-      <a class="btn primary" href="#replay">Watch LLM Replay</a>
-      <a class="btn" href="weight_gym_v2.pdf" target="_blank" rel="noopener">Paper (PDF)</a>
-      <a class="btn" href="#leaderboard">Leaderboard</a>
-      <a class="btn" href="https://github.com/ybkim95/weight-gym"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 0z"/></svg>Code</a>
-    </div>
+<section class="hero">
+  <h1>Weight-Gym</h1>
+  <p class="sub">Can AI figure out why a small language model stopped learning—and fix it before distillation?</p>
+  <div class="buttons">
+    <a class="btn primary" href="#leaderboard">Leaderboard</a>
+    <a class="btn" href="weight_gym_v2.pdf" target="_blank" rel="noopener">Paper (PDF)</a>
+    <a class="btn" href="https://github.com/ybkim95/weight-gym"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 0z"/></svg>Code</a>
   </div>
-  <figure class="ecm-card">
-    <div class="ecm-head">
-      <div>
-        <span class="badge-live" id="hero-badge">Zero-Hint · 96 Eval Items · Real 494M LLM</span>
-        <h3 id="hero-chart-title">Effective Compute Multiplier (Qwen2.5-0.5B)</h3>
+</section>
+
+<div class="glance" aria-label="At a glance">
+  <ul>
+    <li><b>7</b><span>stalled LLM checkpoints</span></li>
+    <li><b>5</b><span>models, 3 labs</span></li>
+    <li><b id="glance-runs">390+</b><span>evaluated runs</span></li>
+    <li><b>Inspect AI</b><span>native benchmark</span></li>
+  </ul>
+</div>
+
+<section id="leaderboard" class="sec">
+  <h2 class="k">Leaderboard</h2>
+  <h3>Exact-match accuracy after one fixed 40-step distillation pass on Qwen2.5-0.5B</h3>
+  <div class="panel">
+    <div class="tools">
+      <div class="seg" id="lb-tabs" role="tablist" aria-label="Benchmark view">
+        <button type="button" data-v="all7" aria-pressed="true">7 Stalled LLMs</button>
+        <button type="button" data-v="flagship" aria-pressed="false">3 Labs (Flagship)</button>
+        <button type="button" data-v="open_llm" aria-pressed="false">No-Menu PyTorch</button>
+        <button type="button" data-v="controls" aria-pressed="false">0.92M Controls</button>
+      </div>
+      <div class="key" id="lb-key">
+        <span><i class="dot in"></i>Sees weights</span>
+        <span><i class="dot bb"></i>Outputs only</span>
+        <span><i class="dot ctrl"></i>Fixed strong recipe</span>
+        <span><i class="dot ref"></i>4× standard training</span>
       </div>
     </div>
-    <div class="chips sm-row" id="hero-sc-tabs"></div>
-    <div class="chips sm-row" id="hero-metric-tabs">
-      <button class="chip" type="button" data-m="target" aria-pressed="true">Combined Target</button>
-      <button class="chip" type="button" data-m="tool" aria-pressed="false">Strict JSON Tool</button>
-      <button class="chip" type="button" data-m="math" aria-pressed="false">3-Step Math CoT</button>
-      <button class="chip" type="button" data-m="qa_retention" aria-pressed="false">QA Retention</button>
-    </div>
-    <div class="viz in-view" id="hero-ecm-viz"></div>
-    <figcaption id="hero-ecm-cap">Standard uniform distillation at 0×, 1× (40 steps), 2× (80 steps), and 4× (160 steps) vs. zero-hint agents + 1× (40 steps).</figcaption>
-  </figure>
+    <div id="lb-body"></div>
+  </div>
+
+  <div class="panel fp-panel" id="fp-wrap">
+    <p class="pt">Paired gain of Claude Opus 5.5 (sees weights) over each baseline across all 7 stalled LLMs (95% bootstrap intervals)</p>
+    <div id="fp-body"></div>
+  </div>
+  <p class="cap" id="lb-cap">Each run is graded by greedy <code>model.generate()</code> exact match on 96 held-out questions (32 JSON tool calls, 32 multi-step math problems, 32 general QA). Total compute counts both diagnostic forward passes and 2× backward passes in distillation.</p>
 </section>
 
-<section class="stats stats-4" aria-label="Headline numbers">
-  <div class="stat"><b id="kpi-ecm">—</b><span id="kpi-ecm-l">Flagship Mean ECM for Opus 5.5 (internal) at 1.12× FLOPs (3.91× across all 7)</span></div>
-  <div class="stat"><b id="kpi-gap">—</b><span id="kpi-gap-l">7-scenario white-box vs. black-box gap (95% CI [+8.0, +51.6] pp)</span></div>
-  <div class="stat"><b id="kpi-vs4x">—</b><span id="kpi-vs4x-l">7-scenario gain over 4× standard compute (95% CI [+3.8, +43.5] pp)</span></div>
-  <div class="stat"><b id="kpi-open">—</b><span id="kpi-open-l">Menu-free PyTorch tensor surgery on QK-collapsed 494M LLM (0% at 4×)</span></div>
-</section>
-
-<section id="how">
-  <h2>Immediate repair ≠ learnability</h2>
-  <p class="lead">Prior weight-programming benchmarks score immediate accuracy after editing. Weight-Gym v2 decouples immediate change from what actually matters in distillation: <b>how much more the student learns from the exact same subsequent supervision</b>, with exact FLOPs, 0%-overlap private splits, and UK AISI Inspect AI tasks.</p>
-  <ol class="steps steps-4">
-    <li><span class="step-n">1</span><p><b>Diagnose (Zero Hints).</b> Inspect weights, activations, per-token NLL/nats, or raw PyTorch tensors with zero prompt coaching.</p></li>
-    <li><span class="step-n">2</span><p><b>Intervene.</b> Apply weight conditioning, menu-free NumPy/PyTorch tensor surgery, layer/LoRA placement, or curriculum reweighting.</p></li>
-    <li><span class="step-n">3</span><p><b>Fixed 1× Distill.</b> A hidden evaluator scores immediate accuracy, then runs an identical 40-step distillation pass.</p></li>
-    <li><span class="step-n">4</span><p><b>Verify.</b> Grade 96 held-out <code>model.generate()</code> items (public &amp; private splits), DiD, QA retention, exact FLOPs, and ECM.</p></li>
-  </ol>
-</section>
-
-<section id="replay" class="band">
-  <h2>Watch 5 models across 3 organizations debug a stalled LLM</h2>
-  <p class="lead">Compare <b>Anthropic (Opus / Sonnet / Haiku 5.5)</b>, <b>Google (Gemma-4 12B)</b>, and <b>Alibaba (Qwen3 8B)</b> across all 7 real-LLM scenarios (5 real natural/training-failure checkpoints + 2 causal twins). Every Python trace, stdout, and held-out <code>model.generate()</code> diff is recorded verbatim.</p>
-
-  <div class="replay-shell">
-    <div class="replay-bar">
-      <div class="chips" id="replay-sc-tabs" role="tablist" aria-label="Scenario"></div>
-      <div class="replay-controls">
-        <div class="seg" id="replay-mdl-tabs" role="tablist" aria-label="Model">
-          <button type="button" data-mdl="claude-opus-5-5" aria-pressed="true">Opus 5.5</button>
-          <button type="button" data-mdl="claude-sonnet-5-5" aria-pressed="false">Sonnet 5.5</button>
-          <button type="button" data-mdl="claude-haiku-5-5" aria-pressed="false">Haiku 5.5</button>
-          <button type="button" data-mdl="ollama-gemma4-12b" aria-pressed="false">Gemma-4 12B</button>
-          <button type="button" data-mdl="ollama-qwen3-8b" aria-pressed="false">Qwen3 8B</button>
+<section id="demo" class="sec">
+  <h2 class="k">Demo</h2>
+  <h3 id="demo-sub">Standard 4× training gets 0%. Looking only at outputs gets 0%. Seeing the weights gets 82.8%.</h3>
+  <div class="ex">
+    <div class="ex-top">
+      <div class="chips" id="demo-sc-tabs" role="tablist" aria-label="Stalled checkpoint"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <div class="seg" id="demo-mdl-tabs" role="tablist" aria-label="Model">
+          <button type="button" data-m="claude-opus-5-5" aria-pressed="true">Opus 5.5</button>
+          <button type="button" data-m="claude-sonnet-5-5" aria-pressed="false">Sonnet 5.5</button>
+          <button type="button" data-m="claude-haiku-5-5" aria-pressed="false">Haiku 5.5</button>
+          <button type="button" data-m="ollama-gemma4-12b" aria-pressed="false">Gemma-4 12B</button>
+          <button type="button" data-m="ollama-qwen3-8b" aria-pressed="false">Qwen3 8B</button>
         </div>
-        <div class="seg" id="replay-acc-tabs" role="tablist" aria-label="Access">
-          <button type="button" data-acc="internal" aria-pressed="true"><i class="dot in"></i>Internal</button>
-          <button type="button" data-acc="blackbox" aria-pressed="false"><i class="dot bb"></i>Black-box</button>
+        <div class="seg" id="demo-acc-tabs" role="tablist" aria-label="Access">
+          <button type="button" data-a="internal" aria-pressed="true"><i class="dot in"></i>Weights</button>
+          <button type="button" data-a="blackbox" aria-pressed="false"><i class="dot bb"></i>Outputs only</button>
         </div>
       </div>
     </div>
 
-    <div class="replay-meta" id="replay-meta"></div>
-
-    <div class="replay-grid">
-      <div class="pane trace-pane">
+    <div class="ex-grid">
+      <div class="ex-pane">
         <div class="pane-head">
-          <h4>Agent Diagnostic Trace</h4>
-          <div class="chips" id="replay-turn-pills"></div>
+          <h4>What the agent inspected and ran</h4>
+          <div class="chips" id="demo-turns"></div>
         </div>
-        <div class="trace-body" id="replay-trace-body"></div>
+        <div id="demo-trace"></div>
       </div>
 
-      <div class="pane diff-pane">
+      <div class="ex-pane">
         <div class="pane-head">
-          <h4>Real <code>model.generate()</code> Before vs. After (Held-Out)</h4>
-          <div class="chips" id="replay-diff-tabs">
-            <button class="chip" type="button" data-kind="tool_samples" aria-pressed="true">Strict JSON Tool-Call</button>
-            <button class="chip" type="button" data-kind="math_samples" aria-pressed="false">3-Step Math CoT</button>
+          <h4>What Qwen2.5-0.5B actually generated</h4>
+          <div class="chips" id="demo-kind">
+            <button class="chip" type="button" data-k="tool_samples" aria-pressed="true">JSON Tool Call</button>
+            <button class="chip" type="button" data-k="math_samples" aria-pressed="false">Math CoT</button>
           </div>
         </div>
-        <div class="diff-list" id="replay-diff-list"></div>
+        <div class="diff-list" id="demo-diffs"></div>
       </div>
     </div>
+
+    <div class="ex-stat" id="demo-stat"></div>
   </div>
 </section>
 
-<section id="findings">
-  <h2>Core Findings</h2>
-  <p class="lead">Across <b>372 evaluated episodes</b> spanning 0.92M transformers and real 494M <code>Qwen2.5-0.5B-Instruct</code> LLMs (5 real natural/training-failure checkpoints + 2 causal twins + 0%-overlap private split), four sharp empirical conclusions emerge.</p>
-
-  <div class="cards">
-    <article class="card wide">
-      <h3>1. Zero-hint white-box debugging beats 4× compute with strictly positive 95% CIs</h3>
-      <p>Across all <b>7 real 494M LLM scenarios</b> (672 held-out <code>model.generate()</code> items/method, including the unrecoverable 0% real LR-spike ceiling), <b>Claude Opus 5.5 (internal) + 1×</b> hits <b>56.7%</b> (<b>3.91× ECM</b> at <b>1.12× FLOPs</b>)—beating <b>Standard 4×</b> by <b>+20.5 pp [+3.8, +43.5]</b>, <b>Opus black-box</b> by <b>+28.3 pp [+8.0, +51.6]</b>, <b>Haiku 5.5</b> by <b>+25.2 pp [+6.0, +43.8]</b>, and <b>Sonnet 5.5</b> by <b>+37.3 pp [+21.7, +51.8]</b>. On the 100% real QA-overfit checkpoint alone, black-box Opus blindly rescales clean Q/K weights (31.2%) while internal Opus verifies clean weights and hits <b>71.9% (+40.7 pp)</b>.</p>
-      <div class="viz in-view" id="viz-frontier-v2"></div>
-      <p class="key"><i class="dot in"></i>Opus 5.5 Internal + 1× <i class="dot bb"></i>Opus 5.5 Black-box + 1× <i class="dot gr"></i>Standard Uniform 4× (160 steps)</p>
-    </article>
-
-    <article class="card">
-      <h3>2. Immediate score and learnability (DiD) invert</h3>
-      <p>Spending the diagnostic budget on extra uniform training (<code>extra_distill_180</code>) yields the <b>highest immediate score (0.19)</b>, yet negative Learnability DiD (<b>−0.02</b>) and lower retention. White-box interventions leave immediate target score near zero yet unlock <b>+0.25 to +0.61 DiD</b>—proving immediate accuracy is the wrong metric for distillation readiness.</p>
-      <div class="viz in-view" id="viz-inversion"></div>
-    </article>
-
-    <article class="card">
-      <h3>3. Honest falsification: when do you actually need a frontier LLM?</h3>
-      <p>On single known defects with calibrated thresholds (Rung 1A), a 15-line <b>$0</b> rule matches all Claude tiers (<code>0.68</code>). Once tasks require <b>menu-free compound surgery</b> (Rung 1B / Rung 2-Open) or move to <b>real LLMs</b>, fixed rules collapse and capability scales cleanly from open 8B–12B models (<code>9.4–14.6%</code>) to Haiku/Sonnet (<code>24.5–31.2%</code>) to Opus (<code>75.5%</code> flagship).</p>
-      <div class="viz in-view" id="viz-falsify"></div>
-    </article>
-
-    <article class="card wide">
-      <h3>4. Menu-free PyTorch tensor surgery on a real 494M LLM (NO weight-edit helpers)</h3>
-      <p>In <b>Rung 2-Open</b> (<code>temper_weights()</code> disabled), <b>Claude Opus 5.5</b> inspects raw tensors via <code>list_tensors()</code> / <code>read_tensor()</code> and writes custom NumPy surgery directly back to <b>11,010,048 PyTorch parameters</b> via <code>write_tensor()</code>—lifting Q/K-collapsed <code>Qwen2.5-0.5B</code> from <b>0.0%</b> (at 1×/2×/4×) to <b>65.6%</b> at exact <b>1.00× FLOPs</b> (and <b>54.7%</b> on RMSNorm saturation).</p>
-      <pre class="code-mini" id="open-oracle-code"><code>Loading real transcript...</code></pre>
-    </article>
-  </div>
-</section>
-
-<section id="leaderboard" class="band">
-  <h2>Unified Multi-Rung Leaderboard</h2>
-  <p class="lead">Every rung reports cost-matched baselines, exact layer-pass FLOPs or diagnostic gradients, negative controls (<code>cross_apply</code>), retention, paired 95% CIs, and estimated API spend.</p>
-
-  <div class="lb-head">
-    <div class="seg" id="lb-rung-tabs" role="tablist" aria-label="Benchmark Rung">
-      <button type="button" data-r="natural7" aria-pressed="true">Rung 2A · 7-Scenario (95% CI)</button>
-      <button type="button" data-r="flagship" aria-pressed="false">Rung 2A · 3-Org Flagship</button>
-      <button type="button" data-r="open_llm" aria-pressed="false">Rung 2-Open · PyTorch</button>
-      <button type="button" data-r="stage1b" aria-pressed="false">Rung 1B · 3-Org Open</button>
-      <button type="button" data-r="stage1" aria-pressed="false">Rung 1A · Twins (210)</button>
-      <button type="button" data-r="v1" aria-pressed="false">Rung 0 · v1</button>
+<div id="findings">
+<section class="sec">
+  <h2 class="k">Findings</h2>
+  <h3>Seeing the weights beats 4× training—and beats a strong fixed recipe—using less total compute</h3>
+  <div class="duo">
+    <div class="panel">
+      <p class="pt">Accuracy across all 7 stalled LLMs (5 real training failures + 2 controlled)</p>
+      <div class="viz" id="c-seven"></div>
+    </div>
+    <div class="panel">
+      <p class="pt">Accuracy vs. total end-to-end compute (including every diagnostic forward)</p>
+      <div class="viz" id="c-pareto"></div>
     </div>
   </div>
-
-  <div class="lb-v2-wrap" id="lb-v2"></div>
-  <div id="lb-xsize"></div>
-  <p class="caption" id="lb-v2-cap"></p>
+  <p class="cap" id="cap-pareto">Even when every diagnostic forward pass is billed alongside distillation (2.58× total FLOPs vs. 4.00×), Claude Opus 5.5 with weight access beats 4× training by +20.5 points and replicates on a 0%-overlap private test split (60.9% vs. 26.6% at 4× and 0.8% outputs-only).</p>
 </section>
 
-<section id="quickstart">
-  <h2>Run via UK AISI Inspect AI, CLI, or Docker</h2>
-  <p class="lead">Drop-in UK AISI <code>inspect-ai</code> task package supporting Anthropic, OpenAI, Google Gemini, local Ollama, and vLLM—with AST/timeout sandboxing and 0%-overlap private held-out splits.</p>
-  <pre class="bib"><code>git clone https://github.com/ybkim95/weight-gym &amp;&amp; cd weight-gym
-uv venv .venv-llm &amp;&amp; uv pip install --python .venv-llm/bin/python -e ".[all,llm,inspect]" pytest
-
-# 1. Verify all 19 invariants (zero-hint prompts, public/private disjointness, AST sandbox, Inspect AI)
-PYTHONPATH=. .venv-llm/bin/python -m pytest tests/ -v
-
-# 2. UK AISI Inspect AI (works with anthropic/*, openai/*, google/*, vllm/*)
-.venv-llm/bin/inspect list tasks weight_gym/inspect_tasks.py
-.venv-llm/bin/inspect eval weight_gym/inspect_tasks.py@weight_gym_natural --model anthropic/claude-opus-5-5 -T split=private
-.venv-llm/bin/inspect eval weight_gym/inspect_tasks.py@weight_gym_open_llm --model openai/gpt-5.2
-
-# 3. Direct multi-org runner (7 real-LLM scenarios + local Ollama / cloud APIs)
-PYTHONPATH=. .venv-llm/bin/python scripts/run_natural_v3.py \
-  --scenarios natural_multiskill_imbalance,natural_qa_overfit_drift,natural_format_interference,llm_qk_collapse_multiskill \
-  --agents claude-opus-5-5:internal,ollama:gemma4:12b:internal
-
-# 4. Hardened container evaluation
-docker build -t weight-gym:v2 . &amp;&amp; docker run --rm --gpus all --memory=24g -e ANTHROPIC_API_KEY weight-gym:v2</code></pre>
-
-  <div class="limits">
-    <h3>Method, Rigor &amp; Honest Limits</h3>
-    <ul>
-      <li><b>Zero-hint &amp; contamination rigor:</b> Automated tests (<code>tests/test_natural.py</code>, <code>tests/test_inspect_and_sandbox.py</code>) enforce zero prompt hints, zero black-box leakage, AST/timeout sandbox isolation, and 0%-overlap HMAC-keyed <code>public</code>/<code>private</code> held-out entity pools (replicated at 60.9% vs. 26.6% 4× and 0.8% black-box on 192 unseen private items).</li>
-      <li><b>Exact FLOPs transparency:</b> Standard <code>1×/2×/4×</code> baselines train 8 LoRA layers (<code>1.0×/2.0×/4.0×</code> layer-passes). Agents may select up to 12 layers (<code>1.12×</code> FLOPs), logged explicitly alongside ECM—and in Rung 2-Open, Opus hits 65.6% at exact <code>1.00×</code> FLOPs.</li>
-      <li><b>Multi-org &amp; scale coverage:</b> Evaluates 5 models across 3 organizations (<code>Anthropic Opus/Sonnet/Haiku 5.5</code>, <code>Google Gemma-4 12B</code>, <code>Alibaba Qwen3 8B</code>) on 494M <code>Qwen2.5-0.5B-Instruct</code> + 0.92M transformers. Architecture-adaptive support for hybrid linear-attention <code>Qwen3.5-0.8B</code> and <code>Qwen2.5-1.5B+</code> is verified end-to-end; full 160-step 1.5B–7B+ sweeps and closed OpenAI/Gemini API runs plug directly into our Inspect AI CLI &amp; <code>Dockerfile</code> on CUDA GPUs.</li>
-      <li><b>Negative results &amp; ceilings reported openly:</b> On the 100% real unclipped LR-spike failure checkpoint (<code>natural_lr_spike_instability</code>), all models score 0.0% even with raw PyTorch tensor surgery—providing a genuine unsaturated frontier ceiling. <code>Sonnet 5.5</code> repeatedly over-scaled LR (`0.001`) on wider LoRA configs, explaining its lower mean than <code>Haiku 5.5</code> on 7 scenarios.</li>
-    </ul>
+<section class="sec sec-sub">
+  <h3>Raising accuracy right away is not the same as learning better later</h3>
+  <div class="panel">
+    <div class="viz" id="c-invert"></div>
   </div>
+  <p class="cap">Spending the diagnostic budget on extra uniform training produces the highest immediate accuracy (0.19) before distillation, yet negative subsequent learning gain (−0.02). Diagnosing the bottleneck leaves immediate accuracy near zero (0.03) but unlocks +0.25 to +0.26 after the exact same distillation run.</p>
 </section>
 
-<section id="cite" class="band">
-  <h2>Cite</h2>
-  <pre class="bib"><code>@misc{weightgym2026,
-  title  = {Weight-Gym v2: Diagnosing Failed Distillation and Unlocking Post-Distillation Learnability via White-Box Interventions},
+<section class="sec sec-sub">
+  <h3>A 15-line rule matches frontier models on simple faults—and breaks on real LLMs</h3>
+  <div class="panel">
+    <div class="viz" id="c-falsify"></div>
+  </div>
+  <p class="cap">On single known bottlenecks with calibrated thresholds, a $0 heuristic matches Claude. When faults are compound with no edit menu—or on real pretrained LLMs whose natural RMSNorm is ~4.8—fixed rules misfire and frontier models pull far ahead.</p>
+</section>
+
+<section class="sec sec-sub">
+  <h3>Without an edit menu, Opus writes raw PyTorch tensor surgery from scratch</h3>
+  <div class="duo">
+    <div class="panel">
+      <p class="pt">Menu-free tensor surgery on QK-collapsed Qwen2.5-0.5B (exact 1.0× distillation FLOPs)</p>
+      <div class="viz" id="c-open"></div>
+    </div>
+    <div class="panel">
+      <p class="pt">Actual NumPy surgery synthesized by Opus 5.5 via <code>read_tensor</code> / <code>write_tensor</code></p>
+      <pre class="code-box" id="c-open-code" style="max-height:240px"><code></code></pre>
+    </div>
+  </div>
+  <p class="cap">All weight-conditioning helpers are disabled. Opus 5.5 inspects raw weight tensors, detects the collapsed upper-layer projections, and edits 11M parameters directly—lifting exact match from 0% to 65.6%.</p>
+</section>
+</div>
+
+<section id="run" class="sec">
+  <h2 class="k">Run it</h2>
+  <h3>Evaluates Anthropic, OpenAI, Google Gemini, Ollama, and vLLM through UK AISI Inspect AI</h3>
+  <div class="bib">
+    <button class="copy" type="button" data-copy="cmd-run">Copy</button>
+    <pre id="cmd-run">pip install -e ".[all,llm,inspect]"
+inspect eval weight_gym/inspect_tasks.py@weight_gym_natural --model anthropic/claude-opus-5-5 -T split=private
+inspect eval weight_gym/inspect_tasks.py@weight_gym_open_llm --model openai/gpt-5.2</pre>
+  </div>
+  <ul class="limits-ul">
+    <li><b>Student scale:</b> Full 7-scenario results currently use 494M <code>Qwen2.5-0.5B-Instruct</code> on Apple M2 Max; 1.5B–7B+ and hybrid <code>Qwen3.5</code> students use the same CLI and <code>Dockerfile</code> on CUDA GPUs.</li>
+    <li><b>Model coverage:</b> Local runs cover Anthropic (Opus, Sonnet, Haiku 5.5) and open-weight Google Gemma-4 12B and Alibaba Qwen3 8B; closed OpenAI and Gemini models plug into the same Inspect AI command.</li>
+    <li><b>Irrecoverable ceiling:</b> On the real unclipped LR-spike checkpoint (27 upper attention matrices rotated &gt;100% L2), every method scores 0%—serving as an abstention control where outputs-only Opus harms QA retention while internal Opus preserves it.</li>
+  </ul>
+</section>
+
+<section id="cite" class="sec cite">
+  <h2 class="k">Cite</h2>
+  <div class="bib">
+    <button class="copy" type="button" data-copy="bib-txt">Copy</button>
+    <pre id="bib-txt">@misc{weightgym2026,
+  title  = {Weight-Gym: Diagnosing Failed Distillation and Unlocking Learnability via White-Box Interventions},
   author = {Kim, Yubin and Park, Chanwoo},
   year   = {2026},
   url    = {https://ybkim95.github.io/weight-gym/}
-}</code></pre>
+}</pre>
+  </div>
 </section>
 </main>
 
-<div class="tip" id="tip" role="tooltip" hidden></div>
-<script src="app_v2.js?v=6"></script>
+<script src="app_v2.js?v=21"></script>
 </body>
 </html>

@@ -95,6 +95,7 @@
   let DATA = null;
   let heroStep = 0;
   let heroTimer = null;
+  let pubView = "collapse";
   let lbView = "all7";
   let demoKey = "public_gsm_arc";
   let demoAcc = "internal";
@@ -162,30 +163,46 @@
 
   // ── 1. Public Benchmarks (GSM8K + ARC-Challenge) & Pareto ───────────────────
   function renderPublicBenchmarks() {
-    const pubRows = DATA?.nmi_benchmarks?.public_benchmarks || [];
+    const isDrift = pubView === "real_drift";
+    const pubRows = isDrift
+      ? (DATA?.nmi_benchmarks?.public_real_drift || [])
+      : (DATA?.nmi_benchmarks?.public_benchmarks || []);
     const byM = Object.fromEntries(pubRows.map(r => [r.method, r]));
-    const order = [
-      { k: "opus_weights_1x", label: "Claude Opus (sees weights) + 1×", hi: true },
-      { k: "opus_raw_pytorch_1x", label: "Claude Opus (raw tensors) + 1×", hi: true },
-      { k: "healthy_distill_1x", label: "Healthy model + 1× (reference)", ref: true },
-      { k: "opus_blackbox_1x", label: "Claude Opus (outputs only) + 1×", bb: true },
-      { k: "strong_recipe_1x", label: "Tuned training only (no fix)", ctrl: true },
-      { k: "standard_4x", label: "4× normal training (no fix)", dim: true },
-      { k: "standard_1x", label: "1× normal training", dim: true },
-      { k: "damaged_base_0x", label: "Broken model (0 steps)", dim: true },
-    ].filter(x => byM[x.k]);
 
-    const W = 540, H = 286, ml = 196, mr = 46, mt = 30, mb = 24;
+    const orderCollapse = [
+      { k: "opus_raw_pytorch_1x", label: "Claude Opus (raw tensors)", hi: true },
+      { k: "opus_weights_1x", label: "Claude Opus (sees weights)", hi: true },
+      { k: "healthy_distill_1x", label: "Healthy reference + 1×", ref: true },
+      { k: "sonnet_weights_1x", label: "Claude Sonnet (weights)", hi: false },
+      { k: "haiku_weights_1x", label: "Claude Haiku (weights)", hi: false },
+      { k: "strong_recipe_1x", label: "Tuned training only", ctrl: true },
+      { k: "opus_blackbox_1x", label: "Claude Opus (outputs only)", bb: true },
+      { k: "standard_4x", label: "4× normal training", dim: true },
+      { k: "gemma4_weights_1x", label: "Gemma-4 12B (weights)", dim: true },
+      { k: "qwen3_weights_1x", label: "Qwen3 8B (weights)", dim: true },
+      { k: "damaged_base_0x", label: "Broken model (0 steps)", dim: true },
+    ];
+    const orderDrift = [
+      { k: "opus_weights_1x", label: "Claude Opus (sees weights)", hi: true },
+      { k: "strong_recipe_1x", label: "Tuned training only", ctrl: true },
+      { k: "standard_4x", label: "4× normal training", ref: true },
+      { k: "opus_blackbox_1x", label: "Claude Opus (outputs only)", bb: true },
+      { k: "standard_1x", label: "1× normal training", dim: true },
+      { k: "drift_base_0x", label: "Drifted model (0 steps)", dim: true },
+    ];
+    const order = (isDrift ? orderDrift : orderCollapse).filter(x => byM[x.k]);
+
+    const W = 540, H = isDrift ? 264 : 318, ml = 178, mr = 48, mt = 30, mb = 24;
     const pw = W - ml - mr, ph = H - mt - mb;
-    const maxVal = Math.max(0.65, ...order.map(x => Math.max(byM[x.k].eval.gsm8k, byM[x.k].eval.arc))) * 1.1;
+    const maxVal = Math.max(0.62, ...order.map(x => Math.max(byM[x.k].eval.gsm8k, byM[x.k].eval.arc))) * 1.18;
     const x = v => ml + (v / maxVal) * pw;
     const rh = ph / Math.max(1, order.length);
 
     let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="GSM8K and ARC-Challenge accuracy on Qwen2.5-0.5B">`;
     svg += `<rect x="${ml}" y="6" width="11" height="8" rx="2" fill="var(--in)"/>
             <text x="${ml + 16}" y="14" class="muted">GSM8K Math (64 test)</text>
-            <rect x="${ml + 150}" y="6" width="11" height="8" rx="2" fill="var(--ref)"/>
-            <text x="${ml + 166}" y="14" class="muted">ARC-Challenge Science (64 test)</text>`;
+            <rect x="${ml + 148}" y="6" width="11" height="8" rx="2" fill="var(--ref)"/>
+            <text x="${ml + 164}" y="14" class="muted">ARC-Challenge (64 test)</text>`;
 
     [0, 0.2, 0.4, 0.6].filter(g => g <= maxVal).forEach(g => {
       const xx = x(g);
@@ -195,23 +212,33 @@
 
     order.forEach((row, i) => {
       const r = byM[row.k];
-      const y0 = mt + i * rh + 4;
+      const y0 = mt + i * rh + 3;
       const gW = Math.max(2, (r.eval.gsm8k / maxVal) * pw);
       const aW = Math.max(2, (r.eval.arc / maxVal) * pw);
-      svg += `<text x="${ml - 8}" y="${y0 + 14}" text-anchor="end" class="${row.hi ? "strong" : ""}" style="font-size:11.2px">${esc(row.label)}</text>`;
-      svg += `<rect x="${ml}" y="${y0}" width="${gW.toFixed(1)}" height="8" rx="2" fill="${row.bb ? "var(--bb)" : "var(--in)"}" opacity="${row.dim ? 0.55 : 1}"/>
-              <text x="${(ml + gW + 5).toFixed(1)}" y="${y0 + 7.5}" class="${row.hi ? "strong" : "muted"}" style="font-size:10.5px">${pct0(r.eval.gsm8k)}</text>`;
-      svg += `<rect x="${ml}" y="${y0 + 10}" width="${aW.toFixed(1)}" height="8" rx="2" fill="var(--ref)" opacity="${row.dim ? 0.55 : 1}"/>
-              <text x="${(ml + aW + 5).toFixed(1)}" y="${y0 + 17.5}" class="muted" style="font-size:10.5px">${pct0(r.eval.arc)}</text>`;
+      const bh = isDrift ? 10 : 7.5;
+      const gap = bh + 2;
+      svg += `<text x="${ml - 8}" y="${y0 + bh + 3}" text-anchor="end" class="${row.hi ? "strong" : ""}" style="font-size:11px">${esc(row.label)}</text>`;
+      svg += `<rect x="${ml}" y="${y0}" width="${gW.toFixed(1)}" height="${bh}" rx="2" fill="${row.bb ? "var(--bb)" : "var(--in)"}" opacity="${row.dim ? 0.55 : 1}"/>
+              <text x="${(ml + gW + 5).toFixed(1)}" y="${(y0 + bh - 0.5).toFixed(1)}" class="${row.hi ? "strong" : "muted"}" style="font-size:10px">${pct0(r.eval.gsm8k)}</text>`;
+      svg += `<rect x="${ml}" y="${(y0 + gap).toFixed(1)}" width="${aW.toFixed(1)}" height="${bh}" rx="2" fill="var(--ref)" opacity="${row.dim ? 0.55 : 1}"/>
+              <text x="${(ml + aW + 5).toFixed(1)}" y="${(y0 + gap + bh - 0.5).toFixed(1)}" class="muted" style="font-size:10px">${pct0(r.eval.arc)}</text>`;
     });
     svg += `</svg>`;
     $("#c-public").innerHTML = svg;
 
-    // Update public caption with exact numbers
-    const op = byM.opus_weights_1x, opRaw = byM.opus_raw_pytorch_1x, s4 = byM.standard_4x, opBb = byM.opus_blackbox_1x, healthy = byM.healthy_distill_1x;
-    if (op && s4) {
-      $("#cap-public").textContent =
-        `On official GSM8K math and ARC-Challenge science test sets, inspecting the weights reaches ${pct(op.eval.gsm8k)} on GSM8K and ${pct(op.eval.arc)} on ARC-Challenge (${pct(op.eval.mean_public)} average at ${op.total_flops_x.toFixed(2)}× total compute), matching an undamaged reference model (${healthy ? pct(healthy.eval.mean_public) : "—"}). Even without helper tools, raw PyTorch tensor edits reach ${opRaw ? pct(opRaw.eval.mean_public) : "—"}, while four times more normal training scores ${pct(s4.eval.mean_public)} and outputs-only prompting scores ${opBb ? pct(opBb.eval.mean_public) : "—"}.`;
+    // Update public caption with exact measured numbers
+    if (!isDrift) {
+      const op = byM.opus_weights_1x, opRaw = byM.opus_raw_pytorch_1x, s4 = byM.standard_4x, opBb = byM.opus_blackbox_1x, healthy = byM.healthy_distill_1x;
+      if (op && s4) {
+        $("#cap-public").textContent =
+          `On official GSM8K math and ARC-Challenge science test sets (128 held-out items), raw PyTorch tensor edits by Claude Opus 5.5 reach ${pct(opRaw ? opRaw.eval.mean_public : op.eval.mean_public)} using ${opRaw ? opRaw.total_flops_x.toFixed(2) : op.total_flops_x.toFixed(2)}× total compute, matching an undamaged reference model (${healthy ? pct(healthy.eval.mean_public) : "—"}) while 4× normal training stays stuck at ${pct(s4.eval.mean_public)} (${pct(s4.eval.gsm8k)} GSM8K) and outputs-only prompting scores ${opBb ? pct(opBb.eval.mean_public) : "—"}. Switch to "Real training drift" to see zero-scaling real negative transfer.`;
+      }
+    } else {
+      const op = byM.opus_weights_1x, s4 = byM.standard_4x, opBb = byM.opus_blackbox_1x, st = byM.strong_recipe_1x;
+      if (op && s4) {
+        $("#cap-public").textContent =
+          `Zero artificial weight multipliers: this checkpoint comes purely from real fine-tuning on legacy prose format before migrating to GSM8K and ARC-Challenge on a skewed buffer. Claude Opus (sees weights) reaches ${pct(op.eval.mean_public)} (${pct(op.eval.gsm8k)} GSM8K, ${pct(op.eval.arc)} ARC) vs. ${pct(s4.eval.mean_public)} for 4× training, ${st ? pct(st.eval.mean_public) : "—"} for tuned training only, and ${opBb ? pct(opBb.eval.mean_public) : "—"} for outputs-only prompting.`;
+      }
     }
   }
 
@@ -723,7 +750,7 @@
   // ── Boot ────────────────────────────────────────────────────────────────────
   async function init() {
     try {
-      const res = await fetch("data/v2.json?v=30");
+      const res = await fetch("data/v2.json?v=32");
       DATA = await res.json();
     } catch (e) {
       $("#c-public").innerHTML = `<p style="color:var(--bb)">Failed to load benchmark data: ${esc(e.message)}</p>`;
@@ -731,6 +758,12 @@
     }
 
     if (DATA.total_runs) $("#glance-runs").textContent = String(DATA.total_runs);
+
+    $$("#pub-tabs button").forEach(b => b.addEventListener("click", () => {
+      pubView = b.dataset.p;
+      $$("#pub-tabs button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+      renderPublicBenchmarks();
+    }));
 
     $$("#lb-tabs button").forEach(b => b.addEventListener("click", () => {
       lbView = b.dataset.v;

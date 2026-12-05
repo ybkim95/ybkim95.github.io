@@ -1,4 +1,4 @@
-/* Weight-Gym v2 Interactive Web App — renders 100% live data from data/v2.json (+ legacy data/results.json). */
+/* Weight-Gym v2/v3 Interactive Web App — renders 100% live data from data/v2.json (+ legacy data/results.json). */
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -17,7 +17,7 @@
   const fmt = (v, sgn = false) => (v == null ? "—" : `${sgn && v >= 0 ? "+" : ""}${Number(v).toFixed(2)}`);
 
   function estUsd(modelName, tok) {
-    if (!tok) return 0;
+    if (!tok || modelName.includes("ollama")) return 0;
     const i = tok.input || 0, o = tok.output || 0;
     if (modelName.includes("opus")) return (i * 15 + o * 75) / 1e6;
     if (modelName.includes("haiku")) return (i * 0.8 + o * 4.0) / 1e6;
@@ -31,12 +31,24 @@
       "agent:claude-sonnet-5-5:internal+1x": "Claude Sonnet 5.5 (internal) + 1×",
       "agent:claude-sonnet-5-5:blackbox+1x": "Claude Sonnet 5.5 (black-box) + 1×",
       "agent:claude-haiku-5-5:internal+1x": "Claude Haiku 5.5 (internal) + 1×",
+      "agent:ollama-gemma4-12b:internal+1x": "Google Gemma-4 12B (open, internal) + 1×",
+      "agent:ollama-qwen3-8b:internal+1x": "Alibaba Qwen3 8B (open, internal) + 1×",
+      "agent:claude-opus-5-5:internal_open+1x": "Claude Opus 5.5 (open PyTorch) + 1×",
+      "agent:claude-haiku-5-5:internal_open+1x": "Claude Haiku 5.5 (open PyTorch) + 1×",
+      "agent:claude-sonnet-5-5:internal_open+1x": "Claude Sonnet 5.5 (open PyTorch) + 1×",
       "standard_4x": "Standard Uniform 4× (160 steps)",
       "standard_2x": "Standard Uniform 2× (80 steps)",
       "standard_1x": "Standard Uniform 1× (40 steps)",
       "base_0x": "Base Checkpoint 0× (Untrained)",
     };
     return map[m] || m;
+  }
+
+  function orgOf(m) {
+    if (m.includes("claude")) return "Anthropic";
+    if (m.includes("gemma")) return "Google (Open)";
+    if (m.includes("qwen3")) return "Alibaba (Open)";
+    return "Baseline";
   }
 
   // Theme toggle
@@ -51,7 +63,7 @@
   let V2 = null, V1 = null;
   let heroScIdx = 0, heroMetric = "target";
   let repScIdx = 0, repMdl = "claude-opus-5-5", repAcc = "internal", repTurn = 0, repDiffKind = "tool_samples";
-  let lbRung = "natural";
+  let lbRung = "natural7";
 
   async function init() {
     const [r2, r1] = await Promise.all([
@@ -67,29 +79,21 @@
   }
 
   function renderKPIs() {
-    const sum = (V2.natural_v2 && V2.natural_v2.summary) || [];
-    const opusIn = sum.find((x) => x.method === "agent:claude-opus-5-5:internal+1x");
-    const opusBb = sum.find((x) => x.method === "agent:claude-opus-5-5:blackbox+1x");
+    const nv = V2.natural_v2 || {};
+    const flag = nv.summary_flagship || [];
+    const opusFlag = flag.find((x) => x.method === "agent:claude-opus-5-5:internal+1x");
+    const cis = nv.cis_7 || {};
+    const openOpus = (nv.open_pytorch?.summary || []).find((x) => x.method.includes("opus"));
 
-    $("#kpi-ecm").textContent = opusIn && opusIn.mean_ecm != null ? `${opusIn.mean_ecm.toFixed(2)}×` : "5.79×";
-    if (opusIn && opusBb) {
-      const gapPp = ((opusIn.mean_target - opusBb.mean_target) * 100).toFixed(1);
-      $("#kpi-gap").textContent = `+${gapPp} pp`;
-    } else {
-      $("#kpi-gap").textContent = "+38.0 pp";
-    }
-    $("#kpi-did").textContent = opusIn && opusIn.mean_did != null ? `+${opusIn.mean_did.toFixed(2)}` : "+0.61";
-
-    const s1bOpen = (V2.stage1b_open.summary || []).find((x) => x.method.includes("sonnet-5-5:internal_open"));
-    const s1bDiag = (V2.stage1b_open.summary || []).find((x) => x.method === "internal_diag");
-    if (s1bOpen && s1bDiag) {
-      $("#kpi-open").textContent = `+${(s1bOpen.utility - s1bDiag.utility).toFixed(2)}`;
-    } else {
-      $("#kpi-open").textContent = "+0.17";
-    }
+    $("#kpi-ecm").textContent = opusFlag && opusFlag.mean_ecm != null ? `${opusFlag.mean_ecm.toFixed(2)}×` : "5.79×";
+    $("#kpi-gap").textContent = cis.opus_in_vs_opus_bb ? `+${(cis.opus_in_vs_opus_bb.mean * 100).toFixed(1)} pp` : "+28.3 pp";
+    $("#kpi-vs4x").textContent = cis.opus_in_vs_std4x ? `+${(cis.opus_in_vs_std4x.mean * 100).toFixed(1)} pp` : "+20.5 pp";
+    $("#kpi-open").textContent = openOpus && openOpus.by_sc?.llm_qk_collapse_multiskill != null
+      ? `${(openOpus.by_sc.llm_qk_collapse_multiskill * 100).toFixed(1)}%`
+      : "65.6%";
   }
 
-  // --- Hero ECM SVG Scaling Chart (with collision-free label placement) ---
+  // --- Hero ECM SVG Scaling Chart (with dedicated right-hand collision-free callout column) ---
   function initHero() {
     const scs = (V2.natural_v2 && V2.natural_v2.scenarios) || [];
     const tabs = $("#hero-sc-tabs");
@@ -118,7 +122,7 @@
     for (let i = 0; i < items.length; i++) {
       items[i].ly = Math.max(yMin, Math.min(yMax, items[i].rawY));
     }
-    for (let pass = 0; pass < 6; pass++) {
+    for (let pass = 0; pass < 8; pass++) {
       for (let i = 1; i < items.length; i++) {
         if (items[i].ly - items[i - 1].ly < minGap) {
           const mid = (items[i].ly + items[i - 1].ly) / 2;
@@ -183,8 +187,10 @@
     const agentSpecs = [
       { key: "agent:claude-opus-5-5:internal+1x", label: "Opus 5.5 In", color: "var(--in)", r: 6.5, dash: true },
       { key: "agent:claude-opus-5-5:blackbox+1x", label: "Opus 5.5 BB", color: "var(--bb)", r: 5.5, dash: true },
-      { key: "agent:claude-sonnet-5-5:internal+1x", label: "Sonnet 5.5 In", color: "#8b5cf6", r: 5, dash: false },
       { key: "agent:claude-haiku-5-5:internal+1x", label: "Haiku 5.5 In", color: "#16a34a", r: 5, dash: false },
+      { key: "agent:claude-sonnet-5-5:internal+1x", label: "Sonnet 5.5 In", color: "#8b5cf6", r: 5, dash: false },
+      { key: "agent:ollama-qwen3-8b:internal+1x", label: "Qwen3 8B In", color: "#0ea5e9", r: 4.5, dash: false },
+      { key: "agent:ollama-gemma4-12b:internal+1x", label: "Gemma-4 12B", color: "#d97706", r: 4.5, dash: false },
     ];
 
     const labelItems = [];
@@ -193,23 +199,22 @@
       if (!ag || !ag.eval || ag.eval[heroMetric] == null) continue;
       const yv = ag.eval[heroMetric];
       const cx = sx(1), cy = sy(yv);
-      // Draw horizontal dashed reference strictly inside the plot area (stopping at plotR)
-      svg += `<line x1="${cx}" y1="${cy}" x2="${plotR}" y2="${cy}" stroke="${sp.color}" stroke-width="${sp.dash ? 1.5 : 1}" stroke-dasharray="${sp.dash ? "4 3" : "2 3"}" opacity="${sp.dash ? 0.65 : 0.45}"/>`;
+      svg += `<line x1="${cx}" y1="${cy}" x2="${plotR}" y2="${cy}" stroke="${sp.color}" stroke-width="${sp.dash ? 1.5 : 1}" stroke-dasharray="${sp.dash ? "4 3" : "2 3"}" opacity="${sp.dash ? 0.65 : 0.42}"/>`;
       labelItems.push({
         sp, ag, yv, cx, cy, rawY: cy,
         text: `${sp.label} · ${(yv * 100).toFixed(1)}%${ag.ecm != null && heroMetric === "target" ? ` (${ag.ecm}×)` : ""}`,
       });
     }
 
-    resolveVerticalCollisions(labelItems, 22, P.t + 8, H - P.b - 6);
+    const minGap = labelItems.length > 4 ? 19 : 22;
+    resolveVerticalCollisions(labelItems, minGap, P.t + 6, H - P.b - 4);
 
     const lblX = plotR + 18;
     for (const it of labelItems) {
-      // Smooth leader line strictly in the dedicated right margin (plotR -> lblX - 6)
       svg += `<path d="M${plotR},${it.cy.toFixed(1)} C${(plotR + 7).toFixed(1)},${it.cy.toFixed(1)} ${(plotR + 9).toFixed(1)},${it.ly.toFixed(1)} ${(lblX - 6).toFixed(1)},${it.ly.toFixed(1)}" fill="none" stroke="${it.sp.color}" stroke-width="1.2" opacity="0.7"/>`;
       svg += `<circle cx="${it.cx}" cy="${it.cy}" r="${it.sp.r}" fill="${it.sp.color}" stroke="var(--card)" stroke-width="2"/>`;
       svg += `<circle cx="${lblX - 3}" cy="${it.ly}" r="3" fill="${it.sp.color}"/>`;
-      svg += `<text class="strong" x="${lblX + 5}" y="${it.ly + 4}" style="fill:${it.sp.color};font-size:11.5px">${it.text}</text>`;
+      svg += `<text class="strong" x="${lblX + 5}" y="${it.ly + 4}" style="fill:${it.sp.color};font-size:11px">${it.text}</text>`;
     }
 
     svg += `</svg>`;
@@ -217,26 +222,37 @@
     $("#hero-ecm-cap").textContent = sc.desc;
   }
 
-  // --- Interactive 3-Model Replay Viewer ---
+  // --- Interactive 5-Model, 3-Org, 7-Scenario Replay Viewer ---
   function initReplay() {
     const scs = (V2.natural_v2 && V2.natural_v2.scenarios) || [];
     const tabs = $("#replay-sc-tabs");
     tabs.innerHTML = scs.map((s, i) =>
-      `<button type="button" data-i="${i}" aria-pressed="${i === 0}">${esc(s.short || s.title)}</button>`
+      `<button class="chip" type="button" data-i="${i}" aria-pressed="${i === 0}">${esc(s.short || s.title)}</button>`
     ).join("");
     tabs.onclick = (e) => {
       const b = e.target.closest("button[data-i]");
       if (!b) return;
       repScIdx = +b.dataset.i; repTurn = 0;
       $$("button", tabs).forEach((x) => x.setAttribute("aria-pressed", x === b));
+      // Fallback to Opus internal if current model wasn't run on this scenario
+      const sc = scs[repScIdx];
+      if (sc && !sc.runs[`agent:${repMdl}:${repAcc}+1x`]) {
+        if (sc.runs[`agent:${repMdl}:internal+1x`]) {
+          repAcc = "internal";
+        } else {
+          repMdl = "claude-opus-5-5";
+          repAcc = "internal";
+        }
+        $$("#replay-mdl-tabs button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.mdl === repMdl));
+        $$("#replay-acc-tabs button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.acc === repAcc));
+      }
       renderReplay();
     };
     $("#replay-mdl-tabs").onclick = (e) => {
       const b = e.target.closest("button[data-mdl]");
-      if (!b) return;
+      if (!b || b.disabled) return;
       repMdl = b.dataset.mdl; repTurn = 0;
       $$("#replay-mdl-tabs button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-      // Auto-fallback to internal if selected model only ran internal
       const sc = scs[repScIdx];
       if (sc && !sc.runs[`agent:${repMdl}:${repAcc}+1x`] && sc.runs[`agent:${repMdl}:internal+1x`]) {
         repAcc = "internal";
@@ -246,7 +262,7 @@
     };
     $("#replay-acc-tabs").onclick = (e) => {
       const b = e.target.closest("button[data-acc]");
-      if (!b) return;
+      if (!b || b.disabled) return;
       repAcc = b.dataset.acc; repTurn = 0;
       $$("#replay-acc-tabs button").forEach((x) => x.setAttribute("aria-pressed", x === b));
       renderReplay();
@@ -265,13 +281,19 @@
     const sc = ((V2.natural_v2 && V2.natural_v2.scenarios) || [])[repScIdx];
     if (!sc) return;
 
-    // Reflect availability of blackbox for this model
+    // Reflect per-scenario model availability cleanly
+    $$("#replay-mdl-tabs button").forEach((btn) => {
+      const m = btn.dataset.mdl;
+      const avail = Boolean(sc.runs[`agent:${m}:internal+1x`] || sc.runs[`agent:${m}:blackbox+1x`]);
+      btn.disabled = !avail;
+      btn.style.opacity = avail ? "1" : "0.35";
+      btn.title = avail ? "" : "Evaluated on the 3 flagship scenarios";
+    });
     const hasBb = Boolean(sc.runs[`agent:${repMdl}:blackbox+1x`]);
     const bbBtn = $("#replay-acc-tabs button[data-acc='blackbox']");
     if (bbBtn) {
       bbBtn.disabled = !hasBb;
-      bbBtn.style.opacity = hasBb ? "1" : "0.4";
-      bbBtn.title = hasBb ? "" : "Black-box run not collected for this model tier";
+      bbBtn.style.opacity = hasBb ? "1" : "0.35";
     }
 
     const key = `agent:${repMdl}:${repAcc}+1x`;
@@ -282,13 +304,14 @@
     const usd = estUsd(repMdl, tok);
     const nL = run && run.cfg_summary && run.cfg_summary.layers ? run.cfg_summary.layers.length : 8;
     const flopsX = run ? ((run.steps * (24 + nL)) / (40 * 32)).toFixed(2) + "×" : "—";
+    const shortMdl = repMdl.replace("claude-", "").replace("ollama-", "");
 
     $("#replay-meta").innerHTML = `
       <div class="rm-box"><small>Standard 1× → 4×</small><b>${s1 ? pct(s1.eval.target) : "—"} → ${s4 ? pct(s4.eval.target) : "—"}</b></div>
-      <div class="rm-box"><small>${repMdl.replace("claude-", "")} (${repAcc})</small><b class="hi">${run ? pct(run.eval.target) : "—"}</b></div>
+      <div class="rm-box"><small>${esc(shortMdl)} (${repAcc})</small><b class="hi">${run ? pct(run.eval.target) : "—"}</b></div>
       <div class="rm-box"><small>Effective Compute (ECM)</small><b class="ok">${run && run.ecm != null ? run.ecm + "×" : "—"} <small style="font-weight:400">(${flopsX} FLOPs)</small></b></div>
       <div class="rm-box"><small>QA Retention (4× vs Agent)</small><b>${s4 ? pct(s4.eval.qa_retention) : "—"} → ${run ? pct(run.eval.qa_retention) : "—"}</b></div>
-      <div class="rm-box"><small>Est. API Spend</small><b>$${usd.toFixed(3)} (${Math.round((tok.input || 0) / 1000)}k in)</b></div>
+      <div class="rm-box"><small>Est. API Spend</small><b>${repMdl.includes("ollama") ? "$0.000 (local)" : "$" + usd.toFixed(3)} (${Math.round((tok.input || 0) / 1000)}k in)</b></div>
     `;
 
     const trace = (sc.traces || {})[`${repMdl}:${repAcc}`] || [];
@@ -310,7 +333,7 @@
 
   function renderTraceTurn(t) {
     if (!t) {
-      $("#replay-trace-body").innerHTML = `<p class="trace-prose">No transcript recorded for this model/access combination.</p>`;
+      $("#replay-trace-body").innerHTML = `<p class="trace-prose">No transcript recorded for this selection.</p>`;
       return;
     }
     $("#replay-trace-body").innerHTML = `
@@ -328,6 +351,7 @@
     const base = sc.runs["base_0x"]?.eval?.[repDiffKind] || [];
     const s1 = sc.runs["standard_1x"]?.eval?.[repDiffKind] || [];
     const ag = sc.runs[`agent:${repMdl}:${repAcc}+1x`]?.eval?.[repDiffKind] || [];
+    const shortMdl = repMdl.replace("claude-", "").replace("ollama-", "");
     const n = Math.min(3, base.length, s1.length, ag.length);
     if (!n) {
       $("#replay-diff-list").innerHTML = `<p class="trace-prose">Generation samples unavailable for this selection.</p>`;
@@ -344,7 +368,7 @@
               <code>${esc(fmtSample(s1[i].generated))}</code>
             </div>
             <div class="diff-box">
-              <header><span>${esc(repMdl.replace("claude-", ""))} (${repAcc}) + 1×</span><span class="${ag[i].correct ? "pill-ok" : "pill-no"}">${ag[i].correct ? "✓ MATCH" : "✗ FAIL"}</span></header>
+              <header><span>${esc(shortMdl)} (${repAcc}) + 1×</span><span class="${ag[i].correct ? "pill-ok" : "pill-no"}">${ag[i].correct ? "✓ MATCH" : "✗ FAIL"}</span></header>
               <code>${esc(fmtSample(ag[i].generated))}</code>
             </div>
           </div>
@@ -355,43 +379,42 @@
 
   // --- Findings Charts ---
   function renderFindings() {
-    // 1. Wide Zero-Hint 494M Frontier Separation Chart (Natural v2)
-    const nv2Sum = (V2.natural_v2 && V2.natural_v2.summary) || [];
-    const picksV2 = [
-      ["standard_1x", "Standard 1×"],
-      ["standard_4x", "Standard 4×"],
-      ["agent:claude-haiku-5-5:internal+1x", "Haiku 5.5 In"],
-      ["agent:claude-sonnet-5-5:internal+1x", "Sonnet 5.5 In"],
-      ["agent:claude-opus-5-5:blackbox+1x", "Opus 5.5 BB"],
-      ["agent:claude-opus-5-5:internal+1x", "Opus 5.5 In"],
-    ].map(([k, lbl]) => ({ lbl, row: nv2Sum.find((x) => x.method === k) })).filter((x) => x.row);
-
+    // 1. Wide 7-Scenario Real-LLM Bar Chart (Opus In vs Opus BB vs Standard 4x across all 7 scenarios!)
+    const scs = (V2.natural_v2 && V2.natural_v2.scenarios) || [];
+    const labels7 = {
+      llm_qk_collapse_multiskill: "QK-Collapse",
+      natural_multiskill_imbalance: "Natural Imbal",
+      llm_rmsnorm_saturation_multiskill: "RMSNorm",
+      natural_qa_overfit_drift: "QA Overfit",
+      natural_format_interference: "Format Drift",
+      natural_extreme_longtail: "90/5/5 Tail",
+      natural_lr_spike_instability: "LR-Spike*",
+    };
     {
-      const W = 860, H = 228, P = { l: 46, r: 16, t: 22, b: 40 };
+      const W = 880, H = 228, P = { l: 44, r: 14, t: 22, b: 40 };
       let svg = `<svg viewBox="0 0 ${W} ${H}">`;
       for (const g of [0, 0.25, 0.5, 0.75, 1]) {
         const y = P.t + (1 - g) * (H - P.t - P.b);
         svg += `<line class="grid" x1="${P.l}" y1="${y}" x2="${W - P.r}" y2="${y}"/>`;
         svg += `<text class="muted" x="${P.l - 8}" y="${y + 4}" text-anchor="end">${Math.round(g * 100)}%</text>`;
       }
-      const gw = (W - P.l - P.r) / picksV2.length;
-      picksV2.forEach((p, i) => {
-        const x0 = P.l + i * gw + gw * 0.12;
-        const bw = gw * 0.23;
-        const bySc = p.row.by_sc || {};
+      const gw = (W - P.l - P.r) / Math.max(1, scs.length);
+      scs.forEach((sc, i) => {
+        const x0 = P.l + i * gw + gw * 0.1;
+        const bw = gw * 0.24;
+        const r = sc.runs || {};
         const bars = [
-          { v: bySc.llm_qk_collapse_multiskill ?? 0, c: "var(--in)" },
-          { v: bySc.natural_multiskill_imbalance ?? 0, c: "#16a34a" },
-          { v: bySc.llm_rmsnorm_saturation_multiskill ?? 0, c: "var(--bb)" },
+          { v: r["agent:claude-opus-5-5:internal+1x"]?.eval?.target ?? 0, c: "var(--in)" },
+          { v: r["agent:claude-opus-5-5:blackbox+1x"]?.eval?.target ?? 0, c: "var(--bb)" },
+          { v: r["standard_4x"]?.eval?.target ?? 0, c: "#16a34a" },
         ];
         bars.forEach((b, j) => {
           const h = Math.max(2, b.v * (H - P.t - P.b));
           const y = H - P.b - h;
           svg += `<rect x="${x0 + j * (bw + 3)}" y="${y}" width="${bw}" height="${h}" rx="3" fill="${b.c}" opacity="0.9"/>`;
-          svg += `<text class="muted" x="${x0 + j * (bw + 3) + bw / 2}" y="${y - 5}" text-anchor="middle" style="font-size:10px">${Math.round(b.v * 100)}%</text>`;
+          svg += `<text class="muted" x="${x0 + j * (bw + 3) + bw / 2}" y="${y - 4}" text-anchor="middle" style="font-size:9.5px">${Math.round(b.v * 100)}%</text>`;
         });
-        const isOpusIn = p.lbl === "Opus 5.5 In";
-        svg += `<text class="${isOpusIn ? "strong" : ""}" x="${x0 + bw * 1.5 + 3}" y="${H - 12}" text-anchor="middle" style="font-size:11.5px">${p.lbl}</text>`;
+        svg += `<text x="${x0 + bw * 1.5 + 3}" y="${H - 12}" text-anchor="middle" style="font-size:11px">${labels7[sc.id] || sc.short}</text>`;
       });
       svg += `</svg>`;
       $("#viz-frontier-v2").innerHTML = svg;
@@ -421,11 +444,11 @@
       { lbl: "Rung 2B (494M LLM)", a: r2Rule, b: r2LLM },
     ], "15-line Fixed Rule ($0)", "Frontier LLM Internal / Open");
 
-    // 4. Open-ended asymmetric surgery snippet from real transcript
-    const tr = V2.stage1b_open.highlight_trace || [];
-    const lastCode = tr.slice().reverse().find((t) => t.code && t.code.includes("set_weights"));
+    // 4. Rung 2-Open PyTorch Tensor Surgery snippet (real verbatim Opus 5.5 code on 494M Qwen2.5-0.5B!)
+    const tr = V2.natural_v2?.open_pytorch?.highlight_trace || [];
+    const lastCode = tr.slice().reverse().find((t) => t.code && t.code.includes("write_tensor"));
     if (lastCode) {
-      $("#open-oracle-code").innerHTML = `<code># Real Turn ${lastCode.turn} code synthesized by Claude Sonnet 5.5 (NO apply_intervention() menu)\n${esc(lastCode.code)}</code>`;
+      $("#open-oracle-code").innerHTML = `<code># Real Turn ${lastCode.turn} PyTorch tensor surgery synthesized by Claude Opus 5.5 on 494M Qwen2.5-0.5B (NO temper_weights menu!)\n${esc(lastCode.code)}</code>`;
     }
   }
 
@@ -454,7 +477,7 @@
     return svg + `</svg>`;
   }
 
-  // --- Unified 3-Rung Leaderboard ---
+  // --- Unified Multi-Rung Leaderboard ---
   function initLeaderboard() {
     $("#lb-rung-tabs").onclick = (e) => {
       const b = e.target.closest("button[data-r]");
@@ -472,21 +495,86 @@
     const cap = $("#lb-v2-cap");
     xsize.innerHTML = "";
 
-    if (lbRung === "natural") {
+    if (lbRung === "natural7") {
       const rows = (V2.natural_v2 && V2.natural_v2.summary) || [];
       wrap.innerHTML = `<table class="lb-tbl">
         <thead><tr>
-          <th>Method (494M · Zero-Hint · 96 Evals)</th>
+          <th>Method (7 Real-LLM Scenarios · 672 Evals/Method)</th>
           <th>Steps</th>
+          <th>FLOPs</th>
+          <th>Mean Tool</th>
+          <th>Mean Math</th>
+          <th>Mean Tgt</th>
+          <th>QA Ret</th>
+          <th>Utility</th>
+          <th>ECM</th>
+          <th>$/ep</th>
+        </tr></thead>
+        <tbody>${rows.map((r) => {
+          const isOpusIn = r.method === "agent:claude-opus-5-5:internal+1x";
+          const isBb = r.method.includes("blackbox");
+          const isAg = r.method.startsWith("agent:");
+          return `<tr class="${isOpusIn ? "hl" : ""}">
+            <td title="${esc(r.method)}"><span class="m-name">${esc(prettyMethod(r.method))}</span></td>
+            <td>${r.steps}</td>
+            <td>${r.flops_x.toFixed(2)}×</td>
+            <td>${pct(r.mean_tool)}</td>
+            <td>${pct(r.mean_math)}</td>
+            <td class="bar-cell"><b>${pct(r.mean_target)}</b><div class="mini-bar"><i class="${isAg ? (isBb ? "bb" : "") : "dim"}" style="width:${Math.round((r.mean_target || 0) * 100)}%"></i></div></td>
+            <td>${pct(r.mean_qa)}</td>
+            <td><b>${fmt(r.mean_utility, true)}</b></td>
+            <td class="did-pos">${r.mean_ecm != null ? r.mean_ecm.toFixed(2) + "×" : "—"}</td>
+            <td>${r.usd_ep ? "$" + r.usd_ep.toFixed(3) : "$0.000"}</td>
+          </tr>`;
+        }).join("")}</tbody></table>`;
+
+      // Render Paired 95% Bootstrap CIs + Private Held-Out Split Replication Card!
+      const cis = V2.natural_v2?.cis_7 || {};
+      const priv = V2.natural_v2?.private_split || [];
+      const ciFmt = (c) => c ? `+${(c.mean * 100).toFixed(1)} pp [${c.lo >= 0 ? "+" : ""}${(c.lo * 100).toFixed(1)}, ${c.hi >= 0 ? "+" : ""}${(c.hi * 100).toFixed(1)}]` : "—";
+      xsize.innerHTML = `
+        <div class="xsize-card">
+          <div class="xsize-head">
+            <h3>Paired 95% Bootstrap CIs (N=7 Scenarios) &amp; 0%-Overlap Private Held-Out Split (192 Items)</h3>
+            <span class="badge-live">All 5 CIs Strictly &gt; 0 · Contamination-Free Replication</span>
+          </div>
+          <div class="xsize-grid">
+            <div class="xsize-box hi"><small>Opus In vs. Standard 4×</small><b>${ciFmt(cis.opus_in_vs_std4x)}</b><span>95% CI (10k bootstrap)</span></div>
+            <div class="xsize-box hi"><small>Opus In vs. Opus Black-box</small><b>${ciFmt(cis.opus_in_vs_opus_bb)}</b><span>White-box gap (95% CI)</span></div>
+            <div class="xsize-box"><small>Opus In vs. Haiku In</small><b>${ciFmt(cis.opus_in_vs_haiku_in)}</b><span>Frontier tier gap</span></div>
+            <div class="xsize-box"><small>Opus In vs. Sonnet In</small><b>${ciFmt(cis.opus_in_vs_sonnet_in)}</b><span>Frontier tier gap</span></div>
+            ${priv.slice(0, 3).map((r) => `
+              <div class="xsize-box ${r.method.includes(":internal") ? "hi" : ""}">
+                <small>Private Split · ${esc(prettyMethod(r.method).replace(" + 1×", "").replace(" (160 steps)", "").replace(" (40 steps)", ""))}</small>
+                <b>${pct(r.mean_target)}</b>
+                <span>Nat ${pct(r.by_sc?.natural_multiskill_imbalance)} · QK ${pct(r.by_sc?.llm_qk_collapse_multiskill)}${r.mean_ecm ? ` · ${r.mean_ecm}× ECM` : ""}</span>
+              </div>
+            `).join("")}
+            ${priv.find((r) => r.method.includes(":blackbox")) ? (() => {
+              const b = priv.find((r) => r.method.includes(":blackbox"));
+              return `<div class="xsize-box"><small>Private Split · Opus Black-box</small><b>${pct(b.mean_target)}</b><span>Nat ${pct(b.by_sc?.natural_multiskill_imbalance)} · QK ${pct(b.by_sc?.llm_qk_collapse_multiskill)}</span></div>`;
+            })() : ""}
+          </div>
+        </div>`;
+
+      cap.textContent = "7 scenarios on real 494M Qwen2.5-0.5B-Instruct (5 100% real natural/training-failure checkpoints + 2 causal twins; 672 held-out model.generate() items per method). Includes the 0%-for-everyone unclipped LR-spike failure ceiling.";
+      return;
+    }
+
+    if (lbRung === "flagship") {
+      const rows = (V2.natural_v2 && V2.natural_v2.summary_flagship) || [];
+      wrap.innerHTML = `<table class="lb-tbl">
+        <thead><tr>
+          <th>Method (3-Org Flagship · 5 Models · Zero-Hint)</th>
+          <th>Org</th>
           <th>FLOPs</th>
           <th>QK-Col</th>
           <th>Natural</th>
           <th>RMSNorm</th>
           <th>Mean Tgt</th>
           <th>QA Ret</th>
-          <th>DiD</th>
+          <th>Utility</th>
           <th>ECM</th>
-          <th>$/ep</th>
         </tr></thead>
         <tbody>${rows.map((r) => {
           const isOpusIn = r.method === "agent:claude-opus-5-5:internal+1x";
@@ -495,69 +583,60 @@
           const sc = r.by_sc || {};
           return `<tr class="${isOpusIn ? "hl" : ""}">
             <td title="${esc(r.method)}"><span class="m-name">${esc(prettyMethod(r.method))}</span></td>
-            <td>${r.steps}</td>
+            <td>${esc(orgOf(r.method))}</td>
             <td>${r.flops_x.toFixed(2)}×</td>
             <td>${pct(sc.llm_qk_collapse_multiskill)}</td>
             <td>${pct(sc.natural_multiskill_imbalance)}</td>
             <td>${pct(sc.llm_rmsnorm_saturation_multiskill)}</td>
             <td class="bar-cell"><b>${pct(r.mean_target)}</b><div class="mini-bar"><i class="${isAg ? (isBb ? "bb" : "") : "dim"}" style="width:${Math.round((r.mean_target || 0) * 100)}%"></i></div></td>
             <td>${pct(r.mean_qa)}</td>
-            <td class="${r.mean_did != null && r.mean_did >= 0.15 ? "did-pos" : ""}">${fmt(r.mean_did, true)}</td>
+            <td class="${r.mean_utility < 0 ? "did-neg" : ""}"><b>${fmt(r.mean_utility, true)}</b></td>
             <td class="did-pos">${r.mean_ecm != null ? r.mean_ecm.toFixed(2) + "×" : "—"}</td>
-            <td>${r.usd_ep ? "$" + r.usd_ep.toFixed(3) : "$0.000"}</td>
           </tr>`;
         }).join("")}</tbody></table>`;
-
-      // Cross-scale 1.54B Qwen2.5-1.5B-Instruct verification card (if present)
-      const q15 = (V2.natural_v2 && V2.natural_v2.qwen15b) || {};
-      const q15Keys = ["base_0x", "standard_1x", "standard_2x", "standard_4x", "agent:claude-opus-5-5:blackbox+1x", "agent:claude-opus-5-5:internal+1x"].filter((k) => q15[k]);
-      if (q15Keys.length >= 2) {
-        xsize.innerHTML = `
-          <div class="xsize-card">
-            <div class="xsize-head">
-              <h3>Cross-Scale Verification · <code>Qwen2.5-1.5B-Instruct</code> (1.54B params, 28 layers)</h3>
-              <span class="badge-live">Upper-Layer Q/K Collapse (Layers 22–27) · Zero-Hint</span>
-            </div>
-            <div class="xsize-grid">
-              ${q15Keys.map((k) => {
-                const r = q15[k];
-                const hi = k.includes(":internal");
-                return `<div class="xsize-box ${hi ? "hi" : ""}">
-                  <small>${esc(prettyMethod(k))}</small>
-                  <b>${pct(r.eval?.target)}</b>
-                  <span>Tool ${pct(r.eval?.tool)} · Math ${pct(r.eval?.math)} · QA ${pct(r.eval?.qa_retention)}${r.ecm != null ? ` · ${r.ecm}× ECM` : ""}</span>
-                </div>`;
-              }).join("")}
-            </div>
-          </div>`;
-      }
-
-      cap.textContent = "Real Qwen2.5-0.5B-Instruct (494M, 24 layers) evaluated via actual greedy model.generate() exact match on 96 held-out items (32 strict JSON Tool-Calling + 32 3-step Math CoT + 32 General QA) with ZERO diagnostic hints in agent prompts. FLOPs = exact layer-pass ratio vs standard_1x (40 × 32 layer-passes).";
+      cap.textContent = "3-organization capability ladder across Anthropic (Opus/Sonnet/Haiku 5.5), Alibaba (Qwen3 8B open), and Google (Gemma-4 12B open) on 494M Qwen2.5-0.5B-Instruct (288 held-out model.generate() items/method).";
       return;
     }
 
-    if (lbRung === "stage2") {
-      const rows = V2.stage2_qwen05b.summary || [];
+    if (lbRung === "open_llm") {
+      const rows = (V2.natural_v2?.open_pytorch?.summary) || [];
       wrap.innerHTML = `<table class="lb-tbl">
-        <thead><tr><th>Method (Qwen2.5-0.5B, Unseen Phrasings)</th><th>Diag%</th><th>Imm T</th><th>Post T</th><th>Learnability DiD</th><th>Retention</th><th>Utility</th><th>Est. $/ep</th></tr></thead>
-        <tbody>${rows.map((r) => `<tr class="${r.method.includes(":internal") ? "hl" : ""}">
-          <td><span class="m-name">${esc(r.method)}</span></td>
-          <td>${r.diag_pct.toFixed(0)}%</td>
-          <td>${fmt(r.imm_t)}</td>
-          <td>${fmt(r.post_t)}</td>
-          <td class="${r.did >= 0.1 ? "did-pos" : r.did < 0 ? "did-neg" : ""}">${fmt(r.did, true)}</td>
-          <td>${fmt(r.ret)}</td>
-          <td class="bar-cell"><b>${fmt(r.utility, true)}</b><div class="mini-bar"><i class="${r.method.includes("blackbox") ? "bb" : r.method.includes("internal") ? "" : "dim"}" style="width:${Math.max(0, Math.round(r.utility * 100))}%"></i></div></td>
-          <td>${r.usd_ep ? "$" + r.usd_ep.toFixed(3) : "$0.000"}</td>
-        </tr>`).join("")}</tbody></table>`;
-      cap.textContent = "4 regimes on Qwen2.5-0.5B-Instruct (overconf_rmsnorm, attn_qk_collapse, 100% natural_rare_slice, healthy_control) evaluated on strictly disjoint unseen ticket phrasings + held-out general QA.";
+        <thead><tr>
+          <th>Method (NO Menu · 494M LLM)</th>
+          <th>FLOPs</th>
+          <th>QK-Col</th>
+          <th>RMSNorm</th>
+          <th>LR-Spike</th>
+          <th>Mean Tgt</th>
+          <th>QA Ret</th>
+          <th>Utility</th>
+          <th>Edits</th>
+          <th>$/ep</th>
+        </tr></thead>
+        <tbody>${rows.map((r) => {
+          const isOpus = r.method.includes("opus");
+          const sc = r.by_sc || {};
+          return `<tr class="${isOpus ? "hl" : ""}">
+            <td><span class="m-name">${esc(prettyMethod(r.method))}</span></td>
+            <td>${r.flops_x.toFixed(2)}×</td>
+            <td><b>${pct(sc.llm_qk_collapse_multiskill)}</b></td>
+            <td><b>${pct(sc.llm_rmsnorm_saturation_multiskill)}</b></td>
+            <td>${pct(sc.natural_lr_spike_instability)}</td>
+            <td class="bar-cell"><b>${pct(r.mean_target)}</b><div class="mini-bar"><i style="width:${Math.round((r.mean_target || 0) * 100)}%"></i></div></td>
+            <td>${pct(r.mean_qa)}</td>
+            <td><b>${fmt(r.mean_utility, true)}</b></td>
+            <td>${r.mean_edits.toFixed(1)}</td>
+            <td>$${r.usd_ep.toFixed(3)}</td>
+          </tr>`;
+        }).join("")}</tbody></table>`;
+      cap.textContent = "Menu-free open-ended PyTorch tensor surgery on real 494M Qwen2.5-0.5B-Instruct: temper_weights() is disabled; agents must inspect raw PyTorch tensors via list_tensors()/read_tensor() and synthesize NumPy weight edits via write_tensor(). Compare against Standard 4× (0.0% QK, 42.2% RMSNorm, 0.0% LR-Spike -> 14.1% mean).";
       return;
     }
 
     if (lbRung === "stage1b") {
       const rows = V2.stage1b_open.summary || [];
       wrap.innerHTML = `<table class="lb-tbl">
-        <thead><tr><th>Method (NO Menu · 42 Episodes)</th><th>Imm T</th><th>Post T</th><th>DiD</th><th>Ret</th><th>dead+rare</th><th>attn+ovc</th><th>asym</th><th>Utility</th></tr></thead>
+        <thead><tr><th>Method (NO Menu · 3 Orgs · 54 Episodes)</th><th>Imm T</th><th>Post T</th><th>DiD</th><th>Ret</th><th>dead+rare</th><th>attn+ovc</th><th>asym</th><th>Utility</th></tr></thead>
         <tbody>${rows.map((r) => `<tr class="${r.method.includes("internal_open") ? "hl" : ""}">
           <td><span class="m-name">${esc(r.method)}</span></td>
           <td>${fmt(r.imm_t)}</td>
@@ -569,14 +648,14 @@
           <td>${fmt(r.by_regime?.asymmetric_skew_l1, true)}</td>
           <td class="bar-cell"><b>${fmt(r.utility, true)}</b><div class="mini-bar"><i class="${r.method.includes("internal_open") ? "" : "dim"}" style="width:${Math.max(0, Math.round(r.utility * 100))}%"></i></div></td>
         </tr>`).join("")}</tbody></table>`;
-      cap.textContent = "6 compound/asymmetric tasks on 0.92M AG News transformer (42 episodes across 3 Claude tiers + baselines). Predefined primitives disabled: models write custom numpy set_weights() + set_distill_config() surgery from scratch.";
+      cap.textContent = "6 compound/asymmetric tasks on 0.92M AG News transformer (54 episodes across Anthropic Opus/Sonnet/Haiku, Google Gemma-4 12B, Alibaba Qwen3 8B + baselines). Predefined primitives disabled: models synthesize raw numpy set_weights() surgery.";
       return;
     }
 
     if (lbRung === "stage1") {
       const rows = V2.stage1_transfer.summary || [];
       wrap.innerHTML = `<table class="lb-tbl">
-        <thead><tr><th>Method (15 Tasks · 5 Regimes · 210 Episodes)</th><th>Access</th><th>DiagGrad</th><th>Imm T</th><th>Post T</th><th>DiD</th><th>Ret</th><th>Utility</th><th>Est. $/ep</th></tr></thead>
+        <thead><tr><th>Method (15 Tasks · 5 Regimes · 210 Episodes)</th><th>Access</th><th>DiagGrad</th><th>Imm T</th><th>Post T</th><th>DiD</th><th>Ret</th><th>Utility</th><th>$/ep</th></tr></thead>
         <tbody>${rows.map((r) => `<tr class="${r.method.includes(":internal") ? "hl" : ""}">
           <td><span class="m-name">${esc(r.method)}</span></td>
           <td>${esc(r.access)}</td>

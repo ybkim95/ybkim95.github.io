@@ -1,22 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
-  <defs>
-    <linearGradient id="dm-g" x1="12" y1="16" x2="116" y2="112" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#2F6FE4"/>
-      <stop offset="50%" stop-color="#0EA5E9"/>
-      <stop offset="100%" stop-color="#1A936F"/>
-    </linearGradient>
-  </defs>
-  <circle cx="64" cy="64" r="54" stroke="url(#dm-g)" stroke-opacity="0.28" stroke-width="3.2" stroke-dasharray="11 8"/>
-  <path d="M18 70 C38 30, 90 98, 110 58" stroke="url(#dm-g)" stroke-width="6" stroke-linecap="round" opacity="0.4"/>
-  <path d="M40 40 H88 M40 64 H88 M40 88 H88 M40 40 V88 M64 40 V88 M88 40 V88" stroke="#2F6FE4" stroke-opacity="0.22" stroke-width="2.8"/>
-  <circle cx="40" cy="40" r="8.5" fill="#262624"/>
-  <circle cx="64" cy="40" r="8.5" fill="#2F6FE4"/>
-  <circle cx="88" cy="40" r="9.2" fill="#0EA5E9"/>
-  <circle cx="40" cy="64" r="8.5" fill="#262624"/>
-  <circle cx="64" cy="64" r="10.2" fill="#2F6FE4"/>
-  <circle cx="88" cy="64" r="9.2" fill="#1A936F"/>
-  <circle cx="40" cy="88" r="8.5" fill="#8C8981"/>
-  <circle cx="64" cy="88" r="8.5" fill="#262624"/>
-  <circle cx="88" cy="88" r="9.2" fill="#1A936F"/>
-  <path d="M102 14 L105.2 22.8 L114 26 L105.2 29.2 L102 38 L98.8 29.2 L90 26 L98.8 22.8 Z" fill="#2F6FE4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <path d="M15 9 H9 V55 H15" stroke="#181817" stroke-opacity="0.22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M49 9 H55 V55 H49" stroke="#181817" stroke-opacity="0.22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="13" y="13" width="10.5" height="10.5" rx="3.4" fill="#1A73E8"/>
+  <rect x="26.75" y="13" width="10.5" height="10.5" rx="3.4" fill="#8C8981"/>
+  <rect x="40.5" y="13" width="10.5" height="10.5" rx="3.4" fill="#181817"/>
+  <rect x="13" y="26.75" width="10.5" height="10.5" rx="3.4" fill="#8C8981"/>
+  <rect x="26.75" y="26.75" width="10.5" height="10.5" rx="3.4" fill="#0EA5E9"/>
+  <rect x="40.5" y="26.75" width="10.5" height="10.5" rx="3.4" fill="#8C8981"/>
+  <rect x="13" y="40.5" width="10.5" height="10.5" rx="3.4" fill="#181817"/>
+  <rect x="26.75" y="40.5" width="10.5" height="10.5" rx="3.4" fill="#8C8981"/>
+  <rect x="40.5" y="40.5" width="10.5" height="10.5" rx="3.4" fill="#14A882"/>
 </svg>

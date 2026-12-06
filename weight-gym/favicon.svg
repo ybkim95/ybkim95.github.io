@@ -1,18 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#141413"/>
-  <!-- Precision diagnostic reticle ring -->
-  <circle cx="32" cy="32" r="22.5" stroke="#2F6FE4" stroke-opacity="0.32" stroke-width="1.6" stroke-dasharray="6 4"/>
-  <!-- 3x3 neural weight matrix -->
-  <rect x="16" y="16" width="8.5" height="8.5" rx="2.5" fill="#F2F0EA" fill-opacity="0.92"/>
-  <rect x="27.75" y="16" width="8.5" height="8.5" rx="2.5" fill="#F2F0EA" fill-opacity="0.92"/>
-  <rect x="39.5" y="16" width="8.5" height="8.5" rx="2.5" fill="#6C9AF0"/>
-  <rect x="16" y="27.75" width="8.5" height="8.5" rx="2.5" fill="#F2F0EA" fill-opacity="0.92"/>
-  <rect x="27.75" y="27.75" width="8.5" height="8.5" rx="2.5" fill="#2F6FE4"/>
-  <rect x="39.5" y="27.75" width="8.5" height="8.5" rx="2.5" fill="#1A936F"/>
-  <rect x="16" y="39.5" width="8.5" height="8.5" rx="2.5" fill="#F2F0EA" fill-opacity="0.45"/>
-  <rect x="27.75" y="39.5" width="8.5" height="8.5" rx="2.5" fill="#F2F0EA" fill-opacity="0.92"/>
-  <rect x="39.5" y="39.5" width="8.5" height="8.5" rx="2.5" fill="#4ADE80"/>
-  <!-- Caliper highlight corners around repaired top-right quadrant -->
-  <path d="M36 12.5 H50.5 V27" stroke="#4ADE80" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M28 51.5 H13.5 V37" stroke="#6C9AF0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs>
+    <linearGradient id="dm-rib" x1="6" y1="8" x2="58" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2F6FE4"/>
+      <stop offset="52%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#1A936F"/>
+    </linearGradient>
+  </defs>
+  <!-- Open DeepMind sculptural ring (no heavy box) -->
+  <circle cx="32" cy="32" r="27" stroke="url(#dm-rib)" stroke-opacity="0.28" stroke-width="2" stroke-dasharray="6 4"/>
+  <!-- Flowing harmonic ribbon -->
+  <path d="M10 35 C20 15, 44 49, 54 29" stroke="url(#dm-rib)" stroke-width="3.2" stroke-linecap="round" opacity="0.45"/>
+  <!-- Synaptic lattice lines -->
+  <path d="M20 20 H44 M20 32 H44 M20 44 H44 M20 20 V44 M32 20 V44 M44 20 V44" stroke="#2F6FE4" stroke-opacity="0.24" stroke-width="1.6"/>
+  <!-- Aligned 3x3 neural nodes -->
+  <circle cx="20" cy="20" r="4.2" fill="#262624"/>
+  <circle cx="32" cy="20" r="4.2" fill="#2F6FE4"/>
+  <circle cx="44" cy="20" r="4.6" fill="#0EA5E9"/>
+  <circle cx="20" cy="32" r="4.2" fill="#262624"/>
+  <circle cx="32" cy="32" r="5.0" fill="#2F6FE4"/>
+  <circle cx="44" cy="32" r="4.6" fill="#1A936F"/>
+  <circle cx="20" cy="44" r="4.2" fill="#8C8981"/>
+  <circle cx="32" cy="44" r="4.2" fill="#262624"/>
+  <circle cx="44" cy="44" r="4.6" fill="#1A936F"/>
+  <!-- DeepMind crystalline 4-point spark -->
+  <path d="M51 7 L52.6 11.4 L57 13 L52.6 14.6 L51 19 L49.4 14.6 L45 13 L49.4 11.4 Z" fill="#2F6FE4"/>
 </svg>

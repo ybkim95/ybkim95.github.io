@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weight-Gym: Repairing Small Models Before Distillation</title>
-<meta name="description" content="Teaching frontier AI to inspect and repair small language models so they learn faster from distillation, across real benchmarks and multiple generations.">
+<title>Weight-Gym: White-Box Weight Repair Before Distillation</title>
+<meta name="description" content="Teaching frontier AI to inspect and repair small language model weights before knowledge distillation, evaluated on GSM8K, ARC-Challenge, MBPP, continual learning, and multi-generation transfer.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Weight-Gym: Repairing Small Models Before Distillation">
-<meta property="og:description" content="When a frontier AI inspects and repairs a small model's weights before distillation, it beats four times more training compute on GSM8K, ARC-Challenge, and tool use.">
+<meta property="og:title" content="Weight-Gym: White-Box Weight Repair Before Distillation">
+<meta property="og:description" content="White-box weight diagnosis before distillation beats 4x SFT compute on GSM8K, ARC-Challenge, and MBPP while restoring continual learning and 3-generation transfer.">
 <meta property="og:url" content="https://ybkim95.github.io/weight-gym/">
 <meta property="og:image" content="https://ybkim95.github.io/weight-gym/assets/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -17,19 +17,19 @@
 <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131312" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://ybkim95.github.io/weight-gym/">
-<link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Google+Sans+Code&display=swap" rel="stylesheet">
 <script>try { const t = localStorage.getItem("wg-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
-<link rel="stylesheet" href="style.css?v=32">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
-  <a class="brand" href="#"><img src="favicon.svg?v=2" alt="" width="24" height="24">Weight-Gym</a>
+  <a class="brand" href="#"><img src="favicon.svg?v=3" alt="" width="26" height="26">Weight-Gym</a>
   <nav aria-label="Sections">
     <a href="#benchmarks">Benchmarks</a>
     <a href="#continuous">Transfer</a>
@@ -45,98 +45,88 @@
 
 <main id="main">
 <section class="hero">
-  <div class="hero-logo" aria-hidden="true">
-    <svg viewBox="0 0 128 128" fill="none" width="76" height="76">
-      <rect width="128" height="128" rx="30" fill="#141413"/>
-      <rect x="1.5" y="1.5" width="125" height="125" rx="28.5" stroke="#FFFFFF" stroke-opacity="0.1" stroke-width="1.5"/>
-      <circle class="logo-ring" cx="64" cy="64" r="46" stroke="#6C9AF0" stroke-opacity="0.34" stroke-width="2" stroke-dasharray="9 6"/>
-      <rect x="31" y="31" width="18" height="18" rx="5" fill="#F2F0EA" fill-opacity="0.92"/>
-      <rect x="55" y="31" width="18" height="18" rx="5" fill="#F2F0EA" fill-opacity="0.92"/>
-      <rect x="79" y="31" width="18" height="18" rx="5" fill="#6C9AF0"/>
-      <rect x="31" y="55" width="18" height="18" rx="5" fill="#F2F0EA" fill-opacity="0.92"/>
-      <rect x="55" y="55" width="18" height="18" rx="5" fill="#2F6FE4"/>
-      <rect x="79" y="55" width="18" height="18" rx="5" fill="#1A936F"/>
-      <rect x="31" y="79" width="18" height="18" rx="5" fill="#F2F0EA" fill-opacity="0.45"/>
-      <rect x="55" y="79" width="18" height="18" rx="5" fill="#F2F0EA" fill-opacity="0.92"/>
-      <rect x="79" y="79" width="18" height="18" rx="5" fill="#34D399"/>
-      <path d="M72 23 H102 C103.7 23 105 24.3 105 26 V56" stroke="#34D399" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M56 105 H26 C24.3 105 23 103.7 23 102 V72" stroke="#6C9AF0" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
+  <div class="hero-logo" role="img" aria-label="Weight-Gym animated neural weight lattice logo">
+    <canvas width="432" height="432" aria-hidden="true"></canvas>
   </div>
   <h1>Weight-Gym</h1>
-  <p class="sub">Teaching frontier AI to inspect and repair small models so they learn faster from distillation</p>
+  <p class="sub">White-box weight repair before knowledge distillation unlocks faster, continuous learning in small language models</p>
   <div class="buttons">
-    <button class="btn primary" type="button" id="watch"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>Watch overview</button>
+    <button class="btn primary" type="button" id="watch"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>Watch demo</button>
     <a class="btn" href="weight_gym_nmi.pdf" target="_blank" rel="noopener">Paper (PDF)</a>
+    <a class="btn" href="assets/teaser_figure.png" target="_blank" rel="noopener">Teaser figure</a>
     <a class="btn" href="https://github.com/ybkim95/weight-gym"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7 0-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 0z"/></svg>Code</a>
   </div>
 
-  <div class="hero-stage" id="hero-stage" aria-label="Animated comparison of conventional distillation versus Weight-Gym"></div>
+  <div class="hero-stage" id="hero-stage" aria-label="Animated comparison of SFT distillation versus Weight-Gym"></div>
 </section>
 
 <div class="glance" aria-label="At a glance">
   <ul>
-    <li><b>GSM8K &amp; ARC</b><span>public benchmarks</span></li>
-    <li><b id="glance-runs">425+</b><span>evaluated runs</span></li>
-    <li><b>3 rounds</b><span>continuous learning</span></li>
-    <li><b>3 generations</b><span>student to student</span></li>
+    <li><b>GSM8K · ARC · MBPP</b><span>public benchmarks</span></li>
+    <li><b id="glance-runs">450+</b><span>evaluated runs</span></li>
+    <li><b>3 rounds</b><span>continual learning</span></li>
+    <li><b>3 generations</b><span>self-distillation</span></li>
   </ul>
 </div>
 
 <section id="benchmarks" class="sec">
   <h2 class="k">Public benchmarks</h2>
-  <h3>Repairing the weights beats four times more training compute</h3>
+  <h3>White-box weight repair beats 4× SFT distillation across math, science, and Python coding</h3>
   <div class="duo">
     <div class="panel">
       <div class="tools" style="margin-bottom:10px">
-        <p class="pt" style="margin:0">Official GSM8K &amp; ARC-Challenge (Qwen2.5-0.5B)</p>
-        <div class="seg" id="pub-tabs" role="tablist" aria-label="Public benchmark setting">
-          <button type="button" data-p="collapse" aria-pressed="true">Weight collapse (3 labs)</button>
-          <button type="button" data-p="real_drift" aria-pressed="false">Real training drift</button>
+        <p class="pt" style="margin:0">Qwen2.5-0.5B held-out accuracy &amp; 95% Wilson CIs</p>
+        <div class="seg" id="pub-tabs" role="tablist" aria-label="Public benchmark suite">
+          <button type="button" data-p="collapse" aria-pressed="true">GSM8K &amp; ARC</button>
+          <button type="button" data-p="mbpp" aria-pressed="false">MBPP (pass@1)</button>
+          <button type="button" data-p="real_drift" aria-pressed="false">Real SFT drift</button>
         </div>
       </div>
       <div class="viz" id="c-public"></div>
     </div>
     <div class="panel">
-      <p class="pt">Accuracy against total compute across seven training failure modes</p>
+      <p class="pt">Accuracy vs. total end-to-end compute (seven failure modes)</p>
       <div class="viz" id="c-pareto"></div>
     </div>
   </div>
-  <p class="cap" id="cap-public">Every score is measured by generating full answers on held out test questions (bars show 95% Wilson confidence intervals). Total compute bills both the AI's diagnostic forward passes and all training passes.</p>
+  <p class="cap" id="cap-public">Error bars show 95% Wilson confidence intervals (n = 64 test items per benchmark, greedy decoding). Total compute bills both diagnostic forward passes and 2×-backward LoRA SFT passes.</p>
 </section>
 
 <section id="continuous" class="sec">
-  <h2 class="k">Continuous learning and transfer</h2>
-  <h3>One weight repair keeps working across new tasks and new generations</h3>
+  <h2 class="k">Continual learning and multi-generation transfer</h2>
+  <h3>One weight repair restores plasticity across sequential tasks and student generations</h3>
   <div class="duo">
     <div class="panel">
-      <p class="pt">Three sequential learning rounds with no extra AI intervention after Round 0</p>
+      <p class="pt">Three sequential distillation rounds (shaded 95% Wilson CI, n = 160)</p>
       <div class="viz" id="c-cont"></div>
     </div>
     <div class="panel">
-      <p class="pt">Three generations of student to student distillation with zero frontier calls after Gen 1</p>
+      <p class="pt">Three generations of student-to-student distillation (95% Wilson CIs)</p>
       <div class="viz" id="c-gen"></div>
     </div>
   </div>
-  <p class="cap" id="cap-cont">Left: repairing the weights once before Round 1 unlocks continuous learning across GSM8K math, JSON tool calling, and ARC-Challenge science without forgetting earlier skills. Right: a repaired small model can itself generate training traces to teach the next generation when the same repair script is reused.</p>
+  <p class="cap" id="cap-cont">Left: repairing weights once before Round 1 unlocks continual learning across GSM8K, JSON function calling, and ARC-Challenge without catastrophic forgetting. Right: a repaired 0.5B student teaches Gen 2 and Gen 3 at $0 frontier API cost once the repair script is reused.</p>
 </section>
 
 <section id="demo" class="sec">
-  <h2 class="k">Demo</h2>
-  <h3 id="demo-sub">Watch a frontier model inspect a broken small model, repair its weights, and unlock real reasoning</h3>
+  <h2 class="k">Interactive demo</h2>
+  <h3 id="demo-sub">Step through a live white-box diagnosis, PyTorch weight repair, and generated benchmark outputs</h3>
   <div class="ex">
     <div class="ex-top">
-      <div class="chips" id="demo-sc-tabs" role="tablist" aria-label="Task"></div>
-      <div class="seg" id="demo-acc-tabs" role="tablist" aria-label="What the AI can see">
-        <button type="button" data-a="internal" aria-pressed="true"><i class="dot in"></i>Sees weights</button>
-        <button type="button" data-a="blackbox" aria-pressed="false"><i class="dot bb"></i>Outputs only</button>
+      <div class="chips" id="demo-sc-tabs" role="tablist" aria-label="Benchmark"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <button class="chip play-chip" type="button" id="demo-play" aria-pressed="false">▶ Auto-play</button>
+        <div class="seg" id="demo-acc-tabs" role="tablist" aria-label="Access mode">
+          <button type="button" data-a="internal" aria-pressed="true"><i class="dot in"></i>White-box</button>
+          <button type="button" data-a="blackbox" aria-pressed="false"><i class="dot bb"></i>Black-box</button>
+        </div>
       </div>
     </div>
 
     <div class="ex-grid">
       <div class="ex-pane">
         <div class="pane-head">
-          <h4>What the AI inspected and changed</h4>
+          <h4>Agent inspection &amp; weight edit</h4>
           <div class="chips" id="demo-turns"></div>
         </div>
         <div id="demo-trace"></div>
@@ -144,7 +134,7 @@
 
       <div class="ex-pane">
         <div class="pane-head">
-          <h4>What the small model generated after training</h4>
+          <h4>Held-out generations after 1× SFT</h4>
           <div class="chips" id="demo-kind"></div>
         </div>
         <div class="diff-list" id="demo-diffs"></div>
@@ -157,48 +147,55 @@
 
 <section id="findings" class="sec">
   <h2 class="k">Findings</h2>
-  <h3>Across seven realistic failure modes, inspecting the weights leads overall</h3>
+  <h3>Across seven realistic failure modes, white-box diagnosis leads overall</h3>
   <div class="panel">
     <div class="tools">
-      <div class="seg" id="lb-tabs" role="tablist" aria-label="Benchmark view">
+      <div class="seg" id="lb-tabs" role="tablist" aria-label="Leaderboard view">
         <button type="button" data-v="all7" aria-pressed="true">Seven failure modes</button>
-        <button type="button" data-v="flagship" aria-pressed="false">Five models, three labs</button>
-        <button type="button" data-v="open_llm" aria-pressed="false">Raw tensor edits only</button>
+        <button type="button" data-v="flagship" aria-pressed="false">Open &amp; frontier models (3 labs)</button>
+        <button type="button" data-v="open_llm" aria-pressed="false">Direct tensor editing</button>
       </div>
       <div class="key" id="lb-key">
-        <span><i class="dot in"></i>Sees weights</span>
-        <span><i class="dot bb"></i>Outputs only</span>
-        <span><i class="dot ctrl"></i>Tuned training only</span>
-        <span><i class="dot ref"></i>4× more training</span>
+        <span><i class="dot in"></i>White-box</span>
+        <span><i class="dot bb"></i>Black-box (API-only)</span>
+        <span><i class="dot ctrl"></i>LoRA SFT control</span>
+        <span><i class="dot ref"></i>4× SFT baseline</span>
       </div>
     </div>
     <div id="lb-body"></div>
   </div>
 
   <div class="panel fp-panel" id="fp-wrap">
-    <p class="pt">Paired accuracy gain of Claude Opus 5.5 (sees weights) over each baseline across all seven failure modes (95% confidence intervals)</p>
+    <p class="pt">Paired gain of Claude Opus 5.5 (white-box) over baselines across all seven failure modes (95% bootstrap CIs)</p>
     <div id="fp-body"></div>
   </div>
-  <p class="cap" id="lb-cap">When weights are healthy and data is merely skewed, tuned balanced training matches weight inspection. When internal weights are damaged, tuned training collapses to 0% while inspecting the weights restores full learning.</p>
+  <p class="cap" id="lb-cap">When weights are healthy and data is skewed, oracle-balanced LoRA SFT matches white-box diagnosis. When internal weights are damaged, LoRA SFT collapses to 0% while white-box repair restores full learning.</p>
 </section>
 
 <section class="sec sec-sub">
-  <h3>Two design lessons from controlled experiments</h3>
-  <div class="duo">
+  <h3>Overview figure and ablation lessons</h3>
+  <div class="panel teaser-card">
+    <div class="tools" style="margin-bottom:10px">
+      <p class="pt" style="margin:0">Summary teaser figure (all panels include 95% Wilson CIs)</p>
+      <a class="chip" href="assets/teaser_figure.png" download="weight_gym_teaser.png">Download PNG</a>
+    </div>
+    <img src="assets/teaser_figure.png?v=40" alt="Weight-Gym 4-panel teaser figure summarizing white-box weight repair, official GSM8K/ARC/MBPP benchmarks, 3-round continual learning, and 3-generation transfer" class="teaser-img" loading="lazy">
+  </div>
+  <div class="duo" style="margin-top:16px">
     <div class="panel">
-      <p class="pt">Quick accuracy gains before training do not mean better learning later</p>
+      <p class="pt">Immediate post-edit score vs. post-distillation learnability gain</p>
       <div class="viz" id="c-invert"></div>
     </div>
     <div class="panel">
-      <p class="pt">Simple threshold rules match frontier AI on easy faults, then break on real LLMs</p>
+      <p class="pt">Fixed heuristic rules vs. frontier white-box diagnosis</p>
       <div class="viz" id="c-falsify"></div>
     </div>
   </div>
-  <p class="cap">Left: spending the diagnostic budget on extra uniform training gives the highest immediate score yet hurts subsequent learning. Right: a 15-line fixed rule handles calibrated toy faults, then fails on compound edits and real pretrained transformers.</p>
+  <p class="cap">Left: spending the diagnostic budget on extra uniform training maximizes immediate accuracy yet hurts subsequent learning gain. Right: a 15-line fixed rule handles calibrated toy faults, then breaks on compound edits and real pretrained transformers.</p>
 </section>
 
 <section id="landscape" class="sec sec-sub">
-  <h3>How Weight-Gym differs from recent weight editing benchmarks</h3>
+  <h3>How Weight-Gym differs from recent weight-editing research</h3>
   <div class="panel">
     <table class="cmp-tbl">
       <thead>
@@ -217,16 +214,16 @@
         <tr><td><b>WeightCode / WeightLoop</b> <span class="lb-org">2026</span></td><td class="c-yes">Yes</td><td class="c-no">No</td><td class="c-no">No</td><td class="c-mid">Static only</td><td class="c-no">No</td></tr>
         <tr><td><b>Edit-Ready Training</b> <span class="lb-org">Ulm, 2026</span></td><td class="c-yes">Yes</td><td class="c-no">No</td><td class="c-no">No</td><td class="c-no">No</td><td class="c-no">No</td></tr>
         <tr><td><b>Text-to-LoRA / Doc-to-LoRA</b> <span class="lb-org">Sakana AI, 2025–26</span></td><td class="c-mid">Adapter only</td><td class="c-no">No</td><td class="c-yes">Yes</td><td class="c-no">No</td><td class="c-no">No</td></tr>
-        <tr class="top-row"><td><b>Weight-Gym</b> <span class="lb-org">This work, 2026</span></td><td class="c-yes">Yes</td><td class="c-yes">Yes</td><td class="c-yes">GSM8K, ARC</td><td class="c-yes">3 rounds &amp; 3 gens</td><td class="c-yes">Yes</td></tr>
+        <tr class="top-row"><td><b>Weight-Gym</b> <span class="lb-org">This work, 2026</span></td><td class="c-yes">Yes</td><td class="c-yes">Yes</td><td class="c-yes">GSM8K, ARC, MBPP</td><td class="c-yes">3 rounds &amp; 3 gens</td><td class="c-yes">Yes</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="cap">Prior weight programming work asks whether an AI can patch a model without training. Weight-Gym bridges weight inspection with gradient distillation, measuring whether a small repair makes subsequent learning faster, continuous, and transferable across generations.</p>
+  <p class="cap">Prior weight-space programming benchmarks evaluate static patches without gradient training. Weight-Gym couples white-box diagnosis with gradient distillation on official reasoning and coding benchmarks, continual learning, and multi-generation transfer.</p>
 </section>
 
 <section id="run" class="sec">
   <h2 class="k">Run it</h2>
-  <h3>Plug in any Anthropic, OpenAI, Google Gemini, Ollama, or vLLM model via Inspect AI</h3>
+  <h3>Evaluate Anthropic, OpenAI, Google Gemini, Ollama, or vLLM models via UK AISI Inspect AI</h3>
   <div class="bib">
     <button class="copy" type="button" data-copy="cmd-run">Copy</button>
     <pre id="cmd-run">pip install -e ".[all,llm,inspect]"
@@ -234,9 +231,9 @@ inspect eval weight_gym/inspect_tasks.py@weight_gym_public_benchmarks --model an
 inspect eval weight_gym/inspect_tasks.py@weight_gym_natural --model openai/gpt-5.2 -T split=private</pre>
   </div>
   <ul class="limits-ul">
-    <li><b>Current student size:</b> Local experiments run on 494M <code>Qwen2.5-0.5B-Instruct</code> on Apple M2 Max; the same CLI and <code>Dockerfile</code> run larger 1.5B to 7B+ students on CUDA GPUs.</li>
-    <li><b>Model coverage:</b> Evaluated models include Anthropic Claude 5.5 (Opus, Sonnet, Haiku), Google Gemma-4 12B, and Alibaba Qwen3 8B; OpenAI and Gemini APIs use the exact same command above.</li>
-    <li><b>Honest ceiling:</b> When an unclipped learning rate spike corrupts 27 attention matrices past 100% L2 drift, every method scores 0%, serving as a safety check where seeing the weights avoids harming retained general knowledge.</li>
+    <li><b>Student scale:</b> Local sweeps target 494M <code>Qwen2.5-0.5B-Instruct</code> on Apple M2 Max; the same CLI and <code>Dockerfile</code> support 1.5B to 7B+ students on CUDA GPUs.</li>
+    <li><b>Model coverage:</b> Evaluated agents include Anthropic Claude 5.5 (Opus, Sonnet, Haiku) and open-weight Google Gemma-4 12B, Gemma-3 12B, and Alibaba Qwen3 8B; OpenAI and Gemini APIs run through the same Inspect AI command.</li>
+    <li><b>Irrecoverable ceiling:</b> When an unclipped learning-rate spike rotates 27 attention matrices past 100% L2 drift, every method scores 0%, serving as an abstention check where white-box inspection preserves general QA retention.</li>
   </ul>
 </section>
 
@@ -254,11 +251,12 @@ inspect eval weight_gym/inspect_tasks.py@weight_gym_natural --model openai/gpt-5
 </section>
 </main>
 
-<dialog id="video-modal" class="vmodal" aria-label="Weight-Gym overview video">
+<dialog id="video-modal" class="vmodal" aria-label="Weight-Gym demo video">
   <button class="vclose" type="button" aria-label="Close">×</button>
-  <video id="overview-video" controls playsinline preload="none" poster="assets/overview-poster.jpg" data-src="assets/overview.mp4" width="1920" height="1080"></video>
+  <video id="overview-video" controls playsinline preload="none" poster="assets/overview-poster.jpg?v=40" data-src="assets/overview.mp4?v=40" width="1920" height="1080"></video>
 </dialog>
 
-<script src="app_v2.js?v=32"></script>
+<script src="logo.js?v=40" defer></script>
+<script src="app_v2.js?v=41" defer></script>
 </body>
 </html>

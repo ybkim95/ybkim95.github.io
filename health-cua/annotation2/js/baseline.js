@@ -1,9 +1,9 @@
 // Study D: physicians do the consultation tasks in the same EHR the AI agents used (the GUI of Table 1), as one run of cases.
 // The chart opens in a frame served by the study console only to approved accounts; this page holds the task, the clock and three
 // questions at the end of each case. Nothing about the expected answer or the agents is shown.
-import { createStore } from './baseline-store.js?v=134d83f156';
-import { h, md, toast, radios, connectionView, brand, profileMenu, themeButton, GOOGLE_ICON, BRAND } from './ui.js?v=134d83f156';
-import { COUNTRIES } from './countries.js?v=134d83f156';
+import { createStore } from './baseline-store.js?v=1109feb623';
+import { h, md, toast, radios, connectionView, brand, profileMenu, themeButton, GOOGLE_ICON, BRAND } from './ui.js?v=1109feb623';
+import { COUNTRIES } from './countries.js?v=1109feb623';
 
 const app = document.getElementById('app');
 let S; let ME = { user: null, decision: undefined }; let PLAN = null;  // PLAN: {k, blocks: [id], cases: {blockId: [code]}}
@@ -131,7 +131,7 @@ function howView(onStart) {
   page(h('div', { class: 'card stack', style: { maxWidth: '640px' } }, h('div', { class: 'eyebrow' }, 'Before your first case'), h('h1', {}, 'How a case works'),
     h('ol', { class: 'steps' },
       h('li', {}, h('strong', {}, 'Start. '), 'The request and the chart open. There is no time limit.'),
-      h('li', {}, h('strong', {}, 'Work in the chart '), 'as you would in your own EHR. The request opens first; the Request button at the top shows it again.'),
+      h('li', {}, h('strong', {}, 'Work in the chart '), 'as you would in your own EHR. Do what the request asks yourself, including orders, not only recommendations. The charts have no images or imaging reports. The request opens first; the Request button at the top shows it again.'),
       h('li', {}, h('strong', {}, 'Sign what you enter. '), 'An order, prescription or note counts only once signed: Save Draft, then Complete review, then Sign. Route for signature does not sign.'),
       h('li', {}, h('strong', {}, 'Finish. '), 'Tell us how the case ended and answer two short questions. The chart then closes.')),
     h('p', { class: 'muted' }, 'You can use the references you normally use. If you step away during a case, it stays open and reopens where you left it.'),
@@ -143,6 +143,7 @@ function readyView(w) {
   const { n, total } = w;
   page(h('div', { class: 'card stack', style: { maxWidth: '520px' } }, h('div', { class: 'eyebrow' }, 'Your cases'),
     h('h1', {}, `Case ${n} of ${total}`),
+    h('p', {}, 'Do what the request asks, including orders. The charts have no images or imaging reports.'),
     h('p', { class: 'muted' }, total > 16 && n > 16 ? 'Cases from here on are optional. You can stop after any case.' : `We ask for at least ${Math.min(16, total)} cases. You can stop after any case and come back later.`),
     h('div', { class: 'row' }, h('button', { class: 'primary', onclick: () => caseView(w) }, 'Start'))));
 }

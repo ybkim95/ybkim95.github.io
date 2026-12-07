@@ -1,9 +1,9 @@
 // Study D: physicians do the consultation tasks in the same EHR the AI agents used (the GUI of Table 1), as one run of cases.
 // The chart opens in a frame served by the study console only to approved accounts; this page holds the task, the clock and three
 // questions at the end of each case. Nothing about the expected answer or the agents is shown.
-import { createStore } from './baseline-store.js?v=1109feb623';
-import { h, md, toast, radios, connectionView, brand, profileMenu, themeButton, GOOGLE_ICON, BRAND } from './ui.js?v=1109feb623';
-import { COUNTRIES } from './countries.js?v=1109feb623';
+import { createStore } from './baseline-store.js?v=ab651879d8';
+import { h, md, toast, radios, connectionView, brand, profileMenu, themeButton, GOOGLE_ICON, BRAND } from './ui.js?v=ab651879d8';
+import { COUNTRIES } from './countries.js?v=ab651879d8';
 
 const app = document.getElementById('app');
 let S; let ME = { user: null, decision: undefined }; let PLAN = null;  // PLAN: {k, blocks: [id], cases: {blockId: [code]}}
@@ -157,7 +157,11 @@ async function caseView(w) {
   let c; const t0 = Date.now(); STATE = null;
   try {
     for (;;) {  // the console answers "preparing" while the chart resets; ask again every few seconds
-      c = await S.openChart(w.code);
+      try { c = await S.openChart(w.code); } catch (e) {
+        // a dropped connection or the network in front of the console (2026-12-07): opening is safe to repeat, so ask again quietly
+        if (!(e.code === 'network' || [502, 504, 524].includes(e.code)) || Date.now() - t0 > 300000) throw e;
+        await new Promise((ok) => setTimeout(ok, 4000)); continue;
+      }
       if (!c.preparing) break;
       if (Date.now() - t0 > 300000) throw new Error('The chart is taking longer than usual to open. Please try again in a few minutes; your case is kept.');
       await new Promise((ok) => setTimeout(ok, 4000));

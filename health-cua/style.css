@@ -167,7 +167,8 @@ input[type=range] { flex: 1; accent-color: var(--blue); min-width: 80px; }
 .lb { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 8px 20px; }
 .lb-row { display: grid; grid-template-columns: 26px minmax(0, 270px) minmax(0, 1fr) 96px; column-gap: 20px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
 .lb-row:last-child { border-bottom: 0; }
-.lb-row.ref { border-top: 1px dashed var(--ink3); }
+.lb-row.ref { border-top: 1px dashed var(--ink3); border-bottom: 1px dashed var(--ink3); }
+.who .emo { width: 22px; height: 22px; flex: none; font: normal 19px/22px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; text-align: center; }
 .lb-row.ref .gui .fill { background: repeating-linear-gradient(135deg, var(--gui) 0 4px, color-mix(in srgb, var(--gui) 45%, transparent) 4px 8px); }
 .who { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .who img { width: 22px; height: 22px; border-radius: 5px; flex: none; }

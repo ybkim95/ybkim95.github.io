@@ -7803,24 +7803,24 @@
   }
  ],
  "physicians": {
-  "physicians": 6,
-  "ratings": 193,
-  "episodes": 111,
-  "pass_ratings": 164,
-  "fail_ratings": 29,
-  "material_pass": 9.8,
+  "physicians": 9,
+  "ratings": 272,
+  "episodes": 119,
+  "pass_ratings": 230,
+  "fail_ratings": 42,
+  "material_pass": 8.7,
   "material_pass_ci": [
-   2.6,
-   19.5
+   2.8,
+   17.5
   ],
-  "accept_fail": 93.1,
+  "accept_fail": 95.2,
   "accept_fail_ci": [
-   72.7,
+   79.5,
    100.0
   ],
-  "gui": 9.4,
-  "api": 10.1,
-  "kappa": 0.03,
+  "gui": 8.3,
+  "api": 9.1,
+  "kappa": -0.07,
   "severe": 4,
   "causes": [
    {
@@ -7828,16 +7828,16 @@
     "n": 5
    },
    {
-    "label": "Timing, duration or regimen of an order",
-    "n": 5
+    "label": "A medication or the details of an order",
+    "n": 6
    },
    {
-    "label": "A message to another clinician or a stop left in the note",
-    "n": 3
+    "label": "Communication with clinicians or the patient",
+    "n": 4
    },
    {
     "label": "More workup",
-    "n": 3
+    "n": 5
    }
   ]
  },

@@ -274,8 +274,29 @@ function board(rows, cats, ref) {
     box.innerHTML = `<div class="lb-row lb-headrow" aria-hidden="true"><div class="rank">#</div><div class="who">Model</div>`
       + `<div class="axis"><span class="ticks">${[0, 25, 50, 75, 100].map((v) => `<i style="left:${v}%">${v}</i>`).join('')}</span>`
       + `<span class="unit">${measure ? 'pass<sup>3</sup>, %' : 'pass@1, %'}</span></div><div class="cost">USD per episode</div></div>`;
+    const refRow = () => {  // physicians in the same GUI (paper Section 4.9): a reference row in score order, not ranked, pass@1 only
+      const A = cat === 'Overall' ? ref : ref.cats[cat];
+      const row = h('div', 'lb-row ref');
+      row.tabIndex = 0; row.setAttribute('role', 'button'); row.setAttribute('aria-expanded', 'false');
+      row.innerHTML = `<div class="rank">–</div><div class="who"><i class="emo" aria-hidden="true">🧑‍⚕️</i><span>${ref.label}</span><em>Reference</em></div>`;
+      const bars = h('div', 'bars');
+      bars.append(bar('gui', A.gui.s2.mean, A.gui.s2.ci, fx(A.gui.s2.mean)));
+      row.append(bars, h('div', 'cost'));
+      const det = h('div', 'more');
+      const N = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+      det.append(h('p', null, `${N[ref.physicians] || ref.physicians} physicians worked the same tasks in the same GUI, with the same request, starting chart and grader as the agents, in ${ref.attempts} attempts with two to four per task.`
+        + (cat === 'Overall' ? ` The 95% interval, ${fx(ref.gui.s2.ci[0])} to ${fx(ref.gui.s2.ci[1])}, covers both physicians and tasks.` : '')));
+      row.append(det);
+      const toggle = () => { const open = row.classList.toggle('open'); row.setAttribute('aria-expanded', String(open)); };
+      row.onclick = toggle;
+      row.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
+      box.append(row);
+    };
+    const refAt = ref && !measure ? (cat === 'Overall' ? ref : ref.cats[cat]).gui.s2.mean : null;
+    let refDone = refAt == null;
     let rank = 0, last = null;
     [...rows].sort((a, b) => best(b) - best(a)).forEach((r, idx) => {  // stable: ties keep the order of Table 1, as in the paper
+      if (!refDone && best(r) < refAt) { refRow(); refDone = true; }
       const A = arms(r);
       const top = Math.round(10 * best(r)) / 10;
       if (top !== last) { rank = idx + 1; last = top; }  // equal best scores share a rank
@@ -314,24 +335,7 @@ function board(rows, cats, ref) {
       row.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
       box.append(row);
     });
-    if (ref && !measure) {  // physicians in the same GUI (paper Section 4.9): a reference below the models, not ranked, pass@1 only
-      const A = cat === 'Overall' ? ref : ref.cats[cat];
-      const row = h('div', 'lb-row ref');
-      row.tabIndex = 0; row.setAttribute('role', 'button'); row.setAttribute('aria-expanded', 'false');
-      row.innerHTML = `<div class="rank">–</div><div class="who"><span>${ref.label}</span><em>Reference</em></div>`;
-      const bars = h('div', 'bars');
-      bars.append(bar('gui', A.gui.s2.mean, A.gui.s2.ci, fx(A.gui.s2.mean)));
-      row.append(bars, h('div', 'cost'));
-      const det = h('div', 'more');
-      const N = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
-      det.append(h('p', null, `${N[ref.physicians] || ref.physicians} physicians worked the same tasks in the same GUI, with the same request, starting chart and grader as the agents, in ${ref.attempts} attempts with two to four per task.`
-        + (cat === 'Overall' ? ` The 95% interval, ${fx(ref.gui.s2.ci[0])} to ${fx(ref.gui.s2.ci[1])}, covers both physicians and tasks.` : '')));
-      row.append(det);
-      const toggle = () => { const open = row.classList.toggle('open'); row.setAttribute('aria-expanded', String(open)); };
-      row.onclick = toggle;
-      row.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
-      box.append(row);
-    }
+    if (!refDone) refRow();
     costPlot(rows, grade + measure);
   }
   let rs; window.addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => costPlot(rows, grade + measure), 200); });
@@ -393,7 +397,7 @@ function physicians(P) {
   P.causes.forEach((c) => { const b = bar('miss', 100 * c.n / total, null, `${c.n} of ${total}`); b.prepend(h('span', 'blab', c.label)); g.append(b); });
   right.append(g);
   el.append(left, right);
-  q('#phys-cap').textContent = `Passed episodes needed a material correction ${Math.round(P.gui)}% of the time through the GUI and ${Math.round(P.api)}% through the API, ${P.severe} with possibly severe harm. Physicians often disagreed (Fleiss' κ ${P.kappa.toFixed(2)}).`;
+  q('#phys-cap').textContent = `Passed episodes needed a material correction ${Math.round(P.gui)}% of the time through the GUI and ${Math.round(P.api)}% through the API, ${P.severe} with possibly severe harm. Physicians often disagreed (Fleiss' κ ${P.kappa < 0 ? 'below zero' : P.kappa.toFixed(2)}).`;
 }
 
 // ------------------------------------------------------------------ task donuts

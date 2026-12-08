@@ -145,7 +145,7 @@ document.querySelectorAll('[data-copy]').forEach((b) => {
 
 fetch('data/results.json?v=202611291100').then((r) => r.json()).then((R) => {
   LBT = R.lb_tasks || [];
-  board(R.leaderboard, R.categories);
+  board(R.leaderboard, R.categories, R.reference);
   findings(R);
   grader(R.grader);
   if (R.physicians) physicians(R.physicians);
@@ -254,7 +254,7 @@ function setup(m) {
 }
 
 // ------------------------------------------------------------------ leaderboard
-function board(rows, cats) {
+function board(rows, cats, ref) {
   const grade = 's2';  // the grader of the paper's Table 1 and Fig. 1b
   let measure = '', cat = 'Overall';
   const K = () => grade + measure;
@@ -314,6 +314,24 @@ function board(rows, cats) {
       row.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
       box.append(row);
     });
+    if (ref && !measure) {  // physicians in the same GUI (paper Section 4.9): a reference below the models, not ranked, pass@1 only
+      const A = cat === 'Overall' ? ref : ref.cats[cat];
+      const row = h('div', 'lb-row ref');
+      row.tabIndex = 0; row.setAttribute('role', 'button'); row.setAttribute('aria-expanded', 'false');
+      row.innerHTML = `<div class="rank">–</div><div class="who"><span>${ref.label}</span><em>Reference</em></div>`;
+      const bars = h('div', 'bars');
+      bars.append(bar('gui', A.gui.s2.mean, A.gui.s2.ci, fx(A.gui.s2.mean)));
+      row.append(bars, h('div', 'cost'));
+      const det = h('div', 'more');
+      const N = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+      det.append(h('p', null, `${N[ref.physicians] || ref.physicians} physicians worked the same tasks in the same GUI, with the same request, starting chart and grader as the agents, in ${ref.attempts} attempts with two to four per task.`
+        + (cat === 'Overall' ? ` The 95% interval, ${fx(ref.gui.s2.ci[0])} to ${fx(ref.gui.s2.ci[1])}, covers both physicians and tasks.` : '')));
+      row.append(det);
+      const toggle = () => { const open = row.classList.toggle('open'); row.setAttribute('aria-expanded', String(open)); };
+      row.onclick = toggle;
+      row.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } };
+      box.append(row);
+    }
     costPlot(rows, grade + measure);
   }
   let rs; window.addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(() => costPlot(rows, grade + measure), 200); });

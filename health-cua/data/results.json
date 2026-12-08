@@ -7841,6 +7841,54 @@
    }
   ]
  },
+ "reference": {
+  "label": "Physicians",
+  "physicians": 8,
+  "attempts": 111,
+  "cats": {
+   "Diagnosis": {
+    "gui": {
+     "s2": {
+      "mean": 33.4,
+      "ci": null
+     }
+    }
+   },
+   "Workup": {
+    "gui": {
+     "s2": {
+      "mean": 49.5,
+      "ci": null
+     }
+    }
+   },
+   "Prescribing": {
+    "gui": {
+     "s2": {
+      "mean": 43.1,
+      "ci": null
+     }
+    }
+   },
+   "Treatment planning": {
+    "gui": {
+     "s2": {
+      "mean": 47.2,
+      "ci": null
+     }
+    }
+   }
+  },
+  "gui": {
+   "s2": {
+    "mean": 45.5,
+    "ci": [
+     18.0,
+     73.0
+    ]
+   }
+  }
+ },
  "lb_tasks": [
   {
    "id": "asbestos_exposure",
@@ -8000,7 +8048,7 @@
   }
  ],
  "meta": {
-  "updated": "2026-12-01",
+  "updated": "2026-12-08",
   "evaluated": [
    "2026-10-22",
    "2026-11-29"

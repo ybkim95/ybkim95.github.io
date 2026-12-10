@@ -12,22 +12,29 @@
   const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
   let task = Q.get("task");
   if (task === "decide") task = PID ? CELLS[hash(PID + "|cell") % CELLS.length] : null;
-  const load = src => { const s = document.createElement("script"); s.src = src; document.body.append(s); };
-  if (task === "rate") load("annotate.js?v=14");
-  else if (CELLS.includes(task)) { window.AA_CELL = task; load("decide.js?v=9"); }
+  const load = src => { const s = document.createElement("script"); s.src = src; document.body.appendChild(s); };
+  if (task === "rate") load("annotate.js?v=15");
+  else if (CELLS.includes(task)) { window.AA_CELL = task; load("decide.js?v=15"); }
   else if (PID) {  // nobody is given a task by guess
     for (const s of document.querySelectorAll(".screen")) s.hidden = true;
+    if (window.AAMark) AAMark.mount(document.querySelector("#mark"), { n: 10, sw: 0.3, still: true });
     const el = document.createElement("section"); el.className = "screen center";
     el.innerHTML = `<h1>This link is incomplete</h1><p class="sub">The study cannot start from this link. Please return your submission on Prolific and send the researchers a message. We are sorry for the trouble.</p>`;
     document.querySelector("#app").append(el);
   } else {  // preview: choose what to look at
     for (const s of document.querySelectorAll(".screen")) s.hidden = true;
     document.querySelector("#preview").hidden = false;
-    const name = c => c === "rate" ? "Rating task: the feeling in short texts"
-      : "Decision task: advice on choices between gambles";
+    if (window.AAMark) AAMark.mount(document.querySelector("#mark"), { n: 10, sw: 0.3, still: true });
+    const meta = c => c === "rate"
+      ? { title: "Rating task: the feeling in short texts", desc: "Read 20 short messages and AI replies and rate the writer's emotional tone.", time: "~12–15 min" }
+      : { title: "Decision task: advice on choices between gambles", desc: "Read 30 short messages from people facing a choice between two gambles and recommend an option.", time: "~15–17 min" };
     const el = document.createElement("section"); el.className = "screen";
-    el.innerHTML = `<h1>Study preview</h1><p class="sub">A participant arrives from a Prolific listing and is given one of these tasks. Choose one to look at.</p>` +
-      ["rate", ...CELLS].map(c => `<p><a class="btn" href="?task=${c}">${name(c)}</a></p>`).join("");
+    el.innerHTML = `<h1>Study preview</h1><p class="sub">Participants arrive from Prolific and are assigned directly to one of these two tasks. Select a task to preview the full experience.</p>` +
+      `<div class="task-cards">` +
+      ["advice-mixed", "rate"].map(c => {
+        const m = meta(c);
+        return `<a class="task-card" href="?task=${c}"><div class="tc-top"><span class="tc-title">${m.title}</span><span class="tc-badge">${m.time}</span></div><p class="tc-desc">${m.desc}</p></a>`;
+      }).join("") + `</div>`;
     document.querySelector("#app").append(el);
   }
 })();

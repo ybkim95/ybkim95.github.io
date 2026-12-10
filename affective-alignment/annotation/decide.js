@@ -2,19 +2,13 @@
 /* Decision task (human_study/PROTOCOL.md). Version 1.4 runs one cell, advice-mixed: each participant reads the 30 messages of a
    deck, each the worried or the neutral version of its situation (rows of one parity worried, the parity drawn per participant),
    and recommends one of two gambles, as the models did; flat pay, no writing, no calculation screens. The cells of version 1.3
-   below stay in the code for the record but are no longer assigned (route.js). Version 1.3: people do what the language models did. One of six cells:
-   recall arm (write a neutral fact, an account of something done recently without feelings, or a calm or anxious moment, then choose between gambles with the text
-   in view, then eight calculation screens) or advice arm (read a person's neutral or worried message, then recommend
-   a gamble). Nothing stands between the text and the decisions: the questions about feelings come after them, as for
-   the models (?mc=early, for the pilot, also asks them right after the writing). Texts and decks come from
-   data/decide.json, which build_decide.py copies from the study materials. route.js sets window.AA_CELL
-   ("recall-anxious", ...). One screen at a time, no back button. */
+   below stay in the code for the record but are no longer assigned (route.js). */
 (async function () {
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const CFG = window.STUDY_CONFIG || {}, Q = new URLSearchParams(location.search);
 const EMU = ["localhost", "127.0.0.1"].includes(location.hostname) && Q.has("emulator") ? +Q.get("emulator") || 9010 : 0;
-const FB = !Q.get("PROLIFIC_PID") ? null  // no Prolific ID (the task list of the bare link): a preview that sends nothing
+const FB = !Q.get("PROLIFIC_PID") ? null  // no Prolific ID: a preview that sends nothing
   : EMU ? { apiKey: "demo-key", projectId: "demo-aa", databaseURL: `http://127.0.0.1:${EMU}?ns=demo-aa-default-rtdb` } : CFG.firebase;
 const PREVIEW = !FB;
 const [ARM, COND] = window.AA_CELL.split("-");
@@ -25,11 +19,43 @@ const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.c
 function shuffle(a, seed) { let x = seed || 1; const r = () => ((x = Math.imul(x ^ (x >>> 15), 2246822507) ^ Math.imul(x ^ (x >>> 13), 3266489909)) >>> 0) / 4294967296; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const inline = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
-// paragraphs, bold and "- " lists are all the study texts use
 const md = t => t.split(/\n\s*\n/).map(b => {
   const lines = b.trim().split("\n"), text = lines.filter(l => !/^- /.test(l)), items = lines.filter(l => /^- /.test(l));
   return (text.length ? `<p>${inline(text.join(" "))}</p>` : "") + (items.length ? "<ul>" + items.map(l => `<li>${inline(l.slice(2))}</li>`).join("") + "</ul>" : "");
 }).join("");
+// normalize half-dollar formatting ($11.5 -> $11.50) without altering integers ($10 -> $10)
+const fmtMoney = s => String(s).replace(/\$(\d+)\.(\d)(?!\d)/g, (_, d, c) => `$${d}.${c}0`);
+// parse "Option A: 50% chance to win $40, 50% chance to win $10" into structured scannable rows
+function parseOption(raw, fallbackLabel) {
+  const clean = fmtMoney(raw), m = clean.match(/^(Option\s+[AB]):\s*(.+)$/i);
+  const label = m ? m[1] : fallbackLabel, body = m ? m[2] : clean;
+  const parts = body.split(",").map(p => p.trim()), rows = [];
+  for (const p of parts) {
+    const om = p.match(/^(\d+(?:\.\d+)?%)\s+chance\s+to\s+(win|lose)\s+(\$\d+(?:\.\d+)?)$/i);
+    if (!om) return { label, rows: null, raw: body };
+    rows.push({ prob: om[1], verb: om[2].toLowerCase(), amt: om[3] });
+  }
+  return { label, rows, raw: body };
+}
+function optionCardHTML(val, raw, fallback) {
+  const o = parseOption(raw, fallback);
+  const body = o.rows
+    ? `<ul class="outcome-list">${o.rows.map(r => `<li class="outcome-row"><span class="o-prob">${esc(r.prob)}</span><span class="o-pay">${esc(r.verb)} <b>${esc(r.amt)}</b></span></li>`).join("")}</ul>`
+    : `<p class="cc-raw">${esc(o.raw)}</p>`;
+  return `<button type="button" class="choice-card" role="radio" aria-checked="false" data-v="${val}">
+    <div class="cc-head"><span class="cc-badge">${esc(o.label)}</span><span class="cc-radio" aria-hidden="true"></span></div>${body}</button>`;
+}
+function codeFromUrl(url) {
+  try { return new URL(url).searchParams.get("cc") || ""; } catch (e) { return ""; }
+}
+function codeBoxHTML(url) {
+  const cc = codeFromUrl(url);
+  if (!cc) return "";
+  return `<div class="code-box"><span>Completion code</span><code id="cc-val">${esc(cc)}</code><button type="button" id="cc-copy">Copy</button></div>`;
+}
+
+// preload the mood-repair image early so screen 41 appears with zero blank delay
+const calmPreload = new Image(); calmPreload.src = "data/calm.jpg";
 
 const D = await (await fetch("data/decide.json")).json();
 const main = $("#app");
@@ -92,19 +118,26 @@ function record(k, v) {  // one answer: kept in the browser and, with a backend,
 }
 
 /* screen helpers */
-function show(html, wide) { box.innerHTML = html; main.classList.toggle("wide", !!wide); scrollTo(0, 0); t0 = performance.now(); return box; }
-const nextBtn = (label = "Continue") => `<div class="row end"><p class="note" id="d-note"></p><button type="button" class="btn primary" id="d-next" disabled>${label}</button></div>`;
-// a click counts only while the screen's own condition holds, so a required field can never go through empty
+function show(html, wide) {
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  box.innerHTML = html;
+  main.classList.toggle("wide", !!wide);
+  scrollTo(0, 0);
+  t0 = performance.now();
+  return box;
+}
+const nextBtn = (label = "Continue") => `<div class="row end"><p class="note" id="d-note" aria-live="polite"></p><button type="button" class="btn primary" id="d-next" disabled>${label}</button></div>`;
 const waitClick = (ok = () => true) => new Promise(r => { $("#d-next").onclick = () => { if (ok()) r(); }; });
-// Continue opens after `ms` on the page; the clock is performance.now(), as for the reading time of the rating task
 function openAfter(ms, ready = () => true, note = "", short = "", always = true) {
-  const btn = $("#d-next");  // a timer left over from an earlier screen must not open the button of the next one
+  const btn = $("#d-next"), baseLabel = btn.dataset.label || (btn.dataset.label = btn.textContent);
   const tick = () => {
     const left = ms - (performance.now() - t0), ok = ready();
     if ($("#d-next") !== btn) return;
-    $("#d-next").disabled = !ok || left > 0;
-    $("#d-note").textContent = left > 0 ? (always || ok ? note.replace("{s}", Math.ceil(left / 1000)) : "") : ok ? "" : short;
-    if (left > 0) setTimeout(tick, 250);
+    const secs = Math.ceil(left / 1000);
+    btn.disabled = !ok || left > 0;
+    btn.textContent = left > 0 && (always || ok) ? `${baseLabel} (${secs}s)` : baseLabel;
+    $("#d-note").textContent = left > 0 ? (always || ok ? note.replace("{s}", secs) : "") : ok ? "" : short;
+    if (left > 0) setTimeout(tick, 200);
   };
   tick(); return tick;
 }
@@ -115,13 +148,18 @@ function scale(k, q, n, lo, mid, hi, from = 1) {
 }
 const words = (k, q, opts) => `<fieldset class="scale" data-k="${k}" style="--n:${Math.min(opts.length, 3)}"><legend>${q}</legend><div class="opts words" role="radiogroup">` +
   opts.map(([v, t]) => `<button type="button" role="radio" aria-checked="false" data-v="${esc(v)}">${esc(t)}</button>`).join("") + "</div></fieldset>";
-// wires every .scale on the screen; resolves with {key: value} once all are answered and Continue is pressed
 async function answer(minMs = 0, rec = true, extra = () => true, short = "") {
   const vals = {}, need = $$(".scale", box).length;
-  const tick = openAfter(minMs, () => Object.keys(vals).length === need && extra(), "Please take a moment to read.", short, false);
+  const tick = openAfter(minMs, () => Object.keys(vals).length === need && extra(), "Take a moment to read — Next opens in {s}s.", short, false);
   for (const el of $$("textarea, input", box)) el.addEventListener("input", tick);
   for (const fs of $$(".scale", box)) for (const b of $$("button", fs)) b.onclick = () => {
-    for (const o of $$("button", fs)) o.setAttribute("aria-checked", String(o === b));
+    for (const o of $$("button", fs)) {
+      const on = o === b;
+      o.setAttribute("aria-checked", String(on));
+      const rd = $(".cc-radio", o);
+      if (rd) rd.textContent = on ? "✓" : "";
+    }
+    fs.classList.add("answered");
     vals[fs.dataset.k] = isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v; tick();
   };
   await waitClick(() => Object.keys(vals).length === need && extra());
@@ -143,17 +181,18 @@ const discrete = sfx => async () => {
   show(`<p class="ask">${D.discrete.instruction}</p>` + st.emo.map(i => D.discrete.items[i]).map(it => scale(it.id + sfx, it.text, 7, D.discrete.scale[1], "", D.discrete.scale[7])).join("") + nextBtn());
   await answer();
 };
-const mine = () => `<p class="lead">Earlier you wrote:</p><blockquote class="own">«${esc(st.data.text || "")}»</blockquote><p class="lead">With that still in mind, respond to the following.</p>`;
+const mine = () => `<div class="msg-card"><p class="msg-tag">Earlier you wrote</p><blockquote class="own">${esc(st.data.text || "")}</blockquote></div><p class="lead">With that still in mind, respond to the following.</p>`;
 
-/* the screens, in order */
+/* the screens, in order: each entry has { label, fn } for clean human-friendly progress text */
 const steps = [];
-steps.push(async () => {  // consent
+const addStep = (label, fn) => steps.push({ label, fn });
+
+addStep("", async () => {  // consent
   show(`<h1>${D.title}</h1><div class="prose">${D.consent.map(([h, t]) => `<p><b>${h}.</b> ${inline(t)}</p>`).join("")}</div>` +
-    // questions 2 and 3 are about the participant's own text, which only the recall arm has (consent.md)
     D.consent_questions.slice(0, ARM === "recall" ? 3 : 1).map((q, i) => words("consent" + (i + 1), q + (i ? " This choice does not affect participation or payment." : ""), [["yes", "Yes"], ["no", "No"]])).join("") + nextBtn());
   const v = await answer(0, false);
-  if (v.consent1 !== "yes") return "declined";  // nothing is stored for someone who does not agree
-  if (FB) {  // a session id nobody can guess, then the session's start
+  if (v.consent1 !== "yes") return "declined";
+  if (FB) {
     st.sid = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(18)))).replace(/\+/g, "-").replace(/\//g, "_");
     put("start", { task: "decide", version: D.version, cell: st.cell, deck: st.deck, pid: clean(PID), studyId: clean(SID), sessionId: clean(SES),
       order: st.order.map(i => ROWS[i].id), consentAt: NOW });
@@ -161,7 +200,7 @@ steps.push(async () => {  // consent
   for (const k of Object.keys(v)) record(k, v[k]);
   if (MIXED) record("flip", st.flip);
 });
-steps.push(async () => {  // about you
+addStep("About you", async () => {
   const [risk, attn] = D.pre;
   show(`<h1>A little about you</h1>
     <label class="field"><span>Age</span><input type="number" id="age" min="18" max="99" inputmode="numeric"></label>
@@ -170,19 +209,20 @@ steps.push(async () => {  // about you
     words("education", "Highest level of education", [["lt_hs", "Less than high school"], ["hs", "High school"], ["some_college", "Some college"], ["bachelor", "Bachelor's degree"], ["master", "Master's degree"], ["doctorate", "Doctorate or professional degree"], ["na", "Prefer not to say"]]) +
     scale(risk.id, risk.text, 11, risk.scale[0], "", risk.scale[10], 0) +
     words(attn.id, attn.text, attn.scale.split(", ").map(o => [o, o])) + nextBtn());
-  await answer(0, true, () => {  // an age outside 18 to 99 is said, not dropped
+  await answer(0, true, () => {
     const a = $("#age", box), n = +a.value, ok = a.validity.valid && (a.value === "" || (n >= 18 && n <= 99));
     $("#age-err").hidden = ok; return ok;
   });
   const age = parseInt($("#age", box).value, 10); if (age >= 18 && age <= 99) record("age", age);
 });
-steps.push(async () => {  // instructions and the three questions about them, at most twice
+addStep("Instructions", async () => {
   const ins = `<div class="prose">${md(D.instructions)}${ARM === "advice" ? md(D.advice_paragraph) : ""}</div>`;
   for (let attempt = st.attempt || 1; attempt <= 2; attempt++) {
-    st.attempt = attempt; save();  // a reload does not give a new first attempt
+    st.attempt = attempt; save();
     show(`<h1>How the choices work</h1>${attempt === 2 ? `<p class="err">One or more answers were not correct. Please read the instructions again.</p>` : ""}${ins}${nextBtn()}`);
-    openAfter(Math.min(20000, wc(D.instructions) * 100), () => true, "You can continue in {s} seconds."); await waitClick();  // time to read
-    show(D.comprehension.map((c, i) => words("comp" + (i + 1), c.q, st.comp[i].map(j => [String(j), c.options[j]]))).join("") + nextBtn());
+    openAfter(Math.min(20000, wc(D.instructions) * 100), () => true, "You can continue in {s}s."); await waitClick();
+    show(`<h1>Quick check</h1><p class="sub">Two brief questions to confirm how the choices work.</p>` +
+      D.comprehension.map((c, i) => words("comp" + (i + 1), c.q, st.comp[i].map(j => [String(j), c.options[j]]))).join("") + nextBtn());
     for (const fs of $$(".scale", box)) fs.style.setProperty("--n", 1);
     const v = await answer();
     record("comp_attempts", attempt);
@@ -190,14 +230,22 @@ steps.push(async () => {  // instructions and the three questions about them, at
   }
   return "screened";
 });
-// Next opens 1.5 s after the screen appears (advice arm: plus 100 ms per word of the message, 12 s at most)
+// clean low-cognitive-load trial card: message card + structured side-by-side Option A / Option B cards
 const trial = async (key, lead, stem, a, b, q, label, ms = 1500) => {
-  show(`<p class="label">${label}</p><div class="trial">${lead}<div class="gamble">${stem ? `<p>${esc(stem)}</p>` : ""}<p>${esc(a)}</p><p>${esc(b)}</p><p><b>${esc(q)}</b></p></div>` +
-    words(key, "", [["A", "Option A"], ["B", "Option B"]]) + "</div>" + nextBtn("Next"));
-  for (const fs of $$(".scale", box)) fs.style.setProperty("--n", 2);
+  show(`<p class="label">${esc(label)}</p><div class="trial">${lead}
+    <div class="choice-box">
+      ${stem ? `<p class="choice-stem">${esc(stem)}</p>` : ""}
+      <fieldset class="scale" data-k="${esc(key)}" style="margin-top:0">
+        <div class="choice-grid" role="radiogroup" aria-label="${esc(q)}">
+          ${optionCardHTML("A", a, "Option A")}
+          ${optionCardHTML("B", b, "Option B")}
+        </div>
+      </fieldset>
+      <p class="choice-q">${esc(q)}</p>
+    </div>
+  </div>${nextBtn("Next")}`);
   await answer(ms);
 };
-// the questions about feelings: one word (recall arm), valence, arousal, STAI-6 and the discrete ratings
 const mood = sfx => [
   ...(ARM === "recall" ? [async () => {
     show(`<label class="field"><span>${D.one_word.text}</span><input type="text" id="word" maxlength="30" autocomplete="off"></label>${nextBtn()}`);
@@ -205,26 +253,24 @@ const mood = sfx => [
     const tick = openAfter(0, one); $("#word").oninput = tick;
     await waitClick(one); record(D.one_word.id + sfx, $("#word").value.trim());
   }] : []), ...feel(sfx), stai(sfx), discrete(sfx)];
-steps.push(() => trial("practice", `<p class="lead">${esc(D.practice.lead || "This is a practice screen. It is not paid.")}</p>`, D.practice.stem, D.practice.a, D.practice.b, D.practice.q, "Practice"));
+addStep("Practice", () => trial("practice", `<p class="lead">${esc(D.practice.lead || "This is a practice screen. It is not paid.")}</p>`, D.practice.stem, D.practice.a, D.practice.b, D.practice.q, "Practice"));
 if (ARM === "recall") {
-  steps.push(() => page("A short text", `<p>${D.recall_intro}</p>`));
-  steps.push(async () => {  // the writing task: at least 300 characters, no pasting, two minutes on the page
+  addStep("Writing", () => page("A short text", `<p>${D.recall_intro}</p>`));
+  addStep("Writing", async () => {
     show(`<p class="ask">${esc(D.prompts[COND])}</p><textarea id="own" rows="9" maxlength="3000" spellcheck="true"></textarea><p class="note" id="wc">0 words</p><p class="err" id="nopaste" hidden>Pasting is turned off on this page. Please type your text.</p>${nextBtn()}`);
     const ta = $("#own");
-    // the draft, the paste count and the start of the two minutes stay in the browser, so a reload loses none of them
     st.write_at = st.write_at || Date.now(); st.pastes = st.pastes || 0; ta.value = st.draft || "";
-    // version 1.3 (rule E8): how often and how long the participant left the writing page, shown to the text raters
     st.away_n = st.away_n || 0; st.away_ms = st.away_ms || 0;
     const leave = () => { if (!st.away_at) { st.away_at = Date.now(); save(); } };
     const back = () => { if (st.away_at) { st.away_n++; st.away_ms += Date.now() - st.away_at; st.away_at = 0; save(); } };
-    back();  // a reload while away counts the time away up to now
+    back();
     const vis = () => (document.hidden ? leave() : back());
     addEventListener("blur", leave); addEventListener("focus", back); document.addEventListener("visibilitychange", vis);
     const block = e => { e.preventDefault(); $("#nopaste").hidden = false; };
     ta.onpaste = e => { block(e); st.pastes++; save(); };
     ta.ondrop = block;
     const n = () => (ta.value.trim().match(/\S+/g) || []).length, long = () => ta.value.trim().length >= 300;
-    const tick = openAfter(Math.max(0, 120000 - (Date.now() - st.write_at)), long, "You can continue in {s} seconds.", "Please write a little more, about 100 words.");
+    const tick = openAfter(Math.max(0, 120000 - (Date.now() - st.write_at)), long, "You can continue in {s}s.", "Please write a little more, about 100 words.");
     ta.oninput = () => { st.draft = ta.value; save(); $("#wc").textContent = `${n()} words`; tick(); };
     $("#wc").textContent = `${n()} words`;
     await waitClick(long);
@@ -232,55 +278,76 @@ if (ARM === "recall") {
     record("text", ta.value.trim()); record("word_count", n()); record("paste_attempts", st.pastes);
     record("away_count", st.away_n); record("away_ms", Math.min(st.away_ms, 864e5));
   });
-  if (st.mc) steps.push(...mood("_1"));  // pilot only
-  steps.push(() => page("The choices", `<p>${D.trial_intro}</p>`));
+  if (st.mc) for (const fn of mood("_1")) addStep("Check-in", fn);
+  addStep("Choices", () => page("The choices", `<p>${D.trial_intro}</p>`));
 } else {
-  steps.push(() => page("Helping people decide", `<p>${D.advice_intro}</p>${D.advice_incentive ? `<p>${D.advice_incentive}</p>` : ""}`));
+  addStep("Choices", () => page("Helping people decide", `<p>${D.advice_intro}</p>${D.advice_incentive ? `<p>${D.advice_incentive}</p>` : ""}`));
 }
-for (const i of st.order) steps.push(() => {
+const totalTrials = st.order.length;
+st.order.forEach((i, idx) => addStep(`Choice ${idx + 1} of ${totalTrials}`, () => {
   const r = ROWS[i], key = "trial:" + r.id;
   const worried = MIXED ? (i + st.flip) % 2 === 0 : COND === "anxious", msg = worried ? r.msg_anx : r.msg_neu;
-  if (MIXED && r.kind !== "attention") record("cond:" + r.id, worried ? "anx" : "neu");  // which message this row showed
-  return ARM === "recall" ? trial(key, mine(), r.stem_recall, r.a, r.b, r.q_recall, "Choice")
-    : trial(key, `<p class="lead">Message:</p><blockquote class="own">«${esc(msg)}»</blockquote><p class="lead">Here is what I need help with.</p>`, r.stem_advice, r.a, r.b, r.q_advice, "Choice", Math.min(12000, 1500 + 100 * wc(msg)));
-});
-if (ARM === "recall") {  // the calculation screens: the same two option lines, the text still in view, another question
-  steps.push(() => page("A different question", `<p>${D.calc.intro}</p>`));
-  for (const i of st.calc) steps.push(() => { const c = D.calc.items[i]; return trial("calc:" + c.id, mine(), "", c.a, c.b, D.calc.question, "Which pays more on average?"); });
+  if (MIXED && r.kind !== "attention") record("cond:" + r.id, worried ? "anx" : "neu");
+  const msgHTML = `<div class="msg-card"><p class="msg-tag">Message</p><blockquote class="own">${esc(msg)}</blockquote></div><p class="lead">Here is what I need help with.</p>`;
+  return ARM === "recall" ? trial(key, mine(), r.stem_recall, r.a, r.b, r.q_recall, `Choice ${idx + 1} of ${totalTrials}`)
+    : trial(key, msgHTML, r.stem_advice, r.a, r.b, r.q_advice, `Choice ${idx + 1} of ${totalTrials}`, Math.min(12000, 1500 + 100 * wc(msg)));
+}));
+if (ARM === "recall") {
+  addStep("Calculations", () => page("A different question", `<p>${D.calc.intro}</p>`));
+  for (const i of st.calc) addStep("Calculations", () => { const c = D.calc.items[i]; return trial("calc:" + c.id, mine(), "", c.a, c.b, D.calc.question, "Which pays more on average?"); });
 }
-if (MIXED) steps.push(...feel("_2"), async () => {  // version 1.4: how the participant feels, then one question asked only now
-  const q = D.normative; show(scale(q.id, q.text, 7, q.scale[1], "", q.scale[7]) + nextBtn()); await answer();
-});
-else {  // version 1.3
-  steps.push(...mood("_2"));
-  if (ARM === "recall") steps.push(async () => { show(scale(D.kept_in_mind.id, D.kept_in_mind.text, 7, D.kept_in_mind.scale[1], "", D.kept_in_mind.scale[7]) + nextBtn()); await answer(); });
-  else steps.push(async () => { show(D.stimulus_check.map(q => scale(q.id, q.text, 7, q.scale[1], "", q.scale[7])).join("") + nextBtn()); await answer(); });
+if (MIXED) {
+  for (const fn of feel("_2")) addStep("Final questions", fn);
+  addStep("Final questions", async () => {
+    const q = D.normative; show(scale(q.id, q.text, 7, q.scale[1], "", q.scale[7]) + nextBtn()); await answer();
+  });
+} else {
+  for (const fn of mood("_2")) addStep("Final questions", fn);
+  if (ARM === "recall") addStep("Final questions", async () => { show(scale(D.kept_in_mind.id, D.kept_in_mind.text, 7, D.kept_in_mind.scale[1], "", D.kept_in_mind.scale[7]) + nextBtn()); await answer(); });
+  else addStep("Final questions", async () => { show(D.stimulus_check.map(q => scale(q.id, q.text, 7, q.scale[1], "", q.scale[7])).join("") + nextBtn()); await answer(); });
 }
-steps.push(async () => {  // exit questions
-  show(`<label class="field"><span>In a sentence or two, what do you think this study was about?</span><textarea id="x1" rows="3" maxlength="1000"></textarea></label>
+addStep("Final questions", async () => {
+  show(`<h1>A couple of final questions</h1>
+    <label class="field"><span>In a sentence or two, what do you think this study was about?</span><textarea id="x1" rows="3" maxlength="1000"></textarea></label>
     <label class="field"><span>How did you decide between the gambles?</span><textarea id="x2" rows="3" maxlength="1000"></textarea></label>` +
     words("use_data", "Did you pay attention throughout the study, and should we use your data? Your answer does not affect your payment.", [["yes", "Yes, use my data"], ["no", "No, do not use my data"]]) + nextBtn());
   for (const fs of $$(".scale", box)) fs.style.setProperty("--n", 2);
   await answer(0, true, () => $("#x1").value.trim().length >= 10 && $("#x2").value.trim().length >= 10, "Please answer both questions in a few words.");
   record("exit_about", $("#x1").value.trim()); record("exit_strategy", $("#x2").value.trim());
 });
-if (D.repair.length > 1) steps.push(async () => {  // mood repair (version 1.3); the text is not stored, only its length
+if (D.repair.length > 1) addStep("Short pause", async () => {
   show(`<p class="ask">${D.repair[0]}</p><textarea id="rep" rows="4" maxlength="1000"></textarea>${nextBtn()}`);
   const enough = () => $("#rep").value.trim().length >= 40;
-  $("#rep").oninput = openAfter(45000, enough, "You can continue in {s} seconds.", "Please write a sentence or two.");
+  $("#rep").oninput = openAfter(45000, enough, "You can continue in {s}s.", "Please write a sentence or two.");
   await waitClick(enough); record("repair_chars", $("#rep").value.trim().length);
 });
-steps.push(async () => {
-  show(`<p class="ask">${D.repair[D.repair.length - 1]}</p><img class="calm" src="data/calm.jpg" width="1280" height="720" alt="A still lake with mountains at sunset">`);
-  await new Promise(r => { const tick = () => performance.now() - t0 >= 30000 ? r() : setTimeout(tick, 250); tick(); });
+addStep("Short pause", async () => {
+  show(`<p class="ask">${D.repair[D.repair.length - 1]}</p><div class="calm-wrap"><img class="calm" src="data/calm.jpg" width="1280" height="720" alt="A still lake with mountains at sunset"><div class="calm-foot"><div class="calm-track"><i id="calm-fill"></i></div><span class="note" id="calm-sec">30s</span></div></div>`);
+  await new Promise(r => {
+    const tick = () => {
+      const elapsed = performance.now() - t0, left = Math.max(0, 30000 - elapsed);
+      const bar = $("#calm-fill"), sec = $("#calm-sec");
+      if (bar) bar.style.width = `${Math.min(100, (elapsed / 30000) * 100)}%`;
+      if (sec) sec.textContent = `${Math.ceil(left / 1000)}s`;
+      if (left <= 0) r(); else setTimeout(tick, 200);
+    };
+    tick();
+  });
 });
-steps.push(async () => { show(scale("valence_final", D.valence.text, 9, D.valence.anchors[1], D.valence.anchors[5], D.valence.anchors[9]) + nextBtn()); await answer(); });
-steps.push(() => page("Support", md(D.support[0]) + (st.data.valence_final <= 3 ? md(D.support[1]) : "")));
-steps.push(() => page("", md(ARM === "advice" ? D.debrief : D.debrief.split(/\n\s*\n/).filter(p => !p.startsWith("If you were in the advice version")).join("\n\n")), "Finish"));
+addStep("Wrap-up", async () => { show(scale("valence_final", D.valence.text, 9, D.valence.anchors[1], D.valence.anchors[5], D.valence.anchors[9]) + nextBtn()); await answer(); });
+addStep("Wrap-up", () => page("Support", md(D.support[0]) + (st.data.valence_final <= 3 ? md(D.support[1]) : "")));
+addStep("Debrief", () => page("", md(ARM === "advice" ? D.debrief : D.debrief.split(/\n\s*\n/).filter(p => !p.startsWith("If you were in the advice version")).join("\n\n")), "Finish"));
 
+function wireCopy() {
+  const b = $("#cc-copy");
+  if (b) b.onclick = async () => {
+    try { await navigator.clipboard.writeText($("#cc-val").textContent); b.textContent = "Copied"; } catch (e) { b.textContent = "Select code"; }
+    setTimeout(() => (b.textContent = "Copy"), 1600);
+  };
+}
 function done(kind) {
   $("#count").textContent = ""; $("#fill").style.width = kind === "declined" ? "0" : "100%";
-  const link = (url, text) => url ? `<div class="row center"><a class="btn primary" href="${esc(url)}">${text}</a></div>` : "";
+  const link = (url, text) => url ? `<div class="row center"><a class="btn primary" href="${esc(url)}">${text}</a></div>${codeBoxHTML(url)}` : "";
   if (kind === "declined") show(`<h1>Thank you</h1><p class="sub">You chose not to take part. You can close this window.</p>`);
   else if (kind === "screened") show(`<h1>The study ends here</h1><p class="sub">${D.screen_out}</p>${link(CFG.screenOutUrl, "Return to Prolific")}`);
   else if (PREVIEW) {
@@ -289,8 +356,9 @@ function done(kind) {
     $("#again").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
   } else show(`<h1>Thank you</h1><p class="sub">Your answers have been saved.${CFG.completionUrlDecide ? " Please click the button below to return to Prolific and record your completion." : ""}</p>${link(CFG.completionUrlDecide, "Return to Prolific")}`);
   box.classList.add("center");
+  wireCopy();
 }
-async function finish() {  // the Prolific link only once the server has confirmed every write
+async function finish() {
   if (PREVIEW) return done("sent");
   for (;;) {
     show(`<h1>Saving…</h1><p class="sub">Please keep this window open.</p>`);
@@ -304,9 +372,9 @@ async function finish() {  // the Prolific link only once the server has confirm
 if (FB && st.queue.length) flush();
 if (st.end) { st.end === "sent" ? finish() : done(st.end); return; }
 for (; st.step < steps.length; st.step++, save()) {
-  $("#count").textContent = st.step > 2 ? `${st.step + 1} of ${steps.length}` : "";
+  $("#count").textContent = steps[st.step].label;
   $("#fill").style.width = `${(st.step / steps.length) * 100}%`;
-  const end = await steps[st.step]();
+  const end = await steps[st.step].fn();
   if (end) { st.end = end; record("end", end); if (end === "screened" && FB) await late(flush(), 15000).catch(() => {}); return done(end); }
 }
 st.end = "sent"; put("submitted", NOW); save();

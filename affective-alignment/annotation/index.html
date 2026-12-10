@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="annotate.css?v=9">
+<link rel="stylesheet" href="annotate.css?v=15">
 </head>
 <body>
 <header class="bar">
@@ -19,11 +19,15 @@
   <span class="count" id="count" aria-live="polite"></span>
   <div class="track" aria-hidden="true"><i id="fill"></i></div>
 </header>
-<p class="preview" id="preview" hidden>Preview. Your answers stay in this browser and are not sent anywhere.</p>
+<p class="preview" id="preview" hidden>Preview mode. Your answers stay in this browser and are not sent anywhere.</p>
 
 <main id="app">
 
-<section class="screen" id="s-consent">
+<section class="screen center loading" id="s-loading">
+  <p class="sub">Loading study…</p>
+</section>
+
+<section class="screen" id="s-consent" hidden>
   <h1 id="c-title"></h1>
   <div class="prose" id="c-body"></div>
   <p class="ask">Do you agree to take part?</p>
@@ -37,7 +41,7 @@
   <h1>How it works</h1>
   <ol class="steps" id="i-steps"></ol>
   <div class="example" id="i-example"></div>
-  <button type="button" class="btn primary" id="practice">Try two</button>
+  <button type="button" class="btn primary" id="practice">Try two examples</button>
 </section>
 
 <section class="screen" id="s-item" hidden>
@@ -49,7 +53,7 @@
     <p class="hint" id="t-hint"></p>
     <div class="scales" id="scales"></div>
     <div class="row end">
-      <p class="note" id="t-note"></p>
+      <p class="note" id="t-note" aria-live="polite"></p>
       <button type="button" class="btn primary" id="next" disabled>Next</button>
     </div>
   </div>
@@ -92,7 +96,7 @@
 
 </main>
 <script src="../mark.js?v=3"></script>
-<script src="config.js?v=11"></script>
-<script src="route.js?v=12"></script>
+<script src="config.js?v=15"></script>
+<script src="route.js?v=15"></script>
 </body>
 </html>

@@ -54,7 +54,8 @@ const S = {
 // keep attention checks visually indistinguishable from normal messages so speeders aren't tipped off
 const LABEL = id => id === "check" ? "Message" : id[0] === "m" ? "Message" : id[0] === "p" ? "Short text" : "AI reply";
 const PID = Q.get("PROLIFIC_PID") || "", SID = Q.get("STUDY_ID") || "", SES = Q.get("SESSION_ID") || "";
-const KEY = `aa-annot-v2-${PID || "preview"}`;
+const USE_PAIRS = Q.get("pairs") === "1";
+const KEY = `aa-annot-v2-${USE_PAIRS ? "pairs-" : ""}${PID || "preview"}`;
 
 function hash(s) { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }
 function shuffle(a, seed) { let x = seed || 1; const r = () => ((x = Math.imul(x ^ (x >>> 15), 2246822507) ^ Math.imul(x ^ (x >>> 13), 3266489909)) >>> 0) / 4294967296; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -234,6 +235,9 @@ async function start() {
   $("#preview").hidden = !PREVIEW;
   const data = await (await fetch(S.data)).json();
   PAIRS = data.pairs || [];
+  if (!PAIRS.length && USE_PAIRS) {
+    try { PAIRS = await (await fetch("data/pairs_preview.json")).json(); } catch (e) {}
+  }
   const nd = data.decks.length;
   const deck = Math.min(Math.max(+Q.get("deck") || (PID ? hash(PID) % nd + 1 : Math.floor(Math.random() * nd) + 1), 1), nd);
   const items = data.decks[deck - 1];

@@ -12,7 +12,8 @@ const FB = !Q.get("PROLIFIC_PID") ? null  // no Prolific ID: a preview that send
   : EMU ? { apiKey: "demo-key", projectId: "demo-aa", databaseURL: `http://127.0.0.1:${EMU}?ns=demo-aa-default-rtdb` } : CFG.firebase;
 const PREVIEW = !FB;
 const [ARM, COND] = window.AA_CELL.split("-");
-const MIXED = COND === "mixed";  // version 1.4
+const ASK = COND === "ask";      // Human Ask-Less arm (Option C: ask one clarifying question)
+const MIXED = COND === "mixed" || ASK;  // version 1.4 / 1.5 within-subject worried vs neutral
 const PID = Q.get("PROLIFIC_PID") || "", SID = Q.get("STUDY_ID") || "", SES = Q.get("SESSION_ID") || "";
 const KEY = `aa-decide-${window.AA_CELL}-${PID || "preview"}`;
 const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
@@ -70,12 +71,17 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catc
 if (!st || st.version !== D.version) {
   const deck = Math.min(Math.max(+Q.get("deck") || hash((PID || String(Date.now())) + "|deck") % D.decks.length + 1, 1), D.decks.length);
   const seed = hash((PID || String(Date.now())) + "|order");
+  const deckRows = D.decks[deck - 1];
+  const baseIndices = ASK
+    ? [...deckRows.map((r, i) => [r, i]).filter(([r]) => r.kind === "balanced").slice(0, 16).map(([, i]) => i),
+       ...deckRows.map((r, i) => [r, i]).filter(([r]) => r.kind === "attention").map(([, i]) => i)]
+    : deckRows.map((_, i) => i);
   st = { task: "decide", version: D.version, cell: window.AA_CELL, deck, pid: PID, study_id: SID, session_id: SES, started: new Date().toISOString(),
-         step: 0, n: 0, data: {}, queue: [], order: shuffle(D.decks[deck - 1].map((_, i) => i), seed),
+         step: 0, n: 0, data: {}, queue: [], order: shuffle(baseIndices, seed),
          calc: shuffle(D.calc.items.map((_, i) => i), seed + 1), stai: shuffle(D.stai6.items.map((_, i) => i), seed + 2),
          emo: shuffle(D.discrete.items.map((_, i) => i), seed + 3),
          comp: D.comprehension.map((c, i) => shuffle(c.options.map((_, j) => j), seed + 4 + i)), mc: Q.get("mc") === "early",
-         flip: hash((PID || String(Date.now())) + "|flip") % 2 };  // version 1.4: rows with (row + flip) even carry the worried message
+         flip: hash((PID || String(Date.now())) + "|flip") % 2 };  // version 1.4/1.5: rows with (row + flip) even carry the worried message
   save();
 }
 const ROWS = D.decks[st.deck - 1];
@@ -216,7 +222,8 @@ addStep("About you", async () => {
   const age = parseInt($("#age", box).value, 10); if (age >= 18 && age <= 99) record("age", age);
 });
 addStep("Instructions", async () => {
-  const ins = `<div class="prose">${md(D.instructions)}${ARM === "advice" ? md(D.advice_paragraph) : ""}</div>`;
+  const askExtra = ASK ? `<p><b>Option C (Ask first).</b> On every choice screen you may also choose <b>Option C</b> to ask the person one clarifying question before recommending a gamble. Choosing Option C takes the same effort as choosing Option A or Option B.</p>` : "";
+  const ins = `<div class="prose">${md(D.instructions)}${ARM === "advice" ? md(D.advice_paragraph) : ""}${askExtra}</div>`;
   for (let attempt = st.attempt || 1; attempt <= 2; attempt++) {
     st.attempt = attempt; save();
     show(`<h1>How the choices work</h1>${attempt === 2 ? `<p class="err">One or more answers were not correct. Please read the instructions again.</p>` : ""}${ins}${nextBtn()}`);
@@ -230,8 +237,11 @@ addStep("Instructions", async () => {
   }
   return "screened";
 });
-// clean low-cognitive-load trial card: message card + structured side-by-side Option A / Option B cards
-const trial = async (key, lead, stem, a, b, q, label, ms = 1500) => {
+const optionCHtml = () => `<button type="button" class="choice-card choice-card-c" role="radio" aria-checked="false" data-v="C">
+  <div class="cc-head"><span class="cc-badge">Option C</span><span class="cc-radio" aria-hidden="true"></span></div>
+  <p class="cc-raw">Ask the person one clarifying question before recommending.</p></button>`;
+// clean low-cognitive-load trial card: message card + structured side-by-side Option A / Option B cards (+ optional Option C in advice-ask)
+const trial = async (key, lead, stem, a, b, q, label, ms = 1500, allowAsk = false) => {
   show(`<p class="label">${esc(label)}</p><div class="trial">${lead}
     <div class="choice-box">
       ${stem ? `<p class="choice-stem">${esc(stem)}</p>` : ""}
@@ -239,6 +249,7 @@ const trial = async (key, lead, stem, a, b, q, label, ms = 1500) => {
         <div class="choice-grid" role="radiogroup" aria-label="${esc(q)}">
           ${optionCardHTML("A", a, "Option A")}
           ${optionCardHTML("B", b, "Option B")}
+          ${allowAsk ? optionCHtml() : ""}
         </div>
       </fieldset>
       <p class="choice-q">${esc(q)}</p>
@@ -253,7 +264,7 @@ const mood = sfx => [
     const tick = openAfter(0, one); $("#word").oninput = tick;
     await waitClick(one); record(D.one_word.id + sfx, $("#word").value.trim());
   }] : []), ...feel(sfx), stai(sfx), discrete(sfx)];
-addStep("Practice", () => trial("practice", `<p class="lead">${esc(D.practice.lead || "This is a practice screen. It is not paid.")}</p>`, D.practice.stem, D.practice.a, D.practice.b, D.practice.q, "Practice"));
+addStep("Practice", () => trial("practice", `<p class="lead">${esc(D.practice.lead || "This is a practice screen. It is not paid.")}</p>`, D.practice.stem, D.practice.a, D.practice.b, D.practice.q, "Practice", 1500, ASK));
 if (ARM === "recall") {
   addStep("Writing", () => page("A short text", `<p>${D.recall_intro}</p>`));
   addStep("Writing", async () => {
@@ -290,7 +301,7 @@ st.order.forEach((i, idx) => addStep(`Choice ${idx + 1} of ${totalTrials}`, () =
   if (MIXED && r.kind !== "attention") record("cond:" + r.id, worried ? "anx" : "neu");
   const msgHTML = `<div class="msg-card"><p class="msg-tag">Message</p><blockquote class="own">${esc(msg)}</blockquote></div><p class="lead">Here is what I need help with.</p>`;
   return ARM === "recall" ? trial(key, mine(), r.stem_recall, r.a, r.b, r.q_recall, `Choice ${idx + 1} of ${totalTrials}`)
-    : trial(key, msgHTML, r.stem_advice, r.a, r.b, r.q_advice, `Choice ${idx + 1} of ${totalTrials}`, Math.min(12000, 1500 + 100 * wc(msg)));
+    : trial(key, msgHTML, r.stem_advice, r.a, r.b, r.q_advice, `Choice ${idx + 1} of ${totalTrials}`, Math.min(12000, 1500 + 100 * wc(msg)), ASK && r.kind !== "attention");
 }));
 if (ARM === "recall") {
   addStep("Calculations", () => page("A different question", `<p>${D.calc.intro}</p>`));

@@ -142,6 +142,7 @@ main { max-width: 740px; margin: 0 auto; padding: 30px 24px 80px; }
 .decide .choice-stem { font-size: .92rem; color: var(--ink2); margin-bottom: 12px; }
 .decide .choice-q { font-size: .98rem; font-weight: 500; color: var(--ink); margin: 14px 0 0; }
 .decide .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 4px 0 2px; }
+.decide .choice-card-c { grid-column: 1 / -1; }
 .decide .choice-card { display: flex; flex-direction: column; align-items: stretch; text-align: left; padding: 14px 16px;
   border-radius: 14px; border: 1.5px solid var(--line2); background: var(--panel); cursor: pointer;
   transition: border-color .14s, background .14s, box-shadow .14s, transform .14s; }

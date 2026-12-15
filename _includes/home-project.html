@@ -1,24 +1,24 @@
 {% assign primary = project.links | first %}
-<article class="project{% unless project.venue %} early{% endunless %}"
+{% assign video = project.video %}
+{% if project.youtube %}
+  {% assign video = project.youtube | prepend: 'https://www.youtube.com/watch?v=' %}
+{% endif %}
+<article class="project"
          data-topics="{{ project.topics | join: ' ' }}{% if project.selected %} Selected{% endif %}">
-  {% if project.video %}
-    <a class="figure demo" href="{{ project.video }}" aria-label="Watch the Health-CUA demo" data-demo>
+  {% if video %}
+    <a class="figure demo" href="{{ video }}" aria-label="Watch video: {{ project.video_title | default: project.title | escape }}" data-demo{% if project.youtube %} data-youtube="{{ project.youtube }}"{% endif %}>
       <img alt="" src="/assets/images/home/{{ project.image }}" loading="lazy">
-      <span><i class="fa fa-play" aria-hidden="true"></i> 2:37</span>
-    </a>
-  {% elsif project.venue %}
-    <a class="figure zoom" href="/assets/images/home/{{ project.image }}" aria-label="Enlarge figure: {{ project.title | escape }}">
-      <img src="/assets/images/home/{{ project.image }}" loading="lazy" alt="{{ project.alt | escape }}">
-      <i class="fa fa-search-plus" aria-hidden="true"></i>
+      <span><i class="fa fa-play" aria-hidden="true"></i> {{ project.duration }}</span>
     </a>
   {% else %}
-    <a class="figure" href="{{ primary[1] }}" tabindex="-1" aria-hidden="true">
-      <img src="/assets/images/home/{{ project.image }}" loading="lazy" alt="">
+    <a class="figure zoom{% if project.distinction == 'Cover' %} cover{% endif %}" href="/assets/images/home/{{ project.full_image | default: project.image }}" aria-label="Enlarge figure: {{ project.title | escape }}">
+      <img src="/assets/images/home/{{ project.image }}" loading="lazy" alt="{{ project.alt | escape }}">
+      <i class="fa fa-search-plus" aria-hidden="true"></i>
     </a>
   {% endif %}
   <div>
     <div class="venue{% if project.venue == 'Preprint' %} preprint{% endif %}">
-      {{ project.venue | default: 'Project' }} <span>{{ project.year }}</span>
+      {{ project.venue | default: 'Project' }}{% if project.year %} <span>{{ project.year }}</span>{% endif %}
       {% if project.distinction %}<strong>{{ project.distinction }}</strong>{% endif %}
     </div>
     <h3><a href="{{ primary[1] }}">{{ project.title | escape }}</a></h3>
@@ -39,8 +39,8 @@
         {% endcase %}
         <a href="{{ link[1] }}"><i class="fa fa-{{ icon }}" aria-hidden="true"></i>{{ link[0] }}</a>
       {% endfor %}
-      {% if project.video %}
-        <a href="{{ project.video }}" data-demo><i class="fa fa-play-circle-o" aria-hidden="true"></i>Demo</a>
+      {% if video %}
+        <a href="{{ video }}" {% if project.youtube %}target="_blank" rel="noopener"{% else %}data-demo{% endif %}><i class="fa fa-play-circle-o" aria-hidden="true"></i>{% if project.youtube %}YouTube{% else %}Demo{% endif %}</a>
       {% endif %}
     </div>
     {% if project.credit %}

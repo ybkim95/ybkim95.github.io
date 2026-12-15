@@ -1,4 +1,4 @@
-# The first link is the destination for the title and thumbnail.
+# The first link opens from the title. Thumbnails open a video or a full-size figure.
 - title: 'Health-CUA: Evaluating Clinical Computer-Using Agents in Electronic Health Records'
   selected: true
   topics: [Agents, Safety, Health]
@@ -7,6 +7,7 @@
   authors: Health-CUA Team
   summary: Agents tackle 355 clinical tasks through an API or on screen. The grader checks what changed in the record, not just what the agent reported.
   image: health-cua.webp
+  duration: '2:37'
   video: /health-cua/assets/video/overview.mp4
   links:
     Project: /health-cua/
@@ -16,12 +17,12 @@
 - title: An AI Co-Data-Scientist for Prioritizing Candidate Biomarkers from Wearable Sensor Data
   selected: true
   topics: [Agents, Health]
-  venue: Preprint
-  year: 2026
+  venue: Under revision at Nature Medicine
   authors: Yubin Kim, Salman Rahman, Samuel Schmidgall, Chunjong Park, et al.
   summary: CoDaS proposes candidate biomarkers from wearable data and tests whether the associations hold up across independent analyses.
-  image: codas_teaser.webp
-  alt: CoDaS workflow from hypothesis generation to adversarial validation
+  image: codas.webp
+  video: /assets/images/home/codas.mp4
+  duration: '0:36'
   links:
     Paper: https://arxiv.org/abs/2604.14615
     PDF: https://arxiv.org/pdf/2604.14615
@@ -75,7 +76,7 @@
   topics: [Agents, Health]
   venue: NeurIPS
   year: 2024
-  distinction: Oral
+  distinction: Oral (top 0.39%)
   authors: Yubin Kim, Chanwoo Park, Hyewon Jeong, Yik Siu Chan, et al.
   summary: MDAgents chooses between a single model and a team of specialists based on the complexity of each medical question.
   image: new_mdagents.webp
@@ -85,6 +86,76 @@
     Project: https://mdagents2024.github.io/
     Code: https://github.com/mitmedialab/MDAgents
     Talk: https://neurips.cc/virtual/2024/oral/97988
+
+- title: Measuring AI Agents as Teammates with Collaborative Intelligence
+  topics: [Agents, Safety, Human-AI]
+  venue: Under review at Nature Machine Intelligence
+  authors: Sean Wu, Aneesh Pappu, Jiaru Zou, Yubin Kim, et al.
+  summary: The Collaborative Intelligence Benchmark tests eight teamwork skills across 240 tasks, from sharing information to checking a teammate's work.
+  image: ci.webp
+  alt: Eight dimensions of teamwork and the benchmark's solo and team settings
+  links:
+    Paper: https://arxiv.org/abs/2611.02633
+    Benchmark: https://zou-group.github.io/collaborative-intelligence/
+    Code: https://github.com/zou-group/collaborative-intelligence
+
+- title: 'TeamGym: A Gym for Team Decision-Making by AI Agents with Distributed Information'
+  topics: [Agents]
+  venue: Under review at ICLR 2027
+  authors: Chanwoo Park, Jaywoong Jeong, Zachary Wojtowicz, Yubin Kim, et al.
+  summary: TeamGym splits key facts among agents to test whether they find, share and combine the information needed for a joint decision.
+  image: teamgym.webp
+  alt: Private information flows through a team discussion into a joint decision
+  links:
+    Paper: https://arxiv.org/abs/2610.37571
+    PDF: https://arxiv.org/pdf/2610.37571
+
+- title: Training language models in simulation for psychiatric intake
+  topics: [Agents, Health]
+  venue: Preprint
+  year: 2026
+  authors: Samuel Schmidgall, Tim Strother, Alex Bijamov, &hellip;, Yubin Kim, et al.
+  summary: Psychiatrists evaluated whether training in simulated interviews improved how language models conducted psychiatric intake.
+  image: intake.webp
+  alt: Simulation training and evaluation with standardized patients
+  links:
+    Paper: https://arxiv.org/abs/2610.40476
+    PDF: https://arxiv.org/pdf/2610.40476
+
+- title: Persistent Partners Raise Prices Among Learning Agents
+  topics: [Agents, Safety]
+  venue: Preprint
+  year: 2026
+  authors: Paul-Peter Arslan, Yubin Kim, Xiao Xiao
+  summary: Pricing agents learned to charge more when they repeatedly faced the same competitor instead of rotating among competitors.
+  image: partners.webp
+  alt: Pricing outcomes for fixed and shuffled pairs of learning agents
+  links:
+    Paper: https://arxiv.org/abs/2609.35402
+    PDF: https://arxiv.org/pdf/2609.35402
+
+- title: Locating Hidden Failures Makes Long-Horizon Agents More Reliable
+  topics: [Agents, Safety]
+  venue: Preprint
+  year: 2026
+  authors: Salman Rahman, Yubin Kim, Mihir Parmar, et al.
+  summary: We traced errors across 2,518 agent runs and trained a verifier to locate the first mistake, even when the final answer looked correct.
+  image: failure.webp
+  alt: A hidden failure in an apparently successful run and how the Scout verifier locates errors
+  links:
+    Paper: https://arxiv.org/abs/2609.17930
+    PDF: https://arxiv.org/pdf/2609.17930
+
+- title: 'MatrAIx: Simulating the World with 8.3 Billion Persona Agents'
+  topics: [Agents]
+  venue: Under revision at Nature
+  authors: Xiaomin Li, Yuexing Hao, Jianheng Hou, &hellip;, Yubin Kim, et al.
+  summary: MatrAIx uses simulated users drawn from 8.3 billion persona profiles to test how different populations interact with AI systems.
+  image: matraix.webp
+  alt: Persona generation, simulated users and product testing in MatrAIx
+  links:
+    Paper: https://arxiv.org/abs/2608.04205
+    Project: https://matraix.ai/research/persona-8b.html
 
 - title: 'TeamBench: Evaluating Agent Coordination under Enforced Role Separation'
   topics: [Agents]
@@ -113,11 +184,49 @@
     PDF: https://arxiv.org/pdf/2605.22759
     Blog: https://research.google/blog/sensorfm-towards-a-general-intelligence-and-interface-for-wearable-health-data/
 
+- title: "Social Human Robot Embodied Conversation (SHREC) Dataset: Benchmarking Foundational Models' Social Reasoning"
+  topics: [Robotics, Human-AI]
+  venue: RSS
+  year: 2026
+  authors: Dong Won Lee, Yubin Kim, Sooyeon Jeong, Denison Guvenoz, et al.
+  summary: SHREC tests whether models can spot and explain social errors in 400 videos of real interactions between people and robots.
+  image: shrec.webp
+  alt: Eight tasks for evaluating social reasoning in human-robot conversations
+  links:
+    Paper: https://roboticsproceedings.org/rss22/p113.html
+    PDF: https://arxiv.org/pdf/2504.13898
+
+- title: 'VocalAgent: Large Language Models for Vocal Health Diagnostics with Safety-Aware Evaluation'
+  topics: [Health, Safety, Agents]
+  venue: Interspeech
+  year: 2025
+  distinction: Oral
+  authors: Yubin Kim, Taehan Kim, Wonjune Kang, Eugene Park, et al.
+  summary: VocalAgent combines voice recordings with clinical context to assess voice disorders. We evaluated both diagnostic accuracy and safety.
+  image: vocal.webp
+  alt: VocalAgent processes a voice sample and a clinical question using an audio encoder and a language model
+  links:
+    Paper: https://www.isca-archive.org/interspeech_2025/kim25_interspeech.html
+    Project: https://han811.github.io/VocalAgent2025/
+    PDF: https://arxiv.org/pdf/2505.13577
+
+- title: 'BehaviorSFT: Behavioral Token Conditioning for Health Agents Across the Proactivity Spectrum'
+  topics: [Health, Agents, Safety]
+  venue: Findings of EMNLP
+  year: 2025
+  authors: Yubin Kim, Zhiyuan Hu, Hyewon Jeong, Eugene W Park, et al.
+  summary: BehaviorSFT trains health agents to decide when to answer directly and when to flag missing information or risks.
+  image: behavior.webp
+  alt: Examples of proactive and reactive behaviors in clinical conversations
+  links:
+    Paper: https://aclanthology.org/2025.findings-emnlp.520/
+    Project: https://behavior-adaptation.github.io/
+
 - title: 'Tiered Agentic Oversight: A Hierarchical Multi-Agent System for Healthcare Safety'
   topics: [Safety, Agents, Health]
-  venue: AI Cures
+  venue: ICML Multi-Agent Systems Workshop
   year: 2025
-  distinction: Spotlight
+  distinction: AI Cures Spotlight
   authors: Yubin Kim, Hyewon Jeong, Chanwoo Park, Eugene Park, et al.
   summary: The system routes higher-risk medical questions to additional reviewers while allowing simpler cases to proceed with less oversight.
   image: tao_main5.webp
@@ -128,17 +237,56 @@
     Code: https://github.com/tiered-agentic-oversight/tao
 
 - title: 'Social robots as conversational catalysts: Enhancing long-term human-human interaction at home'
-  topics: [Robotics]
+  topics: [Robotics, Human-AI]
   venue: Science Robotics
   year: 2025
   distinction: Cover
   authors: Huili Chen, Yubin Kim, Kejia Patterson, Cynthia Breazeal, Hae Won Park
   summary: In a home study with over 70 families, a robot that joined shared reading helped parents and children have more reciprocal conversations.
-  image: jibo.webp
-  alt: A social robot alongside a tablet for shared reading
+  image: science-robotics-cover.webp
+  full_image: science-robotics-cover.jpg
+  alt: March 2025 Science Robotics cover showing a child reading with a parent and Jibo
   links:
     Paper: https://www.science.org/doi/10.1126/scirobotics.adk3307
+    Cover: https://robots.media.mit.edu/wp-content/uploads/sites/2/2025/03/scirobotics.2025.10.issue-100.largecover.jpg
     PubMed: https://pubmed.ncbi.nlm.nih.gov/40073083/
+
+- title: Medical Hallucinations in Foundation Models and Their Impact on Healthcare
+  topics: [Health, Safety]
+  venue: Preprint
+  year: 2025
+  authors: Yubin Kim, Hyewon Jeong, Shan Chen, et al.
+  summary: We categorize how foundation models introduce errors in medical settings and examine their consequences for patient care.
+  image: hallucinations.webp
+  alt: Taxonomy of medical hallucinations in foundation models
+  links:
+    Paper: https://arxiv.org/abs/2503.05777
+    Project: https://medical-hallucination2025.github.io/
+
+- title: 'EmpathicStories++: A Multimodal Dataset for Empathy towards Personal Experiences'
+  topics: [Human-AI]
+  venue: Findings of ACL
+  year: 2024
+  authors: Jocelyn Shen*, Yubin Kim*, Mohit Hulse, et al.
+  summary: EmpathicStories++ connects personal stories with listeners' facial expressions, speech and self-reported empathy.
+  image: empathy.webp
+  alt: Facial expressions, audio and text from storytelling sessions
+  links:
+    Paper: https://aclanthology.org/2024.findings-acl.268/
+    Project: https://mitmedialab.github.io/empathic-stories-multimodal/
+
+- title: 'Diffusion-EDFs: Bi-equivariant Denoising Generative Modeling on SE(3) for Visual Robotic Manipulation'
+  topics: [Robotics]
+  venue: CVPR
+  year: 2024
+  authors: Hyunwoo Ryu, Jiwoo Kim, Hyunseok An, &hellip;, Yubin Kim, et al.
+  summary: A diffusion model learns how to pick up and place unfamiliar objects from a few demonstrations.
+  image: diffusion.webp
+  alt: A robot learns to pick up a mug and place it on a hanger
+  links:
+    Paper: https://arxiv.org/abs/2309.02685
+    Project: https://sites.google.com/view/diffusion-edfs
+    Code: https://github.com/tomato1mule/diffusion_edf
 
 - title: 'Health-LLM: Large Language Models for Health Prediction via Wearable Sensor Data'
   topics: [Health]
@@ -153,11 +301,37 @@
     Project: https://health-llm.github.io/
     Code: https://github.com/mitmedialab/Health-LLM
 
+- title: 'HIINT: Historical, Intra- and Inter-personal Dynamics Modeling with Cross-person Memory Transformer'
+  topics: [Human-AI]
+  venue: ICMI
+  year: 2023
+  authors: Yubin Kim, Dong Won Lee, Paul Pu Liang, et al.
+  summary: HIINT tracks how each speaker's words and behavior shape engagement and rapport over a conversation.
+  image: hiint.webp
+  alt: Cross-person memory connects earlier and later interactions across speakers
+  links:
+    Paper: https://arxiv.org/abs/2305.12369
+    PDF: https://arxiv.org/pdf/2305.12369
+
+- title: 'Multipar-T: Multiparty-Transformer for Capturing Contingent Behaviors in Group Conversations'
+  topics: [Human-AI]
+  venue: IJCAI
+  year: 2023
+  authors: Dong Won Lee, Yubin Kim, Rosalind Picard, Cynthia Breazeal, Hae Won Park
+  summary: Multipar-T models how participants in a group conversation respond to one another over time.
+  image: multipart.webp
+  alt: Cross-person attention and temporal modeling for multiparty conversations
+  links:
+    Paper: https://www.ijcai.org/proceedings/2023/0433.pdf
+    PDF: https://arxiv.org/pdf/2304.12204
+
 - title: Joint Engagement Classification using Video Augmentation Techniques for Multi-person HRI in the wild
-  topics: [Robotics]
+  topics: [Robotics, Human-AI]
   venue: AAMAS
   year: 2023
+  distinction: Oral
   authors: Yubin Kim, Huili Chen, Sharifa Algohwinem, Cynthia Breazeal, Hae Won Park
+  summary: We tested how video augmentation helps models recognize when people are engaged in a shared activity with a robot.
   image: item-1-hcai.webp
   alt: Video frames from the joint engagement study
   links:
@@ -165,43 +339,61 @@
     Project: /xai.html
 
 - title: Conversational AI Agents for Elder Care
-  topics: [Agents, Robotics, Health]
+  topics: [Agents, Robotics, Health, Human-AI]
   year: 2022
+  summary: A conversational agent uses Fitbit data to help older adults reflect on their well-being and keep track of medication.
   image: item-2-elder-care.webp
+  alt: A Jibo robot with medication and a glass of water
   links:
     Project: /conversational.html
 
 - title: An App for Parent-Child Story Reading
-  topics: [Robotics]
+  topics: [Robotics, Human-AI]
   year: 2022
+  summary: Parents and children can start shared reading sessions at home without a researcher present.
   image: dyadic.webp
+  alt: The shared reading app and its story selection screen
   links:
     Project: /dyadic_app.html
 
 - title: 'MineRL: Training AI Agents in Open-World Environments'
   topics: [Agents]
   year: 2022
+  summary: We broke a long Minecraft task into subtasks and compared how agents learned to gather resources.
   image: item-4-minerl.webp
+  alt: Minecraft environment used to train MineRL agents
   links:
     Project: /minerl.html
 
 - title: 'Servi: An Indoor Serving Robot'
   topics: [Robotics]
-  year: 2019
+  venue: Bear Robotics
+  year: 2019-2022
+  youtube: ZnIhjOCJOYI
+  duration: '1:51'
+  video_title: Bear Robotics, Servi Plus workflow demo
+  summary: At Bear Robotics, I worked on mapping and localization for Servi and Pennybot using LiDAR, inertial sensors and depth cameras.
   image: bear_robotics3.webp
   links:
     Project: /bearrobotics.html
 
 - title: ICRA RoboMaster AI Challenge
   topics: [Robotics]
+  venue: Team Roboin, Yonsei University
   year: 2019
+  youtube: oJdBfSafWjM
+  duration: '4:36'
+  video_title: ICRA 2019 RoboMaster AI Challenge, Team Roboin technical report
+  summary: Our team from Yonsei University took third prize at the international final in Montreal.
   image: icra.webp
   links:
     Project: /icra.html
 
 - title: Digital Companion Robot Design for Older Adults
-  topics: [Robotics, Health]
+  topics: [Robotics, Health, Human-AI]
   year: 2018
+  summary: We studied daily routines with 22 older adults and used their feedback to design a companion robot.
   image: item-3-digital-companion.webp
+  alt: Two companion robot prototypes for older adults
   links:
     Project: /tdrc.html

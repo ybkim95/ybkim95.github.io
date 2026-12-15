@@ -2,7 +2,7 @@
 - month: '2026-12'
   text: Released <a href="/health-cua/">Health-CUA</a>, an environment for evaluating clinical computer-using agents in electronic health records.
 - month: '2026-12'
-  text: Our abstract on prioritizing biomarkers from wearable data was accepted at a <a href="https://natureconferences.streamgo.live/digital-biomarkers/lobby">Nature Conference</a>.
+  text: Our work on prioritizing biomarkers from wearable data was accepted at a <a href="https://natureconferences.streamgo.live/digital-biomarkers/lobby">Nature Conference</a>.
 - month: '2026-11'
   text: 'Preprint: <a href="https://zou-group.github.io/collaborative-intelligence/">Measuring AI Agents as Teammates with Collaborative Intelligence</a>.'
 - month: '2026-10'
@@ -32,7 +32,7 @@
 - month: '2026-04'
   text: Our <a href="https://arxiv.org/abs/2504.13898">SHREC dataset for evaluating social reasoning</a> was accepted at RSS 2026.
 - month: '2026-04'
-  text: 'Preprint: <a href="https://arxiv.org/abs/2604.14615">An AI Co-Data-Scientist for Prioritizing Candidate Biomarkers from Wearable Sensor Data</a>.'
+  text: Introduced <a href="https://arxiv.org/abs/2604.14615">CoDaS</a>, an AI co-data-scientist for prioritizing candidate biomarkers from wearable sensor data.
 - month: '2026-03'
   text: Gave an invited talk on scaling agent systems at Samsung Research.
 - month: '2026-02'
@@ -56,7 +56,7 @@
 - month: '2025-03'
   text: <a href="https://www.science.org/doi/10.1126/scirobotics.adk3307">Social robots as conversational catalysts</a> appeared on the cover of <em>Science Robotics</em>.
 - month: '2024-09'
-  text: <a href="https://mdagents2024.github.io/">MDAgents</a> was accepted for an oral presentation at NeurIPS 2024.
+  text: <a href="https://mdagents2024.github.io/">MDAgents</a> was accepted for an oral presentation at NeurIPS 2024 (top 0.39%).
 - month: '2024-07'
   text: <a href="https://mitmedialab.github.io/empathic-stories-multimodal/">EmpathicStories++</a> was accepted to Findings of ACL 2024.
 - month: '2024-05'

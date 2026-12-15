@@ -69,7 +69,7 @@
       <div class="project-heading">
         <h2 id="projects-title">Projects</h2>
         <div class="filters" role="group" aria-label="Filter projects" hidden>
-          {% assign filters = 'Selected,All,Agents,Safety,Health,Robotics' | split: ',' %}
+          {% assign filters = 'Selected,All,Agents,Safety,Health,Robotics,Human-AI' | split: ',' %}
           {% for filter in filters %}
             <button type="button" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ filter }}</button>
           {% endfor %}
@@ -118,7 +118,8 @@
 
   <dialog id="preview" aria-label="Project preview">
     <form method="dialog"><button aria-label="Close preview" title="Close preview"><i class="fa fa-times" aria-hidden="true"></i></button></form>
-    <video hidden controls playsinline preload="none" width="1920" height="1080" aria-label="Health-CUA overview"></video>
+    <video hidden controls playsinline preload="none" width="1920" height="1080"></video>
+    <iframe hidden title="Project video" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
     <img hidden alt="">
   </dialog>
 </body>

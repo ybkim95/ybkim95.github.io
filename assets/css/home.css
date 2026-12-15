@@ -129,6 +129,8 @@ details[open] summary i { transform: rotate(180deg); }
 .figure:not(.demo):hover { outline: 1px solid var(--accent); }
 .zoom { cursor: zoom-in; }
 .zoom img { padding: 3%; }
+.zoom.cover { background: #292b24; }
+.zoom.cover img { padding: 0; }
 .zoom i {
   position: absolute;
   bottom: 6px;
@@ -164,7 +166,7 @@ details[open] summary i { transform: rotate(180deg); }
 .venue span { font-weight: 450; margin-left: 3px; }
 .venue strong { color: var(--accent); }
 .venue strong::before { content: " / "; color: var(--muted); font-weight: 400; margin: 0 4px; }
-.preprint, .early .venue { color: var(--muted); }
+.preprint { color: var(--muted); }
 .project h3 { font-size: 19px; line-height: 1.34; font-weight: 550; margin: 4px 0 5px; text-wrap: pretty; }
 .project h3 a { color: var(--ink); }
 .authors, .project small { font-size: 13px; line-height: 1.55; color: var(--muted); }
@@ -174,8 +176,6 @@ details[open] summary i { transform: rotate(180deg); }
 .resources a { gap: 6px; font-size: 13px; min-height: 29px; }
 .resources .fa { font-size: 14px; }
 .project small { display: block; font-size: 11px; margin-top: 8px; }
-.early { grid-template-columns: 16% 1fr; padding: 18px 0; }
-.early .figure img { object-fit: contain; }
 .project-actions { padding-top: 9px; }
 .project-actions a { margin-left: auto; }
 .talks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 22px; }
@@ -185,7 +185,7 @@ details[open] summary i { transform: rotate(180deg); }
 footer { border-top: 1px solid var(--rule); padding: 22px 0 34px; color: var(--muted); font-size: 13px; }
 dialog { padding: 0; border: none; border-radius: 8px; width: min(94%, 1080px); background: #000; }
 dialog::backdrop { background: #080a0bd9; }
-dialog video { width: 100%; max-height: 86dvh; height: auto; display: block; }
+dialog video, dialog iframe { width: 100%; max-height: 86dvh; height: auto; aspect-ratio: 16/9; display: block; border: 0; }
 dialog:has(img:not([hidden])) { background: white; width: min(94%, 900px); padding: 48px 12px 20px; }
 dialog img { display: block; width: 100%; max-height: 74dvh; object-fit: contain; }
 dialog button { z-index: 1; }
@@ -224,9 +224,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .filters { margin-top: 12px; gap: 0 14px; }
   .project { display: block; }
   .figure { max-width: 390px; margin: 0 auto 15px; }
-  .early { display: grid; grid-template-columns: 30% 1fr; }
-  .early .figure { width: 100%; margin: 0; }
-  .early h3 { font-size: 16px; }
   .talks { gap: 22px 14px; }
   .talks a { font-size: 14px; }
   .talks span { font-size: 11px; }
@@ -241,14 +238,16 @@ html:has(dialog[open]) { overflow: hidden; }
   h1 { font-size: 32px; }
   .focus { font-size: 14px; }
   .profile-video { aspect-ratio: 1.4; }
-  .filters { justify-content: space-between; font-size: 12px; gap: 0 8px; }
+  .filters { justify-content: space-between; font-size: 12px; gap: 0 6px; }
   .project-actions { font-size: 13px; }
+}
+@media (max-width: 419px) {
+  .filters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px 8px; font-size: 13px; }
 }
 @media (max-width: 370px) {
   h1 { font-size: 26px; white-space: nowrap; }
   .focus { font-size: 13px; }
   .focus span::before { margin: 0 6px 0 3px; }
-  .filters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px 8px; }
   .talks { grid-template-columns: 1fr; }
 }
 @media (max-width: 319px) {

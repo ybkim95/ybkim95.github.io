@@ -69,10 +69,16 @@
       <div class="project-heading">
         <h2 id="projects-title">Projects</h2>
         <div class="filters" role="group" aria-label="Filter projects" hidden>
-          {% assign filters = 'Selected,All,Agents,Safety,Health,Robotics,Human-AI' | split: ',' %}
-          {% for filter in filters %}
-            <button type="button" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ filter }}</button>
-          {% endfor %}
+          <button type="button" aria-pressed="true">Selected</button>
+          <button type="button" aria-pressed="false">All</button>
+          <label class="topic" title="Filter by research area">
+            <select aria-label="Research area">
+              <option value="">Topics</option>
+              {% assign topics = 'Agents,Safety,Health,Robotics,Human-AI' | split: ',' %}
+              {% for topic in topics %}<option>{{ topic }}</option>{% endfor %}
+            </select>
+            <i aria-hidden="true" class="fa fa-angle-down"></i>
+          </label>
         </div>
       </div>
       <span class="sr-only" role="status" id="project-status"></span>

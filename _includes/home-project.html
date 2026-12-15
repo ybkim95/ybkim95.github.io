@@ -26,6 +26,9 @@
       <p class="authors">{{ project.authors | replace: 'Yubin Kim', '<strong>Yubin Kim</strong>' }}</p>
     {% endif %}
     {% if project.summary %}<p class="summary">{{ project.summary | escape }}</p>{% endif %}
+    {% if project.impact %}
+      <p class="impact"><a href="{{ project.impact.url }}">{{ project.impact.label | escape }}</a> {{ project.impact.text | escape }}</p>
+    {% endif %}
     <div class="resources">
       {% for link in project.links %}
         {% case link[0] %}

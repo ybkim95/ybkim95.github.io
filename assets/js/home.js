@@ -20,6 +20,8 @@ if (archive) {
 const section = document.querySelector('#sec_project');
 const projects = section.querySelectorAll('.project');
 const filters = section.querySelector('.filters');
+const topics = filters.querySelector('select');
+const modes = filters.querySelectorAll('button');
 const viewAll = section.querySelector('.view-all');
 function filterProjects(topic) {
   let count = 0;
@@ -27,13 +29,15 @@ function filterProjects(topic) {
     project.hidden = topic !== 'All' && !project.dataset.topics.split(' ').includes(topic);
     if (!project.hidden) count++;
   });
-  for (const button of filters.children) {
+  for (const button of modes) {
     button.setAttribute('aria-pressed', button.textContent === topic);
   }
+  topics.value = topic === 'Selected' || topic === 'All' ? '' : topic;
   viewAll.hidden = topic === 'All';
   section.querySelector('#project-status').textContent = count + ' projects shown';
 }
 filters.hidden = false;
+topics.addEventListener('change', () => filterProjects(topics.value || 'All'));
 filters.addEventListener('click', event => {
   if (event.target.matches('button')) filterProjects(event.target.textContent);
 });

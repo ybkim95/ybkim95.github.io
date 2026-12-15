@@ -19,12 +19,13 @@
   topics: [Agents, Health]
   venue: Under revision at Nature Medicine
   authors: Yubin Kim, Salman Rahman, Samuel Schmidgall, Chunjong Park, et al.
-  summary: CoDaS proposes candidate biomarkers from wearable data and tests whether the associations hold up across independent analyses.
+  summary: CoDaS agents propose biomarkers from wearable data, test the associations and challenge each other's findings before clinical review.
   image: codas.webp
   video: /assets/images/home/codas.mp4
-  duration: '0:36'
+  duration: '1:39'
   links:
     Paper: https://arxiv.org/abs/2604.14615
+    Blog: https://research.google/blog/an-ai-tool-for-prioritizing-candidate-biomarkers-from-wearable-sensor-data/
     PDF: https://arxiv.org/pdf/2604.14615
 
 - title: Capable language models can outgrow the benefits of collaboration
@@ -34,6 +35,10 @@
   year: 2026
   authors: Yubin Kim, Ken Gu, Chanwoo Park, Chunjong Park, et al.
   summary: Across 260 configurations, teams helped most when a single agent struggled and the task could be split up.
+  impact:
+    label: AWS Architecture Blog
+    url: https://aws.amazon.com/blogs/architecture/scaling-patterns-for-self-organizing-multi-agent-clusters-with-kiro/
+    text: cited our findings in its guide to scaling multi-agent systems.
   # Table 2, imgs/mas_hybrid.pdf in the source of arXiv:2512.08296v3.
   image: mas-hybrid.png
   alt: A hybrid multi-agent system where three sub-agents communicate with each other and a central orchestrator.
@@ -79,6 +84,10 @@
   distinction: Oral (top 0.39%)
   authors: Yubin Kim, Chanwoo Park, Hyewon Jeong, Yik Siu Chan, et al.
   summary: MDAgents chooses between a single model and a team of specialists based on the complexity of each medical question.
+  impact:
+    label: An independent study
+    url: https://pubmed.ncbi.nlm.nih.gov/40336004/
+    text: evaluated MDAgents on 1,062 Spanish-language medical exam questions.
   image: new_mdagents.webp
   alt: MDAgents routes medical questions to individual clinicians or specialist teams
   links:

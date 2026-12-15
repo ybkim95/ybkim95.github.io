@@ -1,0 +1,219 @@
+# The first link is the destination for the title and thumbnail.
+- title: Capable language models can outgrow the benefits of collaboration
+  selected: true
+  topics: [Agents]
+  venue: Nature Machine Intelligence
+  year: 2026
+  authors: Yubin Kim, Ken Gu, Chanwoo Park, Chunjong Park, et al.
+  summary: Across 260 configurations, teams helped most when a single agent struggled and the task could be split up.
+  image: scaling.svg
+  alt: 'Centralized teams versus a single agent: +80.8% on Finance Agent, +0.2% on BrowseComp-Plus, -1.2% on WorkBench and -50.3% on PlanCraft.'
+  links:
+    Paper: https://www.nature.com/articles/s42256-026-01268-y
+    Code: https://github.com/ybkim95/agent-scaling
+    Blog: https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/
+    Talk: https://theaitalks.org/talks/2026/0224/
+
+- title: 'Health-CUA: Evaluating Clinical Computer-Using Agents in Electronic Health Records'
+  selected: true
+  topics: [Agents, Safety, Health]
+  venue: Open-source environment
+  year: 2026
+  authors: Health-CUA Team
+  summary: Agents tackle 355 clinical tasks through an API or on screen. The grader checks what changed in the record, not just what the agent reported.
+  image: health-cua.webp
+  video: /health-cua/assets/video/overview.mp4
+  links:
+    Project: /health-cua/
+    Code: https://github.com/ybkim95/health-cua
+    Leaderboard: /health-cua/#leaderboard
+
+- title: The anatomy of a personal health agent
+  selected: true
+  topics: [Health, Agents]
+  venue: Nature
+  year: 2026
+  authors: A. Ali Heydari, Ken Gu, Vidya Srinivas, &hellip;, Yubin Kim, &hellip;, Xuhai Orson Xu
+  summary: Three specialist agents combine wearable data, medical records and health coaching to answer personal health questions.
+  image: pha_logo.webp
+  alt: The data science, health domain and coaching agents
+  links:
+    Paper: https://www.nature.com/articles/s41586-026-11161-8
+    Code: https://github.com/Google-Health/consumer-health-research/tree/main/personal_health_agent
+    Blog: https://research.google/blog/the-anatomy-of-a-personal-health-agent/
+
+- title: 'MDAgents: An Adaptive Collaboration of LLMs for Medical Decision-Making'
+  selected: true
+  topics: [Agents, Health]
+  venue: NeurIPS
+  year: 2024
+  distinction: Oral
+  authors: Yubin Kim, Chanwoo Park, Hyewon Jeong, Yik Siu Chan, et al.
+  summary: MDAgents chooses between a single model and a team of specialists based on the complexity of each medical question.
+  image: new_mdagents.webp
+  alt: MDAgents routes medical questions to individual clinicians or specialist teams
+  links:
+    Paper: https://proceedings.neurips.cc/paper_files/paper/2024/hash/90d1fc07f46e31387978b88e7e057a31-Abstract-Conference.html
+    Project: https://mdagents2024.github.io/
+    Code: https://github.com/mitmedialab/MDAgents
+    Talk: https://neurips.cc/virtual/2024/oral/97988
+
+- title: An open vision-language model for diverse medical applications
+  selected: true
+  topics: [Health]
+  venue: Nature Medicine
+  year: 2026
+  authors: Andrew Sellergren, Sahar Kazemzadeh, &hellip;, Yubin Kim, &hellip;, Lin Yang
+  summary: MedGemma brings medical images and clinical text into one open model for tasks such as interpreting chest X-rays and summarizing records.
+  image: medgemma.png
+  alt: MedGemma and MedSigLIP inputs and capabilities
+  credit: 'Fig. 1, Sellergren et al., Nature Medicine (2026)'
+  links:
+    Paper: https://www.nature.com/articles/s41591-026-04626-w
+    Models: https://developers.google.com/health-ai-developer-foundations/medgemma
+
+- title: 'InvThink: Premortem Reasoning for Safer Language Models'
+  selected: true
+  topics: [Safety]
+  venue: Preprint
+  year: 2025
+  authors: Yubin Kim, Taehan Kim, Eugene Park, Chunjong Park, et al.
+  summary: Before answering, models identify what could go wrong and use those risks to guide their response.
+  image: invthink_teaser.webp
+  alt: Safety scores by number of reasoning paths for seven sizes of Qwen2.5. Adding paths helped larger models more than the smallest one.
+  links:
+    Paper: https://arxiv.org/abs/2510.01569
+    Project: https://invthink.github.io/
+    Code: https://github.com/invthink/invthink
+
+- title: An AI Co-Data-Scientist for Prioritizing Candidate Biomarkers from Wearable Sensor Data
+  topics: [Agents, Health]
+  venue: Preprint
+  year: 2026
+  authors: Yubin Kim, Salman Rahman, Samuel Schmidgall, Chunjong Park, et al.
+  summary: CoDaS proposes candidate biomarkers from wearable data and tests whether the associations hold up across independent analyses.
+  image: codas_teaser.webp
+  alt: CoDaS workflow from hypothesis generation to adversarial validation
+  links:
+    Paper: https://arxiv.org/abs/2604.14615
+    PDF: https://arxiv.org/pdf/2604.14615
+
+- title: 'TeamBench: Evaluating Agent Coordination under Enforced Role Separation'
+  topics: [Agents]
+  venue: Preprint
+  year: 2026
+  authors: Yubin Kim, Chanwoo Park, Taehan Kim, Eugene Park, et al.
+  summary: Separate permissions for planning, execution and verification reveal when a team succeeds without actually coordinating.
+  image: teambench_teaser.webp
+  alt: TeamBench tasks, roles and isolated workspaces
+  links:
+    Paper: https://arxiv.org/abs/2605.07073
+    Project: https://teambench.github.io/
+    Code: https://github.com/ybkim95/TeamBench
+    Data: https://huggingface.co/datasets/ybkim95/teambench
+
+- title: Towards a General Intelligence and Interface for Wearable Health Data
+  topics: [Health]
+  venue: Preprint
+  year: 2026
+  authors: Girish Narayanswamy, Maxwell A. Xu, &hellip;, Yubin Kim, &hellip;, Daniel McDuff
+  summary: We trained SensorFM on over a trillion minutes of wearable data and tested it on 35 health prediction tasks.
+  image: wearable_health_teaser.webp
+  alt: Sensor representations for wearable health prediction
+  links:
+    Paper: https://arxiv.org/abs/2605.22759
+    PDF: https://arxiv.org/pdf/2605.22759
+    Blog: https://research.google/blog/sensorfm-towards-a-general-intelligence-and-interface-for-wearable-health-data/
+
+- title: 'Tiered Agentic Oversight: A Hierarchical Multi-Agent System for Healthcare Safety'
+  topics: [Safety, Agents, Health]
+  venue: AI Cures
+  year: 2025
+  distinction: Spotlight
+  authors: Yubin Kim, Hyewon Jeong, Chanwoo Park, Eugene Park, et al.
+  summary: The system routes higher-risk medical questions to additional reviewers while allowing simpler cases to proceed with less oversight.
+  image: tao_main5.webp
+  alt: A medical agent router escalates cases through three levels of oversight
+  links:
+    Paper: https://arxiv.org/abs/2506.12482
+    Project: https://tiered-agentic-oversight.github.io/
+    Code: https://github.com/tiered-agentic-oversight/tao
+
+- title: 'Social robots as conversational catalysts: Enhancing long-term human-human interaction at home'
+  topics: [Robotics]
+  venue: Science Robotics
+  year: 2025
+  distinction: Cover
+  authors: Huili Chen, Yubin Kim, Kejia Patterson, Cynthia Breazeal, Hae Won Park
+  summary: In a home study with over 70 families, a robot that joined shared reading helped parents and children have more reciprocal conversations.
+  image: jibo.webp
+  alt: A social robot alongside a tablet for shared reading
+  links:
+    Paper: https://www.science.org/doi/10.1126/scirobotics.adk3307
+    PubMed: https://pubmed.ncbi.nlm.nih.gov/40073083/
+
+- title: 'Health-LLM: Large Language Models for Health Prediction via Wearable Sensor Data'
+  topics: [Health]
+  venue: CHIL
+  year: 2024
+  authors: Yubin Kim, Xuhai Xu, Daniel McDuff, Cynthia Breazeal, Hae Won Park
+  summary: We tested how personal context helps language models interpret wearable measurements such as sleep duration and resting heart rate.
+  image: health-llm.webp
+  alt: Health-LLM connects wearable sensor data to health prediction tasks
+  links:
+    Paper: https://proceedings.mlr.press/v248/kim24b.html
+    Project: https://health-llm.github.io/
+    Code: https://github.com/mitmedialab/Health-LLM
+
+- title: Joint Engagement Classification using Video Augmentation Techniques for Multi-person HRI in the wild
+  topics: [Robotics]
+  venue: AAMAS
+  year: 2023
+  authors: Yubin Kim, Huili Chen, Sharifa Algohwinem, Cynthia Breazeal, Hae Won Park
+  image: item-1-hcai.webp
+  alt: Video frames from the joint engagement study
+  links:
+    Paper: https://www.ifaamas.org/Proceedings/aamas2023/pdfs/p698.pdf
+    Project: /xai.html
+
+- title: Conversational AI Agents for Elder Care
+  topics: [Agents, Robotics, Health]
+  year: 2022
+  image: item-2-elder-care.webp
+  links:
+    Project: /conversational.html
+
+- title: An App for Parent-Child Story Reading
+  topics: [Robotics]
+  year: 2022
+  image: dyadic.webp
+  links:
+    Project: /dyadic_app.html
+
+- title: 'MineRL: Training AI Agents in Open-World Environments'
+  topics: [Agents]
+  year: 2022
+  image: item-4-minerl.webp
+  links:
+    Project: /minerl.html
+
+- title: 'Servi: An Indoor Serving Robot'
+  topics: [Robotics]
+  year: 2019
+  image: bear_robotics3.webp
+  links:
+    Project: /bearrobotics.html
+
+- title: ICRA RoboMaster AI Challenge
+  topics: [Robotics]
+  year: 2019
+  image: icra.webp
+  links:
+    Project: /icra.html
+
+- title: Digital Companion Robot Design for Older Adults
+  topics: [Robotics, Health]
+  year: 2018
+  image: item-3-digital-companion.webp
+  links:
+    Project: /tdrc.html

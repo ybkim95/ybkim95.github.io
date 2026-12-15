@@ -1,0 +1,8 @@
+<ul class="updates">
+  {% for note in entries %}
+    <li>
+      <time datetime="{{ note.month }}">{{ note.month | append: '-01' | date: '%b %Y' }}</time>
+      <div>{{ note.text }}</div>
+    </li>
+  {% endfor %}
+</ul>

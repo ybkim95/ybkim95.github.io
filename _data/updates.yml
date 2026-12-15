@@ -1,0 +1,77 @@
+# Newest first. Use year-month to keep the archive consistent across years.
+- month: '2026-12'
+  text: Released <a href="/health-cua/">Health-CUA</a>, an environment for evaluating clinical computer-using agents in electronic health records.
+- month: '2026-12'
+  text: Our abstract on prioritizing biomarkers from wearable data was accepted at a <a href="https://natureconferences.streamgo.live/digital-biomarkers/lobby">Nature Conference</a>.
+- month: '2026-11'
+  text: 'Preprint: <a href="https://zou-group.github.io/collaborative-intelligence/">Measuring AI Agents as Teammates with Collaborative Intelligence</a>.'
+- month: '2026-10'
+  text: 'Preprints: <a href="https://arxiv.org/abs/2610.40476">Training language models in simulation for psychiatric intake</a> and <a href="https://arxiv.org/abs/2610.37571">TeamGym</a>.'
+- month: '2026-10'
+  text: 'Published <a href="https://www.nature.com/articles/s41586-026-11161-8">The anatomy of a personal health agent</a> in <em>Nature</em> and <a href="https://www.nature.com/articles/s41591-026-04626-w">MedGemma</a> in <em>Nature Medicine</em>.'
+- month: '2026-10'
+  text: Selected for <a href="https://www.anthropic.com/news/ai-for-science-program">Anthropic's AI for Science Program</a> to study reliable AI agents for personalized health.
+- month: '2026-09'
+  text: 'Completed my dissertation proposal, <em>Towards Reliable Agents for Health: Autonomy, Learning, and Human-AI Complementarity</em>.'
+- month: '2026-09'
+  text: 'Preprint: <a href="https://arxiv.org/abs/2609.35402">Persistent Partners Raise Prices Among Learning Agents</a>.'
+- month: '2026-09'
+  text: 'Preprint: <a href="https://arxiv.org/abs/2609.17930">Locating Hidden Failures Makes Long-Horizon Agents More Reliable</a>.'
+- month: '2026-08'
+  text: 'Preprint: <a href="https://matraix.ai/research/persona-8b.html">MatrAIx: Simulating the World with 8.3 Billion Persona Agents</a>.'
+- month: '2026-08'
+  text: Earned the MIT Professional Development Certificate in Research Mentoring.
+- month: '2026-07'
+  text: '<em>Nature Machine Intelligence</em> published our study on <a href="https://www.nature.com/articles/s42256-026-01268-y">when language models outgrow the benefits of collaboration</a>.'
+- month: '2026-05'
+  text: 'Preprint: <a href="https://arxiv.org/abs/2605.22759">Towards a General Intelligence and Interface for Wearable Health Data</a>.'
+- month: '2026-05'
+  text: 'Preprint: <a href="https://arxiv.org/abs/2605.07073">TeamBench: Evaluating Agent Coordination under Enforced Role Separation</a>.'
+- month: '2026-05'
+  text: Joined Google DeepMind as a student researcher.
+- month: '2026-04'
+  text: Our <a href="https://arxiv.org/abs/2504.13898">SHREC dataset for evaluating social reasoning</a> was accepted at RSS 2026.
+- month: '2026-04'
+  text: 'Preprint: <a href="https://arxiv.org/abs/2604.14615">An AI Co-Data-Scientist for Prioritizing Candidate Biomarkers from Wearable Sensor Data</a>.'
+- month: '2026-03'
+  text: Gave an invited talk on scaling agent systems at Samsung Research.
+- month: '2026-02'
+  text: Spoke about <a href="https://theaitalks.org/talks/2026/0224/">when and why agent systems work</a> at AI Talks with NTU and NUS.
+- month: '2026-01'
+  text: Gave an invited talk on agent scaling laws at Adobe Research.
+- month: '2026-01'
+  text: 'Preprint: <a href="https://arxiv.org/abs/2512.08296">Towards a Science of Scaling Agent Systems</a>.'
+- month: '2025-12'
+  text: Gave an invited talk on <a href="https://ai-nexus.mbzuai.ac.ae/previous-ai-talks/">healthcare agents</a> at MBZUAI.
+- month: '2025-09'
+  text: <a href="https://tiered-agentic-oversight.github.io/">Tiered Agentic Oversight</a> was selected for a spotlight at AI Cures 2025.
+- month: '2025-08'
+  text: 'Preprint: <a href="https://arxiv.org/abs/2508.20148">The Anatomy of a Personal Health Agent</a>.'
+- month: '2025-08'
+  text: <a href="https://behavior-adaptation.github.io/">BehaviorSFT</a> was accepted to Findings of EMNLP 2025.
+- month: '2025-06'
+  text: Joined Google Research as a research intern.
+- month: '2025-05'
+  text: <a href="https://han811.github.io/VocalAgent2025/">VocalAgent</a> was accepted for an oral presentation at Interspeech 2025.
+- month: '2025-03'
+  text: <a href="https://www.science.org/doi/10.1126/scirobotics.adk3307">Social robots as conversational catalysts</a> appeared on the cover of <em>Science Robotics</em>.
+- month: '2024-09'
+  text: <a href="https://mdagents2024.github.io/">MDAgents</a> was accepted for an oral presentation at NeurIPS 2024.
+- month: '2024-07'
+  text: <a href="https://mitmedialab.github.io/empathic-stories-multimodal/">EmpathicStories++</a> was accepted to Findings of ACL 2024.
+- month: '2024-05'
+  text: Joined Honda Research Institute as a research intern to study language models and group dynamics.
+- month: '2024-04'
+  text: <a href="https://health-llm.github.io/">Health-LLM</a> was accepted at CHIL 2024.
+- month: '2024-03'
+  text: <a href="https://openaccess.thecvf.com/content/CVPR2024/papers/Ryu_Diffusion-EDFs_Bi-equivariant_Denoising_Generative_Modeling_on_SE3_for_Visual_Robotic_CVPR_2024_paper.pdf">Diffusion-EDFs</a> was accepted at CVPR 2024.
+- month: '2023-09'
+  text: Started the Media Arts and Sciences graduate program at the MIT Media Lab.
+- month: '2023-07'
+  text: <a href="https://arxiv.org/abs/2305.12369">HIINT</a> was accepted at ICMI 2023.
+- month: '2023-04'
+  text: <a href="https://www.ijcai.org/proceedings/2023/0433.pdf">Multipar-T</a> was accepted at IJCAI 2023.
+- month: '2023-01'
+  text: Our paper on <a href="https://www.ifaamas.org/Proceedings/aamas2023/pdfs/p698.pdf">joint engagement classification in human-robot interaction</a> was accepted at AAMAS 2023.
+- month: '2022-07'
+  text: Joined MIT as a visiting scholar.

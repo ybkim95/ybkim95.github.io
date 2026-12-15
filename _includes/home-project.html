@@ -1,0 +1,50 @@
+{% assign primary = project.links | first %}
+<article class="project{% unless project.venue %} early{% endunless %}"
+         data-topics="{{ project.topics | join: ' ' }}{% if project.selected %} Selected{% endif %}">
+  {% if project.video %}
+    <a class="figure demo" href="{{ project.video }}" aria-label="Watch the Health-CUA demo" data-demo>
+      <img alt="" src="/assets/images/home/{{ project.image }}" loading="lazy">
+      <span><i class="fa fa-play" aria-hidden="true"></i> 2:37</span>
+    </a>
+  {% elsif project.venue %}
+    <a class="figure zoom" href="/assets/images/home/{{ project.image }}" aria-label="Enlarge figure: {{ project.title | escape }}">
+      <img src="/assets/images/home/{{ project.image }}" loading="lazy" alt="{{ project.alt | escape }}">
+      <i class="fa fa-search-plus" aria-hidden="true"></i>
+    </a>
+  {% else %}
+    <a class="figure" href="{{ primary[1] }}" tabindex="-1" aria-hidden="true">
+      <img src="/assets/images/home/{{ project.image }}" loading="lazy" alt="">
+    </a>
+  {% endif %}
+  <div>
+    <div class="venue{% if project.venue == 'Preprint' %} preprint{% endif %}">
+      {{ project.venue | default: 'Project' }} <span>{{ project.year }}</span>
+      {% if project.distinction %}<strong>{{ project.distinction }}</strong>{% endif %}
+    </div>
+    <h3><a href="{{ primary[1] }}">{{ project.title | escape }}</a></h3>
+    {% if project.authors %}
+      <p class="authors">{{ project.authors | replace: 'Yubin Kim', '<strong>Yubin Kim</strong>' }}</p>
+    {% endif %}
+    {% if project.summary %}<p class="summary">{{ project.summary | escape }}</p>{% endif %}
+    <div class="resources">
+      {% for link in project.links %}
+        {% case link[0] %}
+          {% when 'Paper', 'PDF' %}{% assign icon = 'file-text-o' %}
+          {% when 'Code' %}{% assign icon = 'github' %}
+          {% when 'Talk' %}{% assign icon = 'play-circle-o' %}
+          {% when 'Blog' %}{% assign icon = 'book' %}
+          {% when 'Leaderboard' %}{% assign icon = 'bar-chart' %}
+          {% when 'Data', 'Models' %}{% assign icon = 'database' %}
+          {% else %}{% assign icon = 'globe' %}
+        {% endcase %}
+        <a href="{{ link[1] }}"><i class="fa fa-{{ icon }}" aria-hidden="true"></i>{{ link[0] }}</a>
+      {% endfor %}
+      {% if project.video %}
+        <a href="{{ project.video }}" data-demo><i class="fa fa-play-circle-o" aria-hidden="true"></i>Demo</a>
+      {% endif %}
+    </div>
+    {% if project.credit %}
+      <small>{{ project.credit }} &middot; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+    {% endif %}
+  </div>
+</article>

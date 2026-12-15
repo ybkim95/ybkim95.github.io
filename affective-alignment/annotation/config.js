@@ -5,7 +5,7 @@
 window.STUDY_CONFIG = {
   firebase: { apiKey: "AIzaSyBIorDH--HXJolxqx0NdF8MWO0wmO0_a4A", authDomain: "ivory-plane-406700.firebaseapp.com", databaseURL: "https://ivory-plane-406700-default-rtdb.firebaseio.com", projectId: "ivory-plane-406700", appId: "1:360125182471:web:52f8e72c2c4994686530a2" },
   completionUrl: "",
-  completionUrlDecide: "",
+  completionUrlDecide: "https://app.prolific.com/submissions/complete?cc=C14HV36T",
   screenOutUrl: "",
-  version: "annotation-v2.4",
+  version: "annotation-v2.5",
 };

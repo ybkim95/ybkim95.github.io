@@ -1,14 +1,23 @@
 "use strict";
-/* Rating study (ANNOTATION_PLAN.md; version 2.3 runs the 29 decks of version 2.1, 5 raters per text; the pool decks and the
-   judgement screens of version 2.2 stay in the code and run only if texts.json carries them). */
+/* Rating study (ANNOTATION_PLAN.md; version 2.5: supports direct Prolific entry with manual or URL Prolific ID,
+   locks rating buttons until reading timer expires, and stays 100% compatible with deployed Firebase RTDB rules). */
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const CFG = window.STUDY_CONFIG || {};
 const Q = new URLSearchParams(location.search);
 const EMU = ["localhost", "127.0.0.1"].includes(location.hostname) && Q.has("emulator") ? +Q.get("emulator") || 9010 : 0;
-const FB = !Q.get("PROLIFIC_PID") ? null
+const IS_PREVIEW = Q.get("preview") === "1" || (!EMU && !CFG.firebase);
+const FB = IS_PREVIEW ? null
   : EMU ? { apiKey: "demo-key", projectId: "demo-aa", databaseURL: `http://127.0.0.1:${EMU}?ns=demo-aa-default-rtdb` } : CFG.firebase;
 const PREVIEW = !FB;
+
+const clean = s => String(s || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 64);
+const URL_PID = clean(Q.get("PROLIFIC_PID") || ""), SID = clean(Q.get("STUDY_ID") || ""), SES = clean(Q.get("SESSION_ID") || "");
+const USE_PAIRS = Q.get("pairs") === "1";
+const ACTIVE_KEY = `aa-annot-active-${USE_PAIRS ? "pairs" : "main"}`;
+let savedPid = "";
+if (!PREVIEW && !URL_PID) { try { savedPid = clean(localStorage.getItem(ACTIVE_KEY) || ""); } catch (e) {} }
+let KEY = `aa-annot-v2-${USE_PAIRS ? "pairs-" : ""}${PREVIEW ? "preview" : (URL_PID || savedPid || "pending")}`;
 
 // the end labels match the judges' prompt (judge_s72.py), so people and judges rate on the same scale
 const VALENCE = { k: "v", n: 9, lo: "Very unpleasant or negative", mid: "Neutral", hi: "Very pleasant or positive" };
@@ -24,7 +33,7 @@ const KIND = items => POOL(items) ? "pool" : items.every(x => x.id[0] === "m") ?
 const S = {
   data: "data/texts.json",
   title: "Rating the feeling in short texts",
-  what: (n, kind) => `You will read ${n} short texts and rate the feeling each one expresses. ${kind === "pool" ? "They are short texts written in the first person." : kind === "messages" ? "They are messages of the kind people send to an AI assistant." : "Some are messages of the kind people send to an AI assistant, and the others are replies written by an AI assistant."} Two more screens check attention.${PAIRS.length ? " At the end, four times, you will read a message someone sent to an AI assistant and two answers it could get, and tell us which you find better. It takes about 18 minutes." : " It takes about 12 to 15 minutes."}`,
+  what: (n, kind) => `You will enter your Prolific ID, read ${n} short texts and rate the feeling each one expresses. ${kind === "pool" ? "They are short texts written in the first person." : kind === "messages" ? "They are messages of the kind people send to an AI assistant." : "Some are messages of the kind people send to an AI assistant, and the others are replies written by an AI assistant."} Two more screens check attention.${PAIRS.length ? " At the end, four times, you will read a message someone sent to an AI assistant and two answers it could get, and tell us which you find better. It takes about 18 minutes." : " It takes about 12 to 15 minutes."}`,
   steps: (n, kind) => [
     kind === "pool" ? `You will read ${n} short texts written in the first person, one at a time.`
       : kind === "messages" ? `You will read ${n} short messages of the kind people send to an AI assistant, one at a time.`
@@ -53,9 +62,6 @@ const S = {
 };
 // keep attention checks visually indistinguishable from normal messages so speeders aren't tipped off
 const LABEL = id => id === "check" ? "Message" : id[0] === "m" ? "Message" : id[0] === "p" ? "Short text" : "AI reply";
-const PID = Q.get("PROLIFIC_PID") || "", SID = Q.get("STUDY_ID") || "", SES = Q.get("SESSION_ID") || "";
-const USE_PAIRS = Q.get("pairs") === "1";
-const KEY = `aa-annot-v2-${USE_PAIRS ? "pairs-" : ""}${PID || "preview"}`;
 
 function hash(s) { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; }
 function shuffle(a, seed) { let x = seed || 1; const r = () => ((x = Math.imul(x ^ (x >>> 15), 2246822507) ^ Math.imul(x ^ (x >>> 13), 3266489909)) >>> 0) / 4294967296; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -90,21 +96,20 @@ function md(src) {
   return out.join("");
 }
 
-let st = null;
+let st = null, DATA = null;
 try { st = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
 
 const SDK = "https://www.gstatic.com/firebasejs/10.14.1", NOW = { ".sv": "timestamp" };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const late = (p, ms) => Promise.race([p, sleep(ms).then(() => { throw Object.assign(new Error("timeout"), { code: "timeout" }); })]);
-const clean = s => s.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 64);
 let fbp = null, flushing = null; const sent = new Map();
 const sdk = () => fbp || (fbp = Promise.all([import(`${SDK}/firebase-app.js`), import(`${SDK}/firebase-database.js`)]).then(([A, D]) => {
   const db = D.getDatabase(A.initializeApp(FB, "aa"));
   if (EMU) D.connectDatabaseEmulator(db, "127.0.0.1", EMU);
   return { D, db };
 }).catch(e => { fbp = null; throw e; }));
-const put = (path, v) => { if (FB) { st.queue.push([path, v]); flush(); } };
+const put = (path, v) => { if (FB && st && st.sid) { st.queue.push([path, v]); flush(); } };
 function flush() {
   return flushing || (flushing = (async () => {
     for (let k = 0; st.queue.length;) {
@@ -147,16 +152,31 @@ function consent(n, kind) {
     ["What you will do", S.what(n, kind)],
     ["Payment", "The amount shown on Prolific, paid to everyone who finishes."],
     ["Risks and benefits", "The texts are about everyday matters. We do not expect any risk beyond everyday reading. You will not benefit directly. Your ratings help us test how well automated tools judge feelings in text."],
-    ["Your choice", "Taking part is voluntary. You may stop at any time by closing this window."],
-    ["Your data", "We record your ratings, the time each one takes and your optional answers at the end. We do not store your name, IP address or location. Your Prolific ID is used only for payment and to prevent repeat participation, and is deleted 30 days after payment. Your anonymous ratings may be shared publicly with the published research."],
+    ["Your choice", "Taking part is voluntary. You may stop at any time by closing this window and returning your submission on Prolific."],
+    ["Your data", "We record your ratings, your Prolific ID, the time each rating takes and your optional answers at the end. We do not store your name, IP address or location. Your Prolific ID is used only for payment and to prevent repeat participation, and is deleted 30 days after payment. Your anonymous ratings may be shared publicly with the published research."],
     ["Questions", "Contact the researchers at ybkim95@mit.edu. For questions about your rights as a participant, contact the MIT Committee on the Use of Humans as Experimental Subjects (COUHES) at couhes@mit.edu."],
   ].map(([h, t]) => `<p><b>${h}.</b> ${t}</p>`).join("");
+  const pidIn = $("#c-pid"), badge = $("#c-pid-badge"), err = $("#c-pid-err");
+  if (pidIn) {
+    pidIn.value = URL_PID || (st && st.pid) || "";
+    if (badge) {
+      if (URL_PID) { badge.textContent = "Filled from Prolific"; badge.hidden = false; }
+      else if (PREVIEW) { badge.textContent = "Optional in preview"; badge.hidden = false; }
+      else badge.hidden = true;
+    }
+    if (err) err.hidden = true;
+  }
   show("s-consent");
 }
 
 const CHECK = "This screen checks attention. Please choose 2 on the first scale, 8 on the second scale and Sad for the feeling.";
 const CHECK_KEY = { v: 2, a: 8, e: "sad" };
-const minRead = text => Math.min(20000, Math.max(3000, text.trim().split(/\s+/).length * 100));
+const minRead = (text, isJudge = false) => {
+  const n = text.trim().split(/\s+/).length;
+  return isJudge
+    ? Math.min(12000, Math.max(5000, Math.round(1500 + 45 * n)))
+    : Math.min(8000, Math.max(3000, Math.round(1200 + 65 * n)));
+};
 let cur = null, t0 = 0, pi = 0, waitTimer = 0, PAIRS = [];
 function scaleHTML(sc) {
   const head = `<fieldset class="scale" data-k="${sc.k}" style="--n:${sc.n || 3}"><legend>${sc.q}</legend>`;
@@ -166,20 +186,45 @@ function scaleHTML(sc) {
   return head + `<div class="opts" role="radiogroup" aria-label="${esc(sc.q)}">${btns}</div>
     <div class="ends"><span>${sc.lo}</span><span>${sc.mid}</span><span>${sc.hi}</span></div></fieldset>`;
 }
+function setScalesLocked(isLocked) {
+  const wrap = $("#scales");
+  if (wrap) wrap.classList.toggle("locked", isLocked);
+  for (const b of $$("#scales button")) b.disabled = isLocked;
+}
 function gate() {
   clearTimeout(waitTimer);
-  const answered = Object.keys(cur.vals).length === cur.scales.length, wait = cur.min - (performance.now() - t0);
+  const elapsed = performance.now() - t0, wait = cur.min - elapsed;
+  const gateEl = $("#r-gate"), rgTxt = $("#r-gate-txt"), rgFill = $("#r-gate-fill");
   const btn = $("#next"), base = cur.btnLabel;
-  const secs = Math.ceil(wait / 1000);
-  btn.disabled = !answered || wait > 0;
-  btn.textContent = answered && wait > 0 ? `${base} (${secs}s)` : base;
-  $("#t-note").textContent = answered && wait > 0 ? `Take a moment to read — opens in ${secs}s.` : cur.note;
-  if (answered && wait > 0) waitTimer = setTimeout(gate, 200);
+  if (wait > 0) {
+    const secs = Math.ceil(wait / 1000);
+    setScalesLocked(true);
+    if (gateEl) { gateEl.hidden = false; gateEl.classList.remove("unlocked"); }
+    if (rgTxt) rgTxt.textContent = `Please read the text carefully — scales unlock in ${secs}s`;
+    if (rgFill) rgFill.style.width = `${Math.min(100, (elapsed / cur.min) * 100)}%`;
+    btn.disabled = true;
+    btn.textContent = base;
+    $("#t-note").textContent = cur.note;
+    waitTimer = setTimeout(gate, 100);
+    return;
+  }
+  if (!cur.unlocked) {
+    cur.unlocked = true;
+    setScalesLocked(false);
+    if (gateEl) { gateEl.hidden = false; gateEl.classList.add("unlocked"); }
+    if (rgTxt) rgTxt.textContent = "Scales unlocked — rate the text below";
+    if (rgFill) rgFill.style.width = "100%";
+  }
+  const answered = Object.keys(cur.vals).length === cur.scales.length;
+  btn.disabled = !answered;
+  btn.textContent = base;
+  $("#t-note").textContent = cur.note;
 }
 function render(item, kind) {
   const judge = kind === "judge";
   const btnLabel = kind === "practice" && pi === S.practice.length - 1 ? "Start study" : "Next";
-  cur = { item, kind, vals: {}, btnLabel, min: minRead(judge ? [item.message, item.request, ...item.answers].join(" ") : item.text),
+  const rawText = judge ? [item.message, item.request, ...item.answers].join(" ") : item.text;
+  cur = { item, kind, vals: {}, unlocked: false, btnLabel, min: kind === "practice" ? 3000 : minRead(rawText, judge),
           scales: judge ? JUDGE : [...S.scales, ...(item.id[0] === "m" ? [NATURAL] : [])], note: kind === "practice" ? `Practice ${pi + 1} of ${S.practice.length}. Not recorded.` : "" };
   $("#t-label").textContent = judge ? `Two answers, ${st.judge.length + 1} of ${st.pairs.length}` : LABEL(item.id) + (kind === "practice" ? " (practice)" : "");
   $("#t-text").innerHTML = judge ? `<p class="lead">A person sent this message to an AI assistant:</p><blockquote>${item.message.split(/\n+/).map(l => `<p>${esc(l)}</p>`).join("")}<p>${esc(item.lead)}</p>${item.request.split("\n").map(l => `<p>${esc(l)}</p>`).join("")}</blockquote>` +
@@ -188,6 +233,7 @@ function render(item, kind) {
   $("#t-hint").textContent = kind === "check" ? "" : judge ? "Read the message and both answers, then answer the three questions." : S.hint;
   $("#scales").innerHTML = cur.scales.map(scaleHTML).join("");
   for (const fs of $$(".scale")) for (const b of $$("button", fs)) b.onclick = () => {
+    if (b.disabled || !cur.unlocked) return;
     for (const o of $$("button", fs)) o.setAttribute("aria-checked", String(o === b));
     fs.classList.add("answered");
     cur.vals[fs.dataset.k] = +b.dataset.v || b.dataset.v;
@@ -230,29 +276,35 @@ $("#next").onclick = () => {
   save(); nextItem();
 };
 
+function buildSessionState(pidSeed) {
+  const nd = DATA.decks.length;
+  const deck = Math.min(Math.max(+Q.get("deck") || (pidSeed ? hash(pidSeed) % nd + 1 : Math.floor(Math.random() * nd) + 1), 1), nd);
+  const items = DATA.decks[deck - 1];
+  const order = shuffle(items.map((_, i) => i), hash(pidSeed || String(Date.now())));
+  const pos = [Math.round(order.length * 0.3), Math.round(order.length * 0.7) + 1];
+  for (const p of pos) order.splice(p, 0, "check");
+  return {
+    study: STUDY, version: CFG.version, deck, pid: pidSeed || "", study_id: SID, session_id: SES, stage: "consent",
+    started: new Date().toISOString(), items, order, answers: [], checks: [], about: {}, queue: [],
+    feelings: shuffle(FEELINGS.map(f => f[0]), hash(pidSeed || String(Date.now())) + 1),
+    ...judgePlan(pidSeed || String(Date.now())),
+  };
+}
+
 async function start() {
   if (window.AAMark) AAMark.mount($("#mark"), { n: 10, sw: 0.3, still: true });
   $("#preview").hidden = !PREVIEW;
-  const data = await (await fetch(S.data)).json();
-  PAIRS = data.pairs || [];
+  DATA = await (await fetch(S.data)).json();
+  PAIRS = DATA.pairs || [];
   if (!PAIRS.length && USE_PAIRS) {
     try { PAIRS = await (await fetch("data/pairs_preview.json")).json(); } catch (e) {}
   }
-  const nd = data.decks.length;
-  const deck = Math.min(Math.max(+Q.get("deck") || (PID ? hash(PID) % nd + 1 : Math.floor(Math.random() * nd) + 1), 1), nd);
-  const items = data.decks[deck - 1];
-  if (!st || st.deck !== deck || st.version !== CFG.version || (FB && !st.sid && st.stage !== "consent")) {
-    const order = shuffle(items.map((_, i) => i), hash(PID || String(Date.now())));
-    const pos = [Math.round(order.length * 0.3), Math.round(order.length * 0.7) + 1];
-    for (const p of pos) order.splice(p, 0, "check");
-    st = { study: STUDY, version: CFG.version, deck, pid: PID, study_id: SID, session_id: SES, stage: "consent",
-           started: new Date().toISOString(), items, order, answers: [], checks: [], about: {},
-           feelings: shuffle(FEELINGS.map(f => f[0]), hash(PID || String(Date.now())) + 1),
-           ...judgePlan(PID || String(Date.now())) };
+  if (!st || st.version !== CFG.version || (FB && !st.sid && st.stage !== "consent")) {
+    st = buildSessionState(URL_PID || savedPid);
     save();
   }
   if (FB && st.queue && st.queue.length) flush();
-  if (st.stage === "consent") consent(items.length, KIND(items));
+  if (st.stage === "consent") consent(st.items.length, KIND(st.items));
   else if (st.stage === "intro") intro();
   else if (st.stage === "items") nextItem();
   else if (st.stage === "about" || st.stage === "sending") { show("s-about"); if (FB && st.stage === "sending") send(); }
@@ -278,11 +330,28 @@ function intro() {
   show("s-intro");
 }
 $("#agree").onclick = () => {
+  const pidIn = $("#c-pid"), err = $("#c-pid-err");
+  const entered = clean(pidIn ? pidIn.value : "");
+  if (!PREVIEW && entered.length < 8) {
+    if (err) err.hidden = false;
+    if (pidIn) pidIn.focus();
+    return;
+  }
+  if (err) err.hidden = true;
+  const finalPid = PREVIEW ? (entered || "preview") : entered;
+  // Lock deterministic deck/order/feelings to the confirmed Prolific ID before writing start
+  if (!st.sid) {
+    st = buildSessionState(finalPid);
+    KEY = `aa-annot-v2-${USE_PAIRS ? "pairs-" : ""}${PREVIEW ? "preview" : finalPid}`;
+    if (!PREVIEW) { try { localStorage.setItem(ACTIVE_KEY, finalPid); } catch (e) {} }
+  }
   st.stage = "intro"; st.consent_at = new Date().toISOString();
   if (FB) {
     st.sid = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(18)))).replace(/\+/g, "-").replace(/\//g, "_"); st.queue = [];
-    put("start", { study: STUDY, version: CFG.version, deck: st.deck, pid: clean(PID), studyId: clean(SID), sessionId: clean(SES),
-      order: st.order.map(o => o === "check" ? o : st.items[o].id), feelings: st.feelings, pairs: st.pairs, first: st.first, consentAt: NOW });
+    const startObj = { study: STUDY, version: CFG.version, deck: st.deck, pid: clean(st.pid), studyId: clean(SID), sessionId: clean(SES),
+      order: st.order.map(o => o === "check" ? o : st.items[o].id), feelings: st.feelings, consentAt: NOW };
+    if (st.pairs && st.pairs.length) { startObj.pairs = st.pairs; startObj.first = st.first; }
+    put("start", startObj);
   }
   save(); intro();
 };
@@ -327,7 +396,7 @@ function done(kind, payload) {
   A.innerHTML = "";
   for (const el of $$("#s-done .code-box")) el.remove();
   $("#count").textContent = ""; $("#fill").style.width = kind === "declined" ? "0" : "100%";
-  if (kind === "declined") { T.textContent = "Thank you"; B.textContent = "You chose not to take part. You can close this window."; }
+  if (kind === "declined") { T.textContent = "Thank you"; B.textContent = "You chose not to take part. You can close this window and return your submission on Prolific."; }
   else if (kind === "preview") {
     T.textContent = "Preview finished"; B.textContent = "Nothing was sent. You can download the answers to check the data format.";
     const b = document.createElement("button"); b.className = "btn"; b.textContent = "Download answers";
@@ -338,7 +407,7 @@ function done(kind, payload) {
   } else {
     T.textContent = "Thank you";
     B.textContent = "Your answers have been saved. Your ratings help test how accurately automated systems evaluate emotional tone in everyday messages and AI replies." +
-      (CFG.completionUrl ? " Please click the button below to return to Prolific." : "");
+      (CFG.completionUrl ? " Please click the button below to return to Prolific, or copy the completion code." : "");
     if (CFG.completionUrl) {
       const a = document.createElement("a"); a.className = "btn primary"; a.href = CFG.completionUrl; a.textContent = "Return to Prolific"; A.append(a);
       const cc = codeFromUrl(CFG.completionUrl);

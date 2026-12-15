@@ -1,19 +1,4 @@
 # The first link is the destination for the title and thumbnail.
-- title: Capable language models can outgrow the benefits of collaboration
-  selected: true
-  topics: [Agents]
-  venue: Nature Machine Intelligence
-  year: 2026
-  authors: Yubin Kim, Ken Gu, Chanwoo Park, Chunjong Park, et al.
-  summary: Across 260 configurations, teams helped most when a single agent struggled and the task could be split up.
-  image: scaling.svg
-  alt: 'Centralized teams versus a single agent: +80.8% on Finance Agent, +0.2% on BrowseComp-Plus, -1.2% on WorkBench and -50.3% on PlanCraft.'
-  links:
-    Paper: https://www.nature.com/articles/s42256-026-01268-y
-    Code: https://github.com/ybkim95/agent-scaling
-    Blog: https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/
-    Talk: https://theaitalks.org/talks/2026/0224/
-
 - title: 'Health-CUA: Evaluating Clinical Computer-Using Agents in Electronic Health Records'
   selected: true
   topics: [Agents, Safety, Health]
@@ -27,6 +12,49 @@
     Project: /health-cua/
     Code: https://github.com/ybkim95/health-cua
     Leaderboard: /health-cua/#leaderboard
+
+- title: An AI Co-Data-Scientist for Prioritizing Candidate Biomarkers from Wearable Sensor Data
+  selected: true
+  topics: [Agents, Health]
+  venue: Preprint
+  year: 2026
+  authors: Yubin Kim, Salman Rahman, Samuel Schmidgall, Chunjong Park, et al.
+  summary: CoDaS proposes candidate biomarkers from wearable data and tests whether the associations hold up across independent analyses.
+  image: codas_teaser.webp
+  alt: CoDaS workflow from hypothesis generation to adversarial validation
+  links:
+    Paper: https://arxiv.org/abs/2604.14615
+    PDF: https://arxiv.org/pdf/2604.14615
+
+- title: Capable language models can outgrow the benefits of collaboration
+  selected: true
+  topics: [Agents]
+  venue: Nature Machine Intelligence
+  year: 2026
+  authors: Yubin Kim, Ken Gu, Chanwoo Park, Chunjong Park, et al.
+  summary: Across 260 configurations, teams helped most when a single agent struggled and the task could be split up.
+  # Table 2, imgs/mas_hybrid.pdf in the source of arXiv:2512.08296v3.
+  image: mas-hybrid.png
+  alt: A hybrid multi-agent system where three sub-agents communicate with each other and a central orchestrator.
+  links:
+    Paper: https://www.nature.com/articles/s42256-026-01268-y
+    Code: https://github.com/ybkim95/agent-scaling
+    Blog: https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work/
+    Talk: https://theaitalks.org/talks/2026/0224/
+
+- title: An open vision-language model for diverse medical applications
+  selected: true
+  topics: [Health]
+  venue: Nature Medicine
+  year: 2026
+  authors: Andrew Sellergren, Sahar Kazemzadeh, &hellip;, Yubin Kim, &hellip;, Lin Yang
+  summary: MedGemma brings medical images and clinical text into one open model for tasks such as interpreting chest X-rays and summarizing records.
+  image: medgemma.png
+  alt: MedGemma and MedSigLIP inputs and capabilities
+  credit: 'Fig. 1, Sellergren et al., Nature Medicine (2026)'
+  links:
+    Paper: https://www.nature.com/articles/s41591-026-04626-w
+    Models: https://developers.google.com/health-ai-developer-foundations/medgemma
 
 - title: The anatomy of a personal health agent
   selected: true
@@ -57,46 +85,6 @@
     Project: https://mdagents2024.github.io/
     Code: https://github.com/mitmedialab/MDAgents
     Talk: https://neurips.cc/virtual/2024/oral/97988
-
-- title: An open vision-language model for diverse medical applications
-  selected: true
-  topics: [Health]
-  venue: Nature Medicine
-  year: 2026
-  authors: Andrew Sellergren, Sahar Kazemzadeh, &hellip;, Yubin Kim, &hellip;, Lin Yang
-  summary: MedGemma brings medical images and clinical text into one open model for tasks such as interpreting chest X-rays and summarizing records.
-  image: medgemma.png
-  alt: MedGemma and MedSigLIP inputs and capabilities
-  credit: 'Fig. 1, Sellergren et al., Nature Medicine (2026)'
-  links:
-    Paper: https://www.nature.com/articles/s41591-026-04626-w
-    Models: https://developers.google.com/health-ai-developer-foundations/medgemma
-
-- title: 'InvThink: Premortem Reasoning for Safer Language Models'
-  selected: true
-  topics: [Safety]
-  venue: Preprint
-  year: 2025
-  authors: Yubin Kim, Taehan Kim, Eugene Park, Chunjong Park, et al.
-  summary: Before answering, models identify what could go wrong and use those risks to guide their response.
-  image: invthink_teaser.webp
-  alt: Safety scores by number of reasoning paths for seven sizes of Qwen2.5. Adding paths helped larger models more than the smallest one.
-  links:
-    Paper: https://arxiv.org/abs/2510.01569
-    Project: https://invthink.github.io/
-    Code: https://github.com/invthink/invthink
-
-- title: An AI Co-Data-Scientist for Prioritizing Candidate Biomarkers from Wearable Sensor Data
-  topics: [Agents, Health]
-  venue: Preprint
-  year: 2026
-  authors: Yubin Kim, Salman Rahman, Samuel Schmidgall, Chunjong Park, et al.
-  summary: CoDaS proposes candidate biomarkers from wearable data and tests whether the associations hold up across independent analyses.
-  image: codas_teaser.webp
-  alt: CoDaS workflow from hypothesis generation to adversarial validation
-  links:
-    Paper: https://arxiv.org/abs/2604.14615
-    PDF: https://arxiv.org/pdf/2604.14615
 
 - title: 'TeamBench: Evaluating Agent Coordination under Enforced Role Separation'
   topics: [Agents]

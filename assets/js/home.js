@@ -6,24 +6,6 @@ theme.addEventListener('click', () => {
   try { localStorage.setItem('theme', root.dataset.theme); } catch {}
 });
 
-const portrait = document.querySelector('.profile-video');
-const motion = document.querySelector('#motion');
-function syncMotion() {
-  motion.title = portrait.paused ? 'Play profile video' : 'Pause profile video';
-  motion.setAttribute('aria-label', motion.title);
-  motion.firstElementChild.className = portrait.paused ? 'fa fa-play' : 'fa fa-pause';
-}
-motion.hidden = false;
-syncMotion();
-portrait.addEventListener('play', syncMotion);
-portrait.addEventListener('pause', syncMotion);
-portrait.addEventListener('error', () => { motion.hidden = true; });
-motion.addEventListener('click', () => {
-  if (!portrait.paused) return portrait.pause();
-  if (!portrait.currentSrc) portrait.src = portrait.querySelector('source').src;
-  portrait.play().catch(syncMotion);
-});
-
 const archive = document.querySelector('#archive');
 if (archive) {
   const collapse = archive.querySelector('.collapse');

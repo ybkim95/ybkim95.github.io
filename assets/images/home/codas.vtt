@@ -1,82 +1,136 @@
 WEBVTT
 
-00:00:00.640 --> 00:00:01.442
-A step.
+00:00:00.350 --> 00:00:03.036
+Your watch records how long you sleep each night.
 
-00:00:01.642 --> 00:00:02.640
-A heartbeat.
+00:00:03.181 --> 00:00:05.846
+What could those changes tell us about depression?
 
-00:00:03.060 --> 00:00:07.065
-Could those two signals reveal something
-about insulin resistance?
+00:00:06.241 --> 00:00:08.502
+We built CoDaS to help researchers
 
-00:00:07.895 --> 00:00:10.937
-Meet CoDaS, an AI co-data-scientist.
+00:00:08.502 --> 00:00:10.293
+explore questions like this.
 
-00:00:11.257 --> 00:00:16.244
-Its agents work together to find
-candidate biomarkers in wearable data.
+00:00:10.468 --> 00:00:13.233
+Let’s follow the analysis across three studies.
 
-00:00:16.934 --> 00:00:22.198
-In the WEAR-ME study, the team starts
-with data from 1,078 people.
+00:00:13.768 --> 00:00:16.195
+We’ll start with the Digital Wellbeing study.
 
-00:00:22.408 --> 00:00:25.368
-The Orchestrator asks the Scout
-to map the data.
+00:00:16.330 --> 00:00:18.460
+The Scout finds sleep records
 
-00:00:25.648 --> 00:00:30.634
-The goal? Find wearable signals
-that track a lab score for insulin resistance.
+00:00:18.460 --> 00:00:20.546
+and depression questionnaire scores
 
-00:00:31.244 --> 00:00:33.799
-One agent proposes a simple ratio.
+00:00:20.546 --> 00:00:22.409
+for nearly 7,500 people.
 
-00:00:33.959 --> 00:00:37.538
-Take the number of steps,
-and divide by resting heart rate.
+00:00:22.944 --> 00:00:24.970
+The agents suggest two ways to measure
 
-00:00:38.278 --> 00:00:40.576
-The statistics agent tests the idea.
+00:00:24.970 --> 00:00:27.379
+how much sleep varies from night to night.
 
-00:00:40.816 --> 00:00:46.592
-Across the group, people with a higher ratio
-tended to have lower insulin resistance scores.
+00:00:27.614 --> 00:00:29.789
+One uses the standard deviation.
 
-00:00:47.352 --> 00:00:50.376
-Then a rival candidate catches the team’s attention.
+00:00:29.854 --> 00:00:31.155
+The other divides it
 
-00:00:50.616 --> 00:00:52.552
-It passes ten of eleven checks.
+00:00:31.155 --> 00:00:33.500
+by each person’s average sleep duration.
 
-00:00:52.872 --> 00:00:56.664
-The Defender wants to keep it.
-It makes predictions more accurate.
+00:00:34.035 --> 00:00:35.505
+Python runs the tests.
 
-00:00:57.234 --> 00:00:59.917
-But the Critic asks, where did this number come from?
+00:00:35.640 --> 00:00:38.506
+People whose sleep varied more from night to night
 
-00:01:00.287 --> 00:01:02.010
-It’s fasting glucose, squared.
+00:00:38.506 --> 00:00:41.015
+tended to report more symptoms of depression.
 
-00:01:02.260 --> 00:01:05.944
-And glucose is already part of the score
-they’re trying to predict.
+00:00:41.540 --> 00:00:43.181
+But do we need both measures?
 
-00:01:06.514 --> 00:01:08.173
-The Orchestrator rejects it.
+00:00:43.416 --> 00:00:45.875
+The Critic points out that the second measure
 
-00:01:08.533 --> 00:01:13.242
-The step ratio uses no lab results,
-and passes all eleven checks.
+00:00:45.875 --> 00:00:47.361
+adds little new information.
 
-00:01:13.942 --> 00:01:17.755
-So the team sends researchers a candidate,
-along with a question.
+00:00:47.646 --> 00:00:49.436
+The Defender makes a case for it.
 
-00:01:18.105 --> 00:01:22.280
-Would the link hold up after accounting
-for medication and mobility?
+00:00:49.511 --> 00:00:51.320
+An hour is a bigger change
 
-00:01:23.010 --> 00:01:24.285
-That’s the next study.
+00:00:51.320 --> 00:00:53.753
+for someone who usually sleeps five hours
+
+00:00:53.753 --> 00:00:55.888
+than for someone who sleeps nine.
+
+00:00:56.373 --> 00:00:58.270
+The agents explain the trade-off.
+
+00:00:58.375 --> 00:00:59.764
+The screening rules flag
+
+00:00:59.764 --> 00:01:01.680
+the second measure as redundant.
+
+00:01:02.225 --> 00:01:04.596
+In GLOBEM, the team finds a link
+
+00:01:04.596 --> 00:01:06.231
+between evening phone calls
+
+00:01:06.231 --> 00:01:08.730
+and symptoms of anxiety and depression.
+
+00:01:08.895 --> 00:01:11.880
+But in the held-out data, the direction reverses.
+
+00:01:11.975 --> 00:01:14.469
+CoDaS flags the result as unstable.
+
+00:01:14.944 --> 00:01:17.503
+The WEAR-ME study asks a different question.
+
+00:01:17.608 --> 00:01:20.147
+Do daily steps and resting heart rate
+
+00:01:20.147 --> 00:01:22.747
+tell us anything about insulin resistance?
+
+00:01:23.232 --> 00:01:26.175
+CoDaS combines the two into a fitness index.
+
+00:01:26.390 --> 00:01:28.465
+A higher index was associated
+
+00:01:28.465 --> 00:01:30.463
+with lower insulin resistance.
+
+00:01:30.618 --> 00:01:32.292
+The same pattern held
+
+00:01:32.292 --> 00:01:35.885
+in the 213 people set aside for confirmation.
+
+00:01:36.370 --> 00:01:37.883
+The agents put the results
+
+00:01:37.883 --> 00:01:39.825
+and their concerns in a report.
+
+00:01:40.080 --> 00:01:41.923
+Researchers can see what held up,
+
+00:01:41.923 --> 00:01:43.257
+what didn’t, and why.
+
+00:01:43.902 --> 00:01:46.481
+Then they decide which findings to test next.

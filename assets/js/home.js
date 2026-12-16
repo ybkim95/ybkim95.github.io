@@ -74,6 +74,7 @@ if (dialog.showModal) {
           track.kind = 'captions';
           track.srclang = 'en';
           track.label = 'English';
+          track.default = true;
           track.src = article.dataset.captions;
           demo.append(track);
         }

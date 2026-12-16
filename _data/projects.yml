@@ -19,14 +19,15 @@
   topics: [Agents, Health]
   venue: Under revision at Nature Medicine
   authors: Yubin Kim, Salman Rahman, Samuel Schmidgall, Chunjong Park, et al.
-  summary: CoDaS agents propose biomarkers from wearable data, test the associations and challenge each other's findings before clinical review.
+  summary: CoDaS agents weigh the evidence for potential biomarkers from wearable data, while statistical tests and predefined rules prioritize candidates for expert review.
   image: codas.webp
   video: /assets/images/home/codas.mp4
   captions: /assets/images/home/codas.vtt
-  duration: '1:28'
+  duration: '1:49'
   links:
     Paper: https://arxiv.org/abs/2604.14615
     Blog: https://research.google/blog/an-ai-tool-for-prioritizing-candidate-biomarkers-from-wearable-sensor-data/
+    Code: https://github.com/ybkim95/codas-adk
     PDF: https://arxiv.org/pdf/2604.14615
 
 - title: Capable language models can outgrow the benefits of collaboration

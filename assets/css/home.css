@@ -222,6 +222,25 @@ footer { border-top: 1px solid var(--rule); padding: 22px 0 34px; color: var(--m
 dialog { padding: 0; border: none; border-radius: 8px; width: min(94%, 1080px); background: #000; }
 dialog::backdrop { background: #080a0bd9; }
 dialog video, dialog iframe { width: 100%; max-height: 86dvh; height: auto; aspect-ratio: 16/9; display: block; border: 0; }
+/* Leave room for the browser's caption line above the playback controls. */
+dialog video:has(track):not(:fullscreen) {
+  aspect-ratio: 16 / 10;
+  object-position: center top;
+  background: #11141c;
+}
+dialog video::cue {
+  font: 450 78% "Google Sans", sans-serif;
+  color: white;
+  background-color: rgba(17, 20, 28, .93);
+}
+@media (max-width: 820px) {
+  dialog video:has(track):not(:fullscreen) { aspect-ratio: 16 / 11; }
+  dialog video::cue { font-size: 93%; }
+}
+@media (max-width: 520px) {
+  dialog video:has(track):not(:fullscreen) { aspect-ratio: 16 / 12.1; }
+  dialog video::cue { font-size: 98%; }
+}
 dialog:has(img:not([hidden])) { background: white; width: min(94%, 900px); padding: 48px 12px 20px; }
 dialog img { display: block; width: 100%; max-height: 74dvh; object-fit: contain; }
 dialog button { z-index: 1; }

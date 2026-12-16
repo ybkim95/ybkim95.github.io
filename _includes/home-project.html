@@ -4,6 +4,7 @@
   {% assign video = project.youtube | prepend: 'https://www.youtube.com/watch?v=' %}
 {% endif %}
 <article class="project"
+         {% if project.captions %}data-captions="{{ project.captions | escape }}"{% endif %}
          data-topics="{{ project.topics | join: ' ' }}{% if project.selected %} Selected{% endif %}">
   {% if video %}
     <a class="figure demo" href="{{ video }}" aria-label="Watch video: {{ project.video_title | default: project.title | escape }}" data-demo{% if project.youtube %} data-youtube="{{ project.youtube }}"{% endif %}>

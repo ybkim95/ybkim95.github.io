@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:00.640 --> 00:00:01.442
+A step.
+
+00:00:01.642 --> 00:00:02.640
+A heartbeat.
+
+00:00:03.060 --> 00:00:07.065
+Could those two signals reveal something
+about insulin resistance?
+
+00:00:07.895 --> 00:00:10.937
+Meet CoDaS, an AI co-data-scientist.
+
+00:00:11.257 --> 00:00:16.244
+Its agents work together to find
+candidate biomarkers in wearable data.
+
+00:00:16.934 --> 00:00:22.198
+In the WEAR-ME study, the team starts
+with data from 1,078 people.
+
+00:00:22.408 --> 00:00:25.368
+The Orchestrator asks the Scout
+to map the data.
+
+00:00:25.648 --> 00:00:30.634
+The goal? Find wearable signals
+that track a lab score for insulin resistance.
+
+00:00:31.244 --> 00:00:33.799
+One agent proposes a simple ratio.
+
+00:00:33.959 --> 00:00:37.538
+Take the number of steps,
+and divide by resting heart rate.
+
+00:00:38.278 --> 00:00:40.576
+The statistics agent tests the idea.
+
+00:00:40.816 --> 00:00:46.592
+Across the group, people with a higher ratio
+tended to have lower insulin resistance scores.
+
+00:00:47.352 --> 00:00:50.376
+Then a rival candidate catches the team’s attention.
+
+00:00:50.616 --> 00:00:52.552
+It passes ten of eleven checks.
+
+00:00:52.872 --> 00:00:56.664
+The Defender wants to keep it.
+It makes predictions more accurate.
+
+00:00:57.234 --> 00:00:59.917
+But the Critic asks, where did this number come from?
+
+00:01:00.287 --> 00:01:02.010
+It’s fasting glucose, squared.
+
+00:01:02.260 --> 00:01:05.944
+And glucose is already part of the score
+they’re trying to predict.
+
+00:01:06.514 --> 00:01:08.173
+The Orchestrator rejects it.
+
+00:01:08.533 --> 00:01:13.242
+The step ratio uses no lab results,
+and passes all eleven checks.
+
+00:01:13.942 --> 00:01:17.755
+So the team sends researchers a candidate,
+along with a question.
+
+00:01:18.105 --> 00:01:22.280
+Would the link hold up after accounting
+for medication and mobility?
+
+00:01:23.010 --> 00:01:24.285
+That’s the next study.

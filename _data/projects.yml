@@ -22,7 +22,8 @@
   summary: CoDaS agents propose biomarkers from wearable data, test the associations and challenge each other's findings before clinical review.
   image: codas.webp
   video: /assets/images/home/codas.mp4
-  duration: '1:39'
+  captions: /assets/images/home/codas.vtt
+  duration: '1:28'
   links:
     Paper: https://arxiv.org/abs/2604.14615
     Blog: https://research.google/blog/an-ai-tool-for-prioritizing-candidate-biomarkers-from-wearable-sensor-data/

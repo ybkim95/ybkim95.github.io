@@ -59,7 +59,7 @@ if (dialog.showModal) {
       event.preventDefault();
       const id = link.dataset.youtube;
       const isVideo = link.hasAttribute('data-demo');
-      const title = link.closest('article').querySelector('h3').textContent;
+      const article = link.closest('article');
       demo.hidden = !isVideo || !!id;
       youtube.hidden = !id;
       figure.hidden = isVideo;
@@ -67,9 +67,17 @@ if (dialog.showModal) {
         youtube.title = link.getAttribute('aria-label');
         youtube.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1';
       } else if (isVideo) {
-        demo.setAttribute('aria-label', title);
+        demo.setAttribute('aria-label', article.querySelector('h3').textContent);
+        demo.poster = article.querySelector('img').src;
+        if (article.dataset.captions) {
+          const track = document.createElement('track');
+          track.kind = 'captions';
+          track.srclang = 'en';
+          track.label = 'English';
+          track.src = article.dataset.captions;
+          demo.append(track);
+        }
         demo.src = link.href;
-        demo.poster = link.closest('article').querySelector('img').src;
       } else {
         figure.src = link.href;
         figure.alt = link.querySelector('img').alt;
@@ -80,6 +88,7 @@ if (dialog.showModal) {
   }
   dialog.addEventListener('close', () => {
     demo.pause();
+    demo.replaceChildren();
     youtube.removeAttribute('src');
   });
   dialog.addEventListener('click', event => {

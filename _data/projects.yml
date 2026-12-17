@@ -19,11 +19,11 @@
   topics: [Agents, Health]
   venue: Under revision at Nature Medicine
   authors: Yubin Kim, Salman Rahman, Samuel Schmidgall, Chunjong Park, et al.
-  summary: AI agents use statistical tools to identify candidate biomarkers in wearable data. Clinicians can review the evidence and ask the agents to test a different hypothesis.
+  summary: AI agents analyzed wearable data from three studies to prioritize candidate biomarkers for clinical review. In WEAR-ME, a higher fitness index based on step count and resting heart rate was associated with lower insulin resistance.
   image: codas.webp
   video: /assets/images/home/codas.mp4
   captions: /assets/images/home/codas.vtt
-  duration: '2:09'
+  duration: '2:18'
   links:
     Paper: https://arxiv.org/abs/2604.14615
     Blog: https://research.google/blog/an-ai-tool-for-prioritizing-candidate-biomarkers-from-wearable-sensor-data/

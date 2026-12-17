@@ -5,7 +5,7 @@
   venue: Open-source environment
   year: 2026
   authors: Health-CUA Team
-  summary: Agents tackle 355 clinical tasks through an API or on screen. The grader checks what changed in the record, not just what the agent reported.
+  summary: Health-CUA checks patient records across 355 clinical tasks. When agents reported success, a required order was still missing 7% to 32% of the time, depending on the model and interface.
   image: health-cua.webp
   duration: '2:37'
   video: /health-cua/assets/video/overview.mp4
@@ -21,7 +21,7 @@
   authors: Yubin Kim, Salman Rahman, Samuel Schmidgall, Chunjong Park, et al.
   summary: Across three studies, AI agents screened wearable data for candidate biomarkers. In WEAR-ME, a higher fitness index based on steps and resting heart rate was linked to lower insulin resistance.
   impact:
-    prefix: We adapted our biomarker analysis for
+    prefix: Our framework helped shape
     label: Google Antigravity’s Science Skills
     url: https://antigravity.google/use-cases/science/
     text: and
@@ -43,7 +43,7 @@
   venue: Nature Machine Intelligence
   year: 2026
   authors: Yubin Kim, Ken Gu, Chanwoo Park, Chunjong Park, et al.
-  summary: Across 260 configurations, teams helped most when a single agent struggled and the task could be split up.
+  summary: Across 260 configurations, a single agent’s performance best predicted whether adding teammates would help. Our model chose the best architecture in 87% of held-out cases within the same domains.
   impact:
     label: AWS Architecture Blog
     url: https://aws.amazon.com/blogs/architecture/scaling-patterns-for-self-organizing-multi-agent-clusters-with-kiro/
@@ -63,7 +63,11 @@
   venue: Nature Medicine
   year: 2026
   authors: Andrew Sellergren, Sahar Kazemzadeh, &hellip;, Yubin Kim, &hellip;, Lin Yang
-  summary: MedGemma brings medical images and clinical text into one open model for tasks such as interpreting chest X-rays and summarizing records.
+  summary: MedGemma is a family of open models for interpreting medical images and clinical text.
+  impact:
+    label: Google
+    url: https://blog.google/innovation-and-ai/technology/health/medgemma-2/
+    text: reports over 10 million downloads and more than 1,000 specialized models built on MedGemma.
   image: medgemma.png
   alt: MedGemma and MedSigLIP inputs and capabilities
   credit: 'Fig. 1, Sellergren et al., Nature Medicine (2026)'
@@ -77,7 +81,7 @@
   venue: Nature
   year: 2026
   authors: A. Ali Heydari, Ken Gu, Vidya Srinivas, &hellip;, Yubin Kim, &hellip;, Xuhai Orson Xu
-  summary: Three specialist agents combine wearable data, medical records and health coaching to answer personal health questions.
+  summary: The system selects which of three specialists to consult for each health question. Users and health experts ranked it first more often than a single agent or all three specialists running in parallel.
   image: pha_logo.webp
   alt: The data science, health domain and coaching agents
   links:
@@ -92,11 +96,11 @@
   year: 2024
   distinction: Oral (top 0.39%)
   authors: Yubin Kim, Chanwoo Park, Hyewon Jeong, Yik Siu Chan, et al.
-  summary: MDAgents chooses between a single model and a team of specialists based on the complexity of each medical question.
+  summary: MDAgents assigns each question to one model or a team of specialists based on its complexity. It ranked first on 7 of 10 medical benchmarks.
   impact:
     label: An independent study
     url: https://pubmed.ncbi.nlm.nih.gov/40336004/
-    text: evaluated MDAgents on 1,062 Spanish-language medical exam questions.
+    text: ranked MDAgents first with 89.97% accuracy on 1,062 Spanish-language medical exam prep questions.
   image: new_mdagents.webp
   alt: MDAgents routes medical questions to individual clinicians or specialist teams
   links:
@@ -109,7 +113,7 @@
   topics: [Agents, Safety, Human-AI]
   venue: Under review at Nature Machine Intelligence
   authors: Sean Wu, Aneesh Pappu, Jiaru Zou, Yubin Kim, et al.
-  summary: The Collaborative Intelligence Benchmark tests eight teamwork skills across 240 tasks, from sharing information to checking a teammate's work.
+  summary: We tested 19 models on 240 teamwork tasks. Models with similar individual abilities differed by up to 11 points as teammates.
   image: ci.webp
   alt: Eight dimensions of teamwork and the benchmark's solo and team settings
   links:
@@ -121,7 +125,7 @@
   topics: [Agents]
   venue: Under review at ICLR 2027
   authors: Chanwoo Park, Jaywoong Jeong, Zachary Wojtowicz, Yubin Kim, et al.
-  summary: TeamGym splits key facts among agents to test whether they find, share and combine the information needed for a joint decision.
+  summary: Across eight models, splitting key facts among teammates lowered success rates by 22.9 percentage points on average compared with giving one agent all the facts.
   image: teamgym.webp
   alt: Private information flows through a team discussion into a joint decision
   links:
@@ -133,7 +137,7 @@
   venue: Preprint
   year: 2026
   authors: Samuel Schmidgall, Tim Strother, Alex Bijamov, &hellip;, Yubin Kim, et al.
-  summary: Psychiatrists evaluated whether training in simulated interviews improved how language models conducted psychiatric intake.
+  summary: In a blinded evaluation by psychiatrists, the simulation-trained agent outperformed the base model in 46 of 60 matched interview pairs.
   image: intake.webp
   alt: Simulation training and evaluation with standardized patients
   links:
@@ -157,7 +161,7 @@
   venue: Preprint
   year: 2026
   authors: Salman Rahman, Yubin Kim, Mihir Parmar, et al.
-  summary: We traced errors across 2,518 agent runs and trained a verifier to locate the first mistake, even when the final answer looked correct.
+  summary: We classified 6,967 mistakes across 2,518 agent runs and trained Scout to locate the first error, even when the final answer looked correct.
   image: failure.webp
   alt: A hidden failure in an apparently successful run and how the Scout verifier locates errors
   links:
@@ -194,7 +198,7 @@
   venue: Preprint
   year: 2026
   authors: Girish Narayanswamy, Maxwell A. Xu, &hellip;, Yubin Kim, &hellip;, Daniel McDuff
-  summary: We trained SensorFM on over a trillion minutes of wearable data and tested it on 35 health prediction tasks.
+  summary: We trained SensorFM on over a trillion minutes of wearable data from five million people and evaluated it on 35 health prediction tasks.
   image: wearable_health_teaser.webp
   alt: Sensor representations for wearable health prediction
   links:
@@ -220,7 +224,7 @@
   year: 2025
   distinction: Oral
   authors: Yubin Kim, Taehan Kim, Wonjune Kang, Eugene Park, et al.
-  summary: VocalAgent combines voice recordings with clinical context to assess voice disorders. We evaluated both diagnostic accuracy and safety.
+  summary: We trained VocalAgent on three datasets of patient recordings and tested how accurately and safely it classified voice disorders across languages.
   image: vocal.webp
   alt: VocalAgent processes a voice sample and a clinical question using an audio encoder and a language model
   links:
@@ -298,7 +302,7 @@
   venue: CVPR
   year: 2024
   authors: Hyunwoo Ryu, Jiwoo Kim, Hyunseok An, &hellip;, Yubin Kim, et al.
-  summary: A diffusion model learns how to pick up and place unfamiliar objects from a few demonstrations.
+  summary: With just 5 to 10 human demonstrations, the model learned to pick up and place unfamiliar objects in under an hour of training.
   image: diffusion.webp
   alt: A robot learns to pick up a mug and place it on a hanger
   links:
@@ -311,7 +315,7 @@
   venue: CHIL
   year: 2024
   authors: Yubin Kim, Xuhai Xu, Daniel McDuff, Cynthia Breazeal, Hae Won Park
-  summary: We tested how personal context helps language models interpret wearable measurements such as sleep duration and resting heart rate.
+  summary: Our model, HealthAlpaca, ranked first on 8 of 10 health prediction tasks using wearable data, including measures of activity, sleep and mental health.
   image: health-llm.webp
   alt: Health-LLM connects wearable sensor data to health prediction tasks
   links:

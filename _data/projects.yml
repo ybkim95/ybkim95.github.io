@@ -19,11 +19,11 @@
   topics: [Agents, Health]
   venue: Under revision at Nature Medicine
   authors: Yubin Kim, Salman Rahman, Samuel Schmidgall, Chunjong Park, et al.
-  summary: AI agents analyze wearable data in parallel and challenge each other’s findings. Clinicians then review the proposed biomarkers.
+  summary: AI agents use statistical tools to identify candidate biomarkers in wearable data. Clinicians can review the evidence and ask the agents to test a different hypothesis.
   image: codas.webp
   video: /assets/images/home/codas.mp4
   captions: /assets/images/home/codas.vtt
-  duration: '2:01'
+  duration: '2:09'
   links:
     Paper: https://arxiv.org/abs/2604.14615
     Blog: https://research.google/blog/an-ai-tool-for-prioritizing-candidate-biomarkers-from-wearable-sensor-data/
@@ -43,7 +43,7 @@
     text: cited our findings in its guide to scaling multi-agent systems.
   image: agent-collaboration.webp
   full_bleed: true
-  alt: A coordinating agent connected to three agents working in parallel.
+  alt: 'Agent Scaling: a coordinating agent connected to three agents working in parallel.'
   links:
     Paper: https://www.nature.com/articles/s42256-026-01268-y
     Code: https://github.com/ybkim95/agent-scaling

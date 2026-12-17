@@ -123,7 +123,8 @@
 
 - title: 'TeamGym: A Gym for Team Decision-Making by AI Agents with Distributed Information'
   topics: [Agents]
-  venue: Under review at ICLR 2027
+  venue: ICLR
+  year: 2027
   authors: Chanwoo Park, Jaywoong Jeong, Zachary Wojtowicz, Yubin Kim, et al.
   summary: Across eight models, splitting key facts among teammates lowered success rates by 22.9 percentage points on average compared with giving one agent all the facts.
   image: teamgym.webp

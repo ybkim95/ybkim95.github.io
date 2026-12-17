@@ -1,5 +1,7 @@
 # Newest first. Use year-month to keep the archive consistent across years.
 - month: '2026-12'
+  text: <a href="https://arxiv.org/abs/2610.37571">TeamGym</a> was accepted at ICLR 2027.
+- month: '2026-12'
   text: Released <a href="/health-cua/">Health-CUA</a>, an environment for evaluating clinical computer-using agents in electronic health records.
 - month: '2026-12'
   text: Our work on prioritizing biomarkers from wearable data was accepted at a <a href="https://natureconferences.streamgo.live/digital-biomarkers/lobby">Nature Conference</a>.

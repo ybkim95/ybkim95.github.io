@@ -59,6 +59,18 @@ html::before {
     linear-gradient(137deg, var(--rim), transparent 33%);
   mask-image: linear-gradient(black, transparent);
 }
+@media screen and (prefers-reduced-motion: no-preference) {
+  html::before {
+    /* Keep both edges offscreen as the light drifts. The grain stays still. */
+    inset-inline: -6%;
+    transform-origin: center top;
+    animation: light-drift 48s ease-in-out -24s infinite alternate;
+  }
+}
+@keyframes light-drift {
+  from { transform: translateX(-4.5%) scaleY(.96); }
+  to { transform: translateX(4.5%) scaleY(1.04); }
+}
 html::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='176' height='176'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0h176v176H0z'/%3E%3C/svg%3E");
   opacity: var(--grain);

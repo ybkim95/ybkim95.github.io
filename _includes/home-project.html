@@ -28,7 +28,14 @@
     {% endif %}
     {% if project.summary %}<p class="summary">{{ project.summary | escape }}</p>{% endif %}
     {% if project.impact %}
-      <p class="impact"><a href="{{ project.impact.url }}">{{ project.impact.label | escape }}</a> {{ project.impact.text | escape }}</p>
+      <p class="impact">
+        {% if project.impact.prefix %}{{ project.impact.prefix | escape }}{% endif %}
+        <a href="{{ project.impact.url | escape }}">{{ project.impact.label | escape }}</a>
+        {{ project.impact.text | escape }}
+        {% if project.impact.second_url %}
+          <a href="{{ project.impact.second_url | escape }}">{{ project.impact.second_label | escape }}</a>.
+        {% endif %}
+      </p>
     {% endif %}
     <div class="resources">
       {% for link in project.links %}

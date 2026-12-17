@@ -19,7 +19,14 @@
   topics: [Agents, Health]
   venue: Under revision at Nature Medicine
   authors: Yubin Kim, Salman Rahman, Samuel Schmidgall, Chunjong Park, et al.
-  summary: AI agents analyzed wearable data from three studies to prioritize candidate biomarkers for clinical review. In WEAR-ME, a higher fitness index based on step count and resting heart rate was associated with lower insulin resistance.
+  summary: Across three studies, AI agents screened wearable data for candidate biomarkers. In WEAR-ME, a higher fitness index based on steps and resting heart rate was linked to lower insulin resistance.
+  impact:
+    prefix: We adapted our biomarker analysis for
+    label: Google Antigravity’s Science Skills
+    url: https://antigravity.google/use-cases/science/
+    text: and
+    second_label: AI Co-Scientist
+    second_url: https://deepmind.google/blog/co-scientist-a-multi-agent-ai-partner-to-accelerate-research/
   image: codas.webp
   video: /assets/images/home/codas.mp4
   captions: /assets/images/home/codas.vtt

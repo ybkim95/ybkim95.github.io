@@ -12,7 +12,7 @@
       <span><i class="fa fa-play" aria-hidden="true"></i> {{ project.duration }}</span>
     </a>
   {% else %}
-    <a class="figure zoom{% if project.distinction == 'Cover' %} cover{% endif %}" href="/assets/images/home/{{ project.full_image | default: project.image }}" aria-label="Enlarge figure: {{ project.title | escape }}">
+    <a class="figure zoom{% if project.distinction == 'Cover' %} cover{% endif %}{% if project.full_bleed %} full-bleed{% endif %}" href="/assets/images/home/{{ project.full_image | default: project.image }}" aria-label="Enlarge figure: {{ project.title | escape }}">
       <img src="/assets/images/home/{{ project.image }}" loading="lazy" alt="{{ project.alt | escape }}">
       <i class="fa fa-search-plus" aria-hidden="true"></i>
     </a>

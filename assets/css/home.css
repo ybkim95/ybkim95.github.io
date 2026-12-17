@@ -180,7 +180,7 @@ details[open] summary i { transform: rotate(180deg); }
 @media (hover: hover) {
   .zoom:not(:hover):not(:focus-visible) i { opacity: 0; }
 }
-.figure.demo img { object-fit: cover; }
+.figure.demo img, .figure.full-bleed img { padding: 0; object-fit: cover; }
 .demo span {
   position: absolute;
   left: 9px;

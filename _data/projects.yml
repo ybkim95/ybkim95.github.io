@@ -41,9 +41,9 @@
     label: AWS Architecture Blog
     url: https://aws.amazon.com/blogs/architecture/scaling-patterns-for-self-organizing-multi-agent-clusters-with-kiro/
     text: cited our findings in its guide to scaling multi-agent systems.
-  # Table 2, imgs/mas_hybrid.pdf in the source of arXiv:2512.08296v3.
-  image: mas-hybrid.png
-  alt: A hybrid multi-agent system where three sub-agents communicate with each other and a central orchestrator.
+  image: agent-collaboration.webp
+  full_bleed: true
+  alt: A coordinating agent connected to three agents working in parallel.
   links:
     Paper: https://www.nature.com/articles/s42256-026-01268-y
     Code: https://github.com/ybkim95/agent-scaling

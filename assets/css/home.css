@@ -7,7 +7,12 @@
 
 :root {
   color-scheme: light;
-  --paper: #fff;
+  --paper: #fcfcfc;
+  --haze: #e4ecf7;
+  --sheen: #fff;
+  --undertone: #eff0f6;
+  --rim: #edf2f6;
+  --grain: .036;
   --ink: #121316;
   --body: #36383c;
   --muted: #62656b;
@@ -18,7 +23,12 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #111112;
+  --paper: #111214;
+  --haze: #1e2530;
+  --sheen: #232c39;
+  --undertone: #1c1c24;
+  --rim: #181d21;
+  --grain: .032;
   --ink: #f5f5f6;
   --body: #d1d2d4;
   --muted: #a4a6ab;
@@ -32,6 +42,29 @@
 html {
   background: var(--paper);
   scroll-padding-top: 22px;
+  isolation: isolate;
+}
+/* Keep the light and paper texture behind the content, including during scroll. */
+html::before, html::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+html::before {
+  height: min(82vh, 760px);
+  background:
+    linear-gradient(124deg, transparent 43%, var(--undertone) 59%, var(--sheen) 69%, var(--haze) 81%, var(--rim)),
+    linear-gradient(137deg, var(--rim), transparent 33%);
+  mask-image: linear-gradient(black, transparent);
+}
+html::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='176' height='176'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' d='M0 0h176v176H0z'/%3E%3C/svg%3E");
+  opacity: var(--grain);
+}
+@media print, (forced-colors: active), (prefers-reduced-transparency: reduce) {
+  html::before, html::after { content: none; }
 }
 body {
   position: relative;

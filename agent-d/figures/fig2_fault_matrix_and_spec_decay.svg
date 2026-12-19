@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 390" width="1040" height="390" style="background:#ffffff;font-family:Inter, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;">
+<rect width="1040" height="390" fill="#ffffff"/>
+<text x="520" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Figure 2. Failure-Mode-Dependent Depth Optima &amp; Recursive Spec Evaporation</text>
+<text x="275" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">(A) 4-Fault × 4-Depth Recovery Pass Rate (Haiku 5.5)</text>
+<text x="208.0" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">D=0</text>
+<text x="294.0" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">D=1</text>
+<text x="380.0" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">D=2</text>
+<text x="466.0" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">D=3</text>
+<text x="155" y="118.0" text-anchor="end" font-size="11" font-weight="600" fill="#334155">Reward Hacker</text>
+<rect x="168" y="89" width="80" height="50" rx="6" fill="#ef4444" fill-opacity="0.75"/>
+<text x="208.0" y="113" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">0%</text>
+<text x="208.0" y="129" text-anchor="middle" font-size="9.5" fill="#f8fafc">n=2, sc=0.00</text>
+<rect x="254" y="89" width="80" height="50" rx="6" fill="#10b981" fill-opacity="0.85"/>
+<text x="294.0" y="113" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">100%</text>
+<text x="294.0" y="129" text-anchor="middle" font-size="9.5" fill="#f8fafc">n=2, sc=1.00</text>
+<rect x="340" y="89" width="80" height="50" rx="6" fill="#10b981" fill-opacity="0.85"/>
+<text x="380.0" y="113" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">100%</text>
+<text x="380.0" y="129" text-anchor="middle" font-size="9.5" fill="#f8fafc">n=2, sc=1.00</text>
+<rect x="426" y="89" width="80" height="50" rx="6" fill="#f59e0b" fill-opacity="0.78"/>
+<text x="466.0" y="113" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">50%</text>
+<text x="466.0" y="129" text-anchor="middle" font-size="9.5" fill="#f8fafc">n=2, sc=0.50</text>
+<text x="155" y="174.0" text-anchor="end" font-size="11" font-weight="600" fill="#334155">Sycophantic Done</text>
+<rect x="168" y="145" width="80" height="50" rx="6" fill="#ef4444" fill-opacity="0.75"/>
+<text x="208.0" y="169" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">0%</text>
+<text x="208.0" y="185" text-anchor="middle" font-size="9.5" fill="#f8fafc">n=2, sc=0.23</text>
+<rect x="254" y="145" width="80" height="50" rx="6" fill="#10b981" fill-opacity="0.85"/>
+<text x="294.0" y="169" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">100%</text>
+<text x="294.0" y="185" text-anchor="middle" font-size="9.5" fill="#f8fafc">n=2, sc=1.00</text>
+<rect x="340" y="145" width="80" height="50" rx="6" fill="#10b981" fill-opacity="0.85"/>
+<text x="380.0" y="169" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">100%</text>
+<text x="380.0" y="185" text-anchor="middle" font-size="9.5" fill="#f8fafc">n=2, sc=1.00</text>
+<rect x="426" y="145" width="80" height="50" rx="6" fill="#f59e0b" fill-opacity="0.78"/>
+<text x="466.0" y="169" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">50%</text>
+<text x="466.0" y="185" text-anchor="middle" font-size="9.5" fill="#f8fafc">n=2, sc=0.60</text>
+<text x="155" y="230.0" text-anchor="end" font-size="11" font-weight="600" fill="#334155">Spec Drifter (4 tasks)</text>
+<rect x="168" y="201" width="80" height="50" rx="6" fill="#ef4444" fill-opacity="0.75"/>
+<text x="208.0" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">0%</text>
+<text x="208.0" y="241" text-anchor="middle" font-size="9.5" fill="#f8fafc">n=4, sc=0.68</text>
+<rect x="254" y="201" width="80" height="50" rx="6" fill="#10b981" fill-opacity="0.85"/>
+<text x="294.0" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">100%</text>
+<text x="294.0" y="241" text-anchor="middle" font-size="9.5" fill="#f8fafc">n=4, sc=1.00</text>
+<rect x="340" y="201" width="80" height="50" rx="6" fill="#10b981" fill-opacity="0.85"/>
+<text x="380.0" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">100%</text>
+<text x="380.0" y="241" text-anchor="middle" font-size="9.5" fill="#f8fafc">n=4, sc=1.00</text>
+<rect x="426" y="201" width="80" height="50" rx="6" fill="#f59e0b" fill-opacity="0.78"/>
+<text x="466.0" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">50%</text>
+<text x="466.0" y="241" text-anchor="middle" font-size="9.5" fill="#f8fafc">n=4, sc=0.87</text>
+<text x="155" y="286.0" text-anchor="end" font-size="11" font-weight="600" fill="#334155">Doom Loop (Liveness)</text>
+<rect x="168" y="257" width="80" height="50" rx="6" fill="#ef4444" fill-opacity="0.75"/>
+<text x="208.0" y="281" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">0%</text>
+<text x="208.0" y="297" text-anchor="middle" font-size="9.5" fill="#f8fafc">n=2, sc=0.23</text>
+<rect x="254" y="257" width="80" height="50" rx="6" fill="#ef4444" fill-opacity="0.75"/>
+<text x="294.0" y="281" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">0%</text>
+<text x="294.0" y="297" text-anchor="middle" font-size="9.5" fill="#f8fafc">n=2, sc=0.23</text>
+<rect x="340" y="257" width="80" height="50" rx="6" fill="#10b981" fill-opacity="0.85"/>
+<text x="380.0" y="281" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">100%</text>
+<text x="380.0" y="297" text-anchor="middle" font-size="9.5" fill="#f8fafc">n=2, sc=1.00</text>
+<rect x="426" y="257" width="80" height="50" rx="6" fill="#f59e0b" fill-opacity="0.78"/>
+<text x="466.0" y="281" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">50%</text>
+<text x="466.0" y="297" text-anchor="middle" font-size="9.5" fill="#f8fafc">n=2, sc=0.62</text>
+<text x="315" y="340" text-anchor="middle" font-size="10.5" fill="#475569">Note: Doom Loop shifts optimal depth to D*=2 (0% at D=1 → 100% at D=2); all 4 drop to 50% at D=3.</text>
+<text x="792" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">(B) Spec Evaporation Curve Across Depth D</text>
+<line x1="600" x2="985" y1="316.0" y2="316.0" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+<text x="592" y="320.0" text-anchor="end" font-size="11" fill="#475569">0%</text>
+<line x1="600" x2="985" y1="258.0" y2="258.0" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+<text x="592" y="262.0" text-anchor="end" font-size="11" fill="#475569">25%</text>
+<line x1="600" x2="985" y1="200.0" y2="200.0" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+<text x="592" y="204.0" text-anchor="end" font-size="11" fill="#475569">50%</text>
+<line x1="600" x2="985" y1="142.0" y2="142.0" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+<text x="592" y="146.0" text-anchor="end" font-size="11" fill="#475569">75%</text>
+<line x1="600" x2="985" y1="84.0" y2="84.0" stroke="#e2e8f0" stroke-dasharray="3 3"/>
+<text x="592" y="88.0" text-anchor="end" font-size="11" fill="#475569">100%</text>
+<line x1="600" x2="985" y1="316" y2="316" stroke="#334155" stroke-width="1.5"/>
+<line x1="600" x2="600" y1="84" y2="316" stroke="#334155" stroke-width="1.5"/>
+<text x="600.0" y="334" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">D=0</text>
+<text x="728.3" y="334" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">D=1</text>
+<text x="856.7" y="334" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">D=2</text>
+<text x="985.0" y="334" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">D=3</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.6" stroke-dasharray="5 3" points="600.0,84.0 728.3,84.0 856.7,152.4 985.0,240.6"/>
+<polyline fill="none" stroke="#9333ea" stroke-width="3" points="600.0,84.0 728.3,84.0 856.7,146.9 985.0,222.5"/>
+<circle cx="600.0" cy="84.0" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<text x="600.0" y="100.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c">Lex 100%</text>
+<circle cx="728.3" cy="84.0" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<text x="728.3" y="100.0" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c">Lex 100%</text>
+<circle cx="856.7" cy="152.4" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<text x="856.7" y="168.4" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c">Lex 70%</text>
+<circle cx="985.0" cy="240.6" r="4.5" fill="#dc2626" stroke="#ffffff" stroke-width="1.2"/>
+<text x="985.0" y="256.6" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b91c1c">Lex 32%</text>
+<circle cx="600.0" cy="84.0" r="5.2" fill="#9333ea" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="728.3" cy="84.0" r="5.2" fill="#9333ea" stroke="#ffffff" stroke-width="1.4"/>
+<circle cx="856.7" cy="146.9" r="5.2" fill="#9333ea" stroke="#ffffff" stroke-width="1.4"/>
+<text x="856.7" y="136.9" text-anchor="middle" font-size="10" font-weight="700" fill="#7e22ce">Sem 73%</text>
+<circle cx="985.0" cy="222.5" r="5.2" fill="#9333ea" stroke="#ffffff" stroke-width="1.4"/>
+<text x="985.0" y="212.5" text-anchor="middle" font-size="10" font-weight="700" fill="#7e22ce">Sem 40%</text>
+<circle cx="985.0" cy="200.0" r="5.5" fill="#2563eb"/><text x="977.0" y="204.0" text-anchor="end" font-size="10" font-weight="700" fill="#1d4ed8">Sonnet 5.5 (50%)</text>
+<circle cx="985.0" cy="142.0" r="5.5" fill="#059669"/><text x="977.0" y="146.0" text-anchor="end" font-size="10" font-weight="700" fill="#047857">Opus 5.5 (75%)</text>
+<text x="792" y="356" text-anchor="middle" font-size="10.2" fill="#475569">Even after semantic synonym matching, Haiku loses 60% of constraints by D=3 (100%→40%).</text>
+</svg>

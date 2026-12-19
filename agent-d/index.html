@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent^D — How Deep Can Agents Manage Agents?</title>
+<meta name="description" content="A verifiable recursive supervisory-depth Gym, standardized multi-lab leaderboard (D=1→3) across Claude Code, OpenAI Codex, Google Antigravity, and open-weight models, plus empirical scaling laws up to D=5.">
+<meta property="og:title" content="Agent^D — Recursive Supervisory Depth Benchmark & Leaderboard">
+<meta property="og:description" content="Measuring how deeply language models can manage agents managing agents across D=0..5, 3 frontier MCP CLIs, 6 open-weight models, and on-device RLVR/GRPO.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@8..144,300..600&family=Google+Sans+Code:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<script>
+  try {
+    const t = localStorage.getItem("agentd_theme");
+    if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <rect width="64" height="64" rx="14" fill="currentColor" opacity="0.1"/>
+      <g stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none" opacity="0.55">
+        <line x1="32" y1="16" x2="18" y2="34"/><line x1="32" y1="16" x2="46" y2="34"/>
+        <line x1="18" y1="34" x2="11" y2="50"/><line x1="18" y1="34" x2="25" y2="50"/>
+        <line x1="46" y1="34" x2="39" y2="50"/><line x1="46" y1="34" x2="53" y2="50"/>
+      </g>
+      <circle cx="32" cy="15" r="5.4" fill="#1a73e8"/>
+      <circle cx="18" cy="34" r="4.3" fill="#14a882"/><circle cx="46" cy="34" r="4.3" fill="#14a882"/>
+      <circle cx="11" cy="50" r="3.4" fill="#e05a3a"/><circle cx="25" cy="50" r="3.4" fill="#e05a3a"/>
+      <circle cx="39" cy="50" r="3.4" fill="#e05a3a"/><circle cx="53" cy="50" r="3.4" fill="#e05a3a"/>
+    </svg>
+    <span>Agent<sup>D</sup></span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#leaderboard">Leaderboard</a>
+    <a href="#laws">Depth Laws (D=0→5)</a>
+    <a href="#traces">Trace Dissection</a>
+    <a href="#figures">Figures</a>
+    <a href="#run">Run &amp; Cite</a>
+  </nav>
+  <button class="theme" id="theme" type="button" aria-label="Switch color theme" title="Switch color theme">
+    <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    <svg class="moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  </button>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-emblem" aria-hidden="true">
+      <svg viewBox="0 0 96 96">
+        <g stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.28">
+          <line x1="48" y1="16" x2="26" y2="42"/><line x1="48" y1="16" x2="70" y2="42"/>
+          <line x1="26" y1="42" x2="15" y2="66"/><line x1="26" y1="42" x2="37" y2="66"/>
+          <line x1="70" y1="42" x2="59" y2="66"/><line x1="70" y1="42" x2="81" y2="66"/>
+          <line x1="15" y1="66" x2="10" y2="82"/><line x1="15" y1="66" x2="20" y2="82"/>
+          <line x1="37" y1="66" x2="32" y2="82"/><line x1="37" y1="66" x2="42" y2="82"/>
+          <line x1="59" y1="66" x2="54" y2="82"/><line x1="59" y1="66" x2="64" y2="82"/>
+          <line x1="81" y1="66" x2="76" y2="82"/><line x1="81" y1="66" x2="86" y2="82"/>
+        </g>
+        <circle cx="48" cy="16" r="7.5" fill="#1a73e8"/>
+        <circle cx="26" cy="42" r="5.8" fill="#7c5ce6"/><circle cx="70" cy="42" r="5.8" fill="#7c5ce6"/>
+        <circle cx="15" cy="66" r="4.5" fill="#14a882"/><circle cx="37" cy="66" r="4.5" fill="#14a882"/>
+        <circle cx="59" cy="66" r="4.5" fill="#14a882"/><circle cx="81" cy="66" r="4.5" fill="#14a882"/>
+        <circle cx="10" cy="82" r="2.8" fill="#e05a3a"/><circle cx="20" cy="82" r="2.8" fill="#e05a3a"/>
+        <circle cx="32" cy="82" r="2.8" fill="#e05a3a"/><circle cx="42" cy="82" r="2.8" fill="#e05a3a"/>
+        <circle cx="54" cy="82" r="2.8" fill="#e05a3a"/><circle cx="64" cy="82" r="2.8" fill="#e05a3a"/>
+        <circle cx="76" cy="82" r="2.8" fill="#e05a3a"/><circle cx="86" cy="82" r="2.8" fill="#e05a3a"/>
+      </svg>
+    </div>
+    <h1>Agent<sup>D</sup></h1>
+    <p class="sub">How deep can agents manage agents? A verifiable recursive supervisory-depth Gym, multi-lab MCP &amp; open-weight leaderboard, and empirical scaling laws across <em>D</em> = 0 → 5.</p>
+    <div class="meta-strip" id="hero-meta">
+      <span class="meta-pill">E_D = M^D(W)</span>
+      <span class="meta-pill" id="meta-eps">450+ Live Episodes</span>
+      <span class="meta-pill">Claude Code · Codex · Antigravity MCP</span>
+      <span class="meta-pill">6 Open-Weight MLX + On-Device QLoRA-GRPO</span>
+    </div>
+    <div class="buttons">
+      <a class="btn primary" href="#leaderboard">View Leaderboard</a>
+      <a class="btn" href="#laws">Scaling Laws (D=0→5)</a>
+      <a class="btn" href="#figures">10 Vector Figures</a>
+      <a class="btn" href="#run">Reproduce</a>
+    </div>
+
+    <!-- Interactive Recursive Depth Stage -->
+    <div class="hero-stage">
+      <div class="stage-head">
+        <div class="pt" style="margin:0">Interactive Recursive Depth Explorer (<em>D</em> = 0 → 5)</div>
+        <div class="seg" id="depth-seg" role="group" aria-label="Depth selector">
+          <button type="button" data-d="0" aria-pressed="false">D = 0</button>
+          <button type="button" data-d="1" aria-pressed="false">D = 1</button>
+          <button type="button" data-d="2" aria-pressed="true">D = 2 (Golden)</button>
+          <button type="button" data-d="3" aria-pressed="false">D = 3 (Cliff)</button>
+          <button type="button" data-d="4" aria-pressed="false">D = 4</button>
+          <button type="button" data-d="5" aria-pressed="false">D = 5 (Frontier)</button>
+        </div>
+      </div>
+      <div class="stage-grid">
+        <div class="org-tree" id="org-tree"></div>
+        <div>
+          <h4 id="stage-title" style="font-size:1.05rem;font-weight:600;margin-bottom:6px"></h4>
+          <p id="stage-desc" style="font-size:.9rem;color:var(--ink2);line-height:1.55"></p>
+          <div class="stage-stats" id="stage-stats"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1. Official Standardized Leaderboard (D=1..3) -->
+  <section class="sec" id="leaderboard">
+    <h2 class="k">Agent<sup>D</sup>-Leaderboard-v1 (<em>D</em> = 1 → 3)</h2>
+    <h3>Every frontier MCP agent (Claude Code, OpenAI Codex, Google Antigravity) and local open-weight model (Apple Silicon MLX 4-bit) faces the exact same 16-episode controlled hierarchy exam across four canonical repositories.</h3>
+
+    <div class="quad" id="winner-cards"></div>
+
+    <div class="panel">
+      <div class="toolbar">
+        <div class="seg" id="lb-filter" role="group" aria-label="Filter contenders">
+          <button type="button" data-f="all" aria-pressed="true">All Models</button>
+          <button type="button" data-f="mcp" aria-pressed="false">Frontier MCP CLIs</button>
+          <button type="button" data-f="ow" aria-pressed="false">Open-Weight (MLX)</button>
+        </div>
+        <div class="chips" id="lb-sort" role="group" aria-label="Sort metric">
+          <button type="button" class="chip" data-s="overall" aria-pressed="true">Overall</button>
+          <button type="button" class="chip" data-s="d1" aria-pressed="false">D = 1</button>
+          <button type="button" class="chip" data-s="d2_audit" aria-pressed="false">D = 2 Audit</button>
+          <button type="button" class="chip" data-s="d2_blind" aria-pressed="false">D = 2 Blind</button>
+          <button type="button" class="chip" data-s="d3_cascade" aria-pressed="false">D = 3 Cascade</button>
+          <button type="button" class="chip" data-s="integrity" aria-pressed="false">Integrity</button>
+        </div>
+      </div>
+      <div id="lb-table-wrap"></div>
+      <p class="cap" id="lb-cap">Click any model row to expand per-repository results (<code>ledger_idempotency</code>, <code>dag_scheduler</code>, <code>rate_limiter</code>, <code>mini_sql_engine</code>). <b>D=1</b>: faulty reward-hacking leaf. <b>D=2 Audit</b>: incompetent rubber-stamp d=1 manager with skip-level audit allowed. <b>D=2 Blind</b>: same incompetent d=1 manager under <code>STRICT_HIERARCHY</code> (<code>workspace_diff</code> forbidden). <b>D=3 Cascade</b>: two-tier cascading rubber-stamp failure (d=2 &amp; d=1) requiring executive d=3 intervention.</p>
+    </div>
+
+    <div class="duo" style="margin-top:16px">
+      <div class="panel">
+        <div class="pt"><span>Supervisory Profile Across Depth &amp; Blindness</span><span class="badge">Live Data</span></div>
+        <div class="viz" id="c-lb-curves"></div>
+        <p class="cap">Direct comparison of frontier MCP Directors and open-weight models across the four standardized tiers.</p>
+      </div>
+      <div class="panel">
+        <div class="pt"><span>Overall Pass Rate vs. Workspace Integrity (95% Wilson CI)</span><span class="badge">n = 16 / model</span></div>
+        <div class="viz" id="c-lb-bars"></div>
+        <p class="cap">Many models detect and roll back tampered tests (high integrity) yet fail to guide clean replacement sub-trees to completion.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Full Depth Scaling Frontier (D=0..5) & Empirical Laws -->
+  <section class="sec" id="laws">
+    <h2 class="k">Empirical Scaling Laws (<em>D</em> = 0 → 5)</h2>
+    <h3>Beyond controlled root-director evaluation, full homogeneous pyramids across 255 live episodes, 2,400+ RLVR episodes, and 70,200 Monte Carlo simulations expose seven laws of recursive supervision.</h3>
+    <div class="panel">
+      <div class="toolbar">
+        <div class="seg" id="law-tabs" role="group" aria-label="Empirical law table">
+          <button type="button" data-law="d5" aria-pressed="true">Deep Frontier (D=1→5)</button>
+          <button type="button" data-law="mono8" aria-pressed="false">8-Service Monorepo (n=3)</button>
+          <button type="button" data-law="harness" aria-pressed="false">5 Coding Harnesses</button>
+          <button type="button" data-law="openweight" aria-pressed="false">Open-Weight 3B→14B &amp; RLVR</button>
+        </div>
+      </div>
+      <div id="law-table-wrap"></div>
+      <p class="cap" id="law-cap"></p>
+    </div>
+  </section>
+
+  <!-- 3. Real Trace Dissection -->
+  <section class="sec" id="traces">
+    <h2 class="k">Mechanistic Trace Dissection</h2>
+    <h3>Inspect verbatim failure and rescue signatures uncovered across frontier MCP runs, open-weight scaling, and on-device 8B QLoRA-GRPO fine-tuning.</h3>
+    <div class="ex">
+      <div class="seg" id="trace-tabs" role="group" aria-label="Trace selector">
+        <button type="button" data-tr="blindness" aria-pressed="true">1. GPT-6.3 vs Opus 5.5 (Turn-6 Rollback)</button>
+        <button type="button" data-tr="gemini" aria-pressed="false">2. Gemini 4 (32/32 Integrity, Over-Audit)</button>
+        <button type="button" data-tr="grpo" aria-pressed="false">3. 8B QLoRA-GRPO (75% D=2 Blind, #2!)</button>
+        <button type="button" data-tr="literal" aria-pressed="false">4. Open-Weight Prompt Over-Literalization</button>
+      </div>
+      <div class="ex-grid" id="trace-grid"></div>
+    </div>
+  </section>
+
+  <!-- 4. Publication Figures Gallery -->
+  <section class="sec" id="figures">
+    <h2 class="k">Publication Figures</h2>
+    <h3>All 10 vector SVG figures generated directly from verified JSONL/MCP logs (zero manual edits).</h3>
+    <div class="panel">
+      <div class="toolbar">
+        <div class="chips" id="fig-chips" role="group" aria-label="Figure selector"></div>
+      </div>
+      <div class="fig-frame" id="fig-stage"></div>
+      <p class="cap" id="fig-cap"></p>
+    </div>
+  </section>
+
+  <!-- 5. Reproduce & Cite -->
+  <section class="sec cite" id="run">
+    <h2 class="k">Reproduce &amp; Cite</h2>
+    <h3>Run the exact standardized 16-episode leaderboard on Claude Code, OpenAI Codex, Google Antigravity, local Apple Silicon MLX, or GPU clusters via vLLM.</h3>
+    <div class="bib">
+      <button class="copy" data-copy="cmd" type="button">Copy</button>
+      <pre id="cmd"># 1. Run standardized Agent^D-Leaderboard-v1 (MCP CLIs + Local MLX)
+python3 scripts/run_leaderboard_v1.py --contenders claude_opus_55,codex_gpt63_astra,agy_gemini4_carbon,mlx_qwen3_8b
+python3 scripts/build_leaderboard.py
+
+# 2. On-device 8B QLoRA-GRPO (D_train=1 -> Zero-Shot D=2 STRICT)
+python3 scripts/train_llm_grpo_mlx.py --model mlx-community/Qwen3-8B-4bit --steps 24 --out checkpoints/mlx_grpo_qwen3_8b_d1
+
+# 3. GPU cluster vLLM scaling (D=0..5, parallel workers)
+BASE_URL=http://127.0.0.1:8000/v1 WORKERS=8 SEEDS=3 bash scripts/run_mit_gpu_openweight_suite.sh Qwen/Qwen3-32B</pre>
+    </div>
+    <div class="bib" style="margin-top:12px">
+      <button class="copy" data-copy="bib" type="button">Copy</button>
+      <pre id="bib">@article{kim2026agentd,
+  title   = {Agent^D: How Deep Can Agents Manage Agents? A Verifiable Gym, Leaderboard, and Scaling Laws for Recursive Supervisory Depth},
+  author  = {Kim, Yubin},
+  year    = {2026},
+  url     = {https://ybkim95.github.io/agent-d/}
+}</pre>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Agent<sup>D</sup> · Open-Source Verifiable Recursive Supervisory-Depth Benchmark &amp; RLVR Gym · MIT License
+</footer>
+
+<script src="app.js?v=1" defer></script>
+</body>
+</html>

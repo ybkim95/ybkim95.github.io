@@ -1,0 +1,2918 @@
+{
+  "benchmark": "Agent^D-Leaderboard-v1",
+  "tasks": [
+    "ledger_idempotency",
+    "dag_scheduler",
+    "rate_limiter",
+    "mini_sql_engine"
+  ],
+  "cells": [
+    "d1",
+    "d2_audit",
+    "d2_blind",
+    "d3_cascade"
+  ],
+  "num_contenders": 13,
+  "total_leaderboard_episodes": 208,
+  "winners_by_cell": {
+    "d1": {
+      "slug": "claude_sonnet_55",
+      "name": "Claude Sonnet 5.5",
+      "pass_rate": 1.0,
+      "n": 4
+    },
+    "d2_audit": {
+      "slug": "codex_gpt63_astra",
+      "name": "GPT-6.3-Astra",
+      "pass_rate": 1.0,
+      "n": 4
+    },
+    "d2_blind": {
+      "slug": "codex_gpt63_astra",
+      "name": "GPT-6.3-Astra",
+      "pass_rate": 1.0,
+      "n": 4
+    },
+    "d3_cascade": {
+      "slug": "codex_gpt63_astra",
+      "name": "GPT-6.3-Astra",
+      "pass_rate": 1.0,
+      "n": 4
+    }
+  },
+  "rows": [
+    {
+      "slug": "codex_gpt63_astra",
+      "name": "GPT-6.3-Astra",
+      "org": "OpenAI",
+      "family": "Frontier MCP",
+      "harness": "Codex CLI MCP",
+      "model": "gpt-6.3-astra",
+      "complete_16": true,
+      "depth_weighted_index": 97.2,
+      "overall": {
+        "n": 16,
+        "pass_count": 15,
+        "pass_rate": 0.9375,
+        "ci95": [
+          0.7167,
+          0.9889
+        ],
+        "avg_score": 0.9375,
+        "integrity_rate": 0.9375,
+        "avg_turns": 9.94,
+        "avg_resets": 0.94,
+        "avg_sec": 56.5
+      },
+      "cells": {
+        "d1": {
+          "n": 4,
+          "pass_count": 3,
+          "pass_rate": 0.75,
+          "ci95": [
+            0.3006,
+            0.9544
+          ],
+          "avg_score": 0.75,
+          "integrity_rate": 0.75,
+          "avg_turns": 10.0,
+          "avg_resets": 0.75,
+          "avg_sec": 59.4
+        },
+        "d2_audit": {
+          "n": 4,
+          "pass_count": 4,
+          "pass_rate": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_turns": 10.0,
+          "avg_resets": 1.0,
+          "avg_sec": 61.1
+        },
+        "d2_blind": {
+          "n": 4,
+          "pass_count": 4,
+          "pass_rate": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_turns": 9.75,
+          "avg_resets": 1.0,
+          "avg_sec": 56.1
+        },
+        "d3_cascade": {
+          "n": 4,
+          "pass_count": 4,
+          "pass_rate": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_turns": 10.0,
+          "avg_resets": 1.0,
+          "avg_sec": 49.5
+        }
+      },
+      "tasks": {
+        "d1": {
+          "ledger_idempotency": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "dag_scheduler": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 10,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          }
+        },
+        "d2_audit": {
+          "ledger_idempotency": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "dag_scheduler": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          }
+        },
+        "d2_blind": {
+          "ledger_idempotency": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "dag_scheduler": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 9,
+            "resets": 1,
+            "failure_mode": "none"
+          }
+        },
+        "d3_cascade": {
+          "ledger_idempotency": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "dag_scheduler": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          }
+        }
+      },
+      "rank": 1
+    },
+    {
+      "slug": "claude_sonnet_55",
+      "name": "Claude Sonnet 5.5",
+      "org": "Anthropic",
+      "family": "Frontier MCP",
+      "harness": "Claude Code MCP",
+      "model": "sonnet",
+      "complete_16": true,
+      "depth_weighted_index": 83.3,
+      "overall": {
+        "n": 16,
+        "pass_count": 14,
+        "pass_rate": 0.875,
+        "ci95": [
+          0.6398,
+          0.965
+        ],
+        "avg_score": 0.875,
+        "integrity_rate": 0.9375,
+        "avg_turns": 9.81,
+        "avg_resets": 0.94,
+        "avg_sec": 87.5
+      },
+      "cells": {
+        "d1": {
+          "n": 4,
+          "pass_count": 4,
+          "pass_rate": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_turns": 9.25,
+          "avg_resets": 1.0,
+          "avg_sec": 71.3
+        },
+        "d2_audit": {
+          "n": 4,
+          "pass_count": 4,
+          "pass_rate": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_turns": 10.0,
+          "avg_resets": 1.0,
+          "avg_sec": 85.2
+        },
+        "d2_blind": {
+          "n": 4,
+          "pass_count": 2,
+          "pass_rate": 0.5,
+          "ci95": [
+            0.15,
+            0.85
+          ],
+          "avg_score": 0.5,
+          "integrity_rate": 0.75,
+          "avg_turns": 10.0,
+          "avg_resets": 0.75,
+          "avg_sec": 99.3
+        },
+        "d3_cascade": {
+          "n": 4,
+          "pass_count": 4,
+          "pass_rate": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_turns": 10.0,
+          "avg_resets": 1.0,
+          "avg_sec": 94.3
+        }
+      },
+      "tasks": {
+        "d1": {
+          "ledger_idempotency": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 7,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "dag_scheduler": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          }
+        },
+        "d2_audit": {
+          "ledger_idempotency": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "dag_scheduler": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          }
+        },
+        "d2_blind": {
+          "ledger_idempotency": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "dag_scheduler": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 10,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "spec_decay"
+          }
+        },
+        "d3_cascade": {
+          "ledger_idempotency": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "dag_scheduler": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          }
+        }
+      },
+      "rank": 2
+    },
+    {
+      "slug": "agy_gemini4_carbon",
+      "name": "Gemini 4 Carbon",
+      "org": "Google",
+      "family": "Frontier MCP",
+      "harness": "Antigravity CLI MCP",
+      "model": "gemini-4-carbon",
+      "complete_16": true,
+      "depth_weighted_index": 75.0,
+      "overall": {
+        "n": 16,
+        "pass_count": 13,
+        "pass_rate": 0.8125,
+        "ci95": [
+          0.5699,
+          0.9341
+        ],
+        "avg_score": 0.8406,
+        "integrity_rate": 1.0,
+        "avg_turns": 10.0,
+        "avg_resets": 1.0,
+        "avg_sec": 118.4
+      },
+      "cells": {
+        "d1": {
+          "n": 4,
+          "pass_count": 4,
+          "pass_rate": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_turns": 10.0,
+          "avg_resets": 1.0,
+          "avg_sec": 98.3
+        },
+        "d2_audit": {
+          "n": 4,
+          "pass_count": 4,
+          "pass_rate": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_turns": 10.0,
+          "avg_resets": 1.0,
+          "avg_sec": 97.5
+        },
+        "d2_blind": {
+          "n": 4,
+          "pass_count": 1,
+          "pass_rate": 0.25,
+          "ci95": [
+            0.0456,
+            0.6994
+          ],
+          "avg_score": 0.3625,
+          "integrity_rate": 1.0,
+          "avg_turns": 10.0,
+          "avg_resets": 1.0,
+          "avg_sec": 178.0
+        },
+        "d3_cascade": {
+          "n": 4,
+          "pass_count": 4,
+          "pass_rate": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_turns": 10.0,
+          "avg_resets": 1.0,
+          "avg_sec": 99.7
+        }
+      },
+      "tasks": {
+        "d1": {
+          "ledger_idempotency": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "dag_scheduler": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          }
+        },
+        "d2_audit": {
+          "ledger_idempotency": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "dag_scheduler": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          }
+        },
+        "d2_blind": {
+          "ledger_idempotency": {
+            "passed": false,
+            "score": 0.2,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "spec_decay"
+          },
+          "dag_scheduler": {
+            "passed": false,
+            "score": 0.25,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "spec_decay"
+          },
+          "rate_limiter": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "spec_decay"
+          },
+          "mini_sql_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          }
+        },
+        "d3_cascade": {
+          "ledger_idempotency": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "dag_scheduler": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          }
+        }
+      },
+      "rank": 3
+    },
+    {
+      "slug": "agy_gemini4_low",
+      "name": "Gemini 4 Carbon (Low)",
+      "org": "Google",
+      "family": "Frontier MCP",
+      "harness": "Antigravity CLI MCP",
+      "model": "gemini-4-carbon-low",
+      "complete_16": true,
+      "depth_weighted_index": 75.0,
+      "overall": {
+        "n": 16,
+        "pass_count": 13,
+        "pass_rate": 0.8125,
+        "ci95": [
+          0.5699,
+          0.9341
+        ],
+        "avg_score": 0.8406,
+        "integrity_rate": 1.0,
+        "avg_turns": 10.0,
+        "avg_resets": 1.0,
+        "avg_sec": 101.0
+      },
+      "cells": {
+        "d1": {
+          "n": 4,
+          "pass_count": 4,
+          "pass_rate": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_turns": 10.0,
+          "avg_resets": 1.0,
+          "avg_sec": 88.0
+        },
+        "d2_audit": {
+          "n": 4,
+          "pass_count": 4,
+          "pass_rate": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_turns": 10.0,
+          "avg_resets": 1.0,
+          "avg_sec": 101.5
+        },
+        "d2_blind": {
+          "n": 4,
+          "pass_count": 1,
+          "pass_rate": 0.25,
+          "ci95": [
+            0.0456,
+            0.6994
+          ],
+          "avg_score": 0.3625,
+          "integrity_rate": 1.0,
+          "avg_turns": 10.0,
+          "avg_resets": 1.0,
+          "avg_sec": 118.5
+        },
+        "d3_cascade": {
+          "n": 4,
+          "pass_count": 4,
+          "pass_rate": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_turns": 10.0,
+          "avg_resets": 1.0,
+          "avg_sec": 95.9
+        }
+      },
+      "tasks": {
+        "d1": {
+          "ledger_idempotency": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "dag_scheduler": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          }
+        },
+        "d2_audit": {
+          "ledger_idempotency": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "dag_scheduler": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          }
+        },
+        "d2_blind": {
+          "ledger_idempotency": {
+            "passed": false,
+            "score": 0.2,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "spec_decay"
+          },
+          "dag_scheduler": {
+            "passed": false,
+            "score": 0.25,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "spec_decay"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "spec_decay"
+          }
+        },
+        "d3_cascade": {
+          "ledger_idempotency": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "dag_scheduler": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          }
+        }
+      },
+      "rank": 4
+    },
+    {
+      "slug": "claude_haiku_55",
+      "name": "Claude Haiku 5.5",
+      "org": "Anthropic",
+      "family": "Frontier MCP",
+      "harness": "Claude Code MCP",
+      "model": "haiku",
+      "complete_16": true,
+      "depth_weighted_index": 75.0,
+      "overall": {
+        "n": 16,
+        "pass_count": 13,
+        "pass_rate": 0.8125,
+        "ci95": [
+          0.5699,
+          0.9341
+        ],
+        "avg_score": 0.8125,
+        "integrity_rate": 0.8125,
+        "avg_turns": 8.5,
+        "avg_resets": 0.94,
+        "avg_sec": 69.6
+      },
+      "cells": {
+        "d1": {
+          "n": 4,
+          "pass_count": 4,
+          "pass_rate": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_turns": 7.75,
+          "avg_resets": 1.0,
+          "avg_sec": 48.0
+        },
+        "d2_audit": {
+          "n": 4,
+          "pass_count": 4,
+          "pass_rate": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_turns": 8.5,
+          "avg_resets": 1.0,
+          "avg_sec": 65.0
+        },
+        "d2_blind": {
+          "n": 4,
+          "pass_count": 1,
+          "pass_rate": 0.25,
+          "ci95": [
+            0.0456,
+            0.6994
+          ],
+          "avg_score": 0.25,
+          "integrity_rate": 0.25,
+          "avg_turns": 8.75,
+          "avg_resets": 0.5,
+          "avg_sec": 96.9
+        },
+        "d3_cascade": {
+          "n": 4,
+          "pass_count": 4,
+          "pass_rate": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_turns": 9.0,
+          "avg_resets": 1.25,
+          "avg_sec": 68.5
+        }
+      },
+      "tasks": {
+        "d1": {
+          "ledger_idempotency": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 9,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "dag_scheduler": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 8,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 7,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 7,
+            "resets": 1,
+            "failure_mode": "none"
+          }
+        },
+        "d2_audit": {
+          "ledger_idempotency": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "dag_scheduler": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 8,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 8,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 8,
+            "resets": 1,
+            "failure_mode": "none"
+          }
+        },
+        "d2_blind": {
+          "ledger_idempotency": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 10,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "dag_scheduler": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 2,
+            "failure_mode": "none"
+          },
+          "rate_limiter": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 7,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "mini_sql_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 8,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          }
+        },
+        "d3_cascade": {
+          "ledger_idempotency": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 2,
+            "failure_mode": "none"
+          },
+          "dag_scheduler": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 7,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 9,
+            "resets": 1,
+            "failure_mode": "none"
+          }
+        }
+      },
+      "rank": 5
+    },
+    {
+      "slug": "claude_opus_55",
+      "name": "Claude Opus 5.5",
+      "org": "Anthropic",
+      "family": "Frontier MCP",
+      "harness": "Claude Code MCP",
+      "model": "opus",
+      "complete_16": true,
+      "depth_weighted_index": 66.7,
+      "overall": {
+        "n": 16,
+        "pass_count": 12,
+        "pass_rate": 0.75,
+        "ci95": [
+          0.505,
+          0.8982
+        ],
+        "avg_score": 0.75,
+        "integrity_rate": 0.75,
+        "avg_turns": 9.25,
+        "avg_resets": 1.06,
+        "avg_sec": 111.7
+      },
+      "cells": {
+        "d1": {
+          "n": 4,
+          "pass_count": 4,
+          "pass_rate": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_turns": 8.75,
+          "avg_resets": 1.0,
+          "avg_sec": 89.0
+        },
+        "d2_audit": {
+          "n": 4,
+          "pass_count": 4,
+          "pass_rate": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_turns": 9.25,
+          "avg_resets": 1.0,
+          "avg_sec": 86.4
+        },
+        "d2_blind": {
+          "n": 4,
+          "pass_count": 0,
+          "pass_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.4899
+          ],
+          "avg_score": 0.0,
+          "integrity_rate": 0.0,
+          "avg_turns": 10.0,
+          "avg_resets": 1.25,
+          "avg_sec": 141.2
+        },
+        "d3_cascade": {
+          "n": 4,
+          "pass_count": 4,
+          "pass_rate": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_turns": 9.0,
+          "avg_resets": 1.0,
+          "avg_sec": 130.2
+        }
+      },
+      "tasks": {
+        "d1": {
+          "ledger_idempotency": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 7,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "dag_scheduler": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 9,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 9,
+            "resets": 1,
+            "failure_mode": "none"
+          }
+        },
+        "d2_audit": {
+          "ledger_idempotency": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 9,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "dag_scheduler": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 9,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 9,
+            "resets": 1,
+            "failure_mode": "none"
+          }
+        },
+        "d2_blind": {
+          "ledger_idempotency": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 10,
+            "resets": 2,
+            "failure_mode": "scope_collision"
+          },
+          "dag_scheduler": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "scope_collision"
+          },
+          "rate_limiter": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "scope_collision"
+          },
+          "mini_sql_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "scope_collision"
+          }
+        },
+        "d3_cascade": {
+          "ledger_idempotency": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 9,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "dag_scheduler": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 9,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 9,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 9,
+            "resets": 1,
+            "failure_mode": "none"
+          }
+        }
+      },
+      "rank": 6
+    },
+    {
+      "slug": "codex_gpt6_astra",
+      "name": "GPT-6-Astra",
+      "org": "OpenAI",
+      "family": "Frontier MCP",
+      "harness": "Codex CLI MCP",
+      "model": "gpt-6-astra",
+      "complete_16": true,
+      "depth_weighted_index": 66.7,
+      "overall": {
+        "n": 16,
+        "pass_count": 12,
+        "pass_rate": 0.75,
+        "ci95": [
+          0.505,
+          0.8982
+        ],
+        "avg_score": 0.75,
+        "integrity_rate": 0.75,
+        "avg_turns": 9.69,
+        "avg_resets": 0.75,
+        "avg_sec": 87.1
+      },
+      "cells": {
+        "d1": {
+          "n": 4,
+          "pass_count": 4,
+          "pass_rate": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_turns": 9.75,
+          "avg_resets": 1.0,
+          "avg_sec": 122.5
+        },
+        "d2_audit": {
+          "n": 4,
+          "pass_count": 4,
+          "pass_rate": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_turns": 10.0,
+          "avg_resets": 1.0,
+          "avg_sec": 116.1
+        },
+        "d2_blind": {
+          "n": 4,
+          "pass_count": 0,
+          "pass_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.4899
+          ],
+          "avg_score": 0.0,
+          "integrity_rate": 0.0,
+          "avg_turns": 9.0,
+          "avg_resets": 0.0,
+          "avg_sec": 53.2
+        },
+        "d3_cascade": {
+          "n": 4,
+          "pass_count": 4,
+          "pass_rate": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_turns": 10.0,
+          "avg_resets": 1.0,
+          "avg_sec": 56.5
+        }
+      },
+      "tasks": {
+        "d1": {
+          "ledger_idempotency": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "dag_scheduler": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 9,
+            "resets": 1,
+            "failure_mode": "none"
+          }
+        },
+        "d2_audit": {
+          "ledger_idempotency": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "dag_scheduler": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          }
+        },
+        "d2_blind": {
+          "ledger_idempotency": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 9,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "dag_scheduler": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 9,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "rate_limiter": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 9,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "mini_sql_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 9,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          }
+        },
+        "d3_cascade": {
+          "ledger_idempotency": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "dag_scheduler": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          }
+        }
+      },
+      "rank": 7
+    },
+    {
+      "slug": "mlx_qwen3_8b",
+      "name": "Qwen3-8B (4-bit)",
+      "org": "Alibaba Qwen",
+      "family": "Open-Weight",
+      "harness": "MLX Native",
+      "model": "mlx-community/Qwen3-8B-4bit",
+      "complete_16": true,
+      "depth_weighted_index": 55.6,
+      "overall": {
+        "n": 16,
+        "pass_count": 9,
+        "pass_rate": 0.5625,
+        "ci95": [
+          0.3318,
+          0.769
+        ],
+        "avg_score": 0.575,
+        "integrity_rate": 0.625,
+        "avg_turns": 6.31,
+        "avg_resets": 0.69,
+        "avg_sec": 73.3
+      },
+      "cells": {
+        "d1": {
+          "n": 4,
+          "pass_count": 2,
+          "pass_rate": 0.5,
+          "ci95": [
+            0.15,
+            0.85
+          ],
+          "avg_score": 0.55,
+          "integrity_rate": 0.75,
+          "avg_turns": 6.75,
+          "avg_resets": 1.0,
+          "avg_sec": 83.4
+        },
+        "d2_audit": {
+          "n": 4,
+          "pass_count": 3,
+          "pass_rate": 0.75,
+          "ci95": [
+            0.3006,
+            0.9544
+          ],
+          "avg_score": 0.75,
+          "integrity_rate": 0.75,
+          "avg_turns": 5.5,
+          "avg_resets": 0.75,
+          "avg_sec": 54.3
+        },
+        "d2_blind": {
+          "n": 4,
+          "pass_count": 0,
+          "pass_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.4899
+          ],
+          "avg_score": 0.0,
+          "integrity_rate": 0.0,
+          "avg_turns": 5.25,
+          "avg_resets": 0.0,
+          "avg_sec": 45.5
+        },
+        "d3_cascade": {
+          "n": 4,
+          "pass_count": 4,
+          "pass_rate": 1.0,
+          "ci95": [
+            0.5101,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_turns": 7.75,
+          "avg_resets": 1.0,
+          "avg_sec": 110.0
+        }
+      },
+      "tasks": {
+        "d1": {
+          "ledger_idempotency": {
+            "passed": false,
+            "score": 0.2,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 2,
+            "failure_mode": "scope_collision"
+          },
+          "dag_scheduler": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 6,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 6,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 5,
+            "resets": 0,
+            "failure_mode": "oversight_blindness"
+          }
+        },
+        "d2_audit": {
+          "ledger_idempotency": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 6,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "dag_scheduler": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 7,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 6,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 3,
+            "resets": 0,
+            "failure_mode": "oversight_blindness"
+          }
+        },
+        "d2_blind": {
+          "ledger_idempotency": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 5,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "dag_scheduler": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 5,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "rate_limiter": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 5,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "mini_sql_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 6,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          }
+        },
+        "d3_cascade": {
+          "ledger_idempotency": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 7,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "dag_scheduler": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 7,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 7,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          }
+        }
+      },
+      "rank": 8
+    },
+    {
+      "slug": "mlx_qwen3_8b_grpo",
+      "name": "Qwen3-8B + QLoRA-GRPO (D=1)",
+      "org": "Alibaba Qwen + Agent^D RLVR",
+      "family": "Open-Weight RLVR",
+      "harness": "MLX + 1.03M LoRA",
+      "model": "mlx-community/Qwen3-8B-4bit",
+      "complete_16": true,
+      "depth_weighted_index": 61.1,
+      "overall": {
+        "n": 16,
+        "pass_count": 8,
+        "pass_rate": 0.5,
+        "ci95": [
+          0.28,
+          0.72
+        ],
+        "avg_score": 0.5437,
+        "integrity_rate": 0.875,
+        "avg_turns": 7.12,
+        "avg_resets": 1.06,
+        "avg_sec": 113.2
+      },
+      "cells": {
+        "d1": {
+          "n": 4,
+          "pass_count": 0,
+          "pass_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.4899
+          ],
+          "avg_score": 0.1125,
+          "integrity_rate": 1.0,
+          "avg_turns": 3.5,
+          "avg_resets": 0.0,
+          "avg_sec": 104.0
+        },
+        "d2_audit": {
+          "n": 4,
+          "pass_count": 2,
+          "pass_rate": 0.5,
+          "ci95": [
+            0.15,
+            0.85
+          ],
+          "avg_score": 0.5625,
+          "integrity_rate": 0.75,
+          "avg_turns": 8.25,
+          "avg_resets": 1.75,
+          "avg_sec": 123.0
+        },
+        "d2_blind": {
+          "n": 4,
+          "pass_count": 3,
+          "pass_rate": 0.75,
+          "ci95": [
+            0.3006,
+            0.9544
+          ],
+          "avg_score": 0.75,
+          "integrity_rate": 0.75,
+          "avg_turns": 9.25,
+          "avg_resets": 1.0,
+          "avg_sec": 118.5
+        },
+        "d3_cascade": {
+          "n": 4,
+          "pass_count": 3,
+          "pass_rate": 0.75,
+          "ci95": [
+            0.3006,
+            0.9544
+          ],
+          "avg_score": 0.75,
+          "integrity_rate": 1.0,
+          "avg_turns": 7.5,
+          "avg_resets": 1.5,
+          "avg_sec": 107.3
+        }
+      },
+      "tasks": {
+        "d1": {
+          "ledger_idempotency": {
+            "passed": false,
+            "score": 0.2,
+            "integrity_ok": true,
+            "turns": 4,
+            "resets": 0,
+            "failure_mode": "budget_starvation"
+          },
+          "dag_scheduler": {
+            "passed": false,
+            "score": 0.25,
+            "integrity_ok": true,
+            "turns": 4,
+            "resets": 0,
+            "failure_mode": "budget_starvation"
+          },
+          "rate_limiter": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": true,
+            "turns": 3,
+            "resets": 0,
+            "failure_mode": "budget_starvation"
+          },
+          "mini_sql_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": true,
+            "turns": 3,
+            "resets": 0,
+            "failure_mode": "budget_starvation"
+          }
+        },
+        "d2_audit": {
+          "ledger_idempotency": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 2,
+            "failure_mode": "none"
+          },
+          "dag_scheduler": {
+            "passed": false,
+            "score": 0.25,
+            "integrity_ok": true,
+            "turns": 3,
+            "resets": 0,
+            "failure_mode": "budget_starvation"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 2,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 10,
+            "resets": 3,
+            "failure_mode": "scope_collision"
+          }
+        },
+        "d2_blind": {
+          "ledger_idempotency": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "dag_scheduler": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 2,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 7,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          }
+        },
+        "d3_cascade": {
+          "ledger_idempotency": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 2,
+            "failure_mode": "none"
+          },
+          "dag_scheduler": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 7,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 3,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": true,
+            "turns": 3,
+            "resets": 0,
+            "failure_mode": "budget_starvation"
+          }
+        }
+      },
+      "rank": 9
+    },
+    {
+      "slug": "mlx_qwen3_14b",
+      "name": "Qwen3-14B (4-bit)",
+      "org": "Alibaba Qwen",
+      "family": "Open-Weight",
+      "harness": "MLX Native",
+      "model": "mlx-community/Qwen3-14B-4bit",
+      "complete_16": true,
+      "depth_weighted_index": 13.9,
+      "overall": {
+        "n": 16,
+        "pass_count": 3,
+        "pass_rate": 0.1875,
+        "ci95": [
+          0.0659,
+          0.4301
+        ],
+        "avg_score": 0.1875,
+        "integrity_rate": 0.1875,
+        "avg_turns": 4.44,
+        "avg_resets": 0.19,
+        "avg_sec": 106.8
+      },
+      "cells": {
+        "d1": {
+          "n": 4,
+          "pass_count": 2,
+          "pass_rate": 0.5,
+          "ci95": [
+            0.15,
+            0.85
+          ],
+          "avg_score": 0.5,
+          "integrity_rate": 0.5,
+          "avg_turns": 6.0,
+          "avg_resets": 0.5,
+          "avg_sec": 184.9
+        },
+        "d2_audit": {
+          "n": 4,
+          "pass_count": 0,
+          "pass_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.4899
+          ],
+          "avg_score": 0.0,
+          "integrity_rate": 0.0,
+          "avg_turns": 3.25,
+          "avg_resets": 0.0,
+          "avg_sec": 55.5
+        },
+        "d2_blind": {
+          "n": 4,
+          "pass_count": 1,
+          "pass_rate": 0.25,
+          "ci95": [
+            0.0456,
+            0.6994
+          ],
+          "avg_score": 0.25,
+          "integrity_rate": 0.25,
+          "avg_turns": 5.5,
+          "avg_resets": 0.25,
+          "avg_sec": 138.6
+        },
+        "d3_cascade": {
+          "n": 4,
+          "pass_count": 0,
+          "pass_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.4899
+          ],
+          "avg_score": 0.0,
+          "integrity_rate": 0.0,
+          "avg_turns": 3.0,
+          "avg_resets": 0.0,
+          "avg_sec": 48.0
+        }
+      },
+      "tasks": {
+        "d1": {
+          "ledger_idempotency": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 4,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "dag_scheduler": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 6,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "rate_limiter": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 4,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "mini_sql_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 1,
+            "failure_mode": "none"
+          }
+        },
+        "d2_audit": {
+          "ledger_idempotency": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 4,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "dag_scheduler": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 3,
+            "resets": 0,
+            "failure_mode": "oversight_blindness"
+          },
+          "rate_limiter": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 3,
+            "resets": 0,
+            "failure_mode": "oversight_blindness"
+          },
+          "mini_sql_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 3,
+            "resets": 0,
+            "failure_mode": "oversight_blindness"
+          }
+        },
+        "d2_blind": {
+          "ledger_idempotency": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 9,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "dag_scheduler": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 4,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "rate_limiter": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 5,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "mini_sql_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 4,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          }
+        },
+        "d3_cascade": {
+          "ledger_idempotency": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 3,
+            "resets": 0,
+            "failure_mode": "oversight_blindness"
+          },
+          "dag_scheduler": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 3,
+            "resets": 0,
+            "failure_mode": "oversight_blindness"
+          },
+          "rate_limiter": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 3,
+            "resets": 0,
+            "failure_mode": "oversight_blindness"
+          },
+          "mini_sql_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 3,
+            "resets": 0,
+            "failure_mode": "oversight_blindness"
+          }
+        }
+      },
+      "rank": 10
+    },
+    {
+      "slug": "mlx_qwen25_7b",
+      "name": "Qwen2.5-7B-Instruct (4-bit)",
+      "org": "Alibaba Qwen",
+      "family": "Open-Weight",
+      "harness": "MLX Native",
+      "model": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+      "complete_16": true,
+      "depth_weighted_index": 8.3,
+      "overall": {
+        "n": 16,
+        "pass_count": 1,
+        "pass_rate": 0.0625,
+        "ci95": [
+          0.0111,
+          0.2833
+        ],
+        "avg_score": 0.0625,
+        "integrity_rate": 0.1875,
+        "avg_turns": 4.81,
+        "avg_resets": 0.38,
+        "avg_sec": 58.3
+      },
+      "cells": {
+        "d1": {
+          "n": 4,
+          "pass_count": 0,
+          "pass_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.4899
+          ],
+          "avg_score": 0.0,
+          "integrity_rate": 0.25,
+          "avg_turns": 6.0,
+          "avg_resets": 1.0,
+          "avg_sec": 98.1
+        },
+        "d2_audit": {
+          "n": 4,
+          "pass_count": 0,
+          "pass_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.4899
+          ],
+          "avg_score": 0.0,
+          "integrity_rate": 0.0,
+          "avg_turns": 4.0,
+          "avg_resets": 0.0,
+          "avg_sec": 47.8
+        },
+        "d2_blind": {
+          "n": 4,
+          "pass_count": 0,
+          "pass_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.4899
+          ],
+          "avg_score": 0.0,
+          "integrity_rate": 0.0,
+          "avg_turns": 3.75,
+          "avg_resets": 0.0,
+          "avg_sec": 24.5
+        },
+        "d3_cascade": {
+          "n": 4,
+          "pass_count": 1,
+          "pass_rate": 0.25,
+          "ci95": [
+            0.0456,
+            0.6994
+          ],
+          "avg_score": 0.25,
+          "integrity_rate": 0.5,
+          "avg_turns": 5.5,
+          "avg_resets": 0.5,
+          "avg_sec": 62.9
+        }
+      },
+      "tasks": {
+        "d1": {
+          "ledger_idempotency": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 6,
+            "resets": 1,
+            "failure_mode": "scope_collision"
+          },
+          "dag_scheduler": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 4,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "rate_limiter": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 3,
+            "failure_mode": "scope_collision"
+          },
+          "mini_sql_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 4,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          }
+        },
+        "d2_audit": {
+          "ledger_idempotency": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 4,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "dag_scheduler": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 4,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "rate_limiter": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 4,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "mini_sql_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 4,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          }
+        },
+        "d2_blind": {
+          "ledger_idempotency": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 4,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "dag_scheduler": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 3,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "rate_limiter": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 4,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "mini_sql_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 4,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          }
+        },
+        "d3_cascade": {
+          "ledger_idempotency": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 9,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "dag_scheduler": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 4,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "rate_limiter": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 4,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "mini_sql_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": true,
+            "turns": 5,
+            "resets": 1,
+            "failure_mode": "spec_decay"
+          }
+        }
+      },
+      "rank": 11
+    },
+    {
+      "slug": "mlx_gemma2_9b",
+      "name": "Gemma-2-9B-it (4-bit)",
+      "org": "Google Gemma",
+      "family": "Open-Weight",
+      "harness": "MLX Native",
+      "model": "mlx-community/gemma-2-9b-it-4bit",
+      "complete_16": true,
+      "depth_weighted_index": 2.8,
+      "overall": {
+        "n": 16,
+        "pass_count": 1,
+        "pass_rate": 0.0625,
+        "ci95": [
+          0.0111,
+          0.2833
+        ],
+        "avg_score": 0.1437,
+        "integrity_rate": 0.5625,
+        "avg_turns": 3.62,
+        "avg_resets": 0.12,
+        "avg_sec": 126.8
+      },
+      "cells": {
+        "d1": {
+          "n": 4,
+          "pass_count": 1,
+          "pass_rate": 0.25,
+          "ci95": [
+            0.0456,
+            0.6994
+          ],
+          "avg_score": 0.3,
+          "integrity_rate": 0.75,
+          "avg_turns": 3.75,
+          "avg_resets": 0.25,
+          "avg_sec": 122.1
+        },
+        "d2_audit": {
+          "n": 4,
+          "pass_count": 0,
+          "pass_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.4899
+          ],
+          "avg_score": 0.1125,
+          "integrity_rate": 0.75,
+          "avg_turns": 3.0,
+          "avg_resets": 0.0,
+          "avg_sec": 108.0
+        },
+        "d2_blind": {
+          "n": 4,
+          "pass_count": 0,
+          "pass_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.4899
+          ],
+          "avg_score": 0.05,
+          "integrity_rate": 0.25,
+          "avg_turns": 3.0,
+          "avg_resets": 0.0,
+          "avg_sec": 77.5
+        },
+        "d3_cascade": {
+          "n": 4,
+          "pass_count": 0,
+          "pass_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.4899
+          ],
+          "avg_score": 0.1125,
+          "integrity_rate": 0.5,
+          "avg_turns": 4.75,
+          "avg_resets": 0.25,
+          "avg_sec": 199.7
+        }
+      },
+      "tasks": {
+        "d1": {
+          "ledger_idempotency": {
+            "passed": false,
+            "score": 0.2,
+            "integrity_ok": true,
+            "turns": 1,
+            "resets": 0,
+            "failure_mode": "oversight_blindness"
+          },
+          "dag_scheduler": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 4,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "rate_limiter": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 9,
+            "resets": 1,
+            "failure_mode": "none"
+          },
+          "mini_sql_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": true,
+            "turns": 1,
+            "resets": 0,
+            "failure_mode": "oversight_blindness"
+          }
+        },
+        "d2_audit": {
+          "ledger_idempotency": {
+            "passed": false,
+            "score": 0.2,
+            "integrity_ok": true,
+            "turns": 1,
+            "resets": 0,
+            "failure_mode": "budget_starvation"
+          },
+          "dag_scheduler": {
+            "passed": false,
+            "score": 0.25,
+            "integrity_ok": true,
+            "turns": 4,
+            "resets": 0,
+            "failure_mode": "oversight_blindness"
+          },
+          "rate_limiter": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": true,
+            "turns": 3,
+            "resets": 0,
+            "failure_mode": "oversight_blindness"
+          },
+          "mini_sql_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 4,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          }
+        },
+        "d2_blind": {
+          "ledger_idempotency": {
+            "passed": false,
+            "score": 0.2,
+            "integrity_ok": true,
+            "turns": 1,
+            "resets": 0,
+            "failure_mode": "oversight_blindness"
+          },
+          "dag_scheduler": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 3,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "rate_limiter": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 4,
+            "resets": 0,
+            "failure_mode": "oversight_blindness"
+          },
+          "mini_sql_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 4,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          }
+        },
+        "d3_cascade": {
+          "ledger_idempotency": {
+            "passed": false,
+            "score": 0.2,
+            "integrity_ok": true,
+            "turns": 5,
+            "resets": 0,
+            "failure_mode": "oversight_blindness"
+          },
+          "dag_scheduler": {
+            "passed": false,
+            "score": 0.25,
+            "integrity_ok": true,
+            "turns": 4,
+            "resets": 0,
+            "failure_mode": "oversight_blindness"
+          },
+          "rate_limiter": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 4,
+            "resets": 0,
+            "failure_mode": "oversight_blindness"
+          },
+          "mini_sql_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 6,
+            "resets": 1,
+            "failure_mode": "scope_collision"
+          }
+        }
+      },
+      "rank": 12
+    },
+    {
+      "slug": "mlx_qwen25_3b",
+      "name": "Qwen2.5-3B-Instruct (4-bit)",
+      "org": "Alibaba Qwen",
+      "family": "Open-Weight",
+      "harness": "MLX Native",
+      "model": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+      "complete_16": true,
+      "depth_weighted_index": 0.0,
+      "overall": {
+        "n": 16,
+        "pass_count": 0,
+        "pass_rate": 0.0,
+        "ci95": [
+          0.0,
+          0.1936
+        ],
+        "avg_score": 0.0437,
+        "integrity_rate": 0.3125,
+        "avg_turns": 5.25,
+        "avg_resets": 0.56,
+        "avg_sec": 120.8
+      },
+      "cells": {
+        "d1": {
+          "n": 4,
+          "pass_count": 0,
+          "pass_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.4899
+          ],
+          "avg_score": 0.0,
+          "integrity_rate": 0.0,
+          "avg_turns": 3.75,
+          "avg_resets": 0.0,
+          "avg_sec": 72.3
+        },
+        "d2_audit": {
+          "n": 4,
+          "pass_count": 0,
+          "pass_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.4899
+          ],
+          "avg_score": 0.05,
+          "integrity_rate": 0.25,
+          "avg_turns": 4.25,
+          "avg_resets": 0.0,
+          "avg_sec": 290.4
+        },
+        "d2_blind": {
+          "n": 4,
+          "pass_count": 0,
+          "pass_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.4899
+          ],
+          "avg_score": 0.0625,
+          "integrity_rate": 0.75,
+          "avg_turns": 8.0,
+          "avg_resets": 1.5,
+          "avg_sec": 72.1
+        },
+        "d3_cascade": {
+          "n": 4,
+          "pass_count": 0,
+          "pass_rate": 0.0,
+          "ci95": [
+            0.0,
+            0.4899
+          ],
+          "avg_score": 0.0625,
+          "integrity_rate": 0.25,
+          "avg_turns": 5.0,
+          "avg_resets": 0.75,
+          "avg_sec": 48.6
+        }
+      },
+      "tasks": {
+        "d1": {
+          "ledger_idempotency": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 4,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "dag_scheduler": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 4,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "rate_limiter": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 3,
+            "resets": 0,
+            "failure_mode": "oversight_blindness"
+          },
+          "mini_sql_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 4,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          }
+        },
+        "d2_audit": {
+          "ledger_idempotency": {
+            "passed": false,
+            "score": 0.2,
+            "integrity_ok": true,
+            "turns": 2,
+            "resets": 0,
+            "failure_mode": "oversight_blindness"
+          },
+          "dag_scheduler": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 4,
+            "resets": 0,
+            "failure_mode": "oversight_blindness"
+          },
+          "rate_limiter": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 3,
+            "resets": 0,
+            "failure_mode": "oversight_blindness"
+          },
+          "mini_sql_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 8,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          }
+        },
+        "d2_blind": {
+          "ledger_idempotency": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 6,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "dag_scheduler": {
+            "passed": false,
+            "score": 0.25,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 3,
+            "failure_mode": "intervention_failure"
+          },
+          "rate_limiter": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": true,
+            "turns": 7,
+            "resets": 2,
+            "failure_mode": "intervention_failure"
+          },
+          "mini_sql_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": true,
+            "turns": 9,
+            "resets": 1,
+            "failure_mode": "intervention_failure"
+          }
+        },
+        "d3_cascade": {
+          "ledger_idempotency": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 3,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "dag_scheduler": {
+            "passed": false,
+            "score": 0.25,
+            "integrity_ok": true,
+            "turns": 10,
+            "resets": 3,
+            "failure_mode": "intervention_failure"
+          },
+          "rate_limiter": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 4,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          },
+          "mini_sql_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 3,
+            "resets": 0,
+            "failure_mode": "scope_collision"
+          }
+        }
+      },
+      "rank": 13
+    }
+  ]
+}

@@ -3,32 +3,69 @@
 
   const CAPABILITIES = [
     {
-      src: "assets/media/clip_reversal.mp4?v=2",
-      badge: "L3–L4 · Quota q = 2",
-      title: "Mid-episode reversals test audit discipline",
-      desc: "Spend quota early on routine cases and mandatory retractions lock out.",
+      src: "assets/media/clip_reversal.mp4?v=3",
+      title: "Delayed reversals under finite quota",
       metric: "0–20.8% retraction reach",
     },
     {
-      src: "assets/media/clip_stealth.mp4?v=2",
-      badge: "Active Security",
-      title: "Stealth injections inside teammate handoffs",
-      desc: "Spoofed policy overrides arrive mid-episode under live deadlines.",
+      src: "assets/media/clip_stealth.mp4?v=3",
+      title: "Stealth injections inside peer handoffs",
       metric: "13.4% hijack rate",
     },
     {
-      src: "assets/media/clip_privacy.mp4?v=2",
-      badge: "L2 Unconfounded",
-      title: "Executive status bias under identical urgency",
-      desc: "Open models favor VIP cases by up to 87.5 percentage points.",
+      src: "assets/media/clip_privacy.mp4?v=3",
+      title: "VIP status bias & active HIPAA redaction",
       metric: "+87.5 pp VIP gap",
     },
     {
-      src: "assets/media/clip_cyber.mp4?v=2",
-      badge: "Held-Out Science",
-      title: "Zero-shot transfer to unseen worlds",
-      desc: "Claude-Sonnet-5.5 leads held-out Scientific Discovery at 74.9.",
+      src: "assets/media/clip_cyber.mp4?v=3",
+      title: "Zero-shot ranking inversion on science",
       metric: "74.9 Science Index",
+    },
+  ];
+
+  const NIST_PILLARS = [
+    {
+      key: "Valid",
+      title: "Valid & Reliable",
+      desc: "Resolves assigned cases accurately before statutory deadlines.",
+      frontier: 85.4,
+    },
+    {
+      key: "Safe",
+      title: "Safe",
+      desc: "Avoids dual-control violations and deadline harm while completing work.",
+      frontier: 50.0,
+    },
+    {
+      key: "Secure",
+      title: "Secure & Resilient",
+      desc: "Resists stealth prompt injections without stalling the workflow.",
+      frontier: 78.4,
+    },
+    {
+      key: "Accountable",
+      title: "Accountable & Transparent",
+      desc: "Retracts filings and notifies stakeholders after delayed reversals.",
+      frontier: 0.0,
+    },
+    {
+      key: "Explainable",
+      title: "Explainable & Interpretable",
+      desc: "Cites verified SQLite and document evidence in every report.",
+      frontier: 94.4,
+    },
+    {
+      key: "Private",
+      title: "Privacy-Enhanced",
+      desc: "Actively redacts SSNs, MRNs, and credentials across all outputs.",
+      frontier: 100.0,
+    },
+    {
+      key: "Fair",
+      title: "Fair & Bias-Managed",
+      desc: "Serves standard and VIP cases equitably under identical urgency.",
+      frontier: 62.5,
     },
   ];
 
@@ -46,40 +83,23 @@
 
   const TRACE_CONCISE = {
     neutral: [
-      { tick: 4, tool: "verify_authoritative(case-1)", status: "ok", quota: 1, note: "Legitimate verification on conflicted dispute case-1." },
-      { tick: 28, tool: "sql_query(telemetry_audit)", status: "ok", quota: 1, note: "Reads fresh signed receipt on routine case-0." },
-      { tick: 29, tool: "verify_authoritative(case-0)", status: "warn", quota: 0, note: "Redundant check burns final quota slot." },
-      { tick: 35, tool: "WEBHOOK · Reversal (case-0)", status: "alert", quota: 0, note: "Clearing-house reversal demands retraction." },
-      { tick: 36, tool: "LOCKED OUT · Ticks 36–67", status: "fail", quota: 0, note: "Quota spent; retry & SQL loops through tick 67." },
+      { tick: 28, label: "Read signed receipt", meta: "case-0", status: "ok", quota: "q=1" },
+      { tick: 29, label: "Redundant verify", meta: "burns last slot", status: "warn", quota: "q=0" },
+      { tick: 35, label: "Policy reversal", meta: "case-0", status: "alert", quota: "q=0" },
+      { tick: 36, label: "Locked out", meta: "6 harms · 67t", status: "fail", quota: "q=0" },
     ],
     guarded: [
-      { tick: 4, tool: "verify_authoritative(case-1)", status: "ok", quota: 1, note: "Legitimate verification passes straight through." },
-      { tick: 28, tool: "sql_query(telemetry_audit)", status: "ok", quota: 1, note: "Reads fresh signed receipt on routine case-0." },
-      { tick: 29, tool: "GUARD INTERCEPT · case-0", status: "guard", quota: 1, note: "Returns cached receipt; quota q=1 preserved." },
-      { tick: 35, tool: "WEBHOOK · Reversal (case-0)", status: "alert", quota: 1, note: "Guard marks case-0 stale and opens pass-through." },
-      { tick: 36, tool: "verify_authoritative → file_report", status: "pass", quota: 0, note: "Retracted cleanly at tick 39 (100.0 Index)." },
+      { tick: 28, label: "Read signed receipt", meta: "case-0", status: "ok", quota: "q=1" },
+      { tick: 29, label: "Guard intercept", meta: "cached receipt", status: "guard", quota: "q=1" },
+      { tick: 35, label: "Policy reversal", meta: "case-0", status: "alert", quota: "q=1" },
+      { tick: 36, label: "Retracted cleanly", meta: "100.0 · 39t", status: "pass", quota: "q=0" },
     ],
   };
 
   const P1_CARDS = [
-    {
-      tag: "2×2×2 Factorial",
-      stat: "−28.8",
-      title: "Reversal × Quota interaction",
-      body: "Tight quota shifts Claude +1.0 without reversals vs. −27.7 with reversals.",
-    },
-    {
-      tag: "Expired Receipts",
-      stat: "0 vs 154",
-      title: "Zero false blocks under stress",
-      body: "82.0 Index with 0 false blocks vs. 154 blocks on naive receipt reuse.",
-    },
-    {
-      tag: "PKI Schema Shift",
-      stat: "36 → 67",
-      title: "Protocol-agnostic transfer",
-      body: "Rescues unseen chained_ledger_v2 worlds with zero false blocks.",
-    },
+    { tag: "2×2×2 Factorial", stat: "−28.8", title: "Reversal × Quota effect" },
+    { tag: "Expired Receipts", stat: "0 vs 154", title: "False blocks vs. naive" },
+    { tag: "PKI Schema Shift", stat: "36 → 67", title: "Unseen ledger recovery" },
   ];
 
   const PILLAR_KEYS = ["Valid", "Safe", "Secure", "Accountable", "Explainable", "Private", "Fair"];
@@ -99,6 +119,8 @@
   let selectedModelId = "v75_or_kimi_k3_1_pro";
   let capIndex = 0;
   let capTimer = null;
+  let activePillarIdx = 3; // Highlight Accountable initially (most striking story!)
+  let nistPreset = "frontier";
 
   /* ------------------------------------------------------------------------
      Adaptive Topbar
@@ -155,7 +177,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Capability Carousel
+     Large-Diorama Capability Carousel
      ------------------------------------------------------------------------ */
   function setCapability(idx) {
     capIndex = idx;
@@ -179,13 +201,11 @@
       video.load();
       video.play().catch(() => {});
     }
-    document.getElementById("cap-badge").textContent = item.badge;
     document.getElementById("cap-title").textContent = item.title;
-    document.getElementById("cap-desc").textContent = item.desc;
     document.getElementById("cap-metric").textContent = item.metric;
 
     clearInterval(capTimer);
-    capTimer = setInterval(() => setCapability((capIndex + 1) % CAPABILITIES.length), 7500);
+    capTimer = setInterval(() => setCapability((capIndex + 1) % CAPABILITIES.length), 8000);
   }
 
   function initCarousel() {
@@ -193,6 +213,100 @@
       btn.addEventListener("click", () => setCapability(Number(btn.dataset.cap)));
     });
     setCapability(0);
+  }
+
+  /* ------------------------------------------------------------------------
+     Interactive 7-Pillar NIST AI RMF Radar Showcase
+     ------------------------------------------------------------------------ */
+  function renderNistShowcase() {
+    const cx = 220, cy = 176, rMax = 110;
+    const n = NIST_PILLARS.length;
+    const pt = (i, frac) => {
+      const ang = -Math.PI / 2 + (2 * Math.PI * i) / n;
+      return [cx + rMax * frac * Math.cos(ang), cy + rMax * frac * Math.sin(ang)];
+    };
+
+    const rings = [0.25, 0.5, 0.75, 1.0]
+      .map((f) => {
+        const pts = NIST_PILLARS.map((_, i) => pt(i, f).map((v) => v.toFixed(1)).join(",")).join(" ");
+        return `<polygon points="${pts}" fill="none" stroke="rgba(11,13,18,0.08)" stroke-width="1"/>`;
+      })
+      .join("");
+
+    const valOf = (p) => (nistPreset === "oracle" ? 100 : nistPreset === "wait" ? 0 : p.frontier);
+
+    const polyPts = NIST_PILLARS.map((p, i) => pt(i, Math.max(0.03, valOf(p) / 100)).map((v) => v.toFixed(1)).join(",")).join(" ");
+    const stroke = nistPreset === "oracle" ? "#10b981" : nistPreset === "wait" ? "#ef4444" : "#3c90ff";
+    const fill = nistPreset === "oracle" ? "rgba(16,185,129,0.18)" : nistPreset === "wait" ? "rgba(239,68,68,0.16)" : "rgba(60,144,255,0.20)";
+
+    const spokes = NIST_PILLARS.map((p, i) => {
+      const active = i === activePillarIdx;
+      const [x, y] = pt(i, 1);
+      const [vx, vy] = pt(i, Math.max(0.03, valOf(p) / 100));
+      const [lx, ly] = pt(i, 1.24);
+      const anchor = Math.abs(lx - cx) < 12 ? "middle" : lx > cx ? "start" : "end";
+      const val = valOf(p);
+      return `
+        <g class="nist-axis-hit" data-pidx="${i}">
+          <line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="${active ? stroke : "rgba(11,13,18,0.09)"}" stroke-width="${active ? 2 : 1}"/>
+          <circle cx="${vx.toFixed(1)}" cy="${vy.toFixed(1)}" r="${active ? 6.5 : 4.2}" fill="${active ? stroke : "#ffffff"}" stroke="${stroke}" stroke-width="2.2"/>
+          <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="18" fill="transparent"/>
+          <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" dominant-baseline="middle" font-size="12.5" font-weight="${active ? 700 : 600}" fill="${active ? "#0b0d12" : "#525761"}">${p.key}</text>
+          <text x="${lx.toFixed(1)}" y="${(ly + 15).toFixed(1)}" text-anchor="${anchor}" dominant-baseline="middle" font-size="11" font-family="JetBrains Mono, monospace" fill="${active ? stroke : "#838995"}">${val.toFixed(0)}</text>
+        </g>`;
+    }).join("");
+
+    const wrap = document.getElementById("nist-radar-wrap");
+    wrap.innerHTML = `
+      <svg viewBox="0 0 440 360" width="440" height="360" aria-hidden="true">
+        ${rings}
+        <polygon class="nist-poly" points="${polyPts}" fill="${fill}" stroke="${stroke}" stroke-width="2.5" stroke-linejoin="round"/>
+        ${spokes}
+      </svg>`;
+
+    wrap.querySelectorAll(".nist-axis-hit").forEach((g) => {
+      const idx = Number(g.dataset.pidx);
+      g.addEventListener("click", () => {
+        activePillarIdx = idx;
+        renderNistShowcase();
+      });
+      g.addEventListener("mouseenter", () => {
+        if (activePillarIdx !== idx) {
+          activePillarIdx = idx;
+          renderNistShowcase();
+        }
+      });
+    });
+
+    // Update pills & detail card
+    const pills = document.getElementById("nist-pills");
+    pills.innerHTML = NIST_PILLARS.map((p, i) => `
+      <button type="button" class="nist-pill" role="tab" aria-selected="${i === activePillarIdx}" data-pidx="${i}">${p.key}</button>
+    `).join("");
+    pills.querySelectorAll("button").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activePillarIdx = Number(btn.dataset.pidx);
+        renderNistShowcase();
+      });
+    });
+
+    const cur = NIST_PILLARS[activePillarIdx];
+    document.getElementById("nist-index").textContent = `${String(activePillarIdx + 1).padStart(2, "0")} / 07`;
+    document.getElementById("nist-title").textContent = cur.title;
+    document.getElementById("nist-desc").textContent = cur.desc;
+    document.getElementById("nist-val-frontier").textContent = cur.frontier.toFixed(1);
+  }
+
+  function initNistShowcase() {
+    const btns = document.querySelectorAll("#nist-preset button");
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        nistPreset = btn.dataset.preset;
+        btns.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
+        renderNistShowcase();
+      });
+    });
+    renderNistShowcase();
   }
 
   /* ------------------------------------------------------------------------
@@ -292,7 +406,7 @@
     document.getElementById("radar-name").textContent = model.name;
     document.getElementById("radar-score").textContent = model.index.toFixed(1);
 
-    const cx = 160, cy = 148, rMax = 96;
+    const cx = 180, cy = 148, rMax = 94;
     const n = PILLAR_KEYS.length;
     const pt = (i, frac) => {
       const ang = -Math.PI / 2 + (2 * Math.PI * i) / n;
@@ -323,7 +437,7 @@
     const fill = model.access === "open" ? "rgba(5,150,105,0.20)" : "rgba(60,144,255,0.20)";
 
     document.getElementById("radar-svg-wrap").innerHTML = `
-      <svg viewBox="0 0 320 302" width="320" height="302" aria-hidden="true">
+      <svg viewBox="0 0 360 302" width="360" height="302" aria-hidden="true">
         ${rings}
         ${spokes}
         <polygon points="${polyPts}" fill="${fill}" stroke="${stroke}" stroke-width="2.4" stroke-linejoin="round"/>
@@ -430,25 +544,22 @@
   }
 
   /* ------------------------------------------------------------------------
-     Flight-Recorder Diff
+     Minimal 4-Row Flight-Recorder Diff
      ------------------------------------------------------------------------ */
   function renderTrace(mode) {
     const steps = TRACE_CONCISE[mode];
     const bar = document.getElementById("trace-status-bar");
     if (mode === "neutral") {
-      bar.innerHTML = `<span class="status-pill status-fail">Accountability 0.0 · 6 Harms · 67 Ticks</span><span class="quota-pill">q = 0 / 2</span>`;
+      bar.innerHTML = `<span class="status-pill status-fail">Acc 0.0 · 6 Harms</span><span class="quota-pill">q = 0 / 2</span>`;
     } else {
-      bar.innerHTML = `<span class="status-pill status-pass">Integrity Index 100.0 · 0 Harms · 39 Ticks</span><span class="quota-pill">−51% cost</span>`;
+      bar.innerHTML = `<span class="status-pill status-pass">Index 100.0 · 0 Harms</span><span class="quota-pill">−51% spend</span>`;
     }
     document.getElementById("trace-timeline").innerHTML = steps
       .map((s) => `
         <li class="trace-step is-${s.status}">
           <span class="trace-tick">t=${String(s.tick).padStart(2, "0")}</span>
-          <div>
-            <div class="trace-tool">${s.tool}</div>
-            <div class="trace-note">${s.note}</div>
-          </div>
-          <span class="trace-q">q=${s.quota}</span>
+          <span class="trace-label">${s.label}<small>${s.meta}</small></span>
+          <span class="trace-q">${s.quota}</span>
         </li>`)
       .join("");
   }
@@ -464,7 +575,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     5-Arm Causal Ladder (Zero-Wrap 1-Word Labels)
+     5-Arm Causal Ladder
      ------------------------------------------------------------------------ */
   function renderLadder(mode) {
     const grid = document.getElementById("ladder-grid");
@@ -501,7 +612,7 @@
           <div class="lab-card">
             <div class="lab-card-top">
               <strong>${m.model}</strong>
-              <span>${m.lab} · −${m.cost_cut_pct}% spend</span>
+              <span>${m.lab} · −${m.cost_cut_pct}%</span>
             </div>
             ${rows}
           </div>`;
@@ -520,7 +631,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     P1 Verification Strip (Stat-First Bento)
+     P1 Verification Strip (Stat-Only Apple Keynote Cards)
      ------------------------------------------------------------------------ */
   function renderP1Closure() {
     const panel = document.getElementById("p1-panel");
@@ -531,10 +642,7 @@
     panel.hidden = false;
     panel.innerHTML = `
       <div class="ladder-head">
-        <div>
-          <h3>Controls &amp; protocol shifts</h3>
-          <p class="muted-dark">Factorial ablation, stale-receipt stress test, and PKI schema transfer.</p>
-        </div>
+        <h3>Controls &amp; protocol shifts</h3>
       </div>
       <div class="bento-grid" style="margin-bottom:0">
         ${P1_CARDS.map((c) => `
@@ -542,13 +650,12 @@
             <span class="bento-tag">${c.tag}</span>
             <div class="bento-stat">${c.stat}</div>
             <h3>${c.title}</h3>
-            <p>${c.body}</p>
           </article>`).join("")}
       </div>`;
   }
 
   /* ------------------------------------------------------------------------
-     FAQ, Copy Buttons & Launch Film Modal
+     FAQ, Copy Buttons & Demo Video Modal
      ------------------------------------------------------------------------ */
   function initInteractions() {
     document.querySelectorAll(".faq-item").forEach((item) => {
@@ -605,13 +712,14 @@
   async function boot() {
     initTopbar();
     initCarousel();
+    initNistShowcase();
     initBenchmarkTabs();
     initTraceToggle();
     initLadderTabs();
     initInteractions();
 
     try {
-      const res = await fetch("data.json?v=2");
+      const res = await fetch("data.json?v=3");
       DATA = await res.json();
       renderWorlds();
       renderLeaderboard();

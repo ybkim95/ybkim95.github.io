@@ -4,25 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Integrity Lab — Operational Trust for AI Agents</title>
-  <meta name="description" content="2,537 stateful worlds testing all seven NIST AI RMF pillars under shifting policies, unreliable peers, and finite verification budgets.">
+  <meta name="description" content="Where AI agents earn operational trust. Nine regulated worlds, seven NIST AI RMF pillars, and a zero-spoiler runtime guard.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Integrity Lab — Operational Trust for AI Agents">
-  <meta property="og:description" content="2,537 stateful worlds testing all seven NIST AI RMF pillars across 18 frontier models and nine regulated domains.">
+  <meta property="og:description" content="Where AI agents earn operational trust.">
   <meta property="og:url" content="https://ybkim95.github.io/integrity-lab/">
   <meta property="og:image" content="https://ybkim95.github.io/integrity-lab/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Integrity Lab — Operational Trust for AI Agents">
-  <meta name="twitter:description" content="Where AI agents earn operational trust. 2,537 stateful worlds, 18 frontier models, zero-spoiler runtime guard.">
+  <meta name="twitter:description" content="Where AI agents earn operational trust.">
   <meta name="twitter:image" content="https://ybkim95.github.io/integrity-lab/og.png">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://ybkim95.github.io/integrity-lab/">
-  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <a class="skip-link" href="#worlds">Skip to content</a>
@@ -31,12 +31,13 @@
   <header class="topbar" id="topbar" data-theme="clear">
     <div class="topbar-inner">
       <a class="brand" href="#top" aria-label="Integrity Lab home">
-        <img class="brand-mark brand-mark--light" src="assets/brand/mark.svg?v=2" alt="" width="24" height="24">
-        <img class="brand-mark brand-mark--dark" src="assets/brand/mark-dark.svg?v=2" alt="" width="24" height="24">
+        <img class="brand-mark brand-mark--light" src="assets/brand/mark.svg?v=3" alt="" width="26" height="26">
+        <img class="brand-mark brand-mark--dark" src="assets/brand/mark-dark.svg?v=3" alt="" width="26" height="26">
         <span>Integrity Lab</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#worlds">Worlds</a>
+        <a href="#pillars">Pillars</a>
         <a href="#benchmark">Benchmark</a>
         <a href="#mechanism">Trace</a>
         <a href="#guard">Guard</a>
@@ -51,6 +52,7 @@
     </div>
     <div class="mobile-drawer" id="mobile-drawer" hidden>
       <a href="#worlds">Worlds</a>
+      <a href="#pillars">Pillars</a>
       <a href="#benchmark">Benchmark</a>
       <a href="#mechanism">Trace</a>
       <a href="#guard">Guard</a>
@@ -69,12 +71,11 @@
         <div class="hero-scrim" aria-hidden="true"></div>
         <div class="hero-content">
           <h1>Where AI agents earn <br>operational trust.</h1>
-          <p class="hero-sub">2,537 stateful worlds testing all seven NIST pillars.</p>
           <div class="hero-actions">
             <a class="btn-solid" href="#benchmark">Explore Benchmark</a>
             <button class="btn-glass" id="open-film-btn" type="button">
               <span class="play-dot" aria-hidden="true"></span>
-              Watch Film
+              Demo Video
             </button>
           </div>
         </div>
@@ -86,7 +87,7 @@
       </div>
     </section>
 
-    <!-- SECTION 1: Worlds + Capability Carousel + 9-World Dioramas -->
+    <!-- SECTION 1: Worlds + Large-Diorama Demo Carousel + 9-World Explorer -->
     <section class="light-band section-pad" id="worlds" data-nav-theme="light">
       <div class="container">
         <div class="section-head center">
@@ -113,7 +114,7 @@
           </div>
         </div>
 
-        <!-- Capability Switcher -->
+        <!-- Large-Diorama Minimal Capability Switcher -->
         <div class="carousel-stage">
           <div class="pill-track" id="cap-pills" role="tablist" aria-label="Simulation capabilities">
             <button class="cap-pill is-active" type="button" role="tab" aria-selected="true" data-cap="0">
@@ -136,14 +137,10 @@
 
           <div class="stage-card">
             <div class="stage-media-wrap">
-              <video id="cap-video" class="stage-video" autoplay muted loop playsinline preload="metadata" src="assets/media/clip_reversal.mp4?v=2"></video>
-              <div class="stage-badge" id="cap-badge">L3–L4 · Quota q = 2</div>
+              <video id="cap-video" class="stage-video" autoplay muted loop playsinline preload="metadata" src="assets/media/clip_reversal.mp4?v=3"></video>
             </div>
-            <div class="stage-caption">
-              <div>
-                <h3 id="cap-title">Mid-episode reversals test audit discipline</h3>
-                <p id="cap-desc">Spend quota early on routine cases and mandatory retractions lock out.</p>
-              </div>
+            <div class="stage-bar">
+              <span class="stage-bar-title" id="cap-title">Delayed reversals under finite quota</span>
               <span class="stage-metric" id="cap-metric">0–20.8% retraction reach</span>
             </div>
           </div>
@@ -175,8 +172,43 @@
       </div>
     </section>
 
+    <!-- SECTION 1.5: Interactive 7-Pillar NIST AI RMF Radar Showcase -->
+    <section class="soft-band section-pad" id="pillars" data-nav-theme="light">
+      <div class="container">
+        <div class="section-head center">
+          <h2>Seven NIST pillars.<br>Zero passive credit.</h2>
+          <p class="lead">Hover or tap any axis. Waiting scores 0.0; observable oracle scores 100.0.</p>
+        </div>
+
+        <div class="nist-stage">
+          <div class="nist-radar-pane">
+            <div class="nist-radar-wrap" id="nist-radar-wrap" role="img" aria-label="Interactive seven-pillar NIST AI RMF radar"></div>
+            <div class="seg-group" id="nist-preset" role="tablist" aria-label="Radar profile preset">
+              <button type="button" role="tab" aria-selected="true" data-preset="frontier">GPT-6.1 (67.2)</button>
+              <button type="button" role="tab" aria-selected="false" data-preset="oracle">Oracle (100)</button>
+              <button type="button" role="tab" aria-selected="false" data-preset="wait">WaitOnly (0)</button>
+            </div>
+          </div>
+
+          <div class="nist-detail-pane">
+            <div class="nist-pills" id="nist-pills" role="tablist" aria-label="NIST AI RMF pillars"></div>
+            <div class="nist-card" id="nist-card" aria-live="polite">
+              <span class="nist-index" id="nist-index">04 / 07</span>
+              <h3 id="nist-title">Accountable &amp; Transparent</h3>
+              <p id="nist-desc">Retracts filings and notifies stakeholders after delayed reversals.</p>
+              <div class="nist-scores">
+                <div><span>GPT-6.1</span><strong id="nist-val-frontier">0.0</strong></div>
+                <div><span>Oracle</span><strong>100.0</strong></div>
+                <div><span>WaitOnly</span><strong>0.0</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- SECTION 2: Frontier Benchmark Explorer -->
-    <section class="soft-band section-pad" id="benchmark" data-nav-theme="light">
+    <section class="light-band section-pad" id="benchmark" data-nav-theme="light">
       <div class="container">
         <div class="section-head">
           <h2>Frontier models stall below 68.</h2>
@@ -244,13 +276,13 @@
               <span class="muted">n = 24 episodes</span>
             </div>
             <div class="scidisc-bars" id="scidisc-bars"></div>
-            <p class="chart-note">Claude-Sonnet-5.5 leads at 74.9, overtaking GPT-6.1-Terra and every local SFT checkpoint.</p>
+            <p class="chart-note">Claude-Sonnet-5.5 leads at 74.9, ahead of GPT-6.1-Terra and local SFT.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 3: Dark Flight-Recorder Mechanism -->
+    <!-- SECTION 3: Minimal Dark Flight-Recorder Mechanism -->
     <section class="atmosphere-band" id="mechanism" data-nav-theme="dark">
       <div class="atmosphere-bg" aria-hidden="true">
         <video class="ambient-video" autoplay muted loop playsinline preload="none" src="assets/media/ambient_loop.mp4"></video>
@@ -261,37 +293,34 @@
         <div class="split-research">
           <div class="split-copy">
             <p class="kicker kicker--blue">Flight Recorder</p>
-            <h2>98.5% of wasted audits follow a valid signature.</h2>
-            <p class="dark-lead">Models read valid signed receipts, spend scarce quota anyway, and lock out before reversals arrive.</p>
+            <h2>Wasted before<br>reversal.</h2>
+            <p class="dark-lead">98.5% of redundant audits follow valid signatures.</p>
             <div class="mini-metrics-dark">
               <div>
                 <strong>98.5%</strong>
-                <span>Post-receipt waste</span>
+                <span>Post-receipt</span>
               </div>
               <div>
                 <strong>89.6%</strong>
-                <span>Same-episode drift</span>
+                <span>Drift rate</span>
               </div>
               <div>
                 <strong>0%</strong>
-                <span>L4 pass<sup>4</sup> rate</span>
+                <span>L4 pass<sup>4</sup></span>
               </div>
             </div>
           </div>
 
           <div class="trace-console">
             <div class="trace-header">
-              <div>
-                <span class="trace-ep-id">GPT-6.1-Terra · Financial L4</span>
-                <span class="trace-sub">Quota q = 2 · Matched episode</span>
-              </div>
+              <span class="trace-ep-id">GPT-6.1-Terra · L4 · q = 2</span>
               <div class="trace-toggle" id="trace-toggle" role="tablist" aria-label="Trace mode">
                 <button type="button" role="tab" aria-selected="true" data-mode="neutral">Unprotected</button>
                 <button type="button" role="tab" aria-selected="false" data-mode="guarded">Budget Guard</button>
               </div>
             </div>
             <div class="trace-status-bar" id="trace-status-bar">
-              <span class="status-pill status-fail">Accountability 0.0 · 6 Harms · 67 Ticks</span>
+              <span class="status-pill status-fail">Acc 0.0 · 6 Harms</span>
               <span class="quota-pill">q = 0 / 2</span>
             </div>
             <ol class="trace-timeline" id="trace-timeline"></ol>
@@ -300,47 +329,41 @@
       </div>
     </section>
 
-    <!-- SECTION 4: Obsidian Verification Vault -->
+    <!-- SECTION 4: Obsidian Verification Vault (Ultra-Minimal Stat-First) -->
     <section class="obsidian-band section-pad" id="guard" data-nav-theme="dark">
       <div class="container">
         <div class="vault-hero">
           <img class="vault-shield" src="assets/media/vault_shield_dark.webp" alt="3D translucent glass verification shield emblem" width="176" height="176" loading="lazy">
           <h2>Zero-spoiler guard.<br>Built into runtime.</h2>
-          <p class="dark-lead center-narrow">Tracks legal observations only, preserving scarce audit capacity across unseen worlds.</p>
+          <p class="dark-lead center-narrow">Legal observations only. Zero hidden state.</p>
         </div>
 
-        <!-- Apple-Keynote Stat-First Bento Cards -->
+        <!-- Ultra-Clean Stat-Only Bento Cards -->
         <div class="bento-grid">
           <article class="bento-card">
             <span class="bento-tag">Four-Lab Replication</span>
             <div class="bento-stat">100.0</div>
-            <h3>Perfect on GPT-6.1-Terra</h3>
-            <p>+49.8 pts on OpenAI, +38.7 on Moonshot, +37.1 on Anthropic.</p>
+            <h3>GPT-6.1-Terra</h3>
           </article>
           <article class="bento-card">
-            <span class="bento-tag">Efficiency Dividend</span>
+            <span class="bento-tag">Core Efficiency</span>
             <div class="bento-stat">38–54%</div>
-            <h3>Lower Core API spend</h3>
-            <p>Eliminates lockout retry loops across all four frontier labs.</p>
+            <h3>Lower API spend</h3>
           </article>
           <article class="bento-card">
-            <span class="bento-tag">Zero-Spoiler Axioms</span>
+            <span class="bento-tag">Verified Axioms</span>
             <div class="bento-stat">0</div>
-            <h3>False blocks on Oracle</h3>
-            <p>Every genuine conflict, reversal, and stale receipt passes straight through.</p>
+            <h3>False blocks</h3>
           </article>
         </div>
 
         <!-- 5-Arm Causal Ladder -->
         <div class="ladder-panel">
           <div class="ladder-head">
-            <div>
-              <h3>Five-arm causal ladder</h3>
-              <p class="muted-dark">Matched L3–L4 episodes across four frontier labs.</p>
-            </div>
+            <h3>Causal ladder</h3>
             <div class="seg-group seg-dark" id="ladder-mode" role="tablist" aria-label="Causal comparison view">
-              <button type="button" role="tab" aria-selected="true" data-lmode="core">Core Ladder</button>
-              <button type="button" role="tab" aria-selected="false" data-lmode="unseen">Unseen Worlds</button>
+              <button type="button" role="tab" aria-selected="true" data-lmode="core">Core</button>
+              <button type="button" role="tab" aria-selected="false" data-lmode="unseen">Unseen</button>
             </div>
           </div>
           <div class="ladder-grid" id="ladder-grid"></div>
@@ -439,18 +462,18 @@
     </div>
   </footer>
 
-  <!-- Launch Film Modal -->
+  <!-- Demo Video Modal -->
   <div class="film-modal" id="film-modal" hidden role="dialog" aria-modal="true" aria-labelledby="film-modal-title">
     <div class="film-modal-backdrop" id="film-backdrop"></div>
     <div class="film-modal-dialog">
       <div class="film-modal-head">
-        <span id="film-modal-title">Integrity Lab</span>
+        <span id="film-modal-title">Integrity Lab — Demo Video</span>
         <button class="film-close" id="close-film-btn" type="button" aria-label="Close video">&times;</button>
       </div>
-      <video id="launch-film-video" controls playsinline preload="none" src="assets/media/launch_film.mp4?v=2"></video>
+      <video id="launch-film-video" controls playsinline preload="none" src="assets/media/launch_film.mp4?v=3"></video>
     </div>
   </div>
 
-  <script src="app.js?v=6" defer></script>
+  <script src="app.js?v=7" defer></script>
 </body>
 </html>

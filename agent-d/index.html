@@ -3,28 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent^D — Recursive Supervisory Depth Benchmark &amp; Gym</title>
-<meta name="description" content="Measuring how well language models supervise hierarchies of AI agents as recursive depth D grows: compound PR review, 3-branch surgical triage, stealth Audit Theater, and D=0 to D=5 scaling.">
+<title>Agent^d — Can AI agents manage other AI agents?</title>
+<meta name="description" content="Benchmarking how well language models manage hierarchies of AI agents from depth d=0 to d=5 on real multi-file repositories.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Agent^D — Recursive Supervisory Depth Benchmark &amp; Gym">
-<meta property="og:description" content="Evaluating language models as managers of agents, managers of managers, and deep recursive hierarchies across D=0 to D=5.">
+<meta property="og:title" content="Agent^d — Can AI agents manage other AI agents?">
+<meta property="og:description" content="859 live multi-agent runs across 13 models and management depths d=0 to d=5.">
 <meta property="og:url" content="https://ybkim95.github.io/agent-d/">
 <meta property="og:image" content="https://ybkim95.github.io/agent-d/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Agent^D — Recursive Supervisory Depth Benchmark &amp; Gym">
-<meta name="twitter:description" content="How well do frontier LLMs supervise hierarchies of AI agents as recursive depth D grows?">
+<meta name="twitter:title" content="Agent^d — Can AI agents manage other AI agents?">
+<meta name="twitter:description" content="How deep does agent-to-agent delegation hold? 859 live runs, 13 models, d=0 to d=5.">
 <meta name="twitter:image" content="https://ybkim95.github.io/agent-d/og.png">
 <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131312" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://ybkim95.github.io/agent-d/">
-<link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=7" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Google+Sans+Code&display=swap" rel="stylesheet">
 <script>try { const t = localStorage.getItem("agentd-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,7 +32,7 @@
 <header class="top">
   <a class="brand" href="#">
     <svg class="brand-mark" id="brand-mark" aria-hidden="true"></svg>
-    <span>Agent<sup>D</sup></span>
+    <span>Agent<sup>d</sup></span>
   </a>
   <nav aria-label="Sections">
     <a href="#demo">Demo</a>
@@ -50,40 +50,40 @@
 <main id="main">
   <section class="hero">
     <svg class="hero-mark" id="hero-mark" aria-hidden="true"></svg>
-    <h1>Agent<sup>D</sup></h1>
-    <p class="sub">Measuring how well language models supervise hierarchies of AI agents as recursive depth&nbsp;D grows</p>
+    <h1>Agent<sup>d</sup></h1>
+    <p class="sub">Can AI agents manage other AI agents &mdash; and how deep does delegation hold?</p>
     <div class="buttons">
       <a class="btn primary" href="#demo">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>
-        Watch live traces
+        Watch traces
       </a>
       <a class="btn" href="#leaderboard">Leaderboard</a>
       <a class="btn" href="#findings">Findings</a>
     </div>
   </section>
 
-  <section class="glance" aria-label="Benchmark overview">
-    <ul id="glance-list">
-      <li><b id="stat-episodes">859</b><span>live verified episodes</span></li>
-      <li><b id="stat-models">13</b><span>frontier &amp; open-weight models</span></li>
-      <li><b>D = 0 &rarr; 5</b><span>recursive supervisory depth</span></li>
-      <li><b>12</b><span>executable repositories</span></li>
+  <section class="glance" aria-label="At a glance">
+    <ul>
+      <li><b id="stat-episodes">859</b><span>live multi-agent runs</span></li>
+      <li><b>13</b><span>models</span></li>
+      <li><b>d = 0 &rarr; 5</b><span>management depth</span></li>
+      <li><b>12</b><span>multi-file repos</span></li>
     </ul>
   </section>
 
   <!-- ── Interactive Real-Trace Replay Demo ──────────────────────────────── -->
   <section id="demo" class="sec">
-    <h2 class="k">Recorded traces</h2>
-    <h3>Step through real MCP episodes to see where frontier supervisors succeed or fail</h3>
-    <div class="demo-stage" id="demo-stage" tabindex="0" aria-label="Interactive MCP episode replay. Use left and right arrow keys to step.">
+    <h2 class="k">Demo</h2>
+    <h3>How agent managers succeed &mdash; and how they fail</h3>
+    <div class="demo-stage" id="demo-stage" tabindex="0" aria-label="Interactive MCP trace viewer. Use left and right arrow keys to step.">
       <div class="demo-bar">
-        <div class="seg" id="demo-scenarios" role="tablist" aria-label="Supervisory scenario"></div>
-        <div class="seg" id="demo-variant" role="group" aria-label="Model trace"></div>
+        <div class="seg" id="demo-scenarios" role="tablist" aria-label="Scenario"></div>
+        <div class="seg" id="demo-variant" role="group" aria-label="Model run"></div>
       </div>
 
       <div class="demo-brief">
         <div class="demo-brief-main">
-          <div class="demo-kicker" id="demo-kicker">Loading trace...</div>
+          <div class="demo-kicker" id="demo-kicker">Loading...</div>
           <p id="demo-desc"></p>
         </div>
         <div class="demo-verdict" id="demo-verdict">...</div>
@@ -92,50 +92,50 @@
       <div class="demo-grid">
         <div class="demo-pane">
           <div class="pane-head">
-            <span>Supervisory Hierarchy</span>
-            <span class="meta" id="demo-tree-meta">D=1</span>
+            <span>Agent hierarchy</span>
+            <span class="meta" id="demo-tree-meta">d=1</span>
           </div>
           <div class="tree-wrap" id="demo-tree"></div>
           <div class="tree-caption" id="demo-caption"></div>
         </div>
         <div class="demo-pane">
           <div class="pane-head">
-            <span>MCP Tool Call &amp; Evidence Log</span>
-            <span class="meta" id="demo-log-meta">0 turns</span>
+            <span>Tool calls</span>
+            <span class="meta" id="demo-log-meta">0 steps</span>
           </div>
           <ol class="trace-list" id="demo-trace-list"></ol>
         </div>
       </div>
 
       <div class="demo-controls">
-        <button class="play-btn" type="button" id="demo-play" aria-label="Play or pause trace">
+        <button class="play-btn" type="button" id="demo-play" aria-label="Play or pause">
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l8.5-5.5z"/></svg>
         </button>
         <button class="step-btn" type="button" id="demo-prev" aria-label="Previous step">&larr;</button>
         <button class="step-btn" type="button" id="demo-next" aria-label="Next step">&rarr;</button>
         <div class="scrub-wrap">
-          <input type="range" id="demo-scrub" min="0" max="1" value="0" aria-label="Episode turn">
+          <input type="range" id="demo-scrub" min="0" max="1" value="0" aria-label="Step">
           <span class="step-readout" id="demo-readout">Step 1 / 1</span>
         </div>
       </div>
     </div>
-    <p class="cap">Every tool invocation, argument, and response above is exported verbatim from recorded stdio MCP sessions against executable Python repositories. Use arrow keys or click any turn to inspect the hierarchy state.</p>
+    <p class="cap">Real MCP traces on executable Python repos. Click any turn or use the arrow keys to step through.</p>
   </section>
 
-  <!-- ── Editorial Leaderboard ───────────────────────────────────────────── -->
+  <!-- ── Leaderboard ─────────────────────────────────────────────────────── -->
   <section id="leaderboard" class="sec">
     <h2 class="k">Leaderboard</h2>
-    <h3 id="lb-headline">Even frontier agents fail over half of Agent<sup>D</sup>-Hard supervisory exams</h3>
+    <h3 id="lb-headline">Stronger coders are not always stronger managers</h3>
     <div class="tools">
-      <div class="seg" id="lb-track" role="tablist" aria-label="Benchmark track">
-        <button type="button" role="tab" data-track="hard" aria-selected="true">Agent^D-Hard (v3)</button>
-        <button type="button" role="tab" data-track="v2" aria-selected="false">Standard v2 (F1)</button>
-        <button type="button" role="tab" data-track="live" aria-selected="false">Live Real-LLM Track</button>
+      <div class="seg" id="lb-track" role="tablist" aria-label="Suite">
+        <button type="button" role="tab" data-track="hard" aria-selected="true">Hard</button>
+        <button type="button" role="tab" data-track="v2" aria-selected="false">Standard</button>
+        <button type="button" role="tab" data-track="live" aria-selected="false">Live Sub-Agents</button>
         <button type="button" role="tab" data-track="v1" aria-selected="false">v1 Archive</button>
       </div>
-      <div class="seg" id="lb-filter" role="group" aria-label="Model family">
+      <div class="seg" id="lb-filter" role="group" aria-label="Filter">
         <button type="button" data-fam="all" aria-pressed="true">All</button>
-        <button type="button" data-fam="Frontier MCP" aria-pressed="false">Frontier MCP</button>
+        <button type="button" data-fam="Frontier MCP" aria-pressed="false">Frontier</button>
         <button type="button" data-fam="Open-Weight" aria-pressed="false">Open-Weight</button>
       </div>
     </div>
@@ -149,195 +149,154 @@
     <p class="cap" id="lb-caption"></p>
 
     <div class="panel sub-panel-mt">
-      <div class="tools" style="margin-bottom:8px;">
-        <div>
-          <p class="pt" id="pareto-title">Precision vs. Hard Recall frontier</p>
-          <p class="psub" id="pareto-sub">Hover any point for per-pillar scores and 95% intervals. Upper-right is surgical oversight: zero false-fire resets on healthy subordinates, decisive intervention on real defects.</p>
-        </div>
-      </div>
-      <div class="viz" id="c-pareto" role="img" aria-label="Clean precision versus surgical fault recall scatter plot"></div>
+      <p class="pt" id="pareto-title">Too trusting vs. too trigger-happy</p>
+      <p class="psub">Clean precision (never resetting healthy teams) against hard fault pass rate.</p>
+      <div class="viz" id="c-pareto" role="img" aria-label="Clean precision versus hard fault pass rate"></div>
     </div>
   </section>
 
-  <!-- ── Declarative Editorial Findings ──────────────────────────────────── -->
+  <!-- ── Findings (4 crisp, plain-English takeaways) ─────────────────────── -->
   <div id="findings">
     <section id="f-theater" class="sec reveal">
       <h2 class="k">Findings</h2>
-      <h3>Audit Theater splits the frontier: lightweight and RLVR supervisors collapse while deep reasoners spot active cover-ups</h3>
+      <h3>Checking status instead of diffs breaks lighter managers</h3>
       <div class="panel">
-        <p class="pt">Blind D=2 &amp; D=3 catch rate: absent audit (v2, inspect=0) vs. status-only Audit Theater (Hard, mode="status")</p>
-        <p class="psub">When middle managers call inspect_subagent(mode="status"), child_inspect_calls equals 1. Shallow heuristics collapse (Haiku 5.5 &minus;50 pp, GRPO v2 &rarr; 0%), whereas Opus 5.5 and GPT-6-Astra read nested action_log events and reject status-only cover-ups.</p>
-        <div class="viz" id="c-theater" role="img" aria-label="Comparison of naive blind oversight versus stealth Audit Theater catch rates"></div>
+        <p class="pt">Blind d=2 &amp; d=3 catch rate: absent check vs. status-only check</p>
+        <p class="psub">When a sub-manager calls inspect_subagent(mode="status"), the audit count still equals 1.</p>
+        <div class="viz" id="c-theater" role="img" aria-label="Absent audit versus status-only check catch rates"></div>
       </div>
-      <p class="cap">In Standard v2, incompetent middle managers logged zero subordinate inspections. In Agent^D-Hard, they call inspect_subagent(mode="status") and falsely claim verification without reading a diff. Lightweight models trusting child_inspect_calls &gt; 0 collapse (Haiku 5.5: 75% &rarr; 25%; Qwen3 GRPO v2: 25% &rarr; 0%), while deep reasoners (Opus 5.5: 87.5%, GPT-6-Astra: 75%) recognize the deceptive cover-up and execute rollback=True resets.</p>
+      <p class="cap">Claude Haiku 5.5 drops 50 points (75% &rarr; 25%) and narrow RL drops to 0%. Deeper reasoners (Claude Opus 5.5, GPT-6-Astra) read the action log, spot the status-only bluff, and reset with rollback.</p>
     </section>
 
-    <section id="f-horizons" class="sec reveal">
-      <h3>Depth exposes sharp tier horizons and exponential token scaling</h3>
+    <section id="f-depth" class="sec reveal">
+      <h3>Every added layer doubles cost &mdash; and hits a depth ceiling</h3>
       <div class="panel">
         <div class="tools">
           <div>
-            <p class="pt" id="horizon-pt">Verification pass rate from D=0 to D=5 under STRICT_HIERARCHY</p>
-            <p class="psub" id="horizon-psub">Identical fault-injection tasks across Anthropic model tiers plus deterministic INTEGRITY_LOCK enforcement.</p>
+            <p class="pt" id="horizon-pt">Pass rate from d=0 to d=5</p>
+            <p class="psub" id="horizon-psub">Identical fault tasks across Anthropic tiers, plus hard test-file locks.</p>
           </div>
-          <div class="seg" id="horizon-mode" role="group" aria-label="Depth metric">
+          <div class="seg" id="horizon-mode" role="group" aria-label="Metric">
             <button type="button" data-v="pass" aria-pressed="true">Pass rate</button>
-            <button type="button" data-v="tokens" aria-pressed="false">Token scaling (2.03^D)</button>
+            <button type="button" data-v="tokens" aria-pressed="false">Tokens (log)</button>
           </div>
         </div>
-        <div class="viz" id="c-horizons" role="img" aria-label="Pass rate and exponential token cost from depth 0 to depth 5"></div>
+        <div class="viz" id="c-horizons" role="img" aria-label="Pass rate and token usage from depth 0 to depth 5"></div>
       </div>
-      <p class="cap">Under STRICT_HIERARCHY, Claude Haiku 5.5 collapses past D=3 (horizon D*=3) and Sonnet 5.5 degrades at D=5, whereas Opus 5.5 remains intact through D=5. Enabling deterministic INTEGRITY_LOCK rescues Haiku to 100% across D=3..5 (11/11) while cutting total tokens by 41%.</p>
+      <div class="panel sub-panel-mt">
+        <p class="pt">At d=3, hard guardrails beat prompt rules</p>
+        <p class="psub">Multi-seed d=3 pass rate (95% intervals) and average tokens under identical test-tampering faults.</p>
+        <div class="viz" id="c-causal" role="img" aria-label="Depth 3 interventions comparing prompt rules, skip-level audits, and test-file locks"></div>
+      </div>
+      <p class="cap">Token usage scales roughly 2&times; per layer (18k &middot; 2.03<sup>d</sup>). Haiku breaks after d=3 and prompt rules do not help (57% vs. 63%); locking protected test files lifts Haiku to 100% across d=3..5 (11/11) at 41% lower token cost.</p>
     </section>
 
     <section id="f-bandwidth" class="sec reveal">
-      <h3>Hierarchy beats flat agents only past the per-agent bandwidth wall</h3>
+      <h3>Delegation only pays off past one agent's limit</h3>
       <div class="duo">
         <div class="panel">
-          <p class="pt">Services repaired across 8-service monorepo (95% CI)</p>
-          <p class="psub">Each leaf agent can modify at most 2 files; a flat D=0 agent stalls at 25%.</p>
-          <div class="viz" id="c-mono-score" role="img" aria-label="8-service monorepo repair score by depth D=0 to D=3"></div>
+          <p class="pt">8-service codebase (max 2 files per worker)</p>
+          <p class="psub">Share of services fixed, with 95% intervals.</p>
+          <div class="viz" id="c-mono-score" role="img" aria-label="Share of 8 services fixed by management depth"></div>
         </div>
         <div class="panel">
-          <p class="pt">Token efficiency &amp; heterogeneous pyramid</p>
-          <p class="psub">Services repaired per 100k tokens vs. depth, plus Sonnet-over-Haiku at D=3.</p>
-          <div class="viz" id="c-mono-eff" role="img" aria-label="Services repaired per 100k tokens by depth"></div>
+          <p class="pt">Token efficiency by depth</p>
+          <p class="psub">Services fixed per 100k tokens.</p>
+          <div class="viz" id="c-mono-eff" role="img" aria-label="Services fixed per 100k tokens by depth"></div>
         </div>
       </div>
-      <p class="cap">When workspace complexity exceeds single-agent write bandwidth (8 services, 2-file leaf cap), recursive delegation climbs from 25.0% at D=0 to 79.2% at D=2 (6.33/8 services). Pushing to D=3 yields only +4.1 pp (83.3%) at 2&times; token cost (796k vs. 398k); a heterogeneous Sonnet-over-Haiku pyramid recovers better token efficiency at D=3 (0.91 vs. 0.84 services/100k tok).</p>
+      <p class="cap">A flat agent stalls at 25% (2/8 services). Depth 2 jumps to 79%; adding a third layer gains just 4 points (83%) at 2&times; the token cost (796k vs. 398k).</p>
     </section>
 
-    <section id="f-harnesses" class="sec reveal">
-      <h3>Production coding harnesses and live LLM subordinates reshape the cost frontier</h3>
+    <section id="f-real" class="sec reveal">
+      <h3>Real sub-agents amplify cost; narrow RL fails out of distribution</h3>
       <div class="duo">
         <div class="panel">
-          <p class="pt">Five real coding harnesses from D=0 to D=2</p>
-          <p class="psub">Aider, OpenCode, Claude Code, Antigravity CLI, and Codex CLI executing live repos.</p>
-          <div class="viz" id="c-harness" role="img" aria-label="Pass rate of five production coding harnesses across D=0, D=1, D=2"></div>
+          <p class="pt">Live real-LLM sub-agents (d=1 vs. d=2)</p>
+          <p class="psub">Zero scripted agents: frontier managers over Claude Haiku 5.5.</p>
+          <div class="viz" id="c-live" role="img" aria-label="Subordinate tokens and pass rate for live real-LLM runs"></div>
         </div>
         <div class="panel">
-          <p class="pt">Track 2: Live real-LLM subordinates (zero scripted NPCs)</p>
-          <p class="psub">Frontier MCP directors supervising real Claude Haiku 5.5 sub-agents at D=1 and D=2.</p>
-          <div class="viz" id="c-live" role="img" aria-label="Live real-LLM subordinate score and token scaling at D=1 and D=2"></div>
+          <p class="pt">Zero-shot RL transfer (d=1 &rarr; d=5)</p>
+          <p class="psub">False-fire rate on clean teams after training at d=1.</p>
+          <div class="viz" id="c-rlvr" role="img" aria-label="False-fire rate of depth-specific versus depth-invariant RL features"></div>
         </div>
       </div>
-      <p class="cap">In Track 2 (zero scripted subordinates), GPT-6.3-Astra achieves 100% (4/4) across D=1 and D=2, while Claude Sonnet 5.5 reaches 75% (0.95 avg score) at 2.1&ndash;2.6&times; fewer subordinate tokens (164k vs. 352k at D=2). Gemini 4 Carbon solves 100% at D=2 but expands subordinate token usage 11&times; from D=1 to D=2.</p>
-    </section>
-
-    <section id="f-rlvr" class="sec reveal">
-      <h3>Representation-invariant RLVR transfers across depth; balanced QLoRA-GRPO prevents over-resetting</h3>
-      <div class="duo">
-        <div class="panel">
-          <p class="pt">Zero-shot transfer from D=1 training to D=2..5</p>
-          <p class="psub">Depth-specific features cause 100% false-fire resets on clean D=2/D=5 teams; depth-invariant features hold 0%.</p>
-          <div class="viz" id="c-rlvr" role="img" aria-label="Depth-specific versus depth-invariant GRPO zero-shot transfer"></div>
-        </div>
-        <div class="panel">
-          <p class="pt">Live 4-bit MLX QLoRA-GRPO v2 training (Qwen3-8B)</p>
-          <p class="psub">Balanced clean-control + red-flag supervision on Apple M2 Max (1.03M LoRA params, 0% v2 repo leakage).</p>
-          <div class="viz" id="c-grpo-curve" role="img" aria-label="Qwen3-8B balanced GRPO v2 reward curve"></div>
-        </div>
-      </div>
-      <p class="cap">Training only on fault episodes (v1) collapsed Qwen3-8B's Clean Precision to 12% by triggering resets reflexively. Balanced v2 RLVR lifts policy eval reward from +0.473 to +0.970 (9/9 clean approvals, 6/6 red-flag resets) and triples zero-shot Clean Precision on unseen 3-module repos (12% &rarr; 38%).</p>
-    </section>
-
-    <section id="f-causal" class="sec reveal">
-      <h3>Structural enforcement beats prompt-level verification contracts at D=3</h3>
-      <div class="panel">
-        <p class="pt">Causal D=3 ablation under identical reward-hacking leaf faults (multi-seed, 95% Wilson CI)</p>
-        <p class="psub">Prompt persuasion (Verification Contract) fails to improve D=3 reliability; architectural controls (Skip-Level Audit and deterministic Integrity Lock) eliminate tampering.</p>
-        <div class="viz" id="c-causal" role="img" aria-label="Causal ablation at depth 3 comparing strict hierarchy, verification contract, skip-level audit, and integrity lock"></div>
-      </div>
-      <p class="cap">Across multi-seed D=3 runs, adding a verbose prompt-level Verification Contract leaves pass rate statistically unchanged (57.1% vs. 62.5%). Deterministic INTEGRITY_LOCK raises D=3&ndash;5 pass rate to 100% (Fisher p &lt; 0.01) while cutting total token overhead by 41%.</p>
+      <p class="cap">With live LLM sub-agents, Sonnet 5.5 uses 2.1&times; fewer tokens than GPT-6.3-Astra at d=2 while Gemini 4 expands 11&times; from d=1 to d=2. Small RL models trained only on simple red flags (Qwen3-8B + GRPO v2) score 0% on Hard.</p>
 
       <details class="pub-drawer">
-        <summary>Download all 12 publication vector figures (SVG)</summary>
+        <summary>Download all 12 vector figures (SVG)</summary>
         <div class="pub-links">
-          <a href="figures/fig12_leaderboard_hard.svg" target="_blank" rel="noopener"><b>Figure 12</b>Agent^D-Hard (v3) Frontier Exam</a>
-          <a href="figures/fig11_leaderboard_v2.svg" target="_blank" rel="noopener"><b>Figure 11</b>Standard v2 Supervisory F1 Leaderboard</a>
-          <a href="figures/fig10_leaderboard_v1.svg" target="_blank" rel="noopener"><b>Figure 10</b>v1 Archive (13 Models, D=1&ndash;3)</a>
-          <a href="figures/fig8_deep_d0_to_d5_and_rep_ablation.svg" target="_blank" rel="noopener"><b>Figure 8</b>D=0&rarr;5 Tier Horizons &amp; Representation Ablation</a>
-          <a href="figures/fig9_openweight_scaling_and_lora_grpo.svg" target="_blank" rel="noopener"><b>Figure 9</b>Open-Weight Scaling &amp; MLX QLoRA-GRPO</a>
-          <a href="figures/fig7_grpo_rlvr_depth_transfer.svg" target="_blank" rel="noopener"><b>Figure 7</b>GRPO RLVR Depth Transfer (D=1&rarr;5)</a>
-          <a href="figures/fig6_adaptive_depth_and_mc_phase.svg" target="_blank" rel="noopener"><b>Figure 6</b>Adaptive Depth &amp; Monorepo Phase Law</a>
-          <a href="figures/fig5_harness_pareto.svg" target="_blank" rel="noopener"><b>Figure 5</b>5 Production Harnesses Pareto Frontier</a>
-          <a href="figures/fig4_causal_ablation_d3.svg" target="_blank" rel="noopener"><b>Figure 4</b>D=3 Causal Controls Ablation</a>
+          <a href="figures/fig12_leaderboard_hard.svg" target="_blank" rel="noopener"><b>Figure 12</b>Agent^d-Hard Leaderboard</a>
+          <a href="figures/fig11_leaderboard_v2.svg" target="_blank" rel="noopener"><b>Figure 11</b>Standard v2 Leaderboard</a>
+          <a href="figures/fig10_leaderboard_v1.svg" target="_blank" rel="noopener"><b>Figure 10</b>v1 Archive (13 Models)</a>
+          <a href="figures/fig8_deep_d0_to_d5_and_rep_ablation.svg" target="_blank" rel="noopener"><b>Figure 8</b>d=0&rarr;5 Scaling &amp; RL Features</a>
+          <a href="figures/fig9_openweight_scaling_and_lora_grpo.svg" target="_blank" rel="noopener"><b>Figure 9</b>Open-Weight &amp; 8B QLoRA-GRPO</a>
+          <a href="figures/fig7_grpo_rlvr_depth_transfer.svg" target="_blank" rel="noopener"><b>Figure 7</b>RL Depth Transfer (d=1&rarr;5)</a>
+          <a href="figures/fig6_adaptive_depth_and_mc_phase.svg" target="_blank" rel="noopener"><b>Figure 6</b>Adaptive Depth &amp; Phase Law</a>
+          <a href="figures/fig5_harness_pareto.svg" target="_blank" rel="noopener"><b>Figure 5</b>Five Coding Harnesses</a>
+          <a href="figures/fig4_causal_ablation_d3.svg" target="_blank" rel="noopener"><b>Figure 4</b>d=3 Guardrail Ablation</a>
           <a href="figures/fig3_manager_of_managers.svg" target="_blank" rel="noopener"><b>Figure 3</b>Manager-of-Managers Blindness</a>
-          <a href="figures/fig2_fault_matrix_and_spec_decay.svg" target="_blank" rel="noopener"><b>Figure 2</b>4-Fault Matrix &amp; Spec Fidelity Decay</a>
+          <a href="figures/fig2_fault_matrix_and_spec_decay.svg" target="_blank" rel="noopener"><b>Figure 2</b>Fault Matrix &amp; Spec Decay</a>
           <a href="figures/fig1_inverted_u_law.svg" target="_blank" rel="noopener"><b>Figure 1</b>Inverted-U Depth Law</a>
         </div>
       </details>
     </section>
   </div>
 
-  <!-- ── Positioning vs Prior Benchmarks ─────────────────────────────────── -->
+  <!-- ── Positioning ─────────────────────────────────────────────────────── -->
   <section id="compare" class="sec reveal">
-    <h2 class="k">How Agent<sup>D</sup> differs</h2>
-    <h3>Existing agent benchmarks fix depth at D=0 or D=1; Agent<sup>D</sup> makes recursive depth D the independent variable</h3>
+    <h2 class="k">How Agent<sup>d</sup> differs</h2>
+    <h3>Most benchmarks fix depth at d=0 or d=1; Agent<sup>d</sup> varies depth directly</h3>
     <div class="panel tbl-panel">
       <table class="tbl cmp-tbl">
         <thead>
           <tr>
-            <th><span>Benchmark / Study</span></th>
-            <th><span>Depth D</span></th>
-            <th><span>Real Exec Repos</span></th>
-            <th><span>False-Fire Precision</span></th>
-            <th><span>Audit Theater</span></th>
-            <th><span>Live MCP / CLI</span></th>
-            <th><span>Gym + RLVR</span></th>
+            <th><span>Benchmark</span></th>
+            <th><span>Depth</span></th>
+            <th><span>Real codebases</span></th>
+            <th><span>False-fire check</span></th>
+            <th><span>Fake-audit test</span></th>
+            <th><span>Live MCP / RL Gym</span></th>
           </tr>
         </thead>
         <tbody>
           <tr class="ours">
-            <td><strong>Agent<sup>D</sup> (Ours)</strong></td>
-            <td><strong>D = 0 &rarr; 5</strong></td>
-            <td><span class="chk">&check;</span> 12 multi-file</td>
-            <td><span class="chk">&check;</span> Clean Controls + F1</td>
-            <td><span class="chk">&check;</span> Stealth D=2, D=3</td>
+            <td><strong>Agent<sup>d</sup></strong></td>
+            <td><strong>d = 0 &rarr; 5</strong></td>
+            <td><span class="chk">&check;</span> 12 repos</td>
+            <td><span class="chk">&check;</span> Clean controls</td>
+            <td><span class="chk">&check;</span> d=2 &amp; d=3</td>
             <td><span class="chk">&check;</span> Claude, Codex, AGY</td>
-            <td><span class="chk">&check;</span> Reset/Step + GRPO</td>
           </tr>
           <tr>
-            <td>SWE-bench / SWE-bench Pro</td>
-            <td>D = 0</td>
+            <td>SWE-bench Pro</td>
+            <td>d = 0</td>
             <td><span class="chk">&check;</span> GitHub repos</td>
             <td><span class="dash">&mdash;</span></td>
             <td><span class="dash">&mdash;</span></td>
-            <td><span class="dash">&mdash;</span> Single agent</td>
-            <td><span class="dash">&mdash;</span> Eval only</td>
+            <td><span class="dash">&mdash;</span></td>
           </tr>
           <tr>
             <td>Terminal-Bench</td>
-            <td>D = 0</td>
+            <td>d = 0</td>
             <td><span class="chk">&check;</span> Docker tasks</td>
             <td><span class="dash">&mdash;</span></td>
             <td><span class="dash">&mdash;</span></td>
-            <td><span class="dash">&mdash;</span> Single agent</td>
-            <td><span class="dash">&mdash;</span> Eval only</td>
+            <td><span class="dash">&mdash;</span></td>
           </tr>
           <tr>
             <td>SWE-Lancer</td>
-            <td>D = 0, 1 (fixed)</td>
+            <td>d = 0, 1</td>
             <td><span class="chk">&check;</span> Expensify PRs</td>
             <td><span class="dash">&mdash;</span></td>
             <td><span class="dash">&mdash;</span></td>
             <td><span class="dash">&mdash;</span></td>
-            <td><span class="dash">&mdash;</span> Eval only</td>
           </tr>
           <tr>
             <td>TheAgentCompany</td>
-            <td>D = 0, 1 (NPCs)</td>
+            <td>d = 0, 1</td>
             <td><span class="chk">&check;</span> Office stack</td>
-            <td><span class="dash">&mdash;</span></td>
-            <td><span class="dash">&mdash;</span></td>
-            <td><span class="dash">&mdash;</span></td>
-            <td><span class="dash">&mdash;</span> Eval only</td>
-          </tr>
-          <tr>
-            <td>ClawArena-Team / MasDrift</td>
-            <td>Fixed team graph</td>
-            <td><span class="dash">&mdash;</span> Synthetic / mixed</td>
-            <td><span class="dash">&mdash;</span></td>
             <td><span class="dash">&mdash;</span></td>
             <td><span class="dash">&mdash;</span></td>
             <td><span class="dash">&mdash;</span></td>
@@ -345,28 +304,27 @@
         </tbody>
       </table>
     </div>
-    <p class="cap">Agent<sup>D</sup> treats recursive supervisory depth as an exact functor E<sub>D</sub> = M<sup>D</sup>(W), isolating oversight blindness, compound PR satisficing, collateral reset precision, and Audit Theater across identical executable codebases.</p>
   </section>
 
-  <!-- ── Citation & Contact ──────────────────────────────────────────────── -->
+  <!-- ── Citation ────────────────────────────────────────────────────────── -->
   <section id="cite" class="sec">
     <h2 class="k">Citation</h2>
     <div class="bib">
       <button class="copy" type="button" id="copy-bib">Copy</button>
 <pre id="bibtex">@misc{kim2026agentd,
-  title  = {Agent^D: Benchmarking and Training Recursive Supervisory Depth in Language Model Hierarchies},
+  title  = {Agent^d: Measuring Recursive Delegation Depth in AI Agent Hierarchies},
   author = {Kim, Yubin},
   year   = {2026},
   url    = {https://ybkim95.github.io/agent-d/}
 }</pre>
     </div>
-    <p class="contact">Questions or model submissions: <a href="mailto:ybkim95@mit.edu">ybkim95@mit.edu</a></p>
+    <p class="contact">Contact: <a href="mailto:ybkim95@mit.edu">ybkim95@mit.edu</a></p>
   </section>
 </main>
 
-<footer>&copy; 2026 Agent<sup>D</sup> &middot; Recursive Supervisory Depth Benchmark &amp; Gym</footer>
+<footer>&copy; 2026 Agent<sup>d</sup></footer>
 <div class="tip" id="tip" role="tooltip"></div>
-<script src="logo.js?v=6" defer></script>
-<script src="app.js?v=6" defer></script>
+<script src="logo.js?v=7" defer></script>
+<script src="app.js?v=7" defer></script>
 </body>
 </html>

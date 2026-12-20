@@ -112,11 +112,11 @@ code, pre { font-family: var(--mono); }
   font-size: 1rem;
   letter-spacing: -.02em;
 }
-.brand sup { font-size: .68em; font-weight: 600; color: var(--blue); margin-left: 1px; }
+.brand sup { font-size: .72em; font-weight: 500; font-style: italic; color: var(--blue); margin-left: 1px; }
 .brand-mark { width: 34px; height: 28px; overflow: visible; flex-shrink: 0; }
-.mk-floor line { stroke: color-mix(in srgb, var(--ink) 26%, var(--bg)); stroke-width: .7; }
-.mk-drops line { stroke: color-mix(in srgb, var(--ink) 28%, var(--bg)); stroke-width: .75; }
-.mk-tiles { stroke: rgba(20, 20, 19, .24); }
+.mk-floor line { stroke: color-mix(in srgb, var(--ink) 24%, var(--bg)); stroke-width: .7; }
+.mk-edges line { stroke: color-mix(in srgb, var(--ink) 42%, var(--bg)); stroke-width: .85; stroke-linecap: round; }
+.mk-tiles { stroke: rgba(20, 20, 19, .28); }
 :root[data-theme="dark"] .mk-tiles { stroke: rgba(255, 255, 255, .26); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mk-tiles { stroke: rgba(255, 255, 255, .26); } }
 
@@ -162,23 +162,24 @@ code, pre { font-family: var(--mono); }
   padding: 40px 24px 12px;
 }
 .hero-mark {
-  width: 174px;
-  height: 128px;
+  width: 192px;
+  height: 142px;
   display: block;
   margin: 0 auto 14px;
   overflow: visible;
 }
 .hero h1 {
-  font-size: clamp(2.5rem, 5.2vw, 3.85rem);
+  font-size: clamp(2.6rem, 5.2vw, 3.95rem);
   line-height: 1.02;
   letter-spacing: -.045em;
   font-weight: 500;
 }
 .hero h1 sup {
-  font-size: .58em;
+  font-size: .6em;
   font-weight: 500;
+  font-style: italic;
   color: var(--blue);
-  vertical-align: .42em;
+  vertical-align: .4em;
   margin-left: 2px;
 }
 .sub {

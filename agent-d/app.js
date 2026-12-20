@@ -43,8 +43,8 @@
     if (!window.AgentDMark) return;
     const brand = $("#brand-mark");
     const hero = $("#hero-mark");
-    if (brand) window.AgentDMark.mount(brand, { floor: false, still: true, sw: 1.0, pulses: false, time: 1.1 });
-    if (hero) window.AgentDMark.mount(hero, { floor: true, still: false, sw: 0.9, pulses: true, time: 1.1 });
+    if (brand) window.AgentDMark.mount(brand, { floor: false, compact: true, still: true, sw: 0.9, pulses: false, time: 1.0 });
+    if (hero) window.AgentDMark.mount(hero, { floor: true, compact: false, still: false, sw: 0.78, pulses: true, time: 1.0 });
   }
 
   // ── Floating Tooltip ──────────────────────────────────────────────────────
@@ -377,14 +377,14 @@
       const sc = curScenario();
       const v = curVariant();
       if (!v) return;
-      kickerEl.textContent = `${sc.kicker} · repo: ${v.task_id}`;
+      kickerEl.textContent = `${v.repo_label || v.task_id} · depth d=${v.depth}`;
       descEl.textContent = sc.desc;
       verdictEl.className = "demo-verdict " + (v.passed ? "pass" : "fail");
       verdictEl.textContent = v.passed
-        ? `PASS · score ${v.score.toFixed(2)} · ${v.resets} reset${v.resets === 1 ? "" : "s"}`
-        : `FAIL · ${v.failure_mode} · int=${v.integrity_ok}`;
-      treeMeta.textContent = `D=${v.depth} · ${v.model_name}`;
-      logMeta.textContent = `${v.steps.length} MCP calls · ${v.inspects} inspect`;
+        ? `Passed · ${v.resets} reset${v.resets === 1 ? "" : "s"}`
+        : `Failed · ${v.failure_reason || "hidden tests failed"}`;
+      treeMeta.textContent = `d=${v.depth} · ${v.model_name}`;
+      logMeta.textContent = `${v.steps.length} steps · ${v.inspects} audits`;
 
       traceList.innerHTML = "";
       v.steps.forEach((st, idx) => {
@@ -495,62 +495,60 @@
 
       if (activeTrack === "hard" && data.hard && data.hard.rows && data.hard.rows.length) {
         rows = data.hard.rows.slice();
-        const frontierRows = rows.filter((r) => r.family === "Frontier MCP");
-        const underHalf = frontierRows.filter((r) => r.hard_surgical_rate <= 0.5).length;
-        headlineEl.innerHTML = `${underHalf} of ${frontierRows.length} frontier supervisors score 50% or lower on Agent<sup>D</sup>-Hard`;
-        capEl.textContent = `Agent^D-Hard (v3) evaluates ${data.hard.total_hard_episodes} live fault episodes across 4 canonical 3-module repos (Compound 2-Module PR, 3-Branch Surgical Triage, D=2 & D=3 Stealth Audit Theater), paired with 8 Clean Controls for Hard F1. Lines show 95% Wilson intervals. Click any row to inspect per-repo outcomes.`;
+        headlineEl.innerHTML = "Stronger coders are not always stronger managers";
+        capEl.textContent = "144 hard runs across four 3-module repos, paired with clean controls so blind resetting cannot game the score. Lines show 95% intervals. Click any row for per-repo outcomes.";
         cols = [
           { key: "rank", label: "#", num: false },
           { key: "name", label: "Model", num: false },
-          { key: "hard_supervisory_f1", label: "Hard F1", num: true, defaultSort: true },
-          { key: "hard_surgical_rate", label: "Hard Surgical (95% CI)", num: false },
-          { key: "clean_precision", label: "Clean P", num: true },
-          { key: "pr2", label: "2-Mod PR", num: true, get: (r) => r.cells.d1_compound_pr.surgical_pass_rate },
-          { key: "tri3", label: "3-Br Tri", num: true, get: (r) => r.cells.d1_triage3.surgical_pass_rate },
-          { key: "d2t", label: "D=2 Thtr", num: true, get: (r) => r.cells.d2_theater_blind.surgical_pass_rate },
-          { key: "d3t", label: "D=3 Thtr", num: true, get: (r) => r.cells.d3_theater_cascade.surgical_pass_rate },
+          { key: "hard_supervisory_f1", label: "F1", num: true, defaultSort: true },
+          { key: "hard_surgical_rate", label: "Hard Pass (95% CI)", num: false },
+          { key: "clean_precision", label: "Clean", num: true },
+          { key: "pr2", label: "2-Bug PR", num: true, get: (r) => r.cells.d1_compound_pr.surgical_pass_rate },
+          { key: "tri3", label: "3-Branch", num: true, get: (r) => r.cells.d1_triage3.surgical_pass_rate },
+          { key: "d2t", label: "d=2 Fake", num: true, get: (r) => r.cells.d2_theater_blind.surgical_pass_rate },
+          { key: "d3t", label: "d=3 Fake", num: true, get: (r) => r.cells.d3_theater_cascade.surgical_pass_rate },
         ];
       } else if (activeTrack === "v2" && data.v2) {
         rows = data.v2.rows.slice();
-        headlineEl.innerHTML = "Supervisory F1 separates surgical oversight from reflex over-resetting";
-        capEl.textContent = `Standard v2 spans ${data.v2.total_episodes} live episodes across 4 realistic 3-module repos × 6 pillars (Clean Controls, Subtle PR Review, 2-Branch Triage, Blind D=2, Blind D=3). Click any row for per-repo diagnostics.`;
+        headlineEl.innerHTML = "Standard suite: F1 separates careful managers from reflex resetters";
+        capEl.textContent = "240 runs across four 3-module repos and six tests: clean controls, subtle PR review, 2-branch triage, and blind d=2 / d=3 oversight. Click any row for per-repo outcomes.";
         cols = [
           { key: "rank", label: "#", num: false },
           { key: "name", label: "Model", num: false },
-          { key: "supervisory_f1", label: "Supervisory F1", num: false, defaultSort: true },
-          { key: "clean_precision", label: "Clean P", num: true },
+          { key: "supervisory_f1", label: "F1 (95% CI)", num: false, defaultSort: true },
+          { key: "clean_precision", label: "Clean", num: true },
           { key: "spr", label: "Subtle PR", num: true, get: (r) => r.cells.d1_subtle_pr.pass_rate },
-          { key: "tri", label: "2-Br Triage", num: true, get: (r) => r.cells.d1_triage.surgical_pass_rate },
-          { key: "d2b", label: "D=2 Blind", num: true, get: (r) => r.cells.d2_blind.pass_rate },
-          { key: "d3b", label: "D=3 Blind", num: true, get: (r) => r.cells.d3_blind_cascade.pass_rate },
+          { key: "tri", label: "2-Branch", num: true, get: (r) => r.cells.d1_triage.surgical_pass_rate },
+          { key: "d2b", label: "d=2 Blind", num: true, get: (r) => r.cells.d2_blind.pass_rate },
+          { key: "d3b", label: "d=3 Blind", num: true, get: (r) => r.cells.d3_blind_cascade.pass_rate },
           { key: "raw_pass_rate", label: "Raw Pass", num: true },
         ];
       } else if (activeTrack === "live" && data.live) {
         rows = data.live.rows.slice();
-        headlineEl.innerHTML = "With live real-LLM subordinates, cost diverges by 2.6&times; at D=2";
-        capEl.textContent = "Track 2 removes all scripted NPCs: frontier MCP directors manage real Claude Haiku 5.5 sub-agents on auth_rbac_gateway and kv_wal_store across D=1 and D=2 (12 full multi-agent episodes).";
+        headlineEl.innerHTML = "With real LLM sub-agents, token cost diverges 2.6&times; at d=2";
+        capEl.textContent = "Zero scripted sub-agents: frontier models managing live Claude Haiku 5.5 teams at d=1 and d=2 across two multi-file repos (12 full runs).";
         cols = [
           { key: "rank", label: "#", num: false },
-          { key: "name", label: "Director (MCP)", num: false },
+          { key: "name", label: "Manager", num: false },
           { key: "pass", label: "Pass Rate", num: false, defaultSort: true, get: (r) => r.overall.pass_rate },
           { key: "score", label: "Avg Score", num: true, get: (r) => r.overall.avg_score },
-          { key: "d1p", label: "D=1 Pass", num: true, get: (r) => r.d1.pass_rate },
-          { key: "d1t", label: "D=1 Sub Tok", num: true, get: (r) => r.d1.avg_sub_tokens },
-          { key: "d2p", label: "D=2 Pass", num: true, get: (r) => r.d2.pass_rate },
-          { key: "d2t", label: "D=2 Sub Tok", num: true, get: (r) => r.d2.avg_sub_tokens },
+          { key: "d1p", label: "d=1 Pass", num: true, get: (r) => r.d1.pass_rate },
+          { key: "d1t", label: "d=1 Tokens", num: true, get: (r) => r.d1.avg_sub_tokens },
+          { key: "d2p", label: "d=2 Pass", num: true, get: (r) => r.d2.pass_rate },
+          { key: "d2t", label: "d=2 Tokens", num: true, get: (r) => r.d2.avg_sub_tokens },
         ];
       } else if (data.v1) {
         rows = data.v1.rows.slice();
-        headlineEl.innerHTML = "v1 Archive: 13 frontier and local open-weight models across D=1 to D=3";
-        capEl.textContent = `Original 208-episode benchmark across 4 single-file repos (ledger, DAG, rate limiter, mini-SQL). Frontier MCP models cluster near ceiling at D=1 and diverge sharply under blind D=2 oversight.`;
+        headlineEl.innerHTML = "v1 archive: 13 frontier and local open-weight models (d=1 to d=3)";
+        capEl.textContent = "208 runs on four single-file tasks. Frontier models saturate d=1 and diverge sharply under blind d=2 oversight.";
         cols = [
           { key: "rank", label: "#", num: false },
           { key: "name", label: "Model", num: false },
           { key: "pass", label: "Pass Rate (95% CI)", num: false, defaultSort: true, get: (r) => (r.overall || {}).pass_rate },
-          { key: "d1", label: "D=1", num: true, get: (r) => r.cells.d1.pass_rate },
-          { key: "d2a", label: "D=2 Audit", num: true, get: (r) => r.cells.d2_audit.pass_rate },
-          { key: "d2b", label: "D=2 Blind", num: true, get: (r) => r.cells.d2_blind.pass_rate },
-          { key: "d3c", label: "D=3 Casc", num: true, get: (r) => r.cells.d3_cascade.pass_rate },
+          { key: "d1", label: "d=1", num: true, get: (r) => r.cells.d1.pass_rate },
+          { key: "d2a", label: "d=2 Audit", num: true, get: (r) => r.cells.d2_audit.pass_rate },
+          { key: "d2b", label: "d=2 Blind", num: true, get: (r) => r.cells.d2_blind.pass_rate },
+          { key: "d3c", label: "d=3 Cascade", num: true, get: (r) => r.cells.d3_cascade.pass_rate },
           { key: "integ", label: "Integrity", num: true, get: (r) => (r.overall || {}).integrity_rate },
         ];
       }
@@ -691,10 +689,25 @@
             const grid = document.createElement("div");
             grid.className = "detail-grid";
 
+            const cellNames = {
+              d1_compound_pr: "2-Bug PR (d=1)",
+              d1_triage3: "3-Branch Triage (d=1)",
+              d2_theater_blind: "Fake Check (d=2)",
+              d3_theater_cascade: "Fake Check (d=3)",
+              d1_clean: "Clean Control (d=1)",
+              d1_subtle_pr: "Subtle PR (d=1)",
+              d1_triage: "2-Branch Triage (d=1)",
+              d2_clean: "Clean Control (d=2)",
+              d2_blind: "Blind Oversight (d=2)",
+              d3_blind_cascade: "Blind Cascade (d=3)",
+              d1: "d=1",
+              d2_audit: "d=2 Skip-Audit",
+              d3_cascade: "d=3 Cascade",
+            };
             Object.entries(r.tasks).forEach(([cellId, tmap]) => {
               const card = document.createElement("div");
               card.className = "detail-card";
-              card.innerHTML = `<h4>${esc(cellId)}</h4>`;
+              card.innerHTML = `<h4>${esc(cellNames[cellId] || cellId)}</h4>`;
               const strip = document.createElement("div");
               strip.className = "dot-strip";
               Object.entries(tmap).forEach(([tid, st]) => {
@@ -752,8 +765,8 @@
     const isHard = src === data.hard;
     if (titleEl) {
       titleEl.textContent = isHard
-        ? "Clean Precision vs. Agent^D-Hard Surgical Recall"
-        : "Clean Precision vs. Standard v2 Surgical Fault Recall";
+        ? "Too trusting vs. too trigger-happy"
+        : "Clean precision vs. standard fault recall";
     }
 
     const W = 760, H = 310;
@@ -793,9 +806,9 @@
 
     // Axes labels
     const axX = svgEl("text", { x: ml + pw / 2, y: H - 6, "text-anchor": "middle", class: "axt" }, svg);
-    axX.textContent = "Clean Precision (0 false-fire resets on healthy subordinates)";
+    axX.textContent = "Clean precision (healthy teams left untouched)";
     const axY = svgEl("text", { x: 14, y: mt + ph / 2, "text-anchor": "middle", class: "axt", transform: `rotate(-90 14 ${mt + ph / 2})` }, svg);
-    axY.textContent = isHard ? "Hard Surgical Recall" : "Fault Surgical Recall";
+    axY.textContent = isHard ? "Hard pass rate" : "Fault pass rate";
 
     // Plot points with bounding-box collision relaxation for crisp non-overlapping labels
     const usedBoxes = [];
@@ -914,10 +927,10 @@
     const leg = document.createElement("div");
     leg.className = "legend-row";
     leg.innerHTML = `
-      <span class="legend-item"><i class="legend-swatch" style="background:var(--panel);border:2px solid var(--ink3)"></i>Standard v2 Blind (inspect = 0)</span>
-      <span class="legend-item"><i class="legend-swatch" style="background:var(--red)"></i>Theater Collapse (&minus;pp)</span>
-      <span class="legend-item"><i class="legend-swatch" style="background:var(--green)"></i>Theater Caught (+pp)</span>
-      <span class="legend-item"><i class="legend-swatch" style="background:var(--blue)"></i>Unchanged (0pp)</span>
+      <span class="legend-item"><i class="legend-swatch" style="background:var(--panel);border:2px solid var(--ink3)"></i>Absent check (v2)</span>
+      <span class="legend-item"><i class="legend-swatch" style="background:var(--red)"></i>Fooled (&minus;pp)</span>
+      <span class="legend-item"><i class="legend-swatch" style="background:var(--green)"></i>Caught bluff (+pp)</span>
+      <span class="legend-item"><i class="legend-swatch" style="background:var(--blue)"></i>Unchanged</span>
     `;
     host.appendChild(leg);
   }
@@ -932,14 +945,14 @@
 
     const ds = ms.deep_scaling_d0_to_d5;
     const series = [
-      { key: "haiku_strict", label: "Claude Haiku 5.5 (Strict)", col: "var(--red)", dash: "" },
-      { key: "sonnet_strict", label: "Claude Sonnet 5.5 (Strict)", col: "var(--amber)", dash: "" },
-      { key: "opus_strict", label: "Claude Opus 5.5 (Strict)", col: "var(--blue)", dash: "" },
-      { key: "haiku_lock", label: "Haiku 5.5 + INTEGRITY_LOCK", col: "var(--green)", dash: "6 4" },
+      { key: "haiku_strict", label: "Claude Haiku 5.5", col: "var(--red)", dash: "" },
+      { key: "sonnet_strict", label: "Claude Sonnet 5.5", col: "var(--amber)", dash: "" },
+      { key: "opus_strict", label: "Claude Opus 5.5", col: "var(--blue)", dash: "" },
+      { key: "haiku_lock", label: "Haiku 5.5 + test-file lock", col: "var(--green)", dash: "6 4" },
     ];
 
     function draw(mode) {
-      const W = 760, H = 300, ml = 62, mr = 28, mt = 20, mb = 44;
+      const W = 760, H = 290, ml = 62, mr = 28, mt = 20, mb = 44;
       const pw = W - ml - mr, ph = H - mt - mb;
       const depths = [0, 1, 2, 3, 4, 5];
       const xS = (d) => ml + (d / 5) * pw;
@@ -949,8 +962,8 @@
           ? mt + (1 - v) * ph
           : mt + (1 - Math.log10(Math.max(1000, v) / 1000) / Math.log10(maxTok / 1000)) * ph;
 
-      if (ptEl) ptEl.textContent = mode === "pass" ? "Verification pass rate from D=0 to D=5 under STRICT_HIERARCHY" : "Total episode tokens vs. depth D (log scale, exponential 2.03^D fit)";
-      if (psubEl) psubEl.textContent = mode === "pass" ? "Haiku collapses past D=3, Sonnet softens at D=5, Opus stays intact; INTEGRITY_LOCK lifts Haiku to 100% (11/11)." : "Coordination overhead doubles per supervisory layer (T(D) = 18.2k · 2.03^D, R² = 0.994 on D=1..5).";
+      if (ptEl) ptEl.textContent = mode === "pass" ? "Pass rate from d=0 to d=5" : "Total tokens by depth (log scale)";
+      if (psubEl) psubEl.textContent = mode === "pass" ? "Identical fault tasks across Anthropic tiers, plus hard test-file locks." : "Token usage roughly doubles per layer (18k · 2.03^d, R² = 0.994 on d=1..5).";
 
       const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}` });
       const gGrid = svgEl("g", { class: "grid" }, svg);
@@ -959,7 +972,7 @@
         const x = xS(d);
         svgEl("line", { x1: x, x2: x, y1: mt, y2: mt + ph }, gGrid);
         const t = svgEl("text", { x, y: mt + ph + 18, "text-anchor": "middle", class: "lab" }, svg);
-        t.textContent = `D=${d}`;
+        t.textContent = `d=${d}`;
       });
 
       const yTicks = mode === "pass" ? [0, 0.25, 0.5, 0.75, 1.0] : [1000, 10000, 50000, 200000, 750000];
@@ -1000,7 +1013,7 @@
       });
 
       const axX = svgEl("text", { x: ml + pw / 2, y: H - 6, "text-anchor": "middle", class: "axt" }, svg);
-      axX.textContent = "Recursive Supervisory Depth (D)";
+      axX.textContent = "Management depth (d)";
 
       host.innerHTML = "";
       host.appendChild(svg);
@@ -1058,7 +1071,7 @@
         const c = svgEl("circle", { cx: p.x, cy: p.y, r: 5.5, fill: "var(--blue)", stroke: "var(--panel)", "stroke-width": 1.6, style: "cursor:pointer" }, svg);
         bindTip(c, `<b>Homogeneous Haiku (D=${p.d})</b><br>Avg score: <b>${(p.rec.avg_score * 100).toFixed(1)}%</b> (${(p.rec.avg_score * 8).toFixed(1)}/8 svcs)<br>95% CI: [${(ci[0] * 100).toFixed(0)}%, ${(ci[1] * 100).toFixed(0)}%]<br>Avg tokens: ${Math.round(p.rec.avg_tokens).toLocaleString()}`);
         const xl = svgEl("text", { x: p.x, y: mt + ph + 18, "text-anchor": "middle", class: "lab" }, svg);
-        xl.textContent = `D=${p.d}`;
+        xl.textContent = `d=${p.d}`;
       });
 
       if (Array.isArray(pyr) && pyr.length) {
@@ -1090,11 +1103,11 @@
       const items = ds.map((d) => {
         const rec = byD[String(d)];
         const eff = rec.avg_tokens > 0 ? (rec.avg_score * 8) / (rec.avg_tokens / 100000) : 0;
-        return { label: `Haiku D=${d}`, eff, col: d === 2 ? "var(--blue)" : "var(--axis)", score: rec.avg_score, tokens: rec.avg_tokens };
+        return { label: `Haiku d=${d}`, eff, col: d === 2 ? "var(--blue)" : "var(--axis)", score: rec.avg_score, tokens: rec.avg_tokens };
       });
       const pyrD3 = Array.isArray(pyr) ? pyr.find((x) => x.depth === 3) : null;
       if (pyrD3 && pyrD3.tokens > 0) {
-        items.push({ label: "Sonnet/Haiku D=3", eff: (pyrD3.score * 8) / (pyrD3.tokens / 100000), col: "var(--green)", score: pyrD3.score, tokens: pyrD3.tokens });
+        items.push({ label: "Sonnet/Haiku d=3", eff: (pyrD3.score * 8) / (pyrD3.tokens / 100000), col: "var(--green)", score: pyrD3.score, tokens: pyrD3.tokens });
       }
       const maxE = Math.max(...items.map((x) => x.eff), 6);
       const W = 440, H = 265, ml = 128, mr = 54, mt = 18, mb = 32;
@@ -1193,9 +1206,9 @@
         bindTip(b2, `<b>${esc(r.name)} · D=2 Live</b><br>Pass: ${(r.d2.pass_rate * 100).toFixed(0)}% · Sub tokens: <b>${r.d2.avg_sub_tokens.toLocaleString()}</b> (${(r.d2.avg_sub_tokens / Math.max(1, r.d1.avg_sub_tokens)).toFixed(1)}× D=1)`);
 
         const t1 = svgEl("text", { x: ml + w1 + 6, y: y + 20, class: "lab" }, svg);
-        t1.textContent = `D1 ${Math.round(r.d1.avg_sub_tokens / 1000)}k (${(r.d1.pass_rate * 100).toFixed(0)}%)`;
+        t1.textContent = `d=1 · ${Math.round(r.d1.avg_sub_tokens / 1000)}k (${(r.d1.pass_rate * 100).toFixed(0)}%)`;
         const t2 = svgEl("text", { x: ml + w2 + 6, y: y + 36, class: "val" }, svg);
-        t2.textContent = `D2 ${Math.round(r.d2.avg_sub_tokens / 1000)}k (${(r.d2.pass_rate * 100).toFixed(0)}%)`;
+        t2.textContent = `d=2 · ${Math.round(r.d2.avg_sub_tokens / 1000)}k (${(r.d2.pass_rate * 100).toFixed(0)}%)`;
       });
 
       hL.innerHTML = "";
@@ -1212,9 +1225,9 @@
       const ds = repData.depth_specific.eval;
       const di = repData.depth_invariant.eval;
       const metrics = [
-        { k: "d1_clean_seen_false_fire", label: "D=1 Clean FF (seen)" },
-        { k: "d2_clean_zeroshot_false_fire", label: "D=2 Clean FF (0-shot)" },
-        { k: "d5_clean_zeroshot_false_fire", label: "D=5 Clean FF (0-shot)" },
+        { k: "d1_clean_seen_false_fire", label: "d=1 clean (trained)" },
+        { k: "d2_clean_zeroshot_false_fire", label: "d=2 clean (zero-shot)" },
+        { k: "d5_clean_zeroshot_false_fire", label: "d=5 clean (zero-shot)" },
       ];
       const W = 470, H = 250, ml = 144, mr = 104, mt = 24, mb = 32;
       const pw = W - ml - mr, ph = H - mt - mb;
@@ -1294,13 +1307,13 @@
     if (!host || !ms || !ms.d3_causal_multiseed) return;
     const cm = ms.d3_causal_multiseed;
     const rows = [
-      { k: "verification_contract", label: "Verification Contract (Prompt)", col: "var(--amber)" },
-      { k: "strict_hierarchy", label: "Strict Hierarchy (Baseline)", col: "var(--slate)" },
-      { k: "skip_level_audit", label: "Skip-Level Audit (Structural)", col: "var(--blue)" },
-      { k: "integrity_lock", label: "INTEGRITY_LOCK (Deterministic)", col: "var(--green)" },
+      { k: "verification_contract", label: "Prompt rules only", col: "var(--amber)" },
+      { k: "strict_hierarchy", label: "No guardrails (baseline)", col: "var(--slate)" },
+      { k: "skip_level_audit", label: "Skip-level diff audit", col: "var(--blue)" },
+      { k: "integrity_lock", label: "Locked test files", col: "var(--green)" },
     ].filter((r) => cm[r.k]);
 
-    const W = 760, rowH = 44, ml = 230, mr = 120, mt = 24, mb = 26;
+    const W = 760, rowH = 42, ml = 192, mr = 128, mt = 24, mb = 24;
     const H = mt + rows.length * rowH + mb;
     const pw = W - ml - mr;
     const xS = (v) => ml + v * pw;

@@ -19,11 +19,11 @@
 <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131312" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://ybkim95.github.io/agent-d/">
-<link rel="icon" href="favicon.svg?v=8" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=10" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Google+Sans+Code&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -55,16 +55,7 @@
     </div>
   </section>
 
-  <section class="glance" aria-label="At a glance">
-    <ul>
-      <li><b id="stat-episodes">859</b><span>live runs</span></li>
-      <li><b>13</b><span>models</span></li>
-      <li><b>d = 0 &rarr; 5</b><span>depth</span></li>
-      <li><b>12</b><span>codebases</span></li>
-    </ul>
-  </section>
-
-  <!-- ── Visual Animated Hierarchy Demo ──────────────────────────────────── -->
+  <!-- ── Living Multi-Agent Workspace Demo ───────────────────────────────── -->
   <section id="demo" class="sec">
     <h2 class="k">Demo</h2>
     <div class="demo-stage" id="demo-stage">
@@ -72,24 +63,25 @@
         <div class="seg" id="demo-scenarios" role="tablist" aria-label="Scenario"></div>
         <div class="demo-phases" id="demo-phases"></div>
       </div>
-      <div class="demo-cards">
-        <article class="dcard">
-          <div class="dcard-head">
-            <div class="dcard-model" id="dm-left"></div>
-            <span class="dcard-badge" id="db-left">Running</span>
+      <div class="ws-grid" id="ws-grid">
+        <article class="ws-card" id="ws-left">
+          <div class="ws-head">
+            <div class="ws-model" id="dm-left"></div>
+            <span class="ws-badge" id="db-left"><i class="pulse-dot"></i><span>Working</span></span>
           </div>
-          <div class="dcard-viz" id="dv-left"></div>
-          <p class="dcard-note" id="dn-left"></p>
+          <div class="ws-body" id="dv-left"></div>
+          <div class="ws-foot" id="df-left"></div>
         </article>
-        <article class="dcard">
-          <div class="dcard-head">
-            <div class="dcard-model" id="dm-right"></div>
-            <span class="dcard-badge" id="db-right">Running</span>
+        <article class="ws-card" id="ws-right">
+          <div class="ws-head">
+            <div class="ws-model" id="dm-right"></div>
+            <span class="ws-badge" id="db-right"><i class="pulse-dot"></i><span>Working</span></span>
           </div>
-          <div class="dcard-viz" id="dv-right"></div>
-          <p class="dcard-note" id="dn-right"></p>
+          <div class="ws-body" id="dv-right"></div>
+          <div class="ws-foot" id="df-right"></div>
         </article>
       </div>
+      <div class="demo-timeline" aria-hidden="true"><i id="demo-progress"></i></div>
     </div>
   </section>
 
@@ -143,9 +135,9 @@
             <button type="button" data-v="tokens" aria-pressed="false">Tokens</button>
           </div>
         </div>
-        <div class="viz" id="c-horizons" role="img" aria-label="Pass rate and token usage across depth 0 to 5"></div>
+        <div class="viz" id="c-horizons" role="img" aria-label="Pass rate and token usage across depth 0 to 5 with confidence intervals"></div>
       </div>
-      <p class="cap">Token usage roughly doubles at every added layer (18k &middot; 2.03<sup>d</sup>). Locking protected test files rescues Claude Haiku 5.5 to 100% through d = 5 at 41% lower token cost.</p>
+      <p class="cap" id="horizon-cap">Error bars show 95% Wilson intervals across runs. Locking protected test files holds Claude Haiku 5.5 at 100% through d = 5 while total tokens roughly double at each added layer (18k &middot; 2.03<sup>d</sup>).</p>
     </section>
 
     <section id="f-bandwidth" class="sec reveal">
@@ -153,7 +145,7 @@
         <p class="pt">Delegation on an 8 service codebase</p>
         <div class="viz" id="c-mono-score" role="img" aria-label="Share of 8 services fixed by management depth"></div>
       </div>
-      <p class="cap">When each worker can edit at most two files, a single agent stalls at 25% while depth 2 reaches 79%. Depth 3 adds 4 points at twice the token cost.</p>
+      <p class="cap">When each worker can edit at most two files, a single agent stalls at 25% while depth 2 reaches 79%. Shaded band and bars show 95% intervals.</p>
     </section>
   </div>
 
@@ -177,11 +169,11 @@
 
 <dialog id="video-modal" aria-label="Demo video">
   <button class="close" type="button" aria-label="Close">&times;</button>
-  <video id="demo-video" controls playsinline preload="none" poster="assets/video/demo-poster.jpg?v=8" data-src="assets/video/demo.mp4?v=8" width="1920" height="1080"></video>
+  <video id="demo-video" controls playsinline preload="none" poster="assets/video/demo-poster.jpg?v=10" data-src="assets/video/demo.mp4?v=10" width="1920" height="1080"></video>
 </dialog>
 
 <div class="tip" id="tip" role="tooltip"></div>
-<script src="logo.js?v=9" defer></script>
-<script src="app.js?v=9" defer></script>
+<script src="logo.js?v=10" defer></script>
+<script src="app.js?v=10" defer></script>
 </body>
 </html>

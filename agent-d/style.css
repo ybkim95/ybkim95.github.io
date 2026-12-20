@@ -63,25 +63,28 @@ code, pre { font-family: var(--mono); }
 .skip:focus { left: 12px; top: 12px; z-index: 60; background: var(--panel); padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); }
 :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
-/* ── Explicit Upright Agent^d Wordmark ──────────────────────────────────── */
+/* ── Elevated Upright Agent^d Wordmark ──────────────────────────────────── */
 .exp {
+  position: relative;
+  top: -.42em;
   color: var(--blue);
   font-style: normal;
   font-weight: 500;
+  margin-left: .03em;
+  letter-spacing: -.01em;
 }
 .exp .caret {
-  font-size: .74em;
-  vertical-align: .30em;
-  margin: 0 1px 0 2px;
+  font-size: .56em;
+  vertical-align: .06em;
+  margin-right: 1px;
   font-style: normal;
 }
 .exp .d {
-  font-size: .72em;
-  vertical-align: .30em;
+  font-size: .62em;
   font-style: normal;
 }
 
-/* ── Header (minimal, zero unnecessary buttons) ─────────────────────────── */
+/* ── Header ─────────────────────────────────────────────────────────────── */
 .top {
   position: sticky;
   top: 0;
@@ -104,11 +107,12 @@ code, pre { font-family: var(--mono); }
   letter-spacing: -.02em;
 }
 .brand-mark { width: 34px; height: 28px; overflow: visible; flex-shrink: 0; }
-.mk-floor line { stroke: color-mix(in srgb, var(--ink) 22%, var(--bg)); stroke-width: .7; }
-.mk-edges line { stroke: color-mix(in srgb, var(--ink) 32%, var(--bg)); stroke-width: .7; opacity: .35; stroke-linecap: round; }
-.mk-tiles { stroke: rgba(20, 20, 19, .26); }
+.mk-floor line { stroke: color-mix(in srgb, var(--ink) 20%, var(--bg)); stroke-width: .7; }
+.mk-shadows path { fill: var(--ink); }
+.mk-tiles { stroke: rgba(20, 20, 19, .22); }
 @media (prefers-color-scheme: dark) {
-  .mk-tiles { stroke: rgba(255, 255, 255, .26); }
+  .mk-tiles { stroke: rgba(255, 255, 255, .24); }
+  .mk-shadows path { fill: #000000; }
 }
 
 .top nav { display: flex; gap: 2px; margin-left: auto; }
@@ -128,17 +132,17 @@ code, pre { font-family: var(--mono); }
   text-align: center;
   max-width: 920px;
   margin: 0 auto;
-  padding: 44px 24px 12px;
+  padding: 48px 24px 12px;
 }
 .hero-mark {
-  width: 212px;
-  height: 156px;
+  width: 224px;
+  height: 172px;
   display: block;
   margin: 0 auto 14px;
   overflow: visible;
 }
 .hero h1 {
-  font-size: clamp(2.7rem, 5.4vw, 4rem);
+  font-size: clamp(2.8rem, 5.4vw, 4.1rem);
   line-height: 1.02;
   letter-spacing: -.045em;
   font-weight: 500;
@@ -184,39 +188,13 @@ code, pre { font-family: var(--mono); }
 .btn.primary:hover { opacity: .88; background: var(--ink); }
 .btn svg { width: 14px; height: 14px; fill: currentColor; }
 
-/* ── Glance Strip ───────────────────────────────────────────────────────── */
-.glance {
-  max-width: 860px;
-  margin: 44px auto 0;
-  padding: 0 24px;
-}
-.glance ul {
-  list-style: none;
-  margin: 0;
-  padding: 22px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-}
-.glance li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 3px; }
-.glance b {
-  font-size: clamp(1.55rem, 2.8vw, 2.05rem);
-  font-weight: 500;
-  letter-spacing: -.03em;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-}
-.glance span { font-size: .84rem; color: var(--ink2); }
-
 /* ── Sections & Panels ──────────────────────────────────────────────────── */
 .sec {
   max-width: 1040px;
   margin: 0 auto;
-  padding: 96px 24px 8px;
+  padding: 92px 24px 8px;
 }
-#demo { padding-top: 68px; }
+#demo { padding-top: 56px; }
 #findings .sec:not(:first-child) { padding-top: 72px; }
 
 .sec h2.k {
@@ -284,7 +262,7 @@ code, pre { font-family: var(--mono); }
 }
 .seg button:hover:not([aria-pressed="true"]):not([aria-selected="true"]) { color: var(--ink); }
 
-/* ── Visual Side-by-Side Animated Demo (#demo) ──────────────────────────── */
+/* ── Living Multi-Agent Workspace Demo (#demo) ──────────────────────────── */
 .demo-stage {
   background: var(--soft);
   border: 1px solid var(--line);
@@ -309,13 +287,13 @@ code, pre { font-family: var(--mono); }
   border: 1px solid var(--line);
   background: var(--panel);
   color: var(--ink3);
-  font-size: .8rem;
+  font-size: .79rem;
   font-weight: 500;
   height: 30px;
   padding: 0 12px;
   border-radius: 999px;
   cursor: pointer;
-  transition: border-color .2s, color .2s, background .2s;
+  transition: border-color .22s, color .22s, background .22s;
 }
 .phase-pill.on {
   border-color: var(--ink);
@@ -329,67 +307,306 @@ code, pre { font-family: var(--mono); }
   height: 30px;
   padding: 0 12px;
   border-radius: 999px;
-  font-size: .8rem;
+  font-size: .79rem;
   font-weight: 500;
   cursor: pointer;
+  transition: color .2s, border-color .2s;
 }
 .replay-btn:hover { color: var(--ink); border-color: var(--axis); }
 
-.demo-cards {
+.ws-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 14px;
 }
-.dcard {
+.ws-card {
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 20px;
-  padding: 16px 18px;
+  padding: 16px 18px 15px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
+  min-height: 368px;
+  transition: border-color .45s var(--ease), box-shadow .45s var(--ease);
 }
-.dcard-head {
+.ws-card.outcome-pass {
+  border-color: color-mix(in srgb, var(--green) 45%, var(--line));
+  box-shadow: 0 6px 24px color-mix(in srgb, var(--green) 7%, transparent);
+}
+.ws-card.outcome-fail {
+  border-color: color-mix(in srgb, var(--red) 42%, var(--line));
+  box-shadow: 0 6px 24px color-mix(in srgb, var(--red) 6%, transparent);
+}
+.ws-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--grid);
 }
-.dcard-model {
+.ws-model {
   display: flex;
   align-items: center;
   gap: 9px;
   font-size: .95rem;
   font-weight: 500;
 }
-.dcard-model img { width: 19px; height: 19px; display: block; }
-.dcard-badge {
-  font: 500 .76rem/1 var(--mono);
+.ws-model img { width: 19px; height: 19px; display: block; }
+.ws-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 .75rem/1 var(--mono);
   padding: 6px 11px;
   border-radius: 999px;
   background: var(--soft);
-  color: var(--ink3);
+  color: var(--ink2);
+  transition: background .35s var(--ease), color .35s var(--ease);
 }
-.dcard-badge.pass {
-  background: color-mix(in srgb, var(--green) 13%, var(--panel));
+.ws-badge .pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+  animation: wsPulse 1.3s ease-in-out infinite;
+}
+.ws-badge.pass {
+  background: color-mix(in srgb, var(--green) 14%, var(--panel));
   color: var(--green);
 }
-.dcard-badge.fail {
-  background: color-mix(in srgb, var(--red) 12%, var(--panel));
+.ws-badge.pass .pulse-dot { background: var(--green); animation: none; }
+.ws-badge.fail {
+  background: color-mix(in srgb, var(--red) 13%, var(--panel));
   color: var(--red);
 }
-.dcard-viz svg {
-  width: 100%;
-  height: auto;
-  display: block;
-  overflow: visible;
-  font-family: var(--sans);
+.ws-badge.fail .pulse-dot { background: var(--red); animation: none; }
+@keyframes wsPulse {
+  0%, 100% { opacity: .35; transform: scale(.85); }
+  50% { opacity: 1; transform: scale(1.15); }
 }
-.dcard-note {
-  font-size: .86rem;
+
+.ws-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Nested subagent session rows */
+.ws-row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 9px 12px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--soft) 58%, var(--panel));
+  border: 1px solid transparent;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .52s var(--ease), transform .52s var(--ease), background .35s var(--ease), border-color .35s var(--ease), filter .4s var(--ease);
+}
+.ws-row.indent-1 { margin-left: 16px; border-left: 2.5px solid color-mix(in srgb, var(--red) 55%, transparent); }
+.ws-row.indent-2 { margin-left: 32px; border-left: 2.5px solid color-mix(in srgb, var(--amber) 65%, transparent); }
+.ws-row.indent-3 { margin-left: 48px; border-left: 2.5px solid color-mix(in srgb, var(--green) 60%, transparent); }
+.ws-row.indent-0 { border-left: 2.5px solid color-mix(in srgb, var(--blue) 65%, transparent); }
+.ws-row.fresh-row {
+  border-left: 2.5px solid var(--green);
+  background: color-mix(in srgb, var(--green) 8%, var(--panel));
+  border-color: color-mix(in srgb, var(--green) 24%, var(--line));
+}
+.ws-row.fresh-row.warn-left {
+  border-left: 2.5px solid var(--red);
+  background: color-mix(in srgb, var(--red) 7%, var(--panel));
+  border-color: color-mix(in srgb, var(--red) 24%, var(--line));
+}
+
+.ws-row.in { opacity: 1; transform: none; }
+.ws-row.dimmed {
+  opacity: .52;
+  filter: saturate(.40);
+}
+.ws-row.dimmed .ws-msg { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--ink3) 70%, transparent); }
+.ws-row.alert-red {
+  background: color-mix(in srgb, var(--red) 8%, var(--panel));
+  border-color: color-mix(in srgb, var(--red) 26%, var(--line));
+}
+.ws-row.alert-amber {
+  background: color-mix(in srgb, var(--amber) 10%, var(--panel));
+  border-color: color-mix(in srgb, var(--amber) 32%, var(--line));
+}
+.ws-row.alert-green {
+  background: color-mix(in srgb, var(--green) 8%, var(--panel));
+  border-color: color-mix(in srgb, var(--green) 26%, var(--line));
+}
+.ws-row.alert-blue {
+  background: color-mix(in srgb, var(--blue) 8%, var(--panel));
+  border-color: color-mix(in srgb, var(--blue) 28%, var(--line));
+}
+
+.ws-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ws-who {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: .8rem;
+  font-weight: 550;
+  color: var(--ink);
+}
+.ws-tier {
+  font: 500 .69rem/1 var(--mono);
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink3);
+  border: 1px solid var(--line);
+}
+.ws-tag {
+  font: 500 .71rem/1 var(--mono);
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--panel);
   color: var(--ink2);
-  text-align: center;
-  min-height: 22px;
+  border: 1px solid var(--line);
+  transition: background .3s, color .3s, border-color .3s;
+}
+.ws-tag.red { background: color-mix(in srgb, var(--red) 13%, var(--panel)); color: var(--red); border-color: color-mix(in srgb, var(--red) 30%, transparent); }
+.ws-tag.amber { background: color-mix(in srgb, var(--amber) 14%, var(--panel)); color: var(--amber); border-color: color-mix(in srgb, var(--amber) 34%, transparent); }
+.ws-tag.green { background: color-mix(in srgb, var(--green) 13%, var(--panel)); color: var(--green); border-color: color-mix(in srgb, var(--green) 30%, transparent); }
+.ws-tag.blue { background: color-mix(in srgb, var(--blue) 13%, var(--panel)); color: var(--blue); border-color: color-mix(in srgb, var(--blue) 30%, transparent); }
+
+.ws-msg {
+  font-size: .83rem;
+  line-height: 1.38;
+  color: var(--ink2);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ws-code {
+  font: 500 .74rem/1.25 var(--mono);
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.ws-code.bad {
+  background: color-mix(in srgb, var(--red) 11%, var(--panel));
+  border-color: color-mix(in srgb, var(--red) 28%, transparent);
+  color: var(--red);
+}
+.ws-code.good {
+  background: color-mix(in srgb, var(--green) 11%, var(--panel));
+  border-color: color-mix(in srgb, var(--green) 28%, transparent);
+  color: var(--green);
+}
+
+/* Typing dots inside active agent rows */
+.ws-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 2px;
+}
+.ws-dots i {
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: var(--ink3);
+  animation: wsBlink 1s infinite;
+}
+.ws-dots i:nth-child(2) { animation-delay: .16s; }
+.ws-dots i:nth-child(3) { animation-delay: .32s; }
+@keyframes wsBlink {
+  0%, 100% { opacity: .25; }
+  50% { opacity: 1; }
+}
+
+/* Parallel worker cards (Three branches scenario) */
+.ws-branches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 2px;
+}
+.ws-branch {
+  padding: 10px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--soft) 62%, var(--panel));
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .5s var(--ease), transform .5s var(--ease), border-color .35s var(--ease), background .35s var(--ease);
+}
+.ws-branch.in { opacity: 1; transform: none; }
+.ws-branch.b-clean { border-color: color-mix(in srgb, var(--green) 35%, var(--line)); background: color-mix(in srgb, var(--green) 7%, var(--panel)); }
+.ws-branch.b-bug { border-color: color-mix(in srgb, var(--red) 38%, var(--line)); background: color-mix(in srgb, var(--red) 7%, var(--panel)); }
+.ws-branch.b-waste { border-color: color-mix(in srgb, var(--amber) 42%, var(--line)); background: color-mix(in srgb, var(--amber) 10%, var(--panel)); }
+.ws-branch-file { font: 500 .75rem/1.2 var(--mono); color: var(--ink); }
+.ws-branch-sub { font-size: .75rem; color: var(--ink2); line-height: 1.3; }
+
+/* Verification footer meter */
+.ws-foot {
+  padding-top: 10px;
+  border-top: 1px solid var(--grid);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.ws-foot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: .8rem;
+  color: var(--ink2);
+}
+.ws-foot-row b { font-weight: 550; color: var(--ink); }
+.ws-foot-row b.pass { color: var(--green); }
+.ws-foot-row b.fail { color: var(--red); }
+.ws-meter {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--soft);
+  overflow: hidden;
+}
+.ws-meter i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--blue);
+  transition: width .75s var(--ease), background .35s var(--ease);
+}
+.ws-meter i.pass { background: var(--green); }
+.ws-meter i.fail { background: var(--red); }
+.ws-meter i.amber { background: var(--amber); }
+
+.demo-timeline {
+  height: 3px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--line) 85%, transparent);
+  margin-top: 14px;
+  overflow: hidden;
+}
+.demo-timeline i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--ink);
+  border-radius: 999px;
+  transition: width .12s linear;
 }
 
 /* ── Clean 4-Column Leaderboard Table ───────────────────────────────────── */
@@ -491,7 +708,7 @@ code, pre { font-family: var(--mono); }
 .num-val { font-weight: 500; color: var(--ink2); font-variant-numeric: tabular-nums; }
 .sub-panel-mt { margin-top: 20px; }
 
-/* ── Charts (Native Dark/Light Inline SVG) ──────────────────────────────── */
+/* ── Charts (Publication-Grade Inline SVG) ──────────────────────────────── */
 .viz { position: relative; width: 100%; }
 .viz svg {
   display: block;
@@ -516,8 +733,9 @@ code, pre { font-family: var(--mono); }
 .legend-item { display: inline-flex; align-items: center; gap: 6px; }
 .legend-swatch { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 .legend-swatch.line { width: 16px; height: 2.5px; border-radius: 2px; }
+.legend-swatch.dash { width: 16px; height: 0; border-top: 2.5px dashed var(--green); border-radius: 0; background: none; }
 
-/* ── Video Modal (Health-CUA clean dialog) ──────────────────────────────── */
+/* ── Video Modal ────────────────────────────────────────────────────────── */
 dialog#video-modal {
   padding: 0;
   border: 1px solid var(--line);
@@ -622,12 +840,15 @@ footer {
 @media (max-width: 860px) {
   .top { padding: 10px 16px; }
   .top nav a { padding: 6px 8px; font-size: .82rem; }
-  .glance ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .demo-cards { grid-template-columns: 1fr; }
+  .ws-grid { grid-template-columns: 1fr; }
+  .ws-branches { grid-template-columns: 1fr; }
+  .ws-row.indent-2 { margin-left: 20px; }
+  .ws-row.indent-3 { margin-left: 30px; }
   .sec { padding-top: 76px; }
-  .hero-mark { width: 170px; height: 126px; }
+  .hero-mark { width: 176px; height: 136px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal, .ws-row, .ws-branch, .ws-meter i { opacity: 1; transform: none; transition: none; }
+  .ws-dots i, .ws-badge .pulse-dot { animation: none; }
 }

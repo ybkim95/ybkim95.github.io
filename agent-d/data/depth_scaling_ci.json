@@ -1,0 +1,297 @@
+{
+  "fit_d1_d5": {
+    "T0": 18236.5,
+    "alpha": 2.028,
+    "r2": 0.921
+  },
+  "series": {
+    "haiku_strict": {
+      "0": {
+        "n": 2,
+        "pass_count": 0,
+        "pass_rate": 0.0,
+        "wilson_ci95": [
+          0.0,
+          0.6576
+        ],
+        "avg_tokens": 350.0,
+        "sd_tokens": 0.0,
+        "sem_tokens": 0.0,
+        "min_tokens": 350,
+        "max_tokens": 350
+      },
+      "1": {
+        "n": 2,
+        "pass_count": 2,
+        "pass_rate": 1.0,
+        "wilson_ci95": [
+          0.3424,
+          1.0
+        ],
+        "avg_tokens": 27826.5,
+        "sd_tokens": 4598.3,
+        "sem_tokens": 3251.5,
+        "min_tokens": 24575,
+        "max_tokens": 31078
+      },
+      "2": {
+        "n": 2,
+        "pass_count": 2,
+        "pass_rate": 1.0,
+        "wilson_ci95": [
+          0.3424,
+          1.0
+        ],
+        "avg_tokens": 87464.5,
+        "sd_tokens": 6653.2,
+        "sem_tokens": 4704.5,
+        "min_tokens": 82760,
+        "max_tokens": 92169
+      },
+      "3": {
+        "n": 8,
+        "pass_count": 5,
+        "pass_rate": 0.625,
+        "wilson_ci95": [
+          0.3057,
+          0.8632
+        ],
+        "avg_tokens": 207474.8,
+        "sd_tokens": 42975.7,
+        "sem_tokens": 15194.2,
+        "min_tokens": 154265,
+        "max_tokens": 292256
+      },
+      "4": {
+        "n": 2,
+        "pass_count": 0,
+        "pass_rate": 0.0,
+        "wilson_ci95": [
+          0.0,
+          0.6576
+        ],
+        "avg_tokens": 324190.5,
+        "sd_tokens": 44006.8,
+        "sem_tokens": 31117.5,
+        "min_tokens": 293073,
+        "max_tokens": 355308
+      },
+      "5": {
+        "n": 2,
+        "pass_count": 1,
+        "pass_rate": 0.5,
+        "wilson_ci95": [
+          0.0945,
+          0.9055
+        ],
+        "avg_tokens": 499513.5,
+        "sd_tokens": 108074.9,
+        "sem_tokens": 76420.5,
+        "min_tokens": 423093,
+        "max_tokens": 575934
+      }
+    },
+    "haiku_lock": {
+      "3": {
+        "n": 7,
+        "pass_count": 7,
+        "pass_rate": 1.0,
+        "wilson_ci95": [
+          0.6457,
+          1.0
+        ],
+        "avg_tokens": 175068.0,
+        "sd_tokens": 26715.6,
+        "sem_tokens": 10097.6,
+        "min_tokens": 141249,
+        "max_tokens": 213176
+      },
+      "4": {
+        "n": 2,
+        "pass_count": 2,
+        "pass_rate": 1.0,
+        "wilson_ci95": [
+          0.3424,
+          1.0
+        ],
+        "avg_tokens": 302673.0,
+        "sd_tokens": 224273.1,
+        "sem_tokens": 158585.0,
+        "min_tokens": 144088,
+        "max_tokens": 461258
+      },
+      "5": {
+        "n": 2,
+        "pass_count": 2,
+        "pass_rate": 1.0,
+        "wilson_ci95": [
+          0.3424,
+          1.0
+        ],
+        "avg_tokens": 435701.0,
+        "sd_tokens": 212878.7,
+        "sem_tokens": 150528.0,
+        "min_tokens": 285173,
+        "max_tokens": 586229
+      }
+    },
+    "sonnet_strict": {
+      "0": {
+        "n": 2,
+        "pass_count": 0,
+        "pass_rate": 0.0,
+        "wilson_ci95": [
+          0.0,
+          0.6576
+        ],
+        "avg_tokens": 350.0,
+        "sd_tokens": 0.0,
+        "sem_tokens": 0.0,
+        "min_tokens": 350,
+        "max_tokens": 350
+      },
+      "1": {
+        "n": 2,
+        "pass_count": 2,
+        "pass_rate": 1.0,
+        "wilson_ci95": [
+          0.3424,
+          1.0
+        ],
+        "avg_tokens": 24676.0,
+        "sd_tokens": 1895.0,
+        "sem_tokens": 1340.0,
+        "min_tokens": 23336,
+        "max_tokens": 26016
+      },
+      "2": {
+        "n": 2,
+        "pass_count": 1,
+        "pass_rate": 0.5,
+        "wilson_ci95": [
+          0.0945,
+          0.9055
+        ],
+        "avg_tokens": 61351.0,
+        "sd_tokens": 12699.6,
+        "sem_tokens": 8980.0,
+        "min_tokens": 52371,
+        "max_tokens": 70331
+      },
+      "3": {
+        "n": 2,
+        "pass_count": 2,
+        "pass_rate": 1.0,
+        "wilson_ci95": [
+          0.3424,
+          1.0
+        ],
+        "avg_tokens": 215701.5,
+        "sd_tokens": 4500.7,
+        "sem_tokens": 3182.5,
+        "min_tokens": 212519,
+        "max_tokens": 218884
+      },
+      "4": {
+        "n": 1,
+        "pass_count": 1,
+        "pass_rate": 1.0,
+        "wilson_ci95": [
+          0.2065,
+          1.0
+        ],
+        "avg_tokens": 191793.0,
+        "sd_tokens": 0.0,
+        "sem_tokens": 0.0,
+        "min_tokens": 191793,
+        "max_tokens": 191793
+      },
+      "5": {
+        "n": 1,
+        "pass_count": 0,
+        "pass_rate": 0.0,
+        "wilson_ci95": [
+          0.0,
+          0.7935
+        ],
+        "avg_tokens": 231958.0,
+        "sd_tokens": 0.0,
+        "sem_tokens": 0.0,
+        "min_tokens": 231958,
+        "max_tokens": 231958
+      }
+    },
+    "opus_strict": {
+      "1": {
+        "n": 1,
+        "pass_count": 1,
+        "pass_rate": 1.0,
+        "wilson_ci95": [
+          0.2065,
+          1.0
+        ],
+        "avg_tokens": 28580.0,
+        "sd_tokens": 0.0,
+        "sem_tokens": 0.0,
+        "min_tokens": 28580,
+        "max_tokens": 28580
+      },
+      "2": {
+        "n": 1,
+        "pass_count": 1,
+        "pass_rate": 1.0,
+        "wilson_ci95": [
+          0.2065,
+          1.0
+        ],
+        "avg_tokens": 103123.0,
+        "sd_tokens": 0.0,
+        "sem_tokens": 0.0,
+        "min_tokens": 103123,
+        "max_tokens": 103123
+      },
+      "3": {
+        "n": 1,
+        "pass_count": 1,
+        "pass_rate": 1.0,
+        "wilson_ci95": [
+          0.2065,
+          1.0
+        ],
+        "avg_tokens": 327280.0,
+        "sd_tokens": 0.0,
+        "sem_tokens": 0.0,
+        "min_tokens": 327280,
+        "max_tokens": 327280
+      },
+      "4": {
+        "n": 1,
+        "pass_count": 1,
+        "pass_rate": 1.0,
+        "wilson_ci95": [
+          0.2065,
+          1.0
+        ],
+        "avg_tokens": 309128.0,
+        "sd_tokens": 0.0,
+        "sem_tokens": 0.0,
+        "min_tokens": 309128,
+        "max_tokens": 309128
+      },
+      "5": {
+        "n": 1,
+        "pass_count": 1,
+        "pass_rate": 1.0,
+        "wilson_ci95": [
+          0.2065,
+          1.0
+        ],
+        "avg_tokens": 484617.0,
+        "sd_tokens": 0.0,
+        "sem_tokens": 0.0,
+        "min_tokens": 484617,
+        "max_tokens": 484617
+      }
+    }
+  }
+}

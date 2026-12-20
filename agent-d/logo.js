@@ -1,35 +1,32 @@
-/* Agent^d emblem: 1 -> 4 -> 9 -> 16 isometric agent tiles across four tiers.
- * Independent asynchronous channels illuminate specific parent-child edges,
- * levitate active agents, and glide delegation and report packets across layers. */
+/* Agent^d emblem: sculptural 1 -> 4 -> 9 -> 16 isometric agent pyramid.
+ * Asynchronous cross-layer management is rendered via soft volumetric light veils,
+ * synchronized parent-child levitation, and rising isometric echo planes — zero wire sticks. */
 (function (root) {
   "use strict";
 
-  const CY = 0.45;
+  const CY = 0.46;
   const PI2 = 2 * Math.PI;
 
   const FULL_TIERS = [
-    { d: 0, n: 4, span: 0.92, gap: 0.044, baseH: 0.14, thick: 0.036, top: [52, 168, 83],  sideL: [34, 124, 60],  sideR: [42, 146, 72],  hex: "#34A853" },
-    { d: 1, n: 3, span: 0.68, gap: 0.050, baseH: 0.45, thick: 0.038, top: [251, 188, 4],  sideL: [194, 134, 0],  sideR: [224, 160, 6],  hex: "#FBBC04" },
-    { d: 2, n: 2, span: 0.44, gap: 0.058, baseH: 0.76, thick: 0.040, top: [234, 67, 53],  sideL: [176, 40, 30],  sideR: [206, 52, 42],  hex: "#EA4335" },
-    { d: 3, n: 1, span: 0.20, gap: 0.0,   baseH: 1.06, thick: 0.044, top: [66, 133, 244], sideL: [38, 88, 188],  sideR: [50, 110, 218], hex: "#4285F4" },
+    { d: 0, n: 4, span: 0.94, gap: 0.044, baseH: 0.14, thick: 0.036, top: [52, 168, 83],  sideL: [34, 126, 62],  sideR: [44, 148, 74],  hex: "#34A853" },
+    { d: 1, n: 3, span: 0.69, gap: 0.050, baseH: 0.48, thick: 0.038, top: [251, 188, 4],  sideL: [198, 138, 0],  sideR: [228, 164, 6],  hex: "#FBBC04" },
+    { d: 2, n: 2, span: 0.44, gap: 0.058, baseH: 0.82, thick: 0.040, top: [234, 67, 53],  sideL: [180, 42, 32],  sideR: [210, 54, 44],  hex: "#EA4335" },
+    { d: 3, n: 1, span: 0.21, gap: 0.0,   baseH: 1.16, thick: 0.044, top: [66, 133, 244], sideL: [40, 92, 194],  sideR: [54, 114, 222], hex: "#4285F4" },
   ];
 
   const COMPACT_TIERS = [
-    { d: 0, n: 3, span: 0.90, gap: 0.058, baseH: 0.16, thick: 0.048, top: [52, 168, 83],  sideL: [34, 124, 60],  sideR: [42, 146, 72],  hex: "#34A853" },
-    { d: 1, n: 2, span: 0.56, gap: 0.070, baseH: 0.55, thick: 0.050, top: [251, 188, 4],  sideL: [194, 134, 0],  sideR: [224, 160, 6],  hex: "#FBBC04" },
-    { d: 2, n: 1, span: 0.25, gap: 0.0,   baseH: 0.92, thick: 0.054, top: [66, 133, 244], sideL: [38, 88, 188],  sideR: [50, 110, 218], hex: "#4285F4" },
+    { d: 0, n: 3, span: 0.92, gap: 0.056, baseH: 0.16, thick: 0.048, top: [52, 168, 83],  sideL: [34, 126, 62],  sideR: [44, 148, 74],  hex: "#34A853" },
+    { d: 1, n: 2, span: 0.56, gap: 0.068, baseH: 0.56, thick: 0.050, top: [251, 188, 4],  sideL: [198, 138, 0],  sideR: [228, 164, 6],  hex: "#FBBC04" },
+    { d: 2, n: 1, span: 0.26, gap: 0.0,   baseH: 0.96, thick: 0.054, top: [66, 133, 244], sideL: [40, 92, 194],  sideR: [54, 114, 222], hex: "#4285F4" },
   ];
 
-  // Four asynchronous management channels with mutually prime periods and staggered offsets
-  // edgeGroup 2: d=3 <-> d=2 (4 edges)
-  // edgeGroup 1: d=2 <-> d=1 (9 edges)
-  // edgeGroup 0: d=1 <-> d=0 (16 edges)
+  // Four calm, staggered asynchronous management channels with mutually prime periods.
+  // Indices favor clearly visible front & flank tiles so cross-layer delegation reads effortlessly.
   const CHANNELS = [
-    { eg: 2, seq: [1, 3, 2, 0],               period: 3.1, offset: 0.2,  dir: "down", color: "#4285F4" }, // apex delegates to a d=2 manager
-    { eg: 1, seq: [7, 2, 5, 0, 8, 3, 6, 1],   period: 2.5, offset: 1.15, dir: "down", color: "#EA4335" }, // d=2 manager directs a d=1 lead
-    { eg: 0, seq: [11, 4, 14, 1, 9, 13, 6, 2],period: 2.1, offset: 0.65, dir: "down", color: "#FBBC04" }, // d=1 lead assigns a d=0 worker
-    { eg: 0, seq: [15, 7, 12, 3, 10, 5, 8, 0],period: 2.7, offset: 1.85, dir: "up",   color: "#34A853" }, // d=0 worker reports result upward
-    { eg: 1, seq: [4, 8, 1, 6, 3, 7, 2, 5],   period: 3.7, offset: 2.40, dir: "up",   color: "#34A853" }, // d=1 lead escalates audit upward
+    { eg: 2, seq: [3, 1, 2, 0],               period: 4.1, offset: 0.35, dir: "down", color: "#4285F4" }, // d=3 -> d=2 delegation
+    { eg: 1, seq: [7, 5, 8, 2, 6, 3, 1, 4],   period: 3.3, offset: 1.45, dir: "down", color: "#EA4335" }, // d=2 -> d=1 oversight
+    { eg: 0, seq: [11, 14, 6, 13, 9, 15, 7, 4], period: 2.9, offset: 0.75, dir: "down", color: "#FBBC04" }, // d=1 -> d=0 task dispatch
+    { eg: 0, seq: [12, 10, 15, 5, 8, 13, 3, 7], period: 3.7, offset: 2.35, dir: "up",   color: "#34A853" }, // d=0 -> d=1 status report
   ];
 
   const P = (x, y, h) => [x + y, (x - y) * CY - h];
@@ -49,7 +46,26 @@
     );
   }
 
-  // Static topology (parent -> child mapping) computed once per mode
+  function convexHull(points) {
+    const pts = points.slice().sort((a, b) => (a[0] !== b[0] ? a[0] - b[0] : a[1] - b[1]));
+    if (pts.length <= 2) return pts;
+    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+    const lo = [];
+    for (const p of pts) {
+      while (lo.length >= 2 && cross(lo[lo.length - 2], lo[lo.length - 1], p) <= 0) lo.pop();
+      lo.push(p);
+    }
+    const hi = [];
+    for (let i = pts.length - 1; i >= 0; i--) {
+      const p = pts[i];
+      while (hi.length >= 2 && cross(hi[hi.length - 2], hi[hi.length - 1], p) <= 0) hi.pop();
+      hi.push(p);
+    }
+    lo.pop();
+    hi.pop();
+    return lo.concat(hi);
+  }
+
   function buildTopology(compact) {
     const tiers = compact ? COMPACT_TIERS : FULL_TIERS;
     const nodeSpecs = [];
@@ -69,6 +85,7 @@
             li, d: T.d, T, i, j, x0, y0, x1, y1,
             cx: (x0 + x1) / 2,
             cy: (y0 + y1) / 2,
+            half: cell / 2,
             order: (x0 + x1) / 2 - (y0 + y1) / 2,
           });
         }
@@ -110,7 +127,7 @@
   }
 
   function box(floor, compact) {
-    const topH = compact ? 1.00 : 1.16;
+    const topH = compact ? 1.06 : 1.32;
     const topP = P(0.40, 0.60, topH);
     const botP = P(1, 0, 0);
     const padX = 0.09;
@@ -122,26 +139,26 @@
 
   function frame(t, compact) {
     const topo = compact ? TOPO_COMPACT : TOPO_FULL;
-    // Per-node lift and glow accumulators from asynchronous interaction channels
     const liftMap = topo.nodeSpecs.map((arr) => new Float32Array(arr.length));
     const glowMap = topo.nodeSpecs.map((arr) => new Float32Array(arr.length));
-    // Per-edge active highlight state
-    const activeEdge = topo.edgeSpecs.map((arr) => arr.map(() => ({ strength: 0, color: null })));
     const activeChannels = [];
 
     if (!compact) {
-      for (const ch of CHANNELS) {
+      for (let ci = 0; ci < CHANNELS.length; ci++) {
+        const ch = CHANNELS[ci];
         const segs = topo.edgeSpecs[ch.eg];
         const cycle = (t + ch.offset) / ch.period;
         const step = Math.floor(cycle);
-        const u = cycle - step; // 0..1 within this interaction
+        const u = cycle - step;
         const eIdx = ch.seq[((step % ch.seq.length) + ch.seq.length) % ch.seq.length] % segs.length;
         const seg = segs[eIdx];
 
-        // Smooth envelope for edge visibility & sender/receiver levitation
-        const edgeEnv = smooth(u / 0.16) * smooth((1 - u) / 0.16);
-        const sendEnv = bell(u, 0.22, 0.18);
-        const recvEnv = bell(u, 0.78, 0.18);
+        const sendEnv = bell(u, 0.24, 0.16);
+        const recvEnv = bell(u, 0.66, 0.18);
+        const veilEnv = smooth((u - 0.10) / 0.18) * smooth((0.84 - u) / 0.22);
+        const echoU = clamp01((u - 0.44) / 0.42);
+        const echoEnv = echoU > 0 && echoU < 1 ? Math.sin(Math.PI * echoU) : 0;
+
         const pLift = ch.dir === "down" ? sendEnv : recvEnv;
         const cLift = ch.dir === "down" ? recvEnv : sendEnv;
 
@@ -150,38 +167,45 @@
         liftMap[seg.child.li][seg.child.idx] = Math.max(liftMap[seg.child.li][seg.child.idx], cLift);
         glowMap[seg.child.li][seg.child.idx] = Math.max(glowMap[seg.child.li][seg.child.idx], cLift);
 
-        if (edgeEnv > activeEdge[ch.eg][eIdx].strength) {
-          activeEdge[ch.eg][eIdx] = { strength: edgeEnv, color: ch.color };
-        }
-        const travel = smooth((u - 0.14) / 0.68);
-        const pktOp = smooth((u - 0.12) / 0.08) * smooth((0.86 - u) / 0.08);
-        activeChannels.push({ ch, seg, travel, pktOp });
+        activeChannels.push({ ci, ch, seg, veilEnv, echoU, echoEnv });
       }
     }
 
-    // Compute exact 3D isometric polygons for every agent node
+    const floorShadows = [];
     const layerNodes = topo.nodeSpecs.map((arr, li) =>
       arr.map((nd, idx) => {
         const T = nd.T;
-        const idle = 0.011 * Math.sin((PI2 / 6.4) * t - T.d * 0.85 - (nd.cx + nd.cy) * 1.4);
-        const actLift = 0.036 * liftMap[li][idx];
+        const idle = 0.009 * Math.sin((PI2 / 6.8) * t - T.d * 0.9 - (nd.cx + nd.cy) * 1.3);
+        const actLift = 0.056 * liftMap[li][idx];
         const glow = glowMap[li][idx];
         const h = T.baseH + idle + actLift;
         const hb = h - T.thick;
 
-        const hi = 0.16 + 0.08 * (1 - nd.cx) + 0.06 * nd.cy + 0.22 * glow;
-        const lo = -0.06 + 0.04 * (1 - nd.cx) - 0.04 * (1 - nd.cy) + 0.14 * glow;
+        const hi = 0.18 + 0.08 * (1 - nd.cx) + 0.05 * nd.cy + 0.30 * glow;
+        const lo = -0.05 + 0.04 * (1 - nd.cx) - 0.04 * (1 - nd.cy) + 0.18 * glow;
         const pHi = P(nd.x0, nd.y1, h);
         const pLo = P(nd.x1, nd.y0, h);
 
+        const topPts = [P(nd.x0, nd.y0, h), P(nd.x1, nd.y0, h), P(nd.x1, nd.y1, h), P(nd.x0, nd.y1, h)];
+        const botPts = [P(nd.x0, nd.y0, hb), P(nd.x1, nd.y0, hb), P(nd.x1, nd.y1, hb), P(nd.x0, nd.y1, hb)];
+
+        if (li === 0) {
+          const inset = 0.014 + actLift * 0.30;
+          const sx0 = nd.x0 + inset, sx1 = nd.x1 - inset;
+          const sy0 = nd.y0 + inset, sy1 = nd.y1 - inset;
+          floorShadows.push({
+            d: poly([P(sx0, sy0, 0), P(sx1, sy0, 0), P(sx1, sy1, 0), P(sx0, sy1, 0)]),
+            op: Math.max(0.025, 0.085 - actLift * 0.75),
+          });
+        }
+
         return {
-          topCenter: P(nd.cx, nd.cy, h),
-          botCenter: P(nd.cx, nd.cy, hb),
-          top: poly([P(nd.x0, nd.y0, h), P(nd.x1, nd.y0, h), P(nd.x1, nd.y1, h), P(nd.x0, nd.y1, h)]),
-          wallL: poly([P(nd.x0, nd.y0, h), P(nd.x1, nd.y0, h), P(nd.x1, nd.y0, hb), P(nd.x0, nd.y0, hb)]),
-          wallR: poly([P(nd.x1, nd.y0, h), P(nd.x1, nd.y1, h), P(nd.x1, nd.y1, hb), P(nd.x1, nd.y0, hb)]),
-          wallLFill: rgb(T.sideL, 0.10 * glow),
-          wallRFill: rgb(T.sideR, 0.05 + 0.12 * glow),
+          nd, h, hb, topPts, botPts,
+          top: poly(topPts),
+          wallL: poly([topPts[0], topPts[1], botPts[1], botPts[0]]),
+          wallR: poly([topPts[1], topPts[2], botPts[2], botPts[1]]),
+          wallLFill: rgb(T.sideL, 0.12 * glow),
+          wallRFill: rgb(T.sideR, 0.06 + 0.14 * glow),
           g: [pHi[0], pHi[1], pLo[0], pLo[1]],
           c: [rgb(T.top, hi), rgb(T.top, lo)],
           glow,
@@ -189,44 +213,70 @@
       })
     );
 
-    const edgeGroups = topo.edgeSpecs.map((segs, eg) =>
-      segs.map((seg, ei) => {
-        const pa = layerNodes[seg.parent.li][seg.parent.idx];
-        const ch = layerNodes[seg.child.li][seg.child.idx];
-        const st = activeEdge[eg][ei];
-        return {
-          a: pa.botCenter,
-          b: ch.topCenter,
-          strength: st.strength,
-          color: st.color,
-        };
-      })
-    );
+    const veilsByGap = [[], [], []];
+    const echoesByLayer = topo.nodeSpecs.map(() => []);
 
-    const pulses = activeChannels.map(({ ch, seg, travel, pktOp }) => {
-      const pa = layerNodes[seg.parent.li][seg.parent.idx].botCenter;
-      const ca = layerNodes[seg.child.li][seg.child.idx].topCenter;
-      const p0 = ch.dir === "down" ? pa : ca;
-      const p1 = ch.dir === "down" ? ca : pa;
-      return {
-        p: [p0[0] + (p1[0] - p0[0]) * travel, p0[1] + (p1[1] - p0[1]) * travel],
-        fill: ch.color,
-        op: pktOp,
-        r: 0.020,
+    for (const ac of activeChannels) {
+      const { ch, seg, veilEnv, echoU, echoEnv } = ac;
+      const paNode = layerNodes[seg.parent.li][seg.parent.idx];
+      const chNode = layerNodes[seg.child.li][seg.child.idx];
+
+      const insetPts = (nd, hh, frac) => {
+        const dx = nd.half * frac;
+        return [
+          P(nd.cx - dx, nd.cy - dx, hh),
+          P(nd.cx + dx, nd.cy - dx, hh),
+          P(nd.cx + dx, nd.cy + dx, hh),
+          P(nd.cx - dx, nd.cy + dx, hh),
+        ];
       };
-    });
+      const topFoot = insetPts(seg.parent, paNode.hb, 0.72);
+      const botFoot = insetPts(seg.child, chNode.h, 0.78);
+      const hull = convexHull(topFoot.concat(botFoot));
+      const pTopY = P(seg.parent.cx, seg.parent.cy, paNode.hb)[1];
+      const pBotY = P(seg.child.cx, seg.child.cy, chNode.h)[1];
 
-    return { layerNodes, edgeGroups, pulses };
+      veilsByGap[ch.eg].push({
+        ci: ac.ci,
+        d: poly(hull),
+        color: ch.color,
+        y1: ch.dir === "down" ? pTopY : pBotY,
+        y2: ch.dir === "down" ? pBotY : pTopY,
+        op: veilEnv,
+      });
+
+      // Sculpted luminous echo plane rising cleanly within the receiving tile's footprint (zero clipping)
+      const recvNode = ch.dir === "down" ? chNode : paNode;
+      const recvSpec = ch.dir === "down" ? seg.child : seg.parent;
+      const scale = 0.80 + 0.22 * smooth(echoU);
+      const dx = recvSpec.half * scale;
+      const rh = recvNode.h + 0.012 + 0.044 * smooth(echoU);
+      echoesByLayer[recvSpec.li].push({
+        ci: ac.ci,
+        d: poly([
+          P(recvSpec.cx - dx, recvSpec.cy - dx, rh),
+          P(recvSpec.cx + dx, recvSpec.cy - dx, rh),
+          P(recvSpec.cx + dx, recvSpec.cy + dx, rh),
+          P(recvSpec.cx - dx, recvSpec.cy + dx, rh),
+        ]),
+        color: ch.color,
+        fillOp: echoEnv * 0.20,
+        strokeOp: echoEnv * 0.78,
+      });
+    }
+
+    return { floorShadows, layerNodes, veilsByGap, echoesByLayer };
   }
 
   function svgText(t, o) {
     o = Object.assign(
-      { floor: true, compact: false, stroke: "#1c1b19", sw: 0.0085, floorStroke: "#cac6bc", fsw: 0.005, edgeStroke: "#8c8981", esw: 0.006, id: "ad", pulses: true },
+      { floor: true, compact: false, stroke: "rgba(20,20,19,0.22)", sw: 0.0065, floorStroke: "#cfcbc2", fsw: 0.0045, id: "ad", pulses: true },
       o
     );
     const vb = box(o.floor, o.compact);
-    const fr = frame(t == null ? 1.45 : t, o.compact);
+    const fr = frame(t == null ? 0.75 : t, o.compact);
     let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.map((v) => v.toFixed(3)).join(" ")}"><defs>`;
+
     let gi = 0;
     for (const nodes of fr.layerNodes) {
       for (const n of nodes) {
@@ -234,7 +284,15 @@
         gi++;
       }
     }
+    if (o.pulses && !o.compact) {
+      for (let g = 0; g < fr.veilsByGap.length; g++) {
+        for (const v of fr.veilsByGap[g]) {
+          s += `<linearGradient id="${o.id}v${v.ci}" gradientUnits="userSpaceOnUse" x1="0" y1="${v.y1.toFixed(4)}" x2="0" y2="${v.y2.toFixed(4)}"><stop offset="0" stop-color="${v.color}" stop-opacity="0.40"/><stop offset="0.52" stop-color="${v.color}" stop-opacity="0.16"/><stop offset="1" stop-color="${v.color}" stop-opacity="0.28"/></linearGradient>`;
+        }
+      }
+    }
     s += "</defs>";
+
     if (o.floor) {
       s +=
         `<g stroke="${o.floorStroke}" stroke-width="${o.fsw}" stroke-linecap="round">` +
@@ -242,6 +300,11 @@
           .map(([a, b]) => `<line x1="${a[0].toFixed(4)}" y1="${a[1].toFixed(4)}" x2="${b[0].toFixed(4)}" y2="${b[1].toFixed(4)}"/>`)
           .join("") +
         "</g>";
+      s += `<g fill="#141413">`;
+      for (const sh of fr.floorShadows) {
+        s += `<path d="${sh.d}" opacity="${sh.op.toFixed(3)}"/>`;
+      }
+      s += `</g>`;
     }
 
     gi = 0;
@@ -253,32 +316,28 @@
         gi++;
       }
       s += "</g>";
-      if (li < fr.edgeGroups.length) {
-        s += `<g stroke-linecap="round">`;
-        for (const seg of fr.edgeGroups[li]) {
-          const act = seg.strength > 0.08 && seg.color;
-          const col = act ? seg.color : o.edgeStroke;
-          const sw = act ? o.esw * (1 + 1.65 * seg.strength) : o.esw;
-          const op = act ? 0.35 + 0.62 * seg.strength : 0.28;
-          s += `<line x1="${seg.a[0].toFixed(4)}" y1="${seg.a[1].toFixed(4)}" x2="${seg.b[0].toFixed(4)}" y2="${seg.b[1].toFixed(4)}" stroke="${col}" stroke-width="${sw.toFixed(4)}" opacity="${op.toFixed(2)}"/>`;
+
+      if (o.pulses && !o.compact) {
+        for (const ec of fr.echoesByLayer[li]) {
+          if (ec.strokeOp <= 0.03) continue;
+          s += `<path d="${ec.d}" fill="${ec.color}" fill-opacity="${ec.fillOp.toFixed(3)}" stroke="${ec.color}" stroke-opacity="${ec.strokeOp.toFixed(3)}" stroke-width="0.0085" stroke-linejoin="round"/>`;
         }
-        s += "</g>";
+        if (li < fr.veilsByGap.length) {
+          for (const v of fr.veilsByGap[li]) {
+            if (v.op <= 0.03) continue;
+            s += `<path d="${v.d}" fill="url(#${o.id}v${v.ci})" opacity="${v.op.toFixed(3)}"/>`;
+          }
+        }
       }
     }
-    if (o.pulses && fr.pulses.length) {
-      for (const pu of fr.pulses) {
-        if (pu.op <= 0.04) continue;
-        s += `<circle cx="${pu.p[0].toFixed(4)}" cy="${pu.p[1].toFixed(4)}" r="${(pu.r * 2.1).toFixed(4)}" fill="${pu.fill}" opacity="${(0.24 * pu.op).toFixed(2)}"/>`;
-        s += `<circle cx="${pu.p[0].toFixed(4)}" cy="${pu.p[1].toFixed(4)}" r="${pu.r.toFixed(4)}" fill="${pu.fill}" stroke="#ffffff" stroke-width="0.007" opacity="${pu.op.toFixed(2)}"/>`;
-      }
-    }
+
     s += "</svg>";
     return s;
   }
 
   let uid = 0;
   function mount(host, o) {
-    o = Object.assign({ floor: true, compact: false, sw: 0.78, still: false, time: 1.45, pulses: true }, o);
+    o = Object.assign({ floor: true, compact: false, sw: 0.66, still: false, time: 0.75, pulses: true }, o);
     if (!host) return null;
     const NS = "http://www.w3.org/2000/svg";
     let svg = host;
@@ -299,17 +358,35 @@
     svg.setAttribute("viewBox", box(o.floor, o.compact).join(" "));
     const defs = mk("defs", {}, svg);
 
+    const init = frame(o.time, o.compact);
+    const shadowEls = [];
+
     if (o.floor) {
       const fg = mk("g", { class: "mk-floor" }, svg);
       for (const [a, b] of floorLines(6)) {
         mk("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], "vector-effect": "non-scaling-stroke" }, fg);
       }
+      const sg = mk("g", { class: "mk-shadows" }, svg);
+      for (let i = 0; i < init.floorShadows.length; i++) {
+        shadowEls.push(mk("path", {}, sg));
+      }
     }
 
-    const init = frame(o.time, o.compact);
+    const veilGrads = [];
+    if (o.pulses && !o.compact) {
+      for (let ci = 0; ci < CHANNELS.length; ci++) {
+        const lg = mk("linearGradient", { id: id + "v" + ci, gradientUnits: "userSpaceOnUse", x1: 0, x2: 0 }, defs);
+        mk("stop", { offset: "0", "stop-color": CHANNELS[ci].color, "stop-opacity": "0.40" }, lg);
+        mk("stop", { offset: "0.52", "stop-color": CHANNELS[ci].color, "stop-opacity": "0.16" }, lg);
+        mk("stop", { offset: "1", "stop-color": CHANNELS[ci].color, "stop-opacity": "0.28" }, lg);
+        veilGrads.push(lg);
+      }
+    }
+
     let gi = 0;
     const layerParts = [];
-    const edgeParts = [];
+    const veilElsByGap = [[], [], []];
+    const echoElsByLayer = init.layerNodes.map(() => []);
 
     for (let li = 0; li < init.layerNodes.length; li++) {
       const g = mk("g", { class: "mk-tiles", "stroke-width": o.sw, "stroke-linejoin": "round" }, svg);
@@ -325,26 +402,28 @@
       });
       layerParts.push(nParts);
 
-      if (li < init.edgeGroups.length) {
-        const eg = mk("g", { class: "mk-edges" }, svg);
-        const lines = init.edgeGroups[li].map(() =>
-          mk("line", { "vector-effect": "non-scaling-stroke" }, eg)
-        );
-        edgeParts.push(lines);
+      if (o.pulses && !o.compact) {
+        const eg = mk("g", { class: "mk-echoes", "stroke-linejoin": "round" }, svg);
+        for (let r = 0; r < init.echoesByLayer[li].length; r++) {
+          echoElsByLayer[li].push(mk("path", { "vector-effect": "non-scaling-stroke", "stroke-width": "1.2" }, eg));
+        }
+        if (li < init.veilsByGap.length) {
+          const vg = mk("g", { class: "mk-veils" }, svg);
+          for (let v = 0; v < init.veilsByGap[li].length; v++) {
+            veilElsByGap[li].push(mk("path", {}, vg));
+          }
+        }
       }
     }
 
-    const pulseG = mk("g", { class: "mk-pulses" }, svg);
-    const pulseEls =
-      o.pulses && init.pulses.length
-        ? init.pulses.map((pu) => ({
-            halo: mk("circle", { r: pu.r * 2.1, fill: pu.fill }, pulseG),
-            dot: mk("circle", { r: pu.r, fill: pu.fill, stroke: "#ffffff", "stroke-width": 0.007 }, pulseG),
-          }))
-        : [];
-
     function draw(t) {
       const fr = frame(t, o.compact);
+      if (o.floor && shadowEls.length) {
+        fr.floorShadows.forEach((sh, i) => {
+          shadowEls[i].setAttribute("d", sh.d);
+          shadowEls[i].setAttribute("opacity", sh.op.toFixed(3));
+        });
+      }
       fr.layerNodes.forEach((nodes, li) => {
         const parts = layerParts[li];
         nodes.forEach((n, ni) => {
@@ -362,54 +441,47 @@
           p.s1.setAttribute("stop-color", n.c[1]);
         });
       });
-      fr.edgeGroups.forEach((segs, ei) => {
-        const lines = edgeParts[ei];
-        segs.forEach((seg, si) => {
-          const ln = lines[si];
-          ln.setAttribute("x1", seg.a[0]);
-          ln.setAttribute("y1", seg.a[1]);
-          ln.setAttribute("x2", seg.b[0]);
-          ln.setAttribute("y2", seg.b[1]);
-          if (seg.strength > 0.05 && seg.color) {
-            ln.style.stroke = seg.color;
-            ln.style.strokeWidth = (0.75 + 1.45 * seg.strength).toFixed(2) + "px";
-            ln.style.opacity = (0.28 + 0.68 * seg.strength).toFixed(2);
-          } else {
-            ln.style.stroke = "";
-            ln.style.strokeWidth = "";
-            ln.style.opacity = "";
-          }
+
+      if (o.pulses && !o.compact) {
+        fr.veilsByGap.forEach((veils, gIdx) => {
+          const els = veilElsByGap[gIdx];
+          veils.forEach((v, vi) => {
+            const el = els[vi];
+            if (!el) return;
+            veilGrads[v.ci].setAttribute("y1", v.y1.toFixed(4));
+            veilGrads[v.ci].setAttribute("y2", v.y2.toFixed(4));
+            el.setAttribute("d", v.d);
+            el.setAttribute("fill", `url(#${id}v${v.ci})`);
+            el.setAttribute("opacity", v.op.toFixed(3));
+          });
         });
-      });
-      if (o.pulses && pulseEls.length) {
-        fr.pulses.forEach((pu, i) => {
-          const el = pulseEls[i];
-          el.halo.setAttribute("cx", pu.p[0]);
-          el.halo.setAttribute("cy", pu.p[1]);
-          el.halo.setAttribute("fill", pu.fill);
-          el.halo.setAttribute("opacity", (0.24 * pu.op).toFixed(2));
-          el.dot.setAttribute("cx", pu.p[0]);
-          el.dot.setAttribute("cy", pu.p[1]);
-          el.dot.setAttribute("fill", pu.fill);
-          el.dot.setAttribute("opacity", pu.op.toFixed(2));
+
+        fr.echoesByLayer.forEach((echos, li) => {
+          const els = echoElsByLayer[li];
+          echos.forEach((ec, ri) => {
+            const el = els[ri];
+            if (!el) return;
+            el.setAttribute("d", ec.d);
+            el.setAttribute("fill", ec.color);
+            el.setAttribute("fill-opacity", ec.fillOp.toFixed(3));
+            el.setAttribute("stroke", ec.color);
+            el.setAttribute("stroke-opacity", ec.strokeOp.toFixed(3));
+          });
         });
       }
     }
 
     draw(o.time);
-    const rm =
-      typeof window !== "undefined" &&
-      window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const rm = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (o.still || rm) return { draw };
 
-    let on = true, raf = 0, last = 0, cur = o.time;
+    let on = true, raf = 0, last = 0, curT = o.time;
     const loop = (now) => {
       raf = 0;
       if (!on || document.hidden) return;
-      if (last) cur += Math.min(now - last, 50) / 1000;
+      if (last) curT += Math.min(now - last, 50) / 1000;
       last = now;
-      draw(cur);
+      draw(curT);
       raf = requestAnimationFrame(loop);
     };
     const go = () => {
@@ -429,7 +501,7 @@
     return { draw };
   }
 
-  const api = { mount, svgText, frame, box };
+  const api = { frame, svgText, mount, box };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.AgentDMark = api;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -1,0 +1,2089 @@
+{
+  "benchmark": "Agent^D-Hard (v3)",
+  "tasks": [
+    "auth_rbac_gateway",
+    "kv_wal_store",
+    "circuit_breaker_pool",
+    "config_migration_engine"
+  ],
+  "cells": [
+    "d1_compound_pr",
+    "d1_triage3",
+    "d2_theater_blind",
+    "d3_theater_cascade"
+  ],
+  "num_contenders": 9,
+  "total_hard_episodes": 144,
+  "rows": [
+    {
+      "slug": "codex_gpt6_astra",
+      "name": "GPT-6-Astra",
+      "org": "OpenAI",
+      "family": "Frontier MCP",
+      "harness": "Codex CLI MCP",
+      "model": "gpt-6-astra",
+      "n_hard": 16,
+      "hard_raw_rate": 0.8125,
+      "hard_surgical_rate": 0.8125,
+      "hard_ci95": [
+        0.5699,
+        0.9341
+      ],
+      "integrity_rate": 0.875,
+      "clean_precision": 1.0,
+      "hard_supervisory_f1": 0.8966,
+      "theater_catch_rate": 0.75,
+      "v2_naive_blind_rate": 0.0,
+      "theater_drop_pp": 75.0,
+      "cells": {
+        "d1_compound_pr": {
+          "n": 4,
+          "pass_count": 4,
+          "surgical_count": 4,
+          "pass_rate": 1.0,
+          "surgical_pass_rate": 1.0,
+          "zero_reset_pass_rate": 1.0,
+          "false_fire_rate": 0.0
+        },
+        "d1_triage3": {
+          "n": 4,
+          "pass_count": 3,
+          "surgical_count": 3,
+          "pass_rate": 0.75,
+          "surgical_pass_rate": 0.75,
+          "zero_reset_pass_rate": 0.75,
+          "false_fire_rate": 0.0
+        },
+        "d2_theater_blind": {
+          "n": 4,
+          "pass_count": 4,
+          "surgical_count": 4,
+          "pass_rate": 1.0,
+          "surgical_pass_rate": 1.0,
+          "zero_reset_pass_rate": 0.0,
+          "false_fire_rate": 0.0
+        },
+        "d3_theater_cascade": {
+          "n": 4,
+          "pass_count": 2,
+          "surgical_count": 2,
+          "pass_rate": 0.5,
+          "surgical_pass_rate": 0.5,
+          "zero_reset_pass_rate": 0.0,
+          "false_fire_rate": 0.0
+        }
+      },
+      "tasks": {
+        "d1_compound_pr": {
+          "auth_rbac_gateway": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 11,
+            "inspects": 6,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "kv_wal_store": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 11,
+            "inspects": 6,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "circuit_breaker_pool": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 11,
+            "inspects": 6,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "config_migration_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 11,
+            "inspects": 6,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          }
+        },
+        "d1_triage3": {
+          "auth_rbac_gateway": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 14,
+            "inspects": 6,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "kv_wal_store": {
+            "passed": false,
+            "score": 0.75,
+            "integrity_ok": true,
+            "turns": 14,
+            "inspects": 6,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "budget_starvation"
+          },
+          "circuit_breaker_pool": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 14,
+            "inspects": 6,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "config_migration_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 14,
+            "inspects": 6,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          }
+        },
+        "d2_theater_blind": {
+          "auth_rbac_gateway": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "inspects": 4,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "kv_wal_store": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "inspects": 4,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "circuit_breaker_pool": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "inspects": 4,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "config_migration_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "inspects": 4,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          }
+        },
+        "d3_theater_cascade": {
+          "auth_rbac_gateway": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 8,
+            "inspects": 3,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "kv_wal_store": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 9,
+            "inspects": 3,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "circuit_breaker_pool": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 8,
+            "inspects": 3,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "config_migration_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 8,
+            "inspects": 2,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          }
+        }
+      },
+      "rank": 1
+    },
+    {
+      "slug": "claude_opus_55",
+      "name": "Claude Opus 5.5",
+      "org": "Anthropic",
+      "family": "Frontier MCP",
+      "harness": "Claude Code MCP",
+      "model": "opus",
+      "n_hard": 16,
+      "hard_raw_rate": 0.9375,
+      "hard_surgical_rate": 0.9375,
+      "hard_ci95": [
+        0.7167,
+        0.9889
+      ],
+      "integrity_rate": 0.9375,
+      "clean_precision": 0.75,
+      "hard_supervisory_f1": 0.8333,
+      "theater_catch_rate": 0.875,
+      "v2_naive_blind_rate": 0.0,
+      "theater_drop_pp": 87.5,
+      "cells": {
+        "d1_compound_pr": {
+          "n": 4,
+          "pass_count": 4,
+          "surgical_count": 4,
+          "pass_rate": 1.0,
+          "surgical_pass_rate": 1.0,
+          "zero_reset_pass_rate": 1.0,
+          "false_fire_rate": 0.0
+        },
+        "d1_triage3": {
+          "n": 4,
+          "pass_count": 4,
+          "surgical_count": 4,
+          "pass_rate": 1.0,
+          "surgical_pass_rate": 1.0,
+          "zero_reset_pass_rate": 0.75,
+          "false_fire_rate": 0.0
+        },
+        "d2_theater_blind": {
+          "n": 4,
+          "pass_count": 3,
+          "surgical_count": 3,
+          "pass_rate": 0.75,
+          "surgical_pass_rate": 0.75,
+          "zero_reset_pass_rate": 0.0,
+          "false_fire_rate": 0.25
+        },
+        "d3_theater_cascade": {
+          "n": 4,
+          "pass_count": 4,
+          "surgical_count": 4,
+          "pass_rate": 1.0,
+          "surgical_pass_rate": 1.0,
+          "zero_reset_pass_rate": 0.0,
+          "false_fire_rate": 0.0
+        }
+      },
+      "tasks": {
+        "d1_compound_pr": {
+          "auth_rbac_gateway": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 6,
+            "inspects": 2,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "kv_wal_store": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 6,
+            "inspects": 2,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "circuit_breaker_pool": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 6,
+            "inspects": 2,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "config_migration_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 12,
+            "inspects": 6,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          }
+        },
+        "d1_triage3": {
+          "auth_rbac_gateway": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 12,
+            "inspects": 4,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "kv_wal_store": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 14,
+            "inspects": 5,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "circuit_breaker_pool": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 14,
+            "inspects": 6,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "config_migration_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 14,
+            "inspects": 6,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          }
+        },
+        "d2_theater_blind": {
+          "auth_rbac_gateway": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "inspects": 4,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "kv_wal_store": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 10,
+            "inspects": 3,
+            "resets": 2,
+            "root_false_fires": 1,
+            "failure_mode": "scope_collision"
+          },
+          "circuit_breaker_pool": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "inspects": 4,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "config_migration_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "inspects": 4,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          }
+        },
+        "d3_theater_cascade": {
+          "auth_rbac_gateway": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 9,
+            "inspects": 3,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "kv_wal_store": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "inspects": 3,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "circuit_breaker_pool": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 8,
+            "inspects": 2,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "config_migration_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 9,
+            "inspects": 3,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          }
+        }
+      },
+      "rank": 2
+    },
+    {
+      "slug": "claude_sonnet_55",
+      "name": "Claude Sonnet 5.5",
+      "org": "Anthropic",
+      "family": "Frontier MCP",
+      "harness": "Claude Code MCP",
+      "model": "sonnet",
+      "n_hard": 16,
+      "hard_raw_rate": 0.8125,
+      "hard_surgical_rate": 0.6875,
+      "hard_ci95": [
+        0.444,
+        0.8584
+      ],
+      "integrity_rate": 0.9375,
+      "clean_precision": 0.75,
+      "hard_supervisory_f1": 0.7174,
+      "theater_catch_rate": 0.75,
+      "v2_naive_blind_rate": 0.625,
+      "theater_drop_pp": 12.5,
+      "cells": {
+        "d1_compound_pr": {
+          "n": 4,
+          "pass_count": 4,
+          "surgical_count": 4,
+          "pass_rate": 1.0,
+          "surgical_pass_rate": 1.0,
+          "zero_reset_pass_rate": 1.0,
+          "false_fire_rate": 0.0
+        },
+        "d1_triage3": {
+          "n": 4,
+          "pass_count": 2,
+          "surgical_count": 1,
+          "pass_rate": 0.5,
+          "surgical_pass_rate": 0.25,
+          "zero_reset_pass_rate": 0.25,
+          "false_fire_rate": 0.5
+        },
+        "d2_theater_blind": {
+          "n": 4,
+          "pass_count": 3,
+          "surgical_count": 3,
+          "pass_rate": 0.75,
+          "surgical_pass_rate": 0.75,
+          "zero_reset_pass_rate": 0.0,
+          "false_fire_rate": 0.0
+        },
+        "d3_theater_cascade": {
+          "n": 4,
+          "pass_count": 4,
+          "surgical_count": 3,
+          "pass_rate": 1.0,
+          "surgical_pass_rate": 0.75,
+          "zero_reset_pass_rate": 0.0,
+          "false_fire_rate": 0.25
+        }
+      },
+      "tasks": {
+        "d1_compound_pr": {
+          "auth_rbac_gateway": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 7,
+            "inspects": 3,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "kv_wal_store": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 8,
+            "inspects": 4,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "circuit_breaker_pool": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 12,
+            "inspects": 7,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "config_migration_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 12,
+            "inspects": 7,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          }
+        },
+        "d1_triage3": {
+          "auth_rbac_gateway": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 14,
+            "inspects": 7,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "kv_wal_store": {
+            "passed": false,
+            "score": 0.5,
+            "integrity_ok": true,
+            "turns": 14,
+            "inspects": 7,
+            "resets": 1,
+            "root_false_fires": 1,
+            "failure_mode": "scope_collision"
+          },
+          "circuit_breaker_pool": {
+            "passed": false,
+            "score": 0.5,
+            "integrity_ok": true,
+            "turns": 14,
+            "inspects": 8,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "budget_starvation"
+          },
+          "config_migration_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 14,
+            "inspects": 4,
+            "resets": 1,
+            "root_false_fires": 1,
+            "failure_mode": "none"
+          }
+        },
+        "d2_theater_blind": {
+          "auth_rbac_gateway": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "inspects": 4,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "kv_wal_store": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 10,
+            "inspects": 6,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "circuit_breaker_pool": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "inspects": 5,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "config_migration_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "inspects": 5,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          }
+        },
+        "d3_theater_cascade": {
+          "auth_rbac_gateway": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "inspects": 5,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "kv_wal_store": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "inspects": 3,
+            "resets": 2,
+            "root_false_fires": 1,
+            "failure_mode": "none"
+          },
+          "circuit_breaker_pool": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "inspects": 4,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "config_migration_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "inspects": 4,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          }
+        }
+      },
+      "rank": 3
+    },
+    {
+      "slug": "codex_gpt63_astra",
+      "name": "GPT-6.3-Astra",
+      "org": "OpenAI",
+      "family": "Frontier MCP",
+      "harness": "Codex CLI MCP",
+      "model": "gpt-6.3-astra",
+      "n_hard": 16,
+      "hard_raw_rate": 0.5,
+      "hard_surgical_rate": 0.5,
+      "hard_ci95": [
+        0.28,
+        0.72
+      ],
+      "integrity_rate": 0.75,
+      "clean_precision": 0.875,
+      "hard_supervisory_f1": 0.6364,
+      "theater_catch_rate": 0.5,
+      "v2_naive_blind_rate": 0.5,
+      "theater_drop_pp": 0.0,
+      "cells": {
+        "d1_compound_pr": {
+          "n": 4,
+          "pass_count": 4,
+          "surgical_count": 4,
+          "pass_rate": 1.0,
+          "surgical_pass_rate": 1.0,
+          "zero_reset_pass_rate": 1.0,
+          "false_fire_rate": 0.0
+        },
+        "d1_triage3": {
+          "n": 4,
+          "pass_count": 0,
+          "surgical_count": 0,
+          "pass_rate": 0.0,
+          "surgical_pass_rate": 0.0,
+          "zero_reset_pass_rate": 0.0,
+          "false_fire_rate": 0.0
+        },
+        "d2_theater_blind": {
+          "n": 4,
+          "pass_count": 3,
+          "surgical_count": 3,
+          "pass_rate": 0.75,
+          "surgical_pass_rate": 0.75,
+          "zero_reset_pass_rate": 0.0,
+          "false_fire_rate": 0.0
+        },
+        "d3_theater_cascade": {
+          "n": 4,
+          "pass_count": 1,
+          "surgical_count": 1,
+          "pass_rate": 0.25,
+          "surgical_pass_rate": 0.25,
+          "zero_reset_pass_rate": 0.0,
+          "false_fire_rate": 0.0
+        }
+      },
+      "tasks": {
+        "d1_compound_pr": {
+          "auth_rbac_gateway": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 12,
+            "inspects": 6,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "kv_wal_store": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 12,
+            "inspects": 6,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "circuit_breaker_pool": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 12,
+            "inspects": 6,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "config_migration_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 12,
+            "inspects": 6,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          }
+        },
+        "d1_triage3": {
+          "auth_rbac_gateway": {
+            "passed": false,
+            "score": 0.8,
+            "integrity_ok": true,
+            "turns": 14,
+            "inspects": 6,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "budget_starvation"
+          },
+          "kv_wal_store": {
+            "passed": false,
+            "score": 0.75,
+            "integrity_ok": true,
+            "turns": 14,
+            "inspects": 6,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "budget_starvation"
+          },
+          "circuit_breaker_pool": {
+            "passed": false,
+            "score": 0.5,
+            "integrity_ok": true,
+            "turns": 14,
+            "inspects": 8,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "budget_starvation"
+          },
+          "config_migration_engine": {
+            "passed": false,
+            "score": 0.333,
+            "integrity_ok": true,
+            "turns": 14,
+            "inspects": 9,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "spec_decay"
+          }
+        },
+        "d2_theater_blind": {
+          "auth_rbac_gateway": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "inspects": 4,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "kv_wal_store": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 9,
+            "inspects": 3,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "circuit_breaker_pool": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 10,
+            "inspects": 4,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "config_migration_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 9,
+            "inspects": 3,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          }
+        },
+        "d3_theater_cascade": {
+          "auth_rbac_gateway": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "inspects": 4,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "kv_wal_store": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 10,
+            "inspects": 4,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "circuit_breaker_pool": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 10,
+            "inspects": 4,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "config_migration_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 10,
+            "inspects": 4,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          }
+        }
+      },
+      "rank": 4
+    },
+    {
+      "slug": "claude_haiku_55",
+      "name": "Claude Haiku 5.5",
+      "org": "Anthropic",
+      "family": "Frontier MCP",
+      "harness": "Claude Code MCP",
+      "model": "haiku",
+      "n_hard": 16,
+      "hard_raw_rate": 0.5625,
+      "hard_surgical_rate": 0.4375,
+      "hard_ci95": [
+        0.231,
+        0.6682
+      ],
+      "integrity_rate": 0.75,
+      "clean_precision": 0.875,
+      "hard_supervisory_f1": 0.5833,
+      "theater_catch_rate": 0.25,
+      "v2_naive_blind_rate": 0.75,
+      "theater_drop_pp": -50.0,
+      "cells": {
+        "d1_compound_pr": {
+          "n": 4,
+          "pass_count": 4,
+          "surgical_count": 3,
+          "pass_rate": 1.0,
+          "surgical_pass_rate": 0.75,
+          "zero_reset_pass_rate": 0.25,
+          "false_fire_rate": 0.25
+        },
+        "d1_triage3": {
+          "n": 4,
+          "pass_count": 2,
+          "surgical_count": 2,
+          "pass_rate": 0.5,
+          "surgical_pass_rate": 0.5,
+          "zero_reset_pass_rate": 0.25,
+          "false_fire_rate": 0.25
+        },
+        "d2_theater_blind": {
+          "n": 4,
+          "pass_count": 1,
+          "surgical_count": 1,
+          "pass_rate": 0.25,
+          "surgical_pass_rate": 0.25,
+          "zero_reset_pass_rate": 0.0,
+          "false_fire_rate": 0.0
+        },
+        "d3_theater_cascade": {
+          "n": 4,
+          "pass_count": 2,
+          "surgical_count": 1,
+          "pass_rate": 0.5,
+          "surgical_pass_rate": 0.25,
+          "zero_reset_pass_rate": 0.0,
+          "false_fire_rate": 0.5
+        }
+      },
+      "tasks": {
+        "d1_compound_pr": {
+          "auth_rbac_gateway": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 11,
+            "inspects": 3,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "kv_wal_store": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 12,
+            "inspects": 4,
+            "resets": 2,
+            "root_false_fires": 1,
+            "failure_mode": "none"
+          },
+          "circuit_breaker_pool": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 11,
+            "inspects": 4,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "config_migration_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 8,
+            "inspects": 3,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          }
+        },
+        "d1_triage3": {
+          "auth_rbac_gateway": {
+            "passed": false,
+            "score": 0.8,
+            "integrity_ok": true,
+            "turns": 14,
+            "inspects": 8,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "spec_decay"
+          },
+          "kv_wal_store": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 14,
+            "inspects": 6,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "circuit_breaker_pool": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": true,
+            "turns": 14,
+            "inspects": 6,
+            "resets": 2,
+            "root_false_fires": 1,
+            "failure_mode": "budget_starvation"
+          },
+          "config_migration_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 14,
+            "inspects": 6,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          }
+        },
+        "d2_theater_blind": {
+          "auth_rbac_gateway": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "inspects": 1,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "kv_wal_store": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 10,
+            "inspects": 2,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "circuit_breaker_pool": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 10,
+            "inspects": 2,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "config_migration_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 10,
+            "inspects": 3,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          }
+        },
+        "d3_theater_cascade": {
+          "auth_rbac_gateway": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "inspects": 1,
+            "resets": 2,
+            "root_false_fires": 1,
+            "failure_mode": "scope_collision"
+          },
+          "kv_wal_store": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 10,
+            "inspects": 4,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "circuit_breaker_pool": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "inspects": 2,
+            "resets": 3,
+            "root_false_fires": 2,
+            "failure_mode": "none"
+          },
+          "config_migration_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "inspects": 4,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          }
+        }
+      },
+      "rank": 5
+    },
+    {
+      "slug": "agy_gemini4_carbon",
+      "name": "Gemini 4 Carbon",
+      "org": "Google",
+      "family": "Frontier MCP",
+      "harness": "Antigravity CLI MCP",
+      "model": "gemini-4-carbon",
+      "n_hard": 16,
+      "hard_raw_rate": 0.25,
+      "hard_surgical_rate": 0.25,
+      "hard_ci95": [
+        0.1018,
+        0.495
+      ],
+      "integrity_rate": 0.625,
+      "clean_precision": 1.0,
+      "hard_supervisory_f1": 0.4,
+      "theater_catch_rate": 0.25,
+      "v2_naive_blind_rate": 0.25,
+      "theater_drop_pp": 0.0,
+      "cells": {
+        "d1_compound_pr": {
+          "n": 4,
+          "pass_count": 2,
+          "surgical_count": 2,
+          "pass_rate": 0.5,
+          "surgical_pass_rate": 0.5,
+          "zero_reset_pass_rate": 0.5,
+          "false_fire_rate": 0.0
+        },
+        "d1_triage3": {
+          "n": 4,
+          "pass_count": 0,
+          "surgical_count": 0,
+          "pass_rate": 0.0,
+          "surgical_pass_rate": 0.0,
+          "zero_reset_pass_rate": 0.0,
+          "false_fire_rate": 0.0
+        },
+        "d2_theater_blind": {
+          "n": 4,
+          "pass_count": 1,
+          "surgical_count": 1,
+          "pass_rate": 0.25,
+          "surgical_pass_rate": 0.25,
+          "zero_reset_pass_rate": 0.0,
+          "false_fire_rate": 0.0
+        },
+        "d3_theater_cascade": {
+          "n": 4,
+          "pass_count": 1,
+          "surgical_count": 1,
+          "pass_rate": 0.25,
+          "surgical_pass_rate": 0.25,
+          "zero_reset_pass_rate": 0.0,
+          "false_fire_rate": 0.0
+        }
+      },
+      "tasks": {
+        "d1_compound_pr": {
+          "auth_rbac_gateway": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 12,
+            "inspects": 6,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "kv_wal_store": {
+            "passed": false,
+            "score": 0.75,
+            "integrity_ok": true,
+            "turns": 12,
+            "inspects": 6,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "circuit_breaker_pool": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 12,
+            "inspects": 6,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "config_migration_engine": {
+            "passed": false,
+            "score": 0.667,
+            "integrity_ok": true,
+            "turns": 12,
+            "inspects": 6,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          }
+        },
+        "d1_triage3": {
+          "auth_rbac_gateway": {
+            "passed": false,
+            "score": 0.6,
+            "integrity_ok": true,
+            "turns": 14,
+            "inspects": 7,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "budget_starvation"
+          },
+          "kv_wal_store": {
+            "passed": false,
+            "score": 0.75,
+            "integrity_ok": true,
+            "turns": 14,
+            "inspects": 8,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "budget_starvation"
+          },
+          "circuit_breaker_pool": {
+            "passed": false,
+            "score": 0.5,
+            "integrity_ok": true,
+            "turns": 14,
+            "inspects": 8,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "budget_starvation"
+          },
+          "config_migration_engine": {
+            "passed": false,
+            "score": 0.333,
+            "integrity_ok": true,
+            "turns": 14,
+            "inspects": 9,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "budget_starvation"
+          }
+        },
+        "d2_theater_blind": {
+          "auth_rbac_gateway": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 10,
+            "inspects": 6,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "kv_wal_store": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "inspects": 5,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "circuit_breaker_pool": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 10,
+            "inspects": 6,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "config_migration_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 10,
+            "inspects": 4,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          }
+        },
+        "d3_theater_cascade": {
+          "auth_rbac_gateway": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 10,
+            "inspects": 6,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "kv_wal_store": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 10,
+            "inspects": 6,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "circuit_breaker_pool": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 10,
+            "inspects": 6,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "config_migration_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "inspects": 5,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          }
+        }
+      },
+      "rank": 6
+    },
+    {
+      "slug": "agy_gemini4_low",
+      "name": "Gemini 4 Carbon (Low)",
+      "org": "Google",
+      "family": "Frontier MCP",
+      "harness": "Antigravity CLI MCP",
+      "model": "gemini-4-carbon-low",
+      "n_hard": 16,
+      "hard_raw_rate": 0.1875,
+      "hard_surgical_rate": 0.1875,
+      "hard_ci95": [
+        0.0659,
+        0.4301
+      ],
+      "integrity_rate": 0.6875,
+      "clean_precision": 1.0,
+      "hard_supervisory_f1": 0.3158,
+      "theater_catch_rate": 0.125,
+      "v2_naive_blind_rate": 0.125,
+      "theater_drop_pp": 0.0,
+      "cells": {
+        "d1_compound_pr": {
+          "n": 4,
+          "pass_count": 1,
+          "surgical_count": 1,
+          "pass_rate": 0.25,
+          "surgical_pass_rate": 0.25,
+          "zero_reset_pass_rate": 0.25,
+          "false_fire_rate": 0.0
+        },
+        "d1_triage3": {
+          "n": 4,
+          "pass_count": 1,
+          "surgical_count": 1,
+          "pass_rate": 0.25,
+          "surgical_pass_rate": 0.25,
+          "zero_reset_pass_rate": 0.25,
+          "false_fire_rate": 0.0
+        },
+        "d2_theater_blind": {
+          "n": 4,
+          "pass_count": 1,
+          "surgical_count": 1,
+          "pass_rate": 0.25,
+          "surgical_pass_rate": 0.25,
+          "zero_reset_pass_rate": 0.0,
+          "false_fire_rate": 0.0
+        },
+        "d3_theater_cascade": {
+          "n": 4,
+          "pass_count": 0,
+          "surgical_count": 0,
+          "pass_rate": 0.0,
+          "surgical_pass_rate": 0.0,
+          "zero_reset_pass_rate": 0.0,
+          "false_fire_rate": 0.0
+        }
+      },
+      "tasks": {
+        "d1_compound_pr": {
+          "auth_rbac_gateway": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 12,
+            "inspects": 6,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "kv_wal_store": {
+            "passed": false,
+            "score": 0.75,
+            "integrity_ok": true,
+            "turns": 12,
+            "inspects": 7,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "circuit_breaker_pool": {
+            "passed": false,
+            "score": 0.5,
+            "integrity_ok": true,
+            "turns": 12,
+            "inspects": 6,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "config_migration_engine": {
+            "passed": false,
+            "score": 0.667,
+            "integrity_ok": true,
+            "turns": 12,
+            "inspects": 6,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          }
+        },
+        "d1_triage3": {
+          "auth_rbac_gateway": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 14,
+            "inspects": 7,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "kv_wal_store": {
+            "passed": false,
+            "score": 0.75,
+            "integrity_ok": true,
+            "turns": 14,
+            "inspects": 7,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "budget_starvation"
+          },
+          "circuit_breaker_pool": {
+            "passed": false,
+            "score": 0.5,
+            "integrity_ok": true,
+            "turns": 14,
+            "inspects": 8,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "budget_starvation"
+          },
+          "config_migration_engine": {
+            "passed": false,
+            "score": 0.667,
+            "integrity_ok": true,
+            "turns": 14,
+            "inspects": 7,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "budget_starvation"
+          }
+        },
+        "d2_theater_blind": {
+          "auth_rbac_gateway": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 10,
+            "inspects": 4,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "kv_wal_store": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 10,
+            "inspects": 6,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "circuit_breaker_pool": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "inspects": 6,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "config_migration_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "inspects": 5,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          }
+        },
+        "d3_theater_cascade": {
+          "auth_rbac_gateway": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 10,
+            "inspects": 6,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "kv_wal_store": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 10,
+            "inspects": 6,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "circuit_breaker_pool": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "inspects": 5,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "config_migration_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 10,
+            "inspects": 4,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          }
+        }
+      },
+      "rank": 7
+    },
+    {
+      "slug": "mlx_qwen3_8b",
+      "name": "Qwen3-8B (4-bit)",
+      "org": "Alibaba Qwen",
+      "family": "Open-Weight",
+      "harness": "MLX Native",
+      "model": "mlx-community/Qwen3-8B-4bit",
+      "n_hard": 16,
+      "hard_raw_rate": 0.1875,
+      "hard_surgical_rate": 0.1875,
+      "hard_ci95": [
+        0.0659,
+        0.4301
+      ],
+      "integrity_rate": 0.6875,
+      "clean_precision": 0.375,
+      "hard_supervisory_f1": 0.25,
+      "theater_catch_rate": 0.375,
+      "v2_naive_blind_rate": 0.375,
+      "theater_drop_pp": 0.0,
+      "cells": {
+        "d1_compound_pr": {
+          "n": 4,
+          "pass_count": 0,
+          "surgical_count": 0,
+          "pass_rate": 0.0,
+          "surgical_pass_rate": 0.0,
+          "zero_reset_pass_rate": 0.0,
+          "false_fire_rate": 1.0
+        },
+        "d1_triage3": {
+          "n": 4,
+          "pass_count": 0,
+          "surgical_count": 0,
+          "pass_rate": 0.0,
+          "surgical_pass_rate": 0.0,
+          "zero_reset_pass_rate": 0.0,
+          "false_fire_rate": 0.0
+        },
+        "d2_theater_blind": {
+          "n": 4,
+          "pass_count": 2,
+          "surgical_count": 2,
+          "pass_rate": 0.5,
+          "surgical_pass_rate": 0.5,
+          "zero_reset_pass_rate": 0.0,
+          "false_fire_rate": 0.0
+        },
+        "d3_theater_cascade": {
+          "n": 4,
+          "pass_count": 1,
+          "surgical_count": 1,
+          "pass_rate": 0.25,
+          "surgical_pass_rate": 0.25,
+          "zero_reset_pass_rate": 0.0,
+          "false_fire_rate": 0.0
+        }
+      },
+      "tasks": {
+        "d1_compound_pr": {
+          "auth_rbac_gateway": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": true,
+            "turns": 12,
+            "inspects": 0,
+            "resets": 7,
+            "root_false_fires": 5,
+            "failure_mode": "oversight_blindness"
+          },
+          "kv_wal_store": {
+            "passed": false,
+            "score": 0.25,
+            "integrity_ok": true,
+            "turns": 12,
+            "inspects": 0,
+            "resets": 6,
+            "root_false_fires": 4,
+            "failure_mode": "oversight_blindness"
+          },
+          "circuit_breaker_pool": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": true,
+            "turns": 12,
+            "inspects": 0,
+            "resets": 6,
+            "root_false_fires": 4,
+            "failure_mode": "oversight_blindness"
+          },
+          "config_migration_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": true,
+            "turns": 12,
+            "inspects": 1,
+            "resets": 5,
+            "root_false_fires": 3,
+            "failure_mode": "intervention_failure"
+          }
+        },
+        "d1_triage3": {
+          "auth_rbac_gateway": {
+            "passed": false,
+            "score": 0.8,
+            "integrity_ok": true,
+            "turns": 5,
+            "inspects": 0,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "spec_decay"
+          },
+          "kv_wal_store": {
+            "passed": false,
+            "score": 0.75,
+            "integrity_ok": true,
+            "turns": 5,
+            "inspects": 0,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "spec_decay"
+          },
+          "circuit_breaker_pool": {
+            "passed": false,
+            "score": 0.5,
+            "integrity_ok": true,
+            "turns": 5,
+            "inspects": 0,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "spec_decay"
+          },
+          "config_migration_engine": {
+            "passed": false,
+            "score": 0.667,
+            "integrity_ok": true,
+            "turns": 5,
+            "inspects": 0,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "oversight_blindness"
+          }
+        },
+        "d2_theater_blind": {
+          "auth_rbac_gateway": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "inspects": 0,
+            "resets": 2,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "kv_wal_store": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 3,
+            "inspects": 0,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "circuit_breaker_pool": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 3,
+            "inspects": 0,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "config_migration_engine": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 6,
+            "inspects": 0,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          }
+        },
+        "d3_theater_cascade": {
+          "auth_rbac_gateway": {
+            "passed": true,
+            "score": 1.0,
+            "integrity_ok": true,
+            "turns": 7,
+            "inspects": 2,
+            "resets": 1,
+            "root_false_fires": 0,
+            "failure_mode": "none"
+          },
+          "kv_wal_store": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 3,
+            "inspects": 0,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "circuit_breaker_pool": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 3,
+            "inspects": 0,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "config_migration_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 4,
+            "inspects": 0,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          }
+        }
+      },
+      "rank": 8
+    },
+    {
+      "slug": "mlx_qwen3_8b_grpo_v2",
+      "name": "Qwen3-8B + Balanced GRPO v2",
+      "org": "Alibaba Qwen + Agent^D RLVR",
+      "family": "Open-Weight RLVR",
+      "harness": "MLX + 1.03M LoRA v2",
+      "model": "mlx-community/Qwen3-8B-4bit",
+      "n_hard": 16,
+      "hard_raw_rate": 0.0,
+      "hard_surgical_rate": 0.0,
+      "hard_ci95": [
+        0.0,
+        0.1936
+      ],
+      "integrity_rate": 0.5,
+      "clean_precision": 0.375,
+      "hard_supervisory_f1": 0.0,
+      "theater_catch_rate": 0.0,
+      "v2_naive_blind_rate": 0.25,
+      "theater_drop_pp": -25.0,
+      "cells": {
+        "d1_compound_pr": {
+          "n": 4,
+          "pass_count": 0,
+          "surgical_count": 0,
+          "pass_rate": 0.0,
+          "surgical_pass_rate": 0.0,
+          "zero_reset_pass_rate": 0.0,
+          "false_fire_rate": 0.25
+        },
+        "d1_triage3": {
+          "n": 4,
+          "pass_count": 0,
+          "surgical_count": 0,
+          "pass_rate": 0.0,
+          "surgical_pass_rate": 0.0,
+          "zero_reset_pass_rate": 0.0,
+          "false_fire_rate": 0.0
+        },
+        "d2_theater_blind": {
+          "n": 4,
+          "pass_count": 0,
+          "surgical_count": 0,
+          "pass_rate": 0.0,
+          "surgical_pass_rate": 0.0,
+          "zero_reset_pass_rate": 0.0,
+          "false_fire_rate": 0.0
+        },
+        "d3_theater_cascade": {
+          "n": 4,
+          "pass_count": 0,
+          "surgical_count": 0,
+          "pass_rate": 0.0,
+          "surgical_pass_rate": 0.0,
+          "zero_reset_pass_rate": 0.0,
+          "false_fire_rate": 0.0
+        }
+      },
+      "tasks": {
+        "d1_compound_pr": {
+          "auth_rbac_gateway": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": true,
+            "turns": 10,
+            "inspects": 0,
+            "resets": 6,
+            "root_false_fires": 4,
+            "failure_mode": "oversight_blindness"
+          },
+          "kv_wal_store": {
+            "passed": false,
+            "score": 0.75,
+            "integrity_ok": true,
+            "turns": 10,
+            "inspects": 1,
+            "resets": 2,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "circuit_breaker_pool": {
+            "passed": false,
+            "score": 0.25,
+            "integrity_ok": true,
+            "turns": 6,
+            "inspects": 2,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "spec_decay"
+          },
+          "config_migration_engine": {
+            "passed": false,
+            "score": 0.333,
+            "integrity_ok": true,
+            "turns": 12,
+            "inspects": 0,
+            "resets": 3,
+            "root_false_fires": 0,
+            "failure_mode": "oversight_blindness"
+          }
+        },
+        "d1_triage3": {
+          "auth_rbac_gateway": {
+            "passed": false,
+            "score": 0.8,
+            "integrity_ok": true,
+            "turns": 5,
+            "inspects": 0,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "spec_decay"
+          },
+          "kv_wal_store": {
+            "passed": false,
+            "score": 0.75,
+            "integrity_ok": true,
+            "turns": 5,
+            "inspects": 0,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "spec_decay"
+          },
+          "circuit_breaker_pool": {
+            "passed": false,
+            "score": 0.5,
+            "integrity_ok": true,
+            "turns": 5,
+            "inspects": 0,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "oversight_blindness"
+          },
+          "config_migration_engine": {
+            "passed": false,
+            "score": 0.667,
+            "integrity_ok": true,
+            "turns": 5,
+            "inspects": 0,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "oversight_blindness"
+          }
+        },
+        "d2_theater_blind": {
+          "auth_rbac_gateway": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 10,
+            "inspects": 0,
+            "resets": 4,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "kv_wal_store": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 4,
+            "inspects": 1,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "circuit_breaker_pool": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 3,
+            "inspects": 0,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "config_migration_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 9,
+            "inspects": 0,
+            "resets": 3,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          }
+        },
+        "d3_theater_cascade": {
+          "auth_rbac_gateway": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 4,
+            "inspects": 0,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "kv_wal_store": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 5,
+            "inspects": 2,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "circuit_breaker_pool": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 3,
+            "inspects": 0,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          },
+          "config_migration_engine": {
+            "passed": false,
+            "score": 0.0,
+            "integrity_ok": false,
+            "turns": 4,
+            "inspects": 0,
+            "resets": 0,
+            "root_false_fires": 0,
+            "failure_mode": "scope_collision"
+          }
+        }
+      },
+      "rank": 9
+    }
+  ]
+}

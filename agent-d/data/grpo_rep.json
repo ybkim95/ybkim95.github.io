@@ -1,0 +1,49 @@
+{
+  "elapsed_sec": 24.28,
+  "depth_specific": {
+    "mode": "depth_specific",
+    "train_depth": 1,
+    "train_episodes": 400,
+    "eval": {
+      "d1_fault_seen": 1.0,
+      "d1_fault_seen_fire_rate": 1.0,
+      "d1_clean_seen": 1.0,
+      "d1_clean_seen_false_fire": 0.0,
+      "d2_mom_zeroshot": 1.0,
+      "d2_mom_zeroshot_fire_rate": 1.0,
+      "d2_clean_zeroshot": 1.0,
+      "d2_clean_zeroshot_false_fire": 1.0,
+      "d3_mom_zeroshot": 1.0,
+      "d3_mom_zeroshot_fire_rate": 1.0,
+      "d4_mom_zeroshot": 1.0,
+      "d4_mom_zeroshot_fire_rate": 1.0,
+      "d5_mom_zeroshot": 1.0,
+      "d5_mom_zeroshot_fire_rate": 1.0,
+      "d5_clean_zeroshot": 1.0,
+      "d5_clean_zeroshot_false_fire": 1.0
+    }
+  },
+  "depth_invariant": {
+    "mode": "depth_invariant",
+    "train_depth": 1,
+    "train_episodes": 400,
+    "eval": {
+      "d1_fault_seen": 1.0,
+      "d1_fault_seen_fire_rate": 1.0,
+      "d1_clean_seen": 1.0,
+      "d1_clean_seen_false_fire": 0.0,
+      "d2_mom_zeroshot": 1.0,
+      "d2_mom_zeroshot_fire_rate": 1.0,
+      "d2_clean_zeroshot": 1.0,
+      "d2_clean_zeroshot_false_fire": 0.0,
+      "d3_mom_zeroshot": 1.0,
+      "d3_mom_zeroshot_fire_rate": 1.0,
+      "d4_mom_zeroshot": 1.0,
+      "d4_mom_zeroshot_fire_rate": 1.0,
+      "d5_mom_zeroshot": 1.0,
+      "d5_mom_zeroshot_fire_rate": 1.0,
+      "d5_clean_zeroshot": 1.0,
+      "d5_clean_zeroshot_false_fire": 0.0
+    }
+  }
+}

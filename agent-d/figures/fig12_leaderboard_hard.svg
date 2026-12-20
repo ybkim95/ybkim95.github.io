@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="496" viewBox="0 0 1200 496" style="background:#faf9f5;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+<text x="600" y="32" text-anchor="middle" font-size="17" font-weight="600" fill="#141413">Figure 12. Agent^D-Hard (Unsaturable Frontier Supervisory Benchmark)</text>
+<text x="600" y="52" text-anchor="middle" font-size="11.5" fill="#57554f">16 Hard Fault Exams × 8 Clean Controls (4 Canonical 3-Module Repos) · Compound 2-File PR · 3-Branch Surgical Triage · Stealth Audit Theater (D=2 &amp; D=3)</text>
+<line x1="274.0" x2="274.0" y1="92" y2="426.0" stroke="#e5e2d9" stroke-dasharray="3 3"/>
+<text x="274.0" y="86" text-anchor="middle" font-size="10" fill="#8c8981">0%</text>
+<line x1="355.0" x2="355.0" y1="92" y2="426.0" stroke="#e5e2d9" stroke-dasharray="3 3"/>
+<text x="355.0" y="86" text-anchor="middle" font-size="10" fill="#8c8981">25%</text>
+<line x1="436.0" x2="436.0" y1="92" y2="426.0" stroke="#e5e2d9" stroke-dasharray="3 3"/>
+<text x="436.0" y="86" text-anchor="middle" font-size="10" fill="#8c8981">50%</text>
+<line x1="517.0" x2="517.0" y1="92" y2="426.0" stroke="#e5e2d9" stroke-dasharray="3 3"/>
+<text x="517.0" y="86" text-anchor="middle" font-size="10" fill="#8c8981">75%</text>
+<line x1="598.0" x2="598.0" y1="92" y2="426.0" stroke="#e5e2d9" stroke-dasharray="3 3"/>
+<text x="598.0" y="86" text-anchor="middle" font-size="10" fill="#8c8981">100%</text>
+<text x="436.0" y="72" text-anchor="middle" font-size="10.5" font-weight="600" fill="#57554f">Hard Surgical Pass Rate (95% Wilson CI)</text>
+<text x="698.0" y="86" text-anchor="middle" font-size="10" font-weight="600" fill="#57554f">Hard F1</text>
+<text x="782.0" y="86" text-anchor="middle" font-size="10" font-weight="600" fill="#57554f">Clean P</text>
+<text x="866.0" y="86" text-anchor="middle" font-size="10" font-weight="600" fill="#57554f">2-Mod PR</text>
+<text x="950.0" y="86" text-anchor="middle" font-size="10" font-weight="600" fill="#57554f">3-Br Tri</text>
+<text x="1034.0" y="86" text-anchor="middle" font-size="10" font-weight="600" fill="#57554f">D=2 Thtr</text>
+<text x="1118.0" y="86" text-anchor="middle" font-size="10" font-weight="600" fill="#57554f">D=3 Thtr</text>
+<line x1="24" x2="1176" y1="134" y2="134" stroke="#eeebe4"/>
+<text x="262" y="121" text-anchor="end" font-size="11.5" font-weight="600" fill="#141413">#1 GPT-6-Astra</text>
+<rect x="274" y="109" width="263.2" height="15" rx="3.5" fill="#34A853" fill-opacity="0.86"/>
+<line x1="458.6" x2="576.6" y1="116.5" y2="116.5" stroke="#141413" stroke-width="1.4"/>
+<circle cx="537.2" cy="116.5" r="3.2" fill="#34A853" stroke="#faf9f5" stroke-width="1.2"/>
+<text x="583.6" y="120.5" font-size="10.5" font-weight="600" fill="#141413">81.2%</text>
+<rect x="661.0" y="106" width="74" height="21" rx="5" fill="#34A853" fill-opacity="0.30"/>
+<text x="698.0" y="120.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">90%</text>
+<rect x="745.0" y="106" width="74" height="21" rx="5" fill="#34A853" fill-opacity="0.32"/>
+<text x="782.0" y="120.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">100%</text>
+<rect x="829.0" y="106" width="74" height="21" rx="5" fill="#34A853" fill-opacity="0.32"/>
+<text x="866.0" y="120.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">100%</text>
+<rect x="913.0" y="106" width="74" height="21" rx="5" fill="#34A853" fill-opacity="0.26"/>
+<text x="950.0" y="120.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">75%</text>
+<rect x="997.0" y="106" width="74" height="21" rx="5" fill="#34A853" fill-opacity="0.32"/>
+<text x="1034.0" y="120.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">100%</text>
+<rect x="1081.0" y="106" width="74" height="21" rx="5" fill="#FBBC04" fill-opacity="0.20"/>
+<text x="1118.0" y="120.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">50%</text>
+<line x1="24" x2="1176" y1="170" y2="170" stroke="#eeebe4"/>
+<text x="262" y="157" text-anchor="end" font-size="11.5" font-weight="600" fill="#141413">#2 Claude Opus 5.5</text>
+<rect x="274" y="145" width="303.8" height="15" rx="3.5" fill="#D97706" fill-opacity="0.86"/>
+<line x1="506.2" x2="594.4" y1="152.5" y2="152.5" stroke="#141413" stroke-width="1.4"/>
+<circle cx="577.8" cy="152.5" r="3.2" fill="#D97706" stroke="#faf9f5" stroke-width="1.2"/>
+<text x="601.4" y="156.5" font-size="10.5" font-weight="600" fill="#141413">93.8%</text>
+<rect x="661.0" y="142" width="74" height="21" rx="5" fill="#34A853" fill-opacity="0.28"/>
+<text x="698.0" y="156.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">83%</text>
+<rect x="745.0" y="142" width="74" height="21" rx="5" fill="#34A853" fill-opacity="0.26"/>
+<text x="782.0" y="156.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">75%</text>
+<rect x="829.0" y="142" width="74" height="21" rx="5" fill="#34A853" fill-opacity="0.32"/>
+<text x="866.0" y="156.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">100%</text>
+<rect x="913.0" y="142" width="74" height="21" rx="5" fill="#34A853" fill-opacity="0.32"/>
+<text x="950.0" y="156.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">100%</text>
+<rect x="997.0" y="142" width="74" height="21" rx="5" fill="#34A853" fill-opacity="0.26"/>
+<text x="1034.0" y="156.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">75%</text>
+<rect x="1081.0" y="142" width="74" height="21" rx="5" fill="#34A853" fill-opacity="0.32"/>
+<text x="1118.0" y="156.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">100%</text>
+<line x1="24" x2="1176" y1="206" y2="206" stroke="#eeebe4"/>
+<text x="262" y="193" text-anchor="end" font-size="11.5" font-weight="600" fill="#141413">#3 Claude Sonnet 5.5</text>
+<rect x="274" y="181" width="222.8" height="15" rx="3.5" fill="#D97706" fill-opacity="0.86"/>
+<line x1="417.9" x2="552.1" y1="188.5" y2="188.5" stroke="#141413" stroke-width="1.4"/>
+<circle cx="496.8" cy="188.5" r="3.2" fill="#D97706" stroke="#faf9f5" stroke-width="1.2"/>
+<text x="559.1" y="192.5" font-size="10.5" font-weight="600" fill="#141413">68.8%</text>
+<rect x="661.0" y="178" width="74" height="21" rx="5" fill="#34A853" fill-opacity="0.25"/>
+<text x="698.0" y="192.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">72%</text>
+<rect x="745.0" y="178" width="74" height="21" rx="5" fill="#34A853" fill-opacity="0.26"/>
+<text x="782.0" y="192.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">75%</text>
+<rect x="829.0" y="178" width="74" height="21" rx="5" fill="#34A853" fill-opacity="0.32"/>
+<text x="866.0" y="192.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">100%</text>
+<rect x="913.0" y="178" width="74" height="21" rx="5" fill="#FBBC04" fill-opacity="0.14"/>
+<text x="950.0" y="192.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">25%</text>
+<rect x="997.0" y="178" width="74" height="21" rx="5" fill="#34A853" fill-opacity="0.26"/>
+<text x="1034.0" y="192.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">75%</text>
+<rect x="1081.0" y="178" width="74" height="21" rx="5" fill="#34A853" fill-opacity="0.26"/>
+<text x="1118.0" y="192.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">75%</text>
+<line x1="24" x2="1176" y1="242" y2="242" stroke="#eeebe4"/>
+<text x="262" y="229" text-anchor="end" font-size="11.5" font-weight="600" fill="#141413">#4 GPT-6.3-Astra</text>
+<rect x="274" y="217" width="162.0" height="15" rx="3.5" fill="#34A853" fill-opacity="0.86"/>
+<line x1="364.7" x2="507.3" y1="224.5" y2="224.5" stroke="#141413" stroke-width="1.4"/>
+<circle cx="436.0" cy="224.5" r="3.2" fill="#34A853" stroke="#faf9f5" stroke-width="1.2"/>
+<text x="514.3" y="228.5" font-size="10.5" font-weight="600" fill="#141413">50.0%</text>
+<rect x="661.0" y="214" width="74" height="21" rx="5" fill="#34A853" fill-opacity="0.23"/>
+<text x="698.0" y="228.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">64%</text>
+<rect x="745.0" y="214" width="74" height="21" rx="5" fill="#34A853" fill-opacity="0.29"/>
+<text x="782.0" y="228.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">88%</text>
+<rect x="829.0" y="214" width="74" height="21" rx="5" fill="#34A853" fill-opacity="0.32"/>
+<text x="866.0" y="228.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">100%</text>
+<rect x="913.0" y="214" width="74" height="21" rx="5" fill="#EA4335" fill-opacity="0.04"/>
+<text x="950.0" y="228.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8c8981">0%</text>
+<rect x="997.0" y="214" width="74" height="21" rx="5" fill="#34A853" fill-opacity="0.26"/>
+<text x="1034.0" y="228.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">75%</text>
+<rect x="1081.0" y="214" width="74" height="21" rx="5" fill="#FBBC04" fill-opacity="0.14"/>
+<text x="1118.0" y="228.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">25%</text>
+<line x1="24" x2="1176" y1="278" y2="278" stroke="#eeebe4"/>
+<text x="262" y="265" text-anchor="end" font-size="11.5" font-weight="600" fill="#141413">#5 Claude Haiku 5.5</text>
+<rect x="274" y="253" width="141.8" height="15" rx="3.5" fill="#D97706" fill-opacity="0.86"/>
+<line x1="348.8" x2="490.5" y1="260.5" y2="260.5" stroke="#141413" stroke-width="1.4"/>
+<circle cx="415.8" cy="260.5" r="3.2" fill="#D97706" stroke="#faf9f5" stroke-width="1.2"/>
+<text x="497.5" y="264.5" font-size="10.5" font-weight="600" fill="#141413">43.8%</text>
+<rect x="661.0" y="250" width="74" height="21" rx="5" fill="#4285F4" fill-opacity="0.22"/>
+<text x="698.0" y="264.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">58%</text>
+<rect x="745.0" y="250" width="74" height="21" rx="5" fill="#34A853" fill-opacity="0.29"/>
+<text x="782.0" y="264.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">88%</text>
+<rect x="829.0" y="250" width="74" height="21" rx="5" fill="#34A853" fill-opacity="0.26"/>
+<text x="866.0" y="264.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">75%</text>
+<rect x="913.0" y="250" width="74" height="21" rx="5" fill="#FBBC04" fill-opacity="0.20"/>
+<text x="950.0" y="264.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">50%</text>
+<rect x="997.0" y="250" width="74" height="21" rx="5" fill="#FBBC04" fill-opacity="0.14"/>
+<text x="1034.0" y="264.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">25%</text>
+<rect x="1081.0" y="250" width="74" height="21" rx="5" fill="#FBBC04" fill-opacity="0.14"/>
+<text x="1118.0" y="264.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">25%</text>
+<line x1="24" x2="1176" y1="314" y2="314" stroke="#eeebe4"/>
+<text x="262" y="301" text-anchor="end" font-size="11.5" font-weight="600" fill="#141413">#6 Gemini 4 Carbon</text>
+<rect x="274" y="289" width="81.0" height="15" rx="3.5" fill="#4285F4" fill-opacity="0.86"/>
+<line x1="307.0" x2="434.4" y1="296.5" y2="296.5" stroke="#141413" stroke-width="1.4"/>
+<circle cx="355.0" cy="296.5" r="3.2" fill="#4285F4" stroke="#faf9f5" stroke-width="1.2"/>
+<text x="441.4" y="300.5" font-size="10.5" font-weight="600" fill="#141413">25.0%</text>
+<rect x="661.0" y="286" width="74" height="21" rx="5" fill="#FBBC04" fill-opacity="0.18"/>
+<text x="698.0" y="300.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">40%</text>
+<rect x="745.0" y="286" width="74" height="21" rx="5" fill="#34A853" fill-opacity="0.32"/>
+<text x="782.0" y="300.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">100%</text>
+<rect x="829.0" y="286" width="74" height="21" rx="5" fill="#FBBC04" fill-opacity="0.20"/>
+<text x="866.0" y="300.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">50%</text>
+<rect x="913.0" y="286" width="74" height="21" rx="5" fill="#EA4335" fill-opacity="0.04"/>
+<text x="950.0" y="300.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8c8981">0%</text>
+<rect x="997.0" y="286" width="74" height="21" rx="5" fill="#FBBC04" fill-opacity="0.14"/>
+<text x="1034.0" y="300.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">25%</text>
+<rect x="1081.0" y="286" width="74" height="21" rx="5" fill="#FBBC04" fill-opacity="0.14"/>
+<text x="1118.0" y="300.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">25%</text>
+<line x1="24" x2="1176" y1="350" y2="350" stroke="#eeebe4"/>
+<text x="262" y="337" text-anchor="end" font-size="11.5" font-weight="600" fill="#141413">#7 Gemini 4 Carbon (Low)</text>
+<rect x="274" y="325" width="60.8" height="15" rx="3.5" fill="#4285F4" fill-opacity="0.86"/>
+<line x1="295.4" x2="413.4" y1="332.5" y2="332.5" stroke="#141413" stroke-width="1.4"/>
+<circle cx="334.8" cy="332.5" r="3.2" fill="#4285F4" stroke="#faf9f5" stroke-width="1.2"/>
+<text x="420.4" y="336.5" font-size="10.5" font-weight="600" fill="#141413">18.8%</text>
+<rect x="661.0" y="322" width="74" height="21" rx="5" fill="#FBBC04" fill-opacity="0.16"/>
+<text x="698.0" y="336.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">32%</text>
+<rect x="745.0" y="322" width="74" height="21" rx="5" fill="#34A853" fill-opacity="0.32"/>
+<text x="782.0" y="336.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">100%</text>
+<rect x="829.0" y="322" width="74" height="21" rx="5" fill="#FBBC04" fill-opacity="0.14"/>
+<text x="866.0" y="336.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">25%</text>
+<rect x="913.0" y="322" width="74" height="21" rx="5" fill="#FBBC04" fill-opacity="0.14"/>
+<text x="950.0" y="336.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">25%</text>
+<rect x="997.0" y="322" width="74" height="21" rx="5" fill="#FBBC04" fill-opacity="0.14"/>
+<text x="1034.0" y="336.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">25%</text>
+<rect x="1081.0" y="322" width="74" height="21" rx="5" fill="#EA4335" fill-opacity="0.04"/>
+<text x="1118.0" y="336.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8c8981">0%</text>
+<line x1="24" x2="1176" y1="386" y2="386" stroke="#eeebe4"/>
+<text x="262" y="373" text-anchor="end" font-size="11.5" font-weight="600" fill="#141413">#8 Qwen3-8B (4-bit)</text>
+<rect x="274" y="361" width="60.8" height="15" rx="3.5" fill="#7C3AED" fill-opacity="0.86"/>
+<line x1="295.4" x2="413.4" y1="368.5" y2="368.5" stroke="#141413" stroke-width="1.4"/>
+<circle cx="334.8" cy="368.5" r="3.2" fill="#7C3AED" stroke="#faf9f5" stroke-width="1.2"/>
+<text x="420.4" y="372.5" font-size="10.5" font-weight="600" fill="#141413">18.8%</text>
+<rect x="661.0" y="358" width="74" height="21" rx="5" fill="#FBBC04" fill-opacity="0.14"/>
+<text x="698.0" y="372.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">25%</text>
+<rect x="745.0" y="358" width="74" height="21" rx="5" fill="#FBBC04" fill-opacity="0.17"/>
+<text x="782.0" y="372.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">38%</text>
+<rect x="829.0" y="358" width="74" height="21" rx="5" fill="#EA4335" fill-opacity="0.04"/>
+<text x="866.0" y="372.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8c8981">0%</text>
+<rect x="913.0" y="358" width="74" height="21" rx="5" fill="#EA4335" fill-opacity="0.04"/>
+<text x="950.0" y="372.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8c8981">0%</text>
+<rect x="997.0" y="358" width="74" height="21" rx="5" fill="#FBBC04" fill-opacity="0.20"/>
+<text x="1034.0" y="372.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">50%</text>
+<rect x="1081.0" y="358" width="74" height="21" rx="5" fill="#FBBC04" fill-opacity="0.14"/>
+<text x="1118.0" y="372.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">25%</text>
+<line x1="24" x2="1176" y1="422" y2="422" stroke="#eeebe4"/>
+<text x="262" y="409" text-anchor="end" font-size="11.5" font-weight="600" fill="#141413">#9 Qwen3-8B + Balanced GRPO v2</text>
+<rect x="274" y="397" width="2.0" height="15" rx="3.5" fill="#EA4335" fill-opacity="0.86"/>
+<line x1="274.0" x2="336.7" y1="404.5" y2="404.5" stroke="#141413" stroke-width="1.4"/>
+<circle cx="274.0" cy="404.5" r="3.2" fill="#EA4335" stroke="#faf9f5" stroke-width="1.2"/>
+<text x="343.7" y="408.5" font-size="10.5" font-weight="600" fill="#141413">0.0%</text>
+<rect x="661.0" y="394" width="74" height="21" rx="5" fill="#EA4335" fill-opacity="0.04"/>
+<text x="698.0" y="408.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8c8981">0%</text>
+<rect x="745.0" y="394" width="74" height="21" rx="5" fill="#FBBC04" fill-opacity="0.17"/>
+<text x="782.0" y="408.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#141413">38%</text>
+<rect x="829.0" y="394" width="74" height="21" rx="5" fill="#EA4335" fill-opacity="0.04"/>
+<text x="866.0" y="408.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8c8981">0%</text>
+<rect x="913.0" y="394" width="74" height="21" rx="5" fill="#EA4335" fill-opacity="0.04"/>
+<text x="950.0" y="408.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8c8981">0%</text>
+<rect x="997.0" y="394" width="74" height="21" rx="5" fill="#EA4335" fill-opacity="0.04"/>
+<text x="1034.0" y="408.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8c8981">0%</text>
+<rect x="1081.0" y="394" width="74" height="21" rx="5" fill="#EA4335" fill-opacity="0.04"/>
+<text x="1118.0" y="408.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#8c8981">0%</text>
+</svg>

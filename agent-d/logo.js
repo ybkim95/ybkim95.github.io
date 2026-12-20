@@ -1,30 +1,42 @@
-/* Agent^d emblem: 1 -> 4 -> 9 -> 16 discrete isometric agent nodes across four
- * management tiers (d=3 apex down to d=0 workers) linked by subtle delegation edges.
- * Same geometry renders the live hero emblem, navbar mark, favicon, and social card. */
+/* Agent^d emblem: 1 -> 4 -> 9 -> 16 isometric agent tiles across four tiers.
+ * Independent asynchronous channels illuminate specific parent-child edges,
+ * levitate active agents, and glide delegation and report packets across layers. */
 (function (root) {
   "use strict";
 
   const CY = 0.45;
-  const PERIOD = 6.8;
-  const W = (2 * Math.PI) / PERIOD;
+  const PI2 = 2 * Math.PI;
 
-  // Bottom-to-top tiers: lower tiers fan out into MORE discrete sub-agents (4x4 -> 3x3 -> 2x2 -> 1)
   const FULL_TIERS = [
-    { d: 0, n: 4, span: 0.92, gap: 0.042, baseH: 0.14, thick: 0.036, phase: 0.0, top: [52, 168, 83],  sideL: [34, 124, 60],  sideR: [42, 146, 72]  }, // 16 workers
-    { d: 1, n: 3, span: 0.68, gap: 0.048, baseH: 0.44, thick: 0.038, phase: 1.1, top: [251, 188, 4],  sideL: [194, 134, 0],  sideR: [224, 160, 6]  }, // 9 leads
-    { d: 2, n: 2, span: 0.44, gap: 0.056, baseH: 0.74, thick: 0.040, phase: 2.2, top: [234, 67, 53],  sideL: [176, 40, 30],  sideR: [206, 52, 42]  }, // 4 managers
-    { d: 3, n: 1, span: 0.20, gap: 0.0,   baseH: 1.03, thick: 0.044, phase: 3.3, top: [66, 133, 244], sideL: [38, 88, 188],  sideR: [50, 110, 218] }, // 1 director
+    { d: 0, n: 4, span: 0.92, gap: 0.044, baseH: 0.14, thick: 0.036, top: [52, 168, 83],  sideL: [34, 124, 60],  sideR: [42, 146, 72],  hex: "#34A853" },
+    { d: 1, n: 3, span: 0.68, gap: 0.050, baseH: 0.45, thick: 0.038, top: [251, 188, 4],  sideL: [194, 134, 0],  sideR: [224, 160, 6],  hex: "#FBBC04" },
+    { d: 2, n: 2, span: 0.44, gap: 0.058, baseH: 0.76, thick: 0.040, top: [234, 67, 53],  sideL: [176, 40, 30],  sideR: [206, 52, 42],  hex: "#EA4335" },
+    { d: 3, n: 1, span: 0.20, gap: 0.0,   baseH: 1.06, thick: 0.044, top: [66, 133, 244], sideL: [38, 88, 188],  sideR: [50, 110, 218], hex: "#4285F4" },
   ];
 
-  // Compact 3-tier version (1 -> 4 -> 9) for crisp small favicon / navbar readability
   const COMPACT_TIERS = [
-    { d: 0, n: 3, span: 0.90, gap: 0.056, baseH: 0.16, thick: 0.048, phase: 0.0, top: [52, 168, 83],  sideL: [34, 124, 60],  sideR: [42, 146, 72]  },
-    { d: 1, n: 2, span: 0.56, gap: 0.068, baseH: 0.54, thick: 0.050, phase: 1.4, top: [251, 188, 4],  sideL: [194, 134, 0],  sideR: [224, 160, 6]  },
-    { d: 2, n: 1, span: 0.25, gap: 0.0,   baseH: 0.90, thick: 0.054, phase: 2.8, top: [66, 133, 244], sideL: [38, 88, 188],  sideR: [50, 110, 218] },
+    { d: 0, n: 3, span: 0.90, gap: 0.058, baseH: 0.16, thick: 0.048, top: [52, 168, 83],  sideL: [34, 124, 60],  sideR: [42, 146, 72],  hex: "#34A853" },
+    { d: 1, n: 2, span: 0.56, gap: 0.070, baseH: 0.55, thick: 0.050, top: [251, 188, 4],  sideL: [194, 134, 0],  sideR: [224, 160, 6],  hex: "#FBBC04" },
+    { d: 2, n: 1, span: 0.25, gap: 0.0,   baseH: 0.92, thick: 0.054, top: [66, 133, 244], sideL: [38, 88, 188],  sideR: [50, 110, 218], hex: "#4285F4" },
+  ];
+
+  // Four asynchronous management channels with mutually prime periods and staggered offsets
+  // edgeGroup 2: d=3 <-> d=2 (4 edges)
+  // edgeGroup 1: d=2 <-> d=1 (9 edges)
+  // edgeGroup 0: d=1 <-> d=0 (16 edges)
+  const CHANNELS = [
+    { eg: 2, seq: [1, 3, 2, 0],               period: 3.1, offset: 0.2,  dir: "down", color: "#4285F4" }, // apex delegates to a d=2 manager
+    { eg: 1, seq: [7, 2, 5, 0, 8, 3, 6, 1],   period: 2.5, offset: 1.15, dir: "down", color: "#EA4335" }, // d=2 manager directs a d=1 lead
+    { eg: 0, seq: [11, 4, 14, 1, 9, 13, 6, 2],period: 2.1, offset: 0.65, dir: "down", color: "#FBBC04" }, // d=1 lead assigns a d=0 worker
+    { eg: 0, seq: [15, 7, 12, 3, 10, 5, 8, 0],period: 2.7, offset: 1.85, dir: "up",   color: "#34A853" }, // d=0 worker reports result upward
+    { eg: 1, seq: [4, 8, 1, 6, 3, 7, 2, 5],   period: 3.7, offset: 2.40, dir: "up",   color: "#34A853" }, // d=1 lead escalates audit upward
   ];
 
   const P = (x, y, h) => [x + y, (x - y) * CY - h];
   const poly = (pts) => "M" + pts.map((p) => p[0].toFixed(4) + " " + p[1].toFixed(4)).join("L") + "Z";
+  const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const smooth = (u) => { const x = clamp01(u); return x * x * (3 - 2 * x); };
+  const bell = (u, c, w) => Math.exp(-(((u - c) / w) ** 2));
 
   function rgb(c, lift) {
     const k = lift || 0;
@@ -37,11 +49,56 @@
     );
   }
 
-  function tierH(T, t, cx, cy) {
-    const breathe = 0.022 * Math.sin(W * t - T.phase * 0.7);
-    const ripple = 0.009 * Math.sin(W * t * 1.4 - (cx + cy) * 2.6 + T.d * 0.9);
-    return T.baseH + breathe + ripple;
+  // Static topology (parent -> child mapping) computed once per mode
+  function buildTopology(compact) {
+    const tiers = compact ? COMPACT_TIERS : FULL_TIERS;
+    const nodeSpecs = [];
+    for (let li = 0; li < tiers.length; li++) {
+      const T = tiers[li];
+      const n = T.n;
+      const start = 0.5 - T.span / 2;
+      const cell = (T.span - (n - 1) * T.gap) / n;
+      const arr = [];
+      for (let j = n - 1; j >= 0; j--) {
+        for (let i = 0; i < n; i++) {
+          const x0 = start + i * (cell + T.gap);
+          const y0 = start + j * (cell + T.gap);
+          const x1 = x0 + cell;
+          const y1 = y0 + cell;
+          arr.push({
+            li, d: T.d, T, i, j, x0, y0, x1, y1,
+            cx: (x0 + x1) / 2,
+            cy: (y0 + y1) / 2,
+            order: (x0 + x1) / 2 - (y0 + y1) / 2,
+          });
+        }
+      }
+      arr.sort((a, b) => a.order - b.order);
+      arr.forEach((nd, idx) => { nd.idx = idx; });
+      nodeSpecs.push(arr);
+    }
+
+    const edgeSpecs = [];
+    for (let li = 0; li < nodeSpecs.length - 1; li++) {
+      const children = nodeSpecs[li];
+      const parents = nodeSpecs[li + 1];
+      const segs = [];
+      for (const ch of children) {
+        let best = parents[0];
+        let bestD = Infinity;
+        for (const pa of parents) {
+          const dist = (ch.cx - pa.cx) ** 2 + (ch.cy - pa.cy) ** 2;
+          if (dist < bestD) { bestD = dist; best = pa; }
+        }
+        segs.push({ eg: li, parent: best, child: ch });
+      }
+      edgeSpecs.push(segs);
+    }
+    return { tiers, nodeSpecs, edgeSpecs };
   }
+
+  const TOPO_FULL = buildTopology(false);
+  const TOPO_COMPACT = buildTopology(true);
 
   function floorLines(m) {
     const out = [];
@@ -53,7 +110,7 @@
   }
 
   function box(floor, compact) {
-    const topH = compact ? 0.97 : 1.11;
+    const topH = compact ? 1.00 : 1.16;
     const topP = P(0.40, 0.60, topH);
     const botP = P(1, 0, 0);
     const padX = 0.09;
@@ -63,125 +120,112 @@
     return [-padX, minY, 2 + 2 * padX, maxY - minY];
   }
 
-  // Compute all discrete agent cubes + hierarchical management edges at time t
   function frame(t, compact) {
-    const tiers = compact ? COMPACT_TIERS : FULL_TIERS;
-    const layerNodes = [];
+    const topo = compact ? TOPO_COMPACT : TOPO_FULL;
+    // Per-node lift and glow accumulators from asynchronous interaction channels
+    const liftMap = topo.nodeSpecs.map((arr) => new Float32Array(arr.length));
+    const glowMap = topo.nodeSpecs.map((arr) => new Float32Array(arr.length));
+    // Per-edge active highlight state
+    const activeEdge = topo.edgeSpecs.map((arr) => arr.map(() => ({ strength: 0, color: null })));
+    const activeChannels = [];
 
-    for (const T of tiers) {
-      const n = T.n;
-      const start = 0.5 - T.span / 2;
-      const cell = (T.span - (n - 1) * T.gap) / n;
-      const nodes = [];
+    if (!compact) {
+      for (const ch of CHANNELS) {
+        const segs = topo.edgeSpecs[ch.eg];
+        const cycle = (t + ch.offset) / ch.period;
+        const step = Math.floor(cycle);
+        const u = cycle - step; // 0..1 within this interaction
+        const eIdx = ch.seq[((step % ch.seq.length) + ch.seq.length) % ch.seq.length] % segs.length;
+        const seg = segs[eIdx];
 
-      for (let j = n - 1; j >= 0; j--) {
-        for (let i = 0; i < n; i++) {
-          const x0 = start + i * (cell + T.gap);
-          const y0 = start + j * (cell + T.gap);
-          const x1 = x0 + cell;
-          const y1 = y0 + cell;
-          const cx = (x0 + x1) / 2;
-          const cy = (y0 + y1) / 2;
-          const h = tierH(T, t, cx, cy);
-          const hb = h - T.thick;
+        // Smooth envelope for edge visibility & sender/receiver levitation
+        const edgeEnv = smooth(u / 0.16) * smooth((1 - u) / 0.16);
+        const sendEnv = bell(u, 0.22, 0.18);
+        const recvEnv = bell(u, 0.78, 0.18);
+        const pLift = ch.dir === "down" ? sendEnv : recvEnv;
+        const cLift = ch.dir === "down" ? recvEnv : sendEnv;
 
-          const shimmer = 0.07 * Math.sin(W * t * 1.3 - (cx + cy) * 3.1 + T.d * 0.7);
-          const hi = 0.18 + 0.09 * (1 - cx) + 0.07 * cy + shimmer;
-          const lo = -0.05 + 0.04 * (1 - cx) - 0.04 * (1 - cy) + shimmer * 0.4;
-          const pHi = P(x0, y1, h);
-          const pLo = P(x1, y0, h);
+        liftMap[seg.parent.li][seg.parent.idx] = Math.max(liftMap[seg.parent.li][seg.parent.idx], pLift);
+        glowMap[seg.parent.li][seg.parent.idx] = Math.max(glowMap[seg.parent.li][seg.parent.idx], pLift);
+        liftMap[seg.child.li][seg.child.idx] = Math.max(liftMap[seg.child.li][seg.child.idx], cLift);
+        glowMap[seg.child.li][seg.child.idx] = Math.max(glowMap[seg.child.li][seg.child.idx], cLift);
 
-          nodes.push({
-            d: T.d,
-            i,
-            j,
-            cx,
-            cy,
-            h,
-            hb,
-            topCenter: P(cx, cy, h),
-            botCenter: P(cx, cy, hb),
-            top: poly([P(x0, y0, h), P(x1, y0, h), P(x1, y1, h), P(x0, y1, h)]),
-            wallL: poly([P(x0, y0, h), P(x1, y0, h), P(x1, y0, hb), P(x0, y0, hb)]),
-            wallR: poly([P(x1, y0, h), P(x1, y1, h), P(x1, y1, hb), P(x1, y0, hb)]),
-            wallLFill: rgb(T.sideL, 0),
-            wallRFill: rgb(T.sideR, 0.05),
-            g: [pHi[0], pHi[1], pLo[0], pLo[1]],
-            c: [rgb(T.top, hi), rgb(T.top, lo)],
-            // Painter's order: draw far-back nodes first (smaller cx - cy first)
-            order: cx - cy,
-          });
+        if (edgeEnv > activeEdge[ch.eg][eIdx].strength) {
+          activeEdge[ch.eg][eIdx] = { strength: edgeEnv, color: ch.color };
         }
+        const travel = smooth((u - 0.14) / 0.68);
+        const pktOp = smooth((u - 0.12) / 0.08) * smooth((0.86 - u) / 0.08);
+        activeChannels.push({ ch, seg, travel, pktOp });
       }
-      nodes.sort((a, b) => a.order - b.order);
-      layerNodes.push(nodes);
     }
 
-    // Build clean parent -> child management edges between adjacent tiers (nearest parent by (cx, cy))
-    const edgeGroups = [];
-    for (let li = 0; li < layerNodes.length - 1; li++) {
-      const children = layerNodes[li];
-      const parents = layerNodes[li + 1];
-      const segs = [];
-      for (const ch of children) {
-        let best = parents[0];
-        let bestD = Infinity;
-        for (const pa of parents) {
-          const dist = (ch.cx - pa.cx) ** 2 + (ch.cy - pa.cy) ** 2;
-          if (dist < bestD) {
-            bestD = dist;
-            best = pa;
-          }
-        }
-        segs.push({ a: best.botCenter, b: ch.topCenter, parent: best, child: ch });
-      }
-      edgeGroups.push(segs);
-    }
+    // Compute exact 3D isometric polygons for every agent node
+    const layerNodes = topo.nodeSpecs.map((arr, li) =>
+      arr.map((nd, idx) => {
+        const T = nd.T;
+        const idle = 0.011 * Math.sin((PI2 / 6.4) * t - T.d * 0.85 - (nd.cx + nd.cy) * 1.4);
+        const actLift = 0.036 * liftMap[li][idx];
+        const glow = glowMap[li][idx];
+        const h = T.baseH + idle + actLift;
+        const hb = h - T.thick;
 
-    // Two subtle glowing delegation / report pulses gliding along a clean root->leaf chain
-    const pulses = [];
-    if (!compact && edgeGroups.length === 3) {
-      const phase = (((t % PERIOD) + PERIOD) % PERIOD) / PERIOD;
-      const chainDown = [
-        edgeGroups[2][1], // d=3 -> front-right d=2
-        edgeGroups[1][4], // d=2 -> d=1
-        edgeGroups[0][6], // d=1 -> d=0
-      ].filter(Boolean);
-      const chainUp = [
-        edgeGroups[0][9],
-        edgeGroups[1][5],
-        edgeGroups[2][2],
-      ].filter(Boolean);
+        const hi = 0.16 + 0.08 * (1 - nd.cx) + 0.06 * nd.cy + 0.22 * glow;
+        const lo = -0.06 + 0.04 * (1 - nd.cx) - 0.04 * (1 - nd.cy) + 0.14 * glow;
+        const pHi = P(nd.x0, nd.y1, h);
+        const pLo = P(nd.x1, nd.y0, h);
 
-      const sampleChain = (chain, u, reverse) => {
-        const total = chain.length;
-        const pos = Math.min(total - 0.0001, u * total);
-        const idx = Math.floor(pos);
-        const frac = pos - idx;
-        const seg = chain[idx];
-        const p0 = reverse ? seg.b : seg.a;
-        const p1 = reverse ? seg.a : seg.b;
-        return [p0[0] + (p1[0] - p0[0]) * frac, p0[1] + (p1[1] - p0[1]) * frac];
+        return {
+          topCenter: P(nd.cx, nd.cy, h),
+          botCenter: P(nd.cx, nd.cy, hb),
+          top: poly([P(nd.x0, nd.y0, h), P(nd.x1, nd.y0, h), P(nd.x1, nd.y1, h), P(nd.x0, nd.y1, h)]),
+          wallL: poly([P(nd.x0, nd.y0, h), P(nd.x1, nd.y0, h), P(nd.x1, nd.y0, hb), P(nd.x0, nd.y0, hb)]),
+          wallR: poly([P(nd.x1, nd.y0, h), P(nd.x1, nd.y1, h), P(nd.x1, nd.y1, hb), P(nd.x1, nd.y0, hb)]),
+          wallLFill: rgb(T.sideL, 0.10 * glow),
+          wallRFill: rgb(T.sideR, 0.05 + 0.12 * glow),
+          g: [pHi[0], pHi[1], pLo[0], pLo[1]],
+          c: [rgb(T.top, hi), rgb(T.top, lo)],
+          glow,
+        };
+      })
+    );
+
+    const edgeGroups = topo.edgeSpecs.map((segs, eg) =>
+      segs.map((seg, ei) => {
+        const pa = layerNodes[seg.parent.li][seg.parent.idx];
+        const ch = layerNodes[seg.child.li][seg.child.idx];
+        const st = activeEdge[eg][ei];
+        return {
+          a: pa.botCenter,
+          b: ch.topCenter,
+          strength: st.strength,
+          color: st.color,
+        };
+      })
+    );
+
+    const pulses = activeChannels.map(({ ch, seg, travel, pktOp }) => {
+      const pa = layerNodes[seg.parent.li][seg.parent.idx].botCenter;
+      const ca = layerNodes[seg.child.li][seg.child.idx].topCenter;
+      const p0 = ch.dir === "down" ? pa : ca;
+      const p1 = ch.dir === "down" ? ca : pa;
+      return {
+        p: [p0[0] + (p1[0] - p0[0]) * travel, p0[1] + (p1[1] - p0[1]) * travel],
+        fill: ch.color,
+        op: pktOp,
+        r: 0.020,
       };
-      if (chainDown.length === 3) {
-        pulses.push({ p: sampleChain(chainDown, phase, false), fill: "#4285F4", r: 0.021 });
-      }
-      if (chainUp.length === 3) {
-        pulses.push({ p: sampleChain(chainUp, (phase + 0.5) % 1, true), fill: "#34A853", r: 0.021 });
-      }
-    }
+    });
 
     return { layerNodes, edgeGroups, pulses };
   }
 
-  // Static SVG string for favicon.svg and og.png
   function svgText(t, o) {
     o = Object.assign(
-      { floor: true, compact: false, stroke: "#1c1b19", sw: 0.009, floorStroke: "#c2beb4", fsw: 0.0055, edgeStroke: "#8f8b82", esw: 0.007, id: "ad", pulses: true },
+      { floor: true, compact: false, stroke: "#1c1b19", sw: 0.0085, floorStroke: "#cac6bc", fsw: 0.005, edgeStroke: "#8c8981", esw: 0.006, id: "ad", pulses: true },
       o
     );
     const vb = box(o.floor, o.compact);
-    const fr = frame(t == null ? 1.0 : t, o.compact);
+    const fr = frame(t == null ? 1.45 : t, o.compact);
     let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.map((v) => v.toFixed(3)).join(" ")}"><defs>`;
     let gi = 0;
     for (const nodes of fr.layerNodes) {
@@ -200,7 +244,6 @@
         "</g>";
     }
 
-    // Interleave layers & management connectors bottom-up for authentic 3D depth occlusion!
     gi = 0;
     for (let li = 0; li < fr.layerNodes.length; li++) {
       const nodes = fr.layerNodes[li];
@@ -211,17 +254,22 @@
       }
       s += "</g>";
       if (li < fr.edgeGroups.length) {
-        s += `<g stroke="${o.edgeStroke}" stroke-width="${o.esw}" stroke-linecap="round" opacity="0.68">`;
+        s += `<g stroke-linecap="round">`;
         for (const seg of fr.edgeGroups[li]) {
-          s += `<line x1="${seg.a[0].toFixed(4)}" y1="${seg.a[1].toFixed(4)}" x2="${seg.b[0].toFixed(4)}" y2="${seg.b[1].toFixed(4)}"/>`;
+          const act = seg.strength > 0.08 && seg.color;
+          const col = act ? seg.color : o.edgeStroke;
+          const sw = act ? o.esw * (1 + 1.65 * seg.strength) : o.esw;
+          const op = act ? 0.35 + 0.62 * seg.strength : 0.28;
+          s += `<line x1="${seg.a[0].toFixed(4)}" y1="${seg.a[1].toFixed(4)}" x2="${seg.b[0].toFixed(4)}" y2="${seg.b[1].toFixed(4)}" stroke="${col}" stroke-width="${sw.toFixed(4)}" opacity="${op.toFixed(2)}"/>`;
         }
         s += "</g>";
       }
     }
     if (o.pulses && fr.pulses.length) {
       for (const pu of fr.pulses) {
-        s += `<circle cx="${pu.p[0].toFixed(4)}" cy="${pu.p[1].toFixed(4)}" r="${(pu.r * 1.8).toFixed(4)}" fill="${pu.fill}" opacity="0.22"/>`;
-        s += `<circle cx="${pu.p[0].toFixed(4)}" cy="${pu.p[1].toFixed(4)}" r="${pu.r.toFixed(4)}" fill="${pu.fill}" stroke="#ffffff" stroke-width="0.007"/>`;
+        if (pu.op <= 0.04) continue;
+        s += `<circle cx="${pu.p[0].toFixed(4)}" cy="${pu.p[1].toFixed(4)}" r="${(pu.r * 2.1).toFixed(4)}" fill="${pu.fill}" opacity="${(0.24 * pu.op).toFixed(2)}"/>`;
+        s += `<circle cx="${pu.p[0].toFixed(4)}" cy="${pu.p[1].toFixed(4)}" r="${pu.r.toFixed(4)}" fill="${pu.fill}" stroke="#ffffff" stroke-width="0.007" opacity="${pu.op.toFixed(2)}"/>`;
       }
     }
     s += "</svg>";
@@ -230,7 +278,7 @@
 
   let uid = 0;
   function mount(host, o) {
-    o = Object.assign({ floor: true, compact: false, sw: 0.78, still: false, time: 1.0, pulses: true }, o);
+    o = Object.assign({ floor: true, compact: false, sw: 0.78, still: false, time: 1.45, pulses: true }, o);
     if (!host) return null;
     const NS = "http://www.w3.org/2000/svg";
     let svg = host;
@@ -290,7 +338,7 @@
     const pulseEls =
       o.pulses && init.pulses.length
         ? init.pulses.map((pu) => ({
-            halo: mk("circle", { r: pu.r * 1.85, fill: pu.fill, opacity: 0.22 }, pulseG),
+            halo: mk("circle", { r: pu.r * 2.1, fill: pu.fill }, pulseG),
             dot: mk("circle", { r: pu.r, fill: pu.fill, stroke: "#ffffff", "stroke-width": 0.007 }, pulseG),
           }))
         : [];
@@ -302,7 +350,9 @@
         nodes.forEach((n, ni) => {
           const p = parts[ni];
           p.wallL.setAttribute("d", n.wallL);
+          p.wallL.setAttribute("fill", n.wallLFill);
           p.wallR.setAttribute("d", n.wallR);
+          p.wallR.setAttribute("fill", n.wallRFill);
           p.top.setAttribute("d", n.top);
           p.lg.setAttribute("x1", n.g[0]);
           p.lg.setAttribute("y1", n.g[1]);
@@ -315,18 +365,33 @@
       fr.edgeGroups.forEach((segs, ei) => {
         const lines = edgeParts[ei];
         segs.forEach((seg, si) => {
-          lines[si].setAttribute("x1", seg.a[0]);
-          lines[si].setAttribute("y1", seg.a[1]);
-          lines[si].setAttribute("x2", seg.b[0]);
-          lines[si].setAttribute("y2", seg.b[1]);
+          const ln = lines[si];
+          ln.setAttribute("x1", seg.a[0]);
+          ln.setAttribute("y1", seg.a[1]);
+          ln.setAttribute("x2", seg.b[0]);
+          ln.setAttribute("y2", seg.b[1]);
+          if (seg.strength > 0.05 && seg.color) {
+            ln.style.stroke = seg.color;
+            ln.style.strokeWidth = (0.75 + 1.45 * seg.strength).toFixed(2) + "px";
+            ln.style.opacity = (0.28 + 0.68 * seg.strength).toFixed(2);
+          } else {
+            ln.style.stroke = "";
+            ln.style.strokeWidth = "";
+            ln.style.opacity = "";
+          }
         });
       });
       if (o.pulses && pulseEls.length) {
         fr.pulses.forEach((pu, i) => {
-          pulseEls[i].halo.setAttribute("cx", pu.p[0]);
-          pulseEls[i].halo.setAttribute("cy", pu.p[1]);
-          pulseEls[i].dot.setAttribute("cx", pu.p[0]);
-          pulseEls[i].dot.setAttribute("cy", pu.p[1]);
+          const el = pulseEls[i];
+          el.halo.setAttribute("cx", pu.p[0]);
+          el.halo.setAttribute("cy", pu.p[1]);
+          el.halo.setAttribute("fill", pu.fill);
+          el.halo.setAttribute("opacity", (0.24 * pu.op).toFixed(2));
+          el.dot.setAttribute("cx", pu.p[0]);
+          el.dot.setAttribute("cy", pu.p[1]);
+          el.dot.setAttribute("fill", pu.fill);
+          el.dot.setAttribute("opacity", pu.op.toFixed(2));
         });
       }
     }

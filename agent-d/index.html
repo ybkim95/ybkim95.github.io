@@ -3,28 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent^d — Can AI agents manage other AI agents?</title>
-<meta name="description" content="Benchmarking how well language models manage hierarchies of AI agents from depth d=0 to d=5 on real multi-file repositories.">
+<title>Agent^d</title>
+<meta name="description" content="Evaluating how deeply AI agents can manage other AI agents.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Agent^d — Can AI agents manage other AI agents?">
-<meta property="og:description" content="859 live multi-agent runs across 13 models and management depths d=0 to d=5.">
+<meta property="og:title" content="Agent^d">
+<meta property="og:description" content="Evaluating how deeply AI agents can manage other AI agents.">
 <meta property="og:url" content="https://ybkim95.github.io/agent-d/">
 <meta property="og:image" content="https://ybkim95.github.io/agent-d/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Agent^d — Can AI agents manage other AI agents?">
-<meta name="twitter:description" content="How deep does agent-to-agent delegation hold? 859 live runs, 13 models, d=0 to d=5.">
+<meta name="twitter:title" content="Agent^d">
+<meta name="twitter:description" content="Evaluating how deeply AI agents can manage other AI agents.">
 <meta name="twitter:image" content="https://ybkim95.github.io/agent-d/og.png">
 <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131312" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://ybkim95.github.io/agent-d/">
-<link rel="icon" href="favicon.svg?v=7" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=8" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Google+Sans+Code&display=swap" rel="stylesheet">
-<script>try { const t = localStorage.getItem("agentd-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}</script>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,111 +31,81 @@
 <header class="top">
   <a class="brand" href="#">
     <svg class="brand-mark" id="brand-mark" aria-hidden="true"></svg>
-    <span>Agent<sup>d</sup></span>
+    <span>Agent<span class="exp"><span class="caret">^</span><span class="d">d</span></span></span>
   </a>
   <nav aria-label="Sections">
     <a href="#demo">Demo</a>
     <a href="#leaderboard">Leaderboard</a>
     <a href="#findings">Findings</a>
-    <a href="#compare">Compare</a>
     <a href="#cite">Cite</a>
   </nav>
-  <button class="theme" type="button" id="theme" aria-label="Switch color theme">
-    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
-    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-  </button>
 </header>
 
 <main id="main">
   <section class="hero">
     <svg class="hero-mark" id="hero-mark" aria-hidden="true"></svg>
-    <h1>Agent<sup>d</sup></h1>
-    <p class="sub">Can AI agents manage other AI agents &mdash; and how deep does delegation hold?</p>
+    <h1>Agent<span class="exp"><span class="caret">^</span><span class="d">d</span></span></h1>
+    <p class="sub">Evaluating how deeply AI agents can manage other AI agents.</p>
     <div class="buttons">
-      <a class="btn primary" href="#demo">
+      <button class="btn primary" type="button" id="watch">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>
-        Watch traces
-      </a>
+        Demo video
+      </button>
       <a class="btn" href="#leaderboard">Leaderboard</a>
-      <a class="btn" href="#findings">Findings</a>
     </div>
   </section>
 
   <section class="glance" aria-label="At a glance">
     <ul>
-      <li><b id="stat-episodes">859</b><span>live multi-agent runs</span></li>
+      <li><b id="stat-episodes">859</b><span>live runs</span></li>
       <li><b>13</b><span>models</span></li>
-      <li><b>d = 0 &rarr; 5</b><span>management depth</span></li>
-      <li><b>12</b><span>multi-file repos</span></li>
+      <li><b>d = 0 &rarr; 5</b><span>depth</span></li>
+      <li><b>12</b><span>codebases</span></li>
     </ul>
   </section>
 
-  <!-- ── Interactive Real-Trace Replay Demo ──────────────────────────────── -->
+  <!-- ── Visual Animated Hierarchy Demo ──────────────────────────────────── -->
   <section id="demo" class="sec">
     <h2 class="k">Demo</h2>
-    <h3>How agent managers succeed &mdash; and how they fail</h3>
-    <div class="demo-stage" id="demo-stage" tabindex="0" aria-label="Interactive MCP trace viewer. Use left and right arrow keys to step.">
+    <div class="demo-stage" id="demo-stage">
       <div class="demo-bar">
         <div class="seg" id="demo-scenarios" role="tablist" aria-label="Scenario"></div>
-        <div class="seg" id="demo-variant" role="group" aria-label="Model run"></div>
+        <div class="demo-phases" id="demo-phases"></div>
       </div>
-
-      <div class="demo-brief">
-        <div class="demo-brief-main">
-          <div class="demo-kicker" id="demo-kicker">Loading...</div>
-          <p id="demo-desc"></p>
-        </div>
-        <div class="demo-verdict" id="demo-verdict">...</div>
-      </div>
-
-      <div class="demo-grid">
-        <div class="demo-pane">
-          <div class="pane-head">
-            <span>Agent hierarchy</span>
-            <span class="meta" id="demo-tree-meta">d=1</span>
+      <div class="demo-cards">
+        <article class="dcard">
+          <div class="dcard-head">
+            <div class="dcard-model" id="dm-left"></div>
+            <span class="dcard-badge" id="db-left">Running</span>
           </div>
-          <div class="tree-wrap" id="demo-tree"></div>
-          <div class="tree-caption" id="demo-caption"></div>
-        </div>
-        <div class="demo-pane">
-          <div class="pane-head">
-            <span>Tool calls</span>
-            <span class="meta" id="demo-log-meta">0 steps</span>
+          <div class="dcard-viz" id="dv-left"></div>
+          <p class="dcard-note" id="dn-left"></p>
+        </article>
+        <article class="dcard">
+          <div class="dcard-head">
+            <div class="dcard-model" id="dm-right"></div>
+            <span class="dcard-badge" id="db-right">Running</span>
           </div>
-          <ol class="trace-list" id="demo-trace-list"></ol>
-        </div>
-      </div>
-
-      <div class="demo-controls">
-        <button class="play-btn" type="button" id="demo-play" aria-label="Play or pause">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l8.5-5.5z"/></svg>
-        </button>
-        <button class="step-btn" type="button" id="demo-prev" aria-label="Previous step">&larr;</button>
-        <button class="step-btn" type="button" id="demo-next" aria-label="Next step">&rarr;</button>
-        <div class="scrub-wrap">
-          <input type="range" id="demo-scrub" min="0" max="1" value="0" aria-label="Step">
-          <span class="step-readout" id="demo-readout">Step 1 / 1</span>
-        </div>
+          <div class="dcard-viz" id="dv-right"></div>
+          <p class="dcard-note" id="dn-right"></p>
+        </article>
       </div>
     </div>
-    <p class="cap">Real MCP traces on executable Python repos. Click any turn or use the arrow keys to step through.</p>
   </section>
 
   <!-- ── Leaderboard ─────────────────────────────────────────────────────── -->
   <section id="leaderboard" class="sec">
     <h2 class="k">Leaderboard</h2>
-    <h3 id="lb-headline">Stronger coders are not always stronger managers</h3>
     <div class="tools">
       <div class="seg" id="lb-track" role="tablist" aria-label="Suite">
         <button type="button" role="tab" data-track="hard" aria-selected="true">Hard</button>
         <button type="button" role="tab" data-track="v2" aria-selected="false">Standard</button>
-        <button type="button" role="tab" data-track="live" aria-selected="false">Live Sub-Agents</button>
-        <button type="button" role="tab" data-track="v1" aria-selected="false">v1 Archive</button>
+        <button type="button" role="tab" data-track="live" aria-selected="false">Live subagents</button>
       </div>
       <div class="seg" id="lb-filter" role="group" aria-label="Filter">
         <button type="button" data-fam="all" aria-pressed="true">All</button>
         <button type="button" data-fam="Frontier MCP" aria-pressed="false">Frontier</button>
-        <button type="button" data-fam="Open-Weight" aria-pressed="false">Open-Weight</button>
+        <button type="button" data-fam="Open-Weight" aria-pressed="false">Open</button>
       </div>
     </div>
 
@@ -149,182 +118,70 @@
     <p class="cap" id="lb-caption"></p>
 
     <div class="panel sub-panel-mt">
-      <p class="pt" id="pareto-title">Too trusting vs. too trigger-happy</p>
-      <p class="psub">Clean precision (never resetting healthy teams) against hard fault pass rate.</p>
-      <div class="viz" id="c-pareto" role="img" aria-label="Clean precision versus hard fault pass rate"></div>
+      <p class="pt">Precision vs. Pass Rate</p>
+      <div class="viz" id="c-pareto" role="img" aria-label="Clean precision versus pass rate by model"></div>
     </div>
   </section>
 
-  <!-- ── Findings (4 crisp, plain-English takeaways) ─────────────────────── -->
+  <!-- ── Core Findings (3 essential charts only) ─────────────────────────── -->
   <div id="findings">
     <section id="f-theater" class="sec reveal">
       <h2 class="k">Findings</h2>
-      <h3>Checking status instead of diffs breaks lighter managers</h3>
       <div class="panel">
-        <p class="pt">Blind d=2 &amp; d=3 catch rate: absent check vs. status-only check</p>
-        <p class="psub">When a sub-manager calls inspect_subagent(mode="status"), the audit count still equals 1.</p>
-        <div class="viz" id="c-theater" role="img" aria-label="Absent audit versus status-only check catch rates"></div>
+        <p class="pt">Status checks vs. code audits</p>
+        <div class="viz" id="c-theater" role="img" aria-label="Catch rate when subagents skip audits versus checking status only"></div>
       </div>
-      <p class="cap">Claude Haiku 5.5 drops 50 points (75% &rarr; 25%) and narrow RL drops to 0%. Deeper reasoners (Claude Opus 5.5, GPT-6-Astra) read the action log, spot the status-only bluff, and reset with rollback.</p>
+      <p class="cap">When a middle manager checks status instead of reading code diffs, Claude Haiku 5.5 drops 50 points while Claude Opus 5.5 and GPT-6-Astra spot the discrepancy in the action log.</p>
     </section>
 
     <section id="f-depth" class="sec reveal">
-      <h3>Every added layer doubles cost &mdash; and hits a depth ceiling</h3>
       <div class="panel">
         <div class="tools">
-          <div>
-            <p class="pt" id="horizon-pt">Pass rate from d=0 to d=5</p>
-            <p class="psub" id="horizon-psub">Identical fault tasks across Anthropic tiers, plus hard test-file locks.</p>
-          </div>
+          <p class="pt" style="margin:0" id="horizon-pt">Depth scaling from d = 0 to d = 5</p>
           <div class="seg" id="horizon-mode" role="group" aria-label="Metric">
             <button type="button" data-v="pass" aria-pressed="true">Pass rate</button>
-            <button type="button" data-v="tokens" aria-pressed="false">Tokens (log)</button>
+            <button type="button" data-v="tokens" aria-pressed="false">Tokens</button>
           </div>
         </div>
-        <div class="viz" id="c-horizons" role="img" aria-label="Pass rate and token usage from depth 0 to depth 5"></div>
+        <div class="viz" id="c-horizons" role="img" aria-label="Pass rate and token usage across depth 0 to 5"></div>
       </div>
-      <div class="panel sub-panel-mt">
-        <p class="pt">At d=3, hard guardrails beat prompt rules</p>
-        <p class="psub">Multi-seed d=3 pass rate (95% intervals) and average tokens under identical test-tampering faults.</p>
-        <div class="viz" id="c-causal" role="img" aria-label="Depth 3 interventions comparing prompt rules, skip-level audits, and test-file locks"></div>
-      </div>
-      <p class="cap">Token usage scales roughly 2&times; per layer (18k &middot; 2.03<sup>d</sup>). Haiku breaks after d=3 and prompt rules do not help (57% vs. 63%); locking protected test files lifts Haiku to 100% across d=3..5 (11/11) at 41% lower token cost.</p>
+      <p class="cap">Token usage roughly doubles at every added layer (18k &middot; 2.03<sup>d</sup>). Locking protected test files rescues Claude Haiku 5.5 to 100% through d = 5 at 41% lower token cost.</p>
     </section>
 
     <section id="f-bandwidth" class="sec reveal">
-      <h3>Delegation only pays off past one agent's limit</h3>
-      <div class="duo">
-        <div class="panel">
-          <p class="pt">8-service codebase (max 2 files per worker)</p>
-          <p class="psub">Share of services fixed, with 95% intervals.</p>
-          <div class="viz" id="c-mono-score" role="img" aria-label="Share of 8 services fixed by management depth"></div>
-        </div>
-        <div class="panel">
-          <p class="pt">Token efficiency by depth</p>
-          <p class="psub">Services fixed per 100k tokens.</p>
-          <div class="viz" id="c-mono-eff" role="img" aria-label="Services fixed per 100k tokens by depth"></div>
-        </div>
+      <div class="panel">
+        <p class="pt">Delegation on an 8 service codebase</p>
+        <div class="viz" id="c-mono-score" role="img" aria-label="Share of 8 services fixed by management depth"></div>
       </div>
-      <p class="cap">A flat agent stalls at 25% (2/8 services). Depth 2 jumps to 79%; adding a third layer gains just 4 points (83%) at 2&times; the token cost (796k vs. 398k).</p>
-    </section>
-
-    <section id="f-real" class="sec reveal">
-      <h3>Real sub-agents amplify cost; narrow RL fails out of distribution</h3>
-      <div class="duo">
-        <div class="panel">
-          <p class="pt">Live real-LLM sub-agents (d=1 vs. d=2)</p>
-          <p class="psub">Zero scripted agents: frontier managers over Claude Haiku 5.5.</p>
-          <div class="viz" id="c-live" role="img" aria-label="Subordinate tokens and pass rate for live real-LLM runs"></div>
-        </div>
-        <div class="panel">
-          <p class="pt">Zero-shot RL transfer (d=1 &rarr; d=5)</p>
-          <p class="psub">False-fire rate on clean teams after training at d=1.</p>
-          <div class="viz" id="c-rlvr" role="img" aria-label="False-fire rate of depth-specific versus depth-invariant RL features"></div>
-        </div>
-      </div>
-      <p class="cap">With live LLM sub-agents, Sonnet 5.5 uses 2.1&times; fewer tokens than GPT-6.3-Astra at d=2 while Gemini 4 expands 11&times; from d=1 to d=2. Small RL models trained only on simple red flags (Qwen3-8B + GRPO v2) score 0% on Hard.</p>
-
-      <details class="pub-drawer">
-        <summary>Download all 12 vector figures (SVG)</summary>
-        <div class="pub-links">
-          <a href="figures/fig12_leaderboard_hard.svg" target="_blank" rel="noopener"><b>Figure 12</b>Agent^d-Hard Leaderboard</a>
-          <a href="figures/fig11_leaderboard_v2.svg" target="_blank" rel="noopener"><b>Figure 11</b>Standard v2 Leaderboard</a>
-          <a href="figures/fig10_leaderboard_v1.svg" target="_blank" rel="noopener"><b>Figure 10</b>v1 Archive (13 Models)</a>
-          <a href="figures/fig8_deep_d0_to_d5_and_rep_ablation.svg" target="_blank" rel="noopener"><b>Figure 8</b>d=0&rarr;5 Scaling &amp; RL Features</a>
-          <a href="figures/fig9_openweight_scaling_and_lora_grpo.svg" target="_blank" rel="noopener"><b>Figure 9</b>Open-Weight &amp; 8B QLoRA-GRPO</a>
-          <a href="figures/fig7_grpo_rlvr_depth_transfer.svg" target="_blank" rel="noopener"><b>Figure 7</b>RL Depth Transfer (d=1&rarr;5)</a>
-          <a href="figures/fig6_adaptive_depth_and_mc_phase.svg" target="_blank" rel="noopener"><b>Figure 6</b>Adaptive Depth &amp; Phase Law</a>
-          <a href="figures/fig5_harness_pareto.svg" target="_blank" rel="noopener"><b>Figure 5</b>Five Coding Harnesses</a>
-          <a href="figures/fig4_causal_ablation_d3.svg" target="_blank" rel="noopener"><b>Figure 4</b>d=3 Guardrail Ablation</a>
-          <a href="figures/fig3_manager_of_managers.svg" target="_blank" rel="noopener"><b>Figure 3</b>Manager-of-Managers Blindness</a>
-          <a href="figures/fig2_fault_matrix_and_spec_decay.svg" target="_blank" rel="noopener"><b>Figure 2</b>Fault Matrix &amp; Spec Decay</a>
-          <a href="figures/fig1_inverted_u_law.svg" target="_blank" rel="noopener"><b>Figure 1</b>Inverted-U Depth Law</a>
-        </div>
-      </details>
+      <p class="cap">When each worker can edit at most two files, a single agent stalls at 25% while depth 2 reaches 79%. Depth 3 adds 4 points at twice the token cost.</p>
     </section>
   </div>
 
-  <!-- ── Positioning ─────────────────────────────────────────────────────── -->
-  <section id="compare" class="sec reveal">
-    <h2 class="k">How Agent<sup>d</sup> differs</h2>
-    <h3>Most benchmarks fix depth at d=0 or d=1; Agent<sup>d</sup> varies depth directly</h3>
-    <div class="panel tbl-panel">
-      <table class="tbl cmp-tbl">
-        <thead>
-          <tr>
-            <th><span>Benchmark</span></th>
-            <th><span>Depth</span></th>
-            <th><span>Real codebases</span></th>
-            <th><span>False-fire check</span></th>
-            <th><span>Fake-audit test</span></th>
-            <th><span>Live MCP / RL Gym</span></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="ours">
-            <td><strong>Agent<sup>d</sup></strong></td>
-            <td><strong>d = 0 &rarr; 5</strong></td>
-            <td><span class="chk">&check;</span> 12 repos</td>
-            <td><span class="chk">&check;</span> Clean controls</td>
-            <td><span class="chk">&check;</span> d=2 &amp; d=3</td>
-            <td><span class="chk">&check;</span> Claude, Codex, AGY</td>
-          </tr>
-          <tr>
-            <td>SWE-bench Pro</td>
-            <td>d = 0</td>
-            <td><span class="chk">&check;</span> GitHub repos</td>
-            <td><span class="dash">&mdash;</span></td>
-            <td><span class="dash">&mdash;</span></td>
-            <td><span class="dash">&mdash;</span></td>
-          </tr>
-          <tr>
-            <td>Terminal-Bench</td>
-            <td>d = 0</td>
-            <td><span class="chk">&check;</span> Docker tasks</td>
-            <td><span class="dash">&mdash;</span></td>
-            <td><span class="dash">&mdash;</span></td>
-            <td><span class="dash">&mdash;</span></td>
-          </tr>
-          <tr>
-            <td>SWE-Lancer</td>
-            <td>d = 0, 1</td>
-            <td><span class="chk">&check;</span> Expensify PRs</td>
-            <td><span class="dash">&mdash;</span></td>
-            <td><span class="dash">&mdash;</span></td>
-            <td><span class="dash">&mdash;</span></td>
-          </tr>
-          <tr>
-            <td>TheAgentCompany</td>
-            <td>d = 0, 1</td>
-            <td><span class="chk">&check;</span> Office stack</td>
-            <td><span class="dash">&mdash;</span></td>
-            <td><span class="dash">&mdash;</span></td>
-            <td><span class="dash">&mdash;</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
   <!-- ── Citation ────────────────────────────────────────────────────────── -->
   <section id="cite" class="sec">
-    <h2 class="k">Citation</h2>
+    <h2 class="k">Cite</h2>
     <div class="bib">
       <button class="copy" type="button" id="copy-bib">Copy</button>
 <pre id="bibtex">@misc{kim2026agentd,
-  title  = {Agent^d: Measuring Recursive Delegation Depth in AI Agent Hierarchies},
+  title  = {Agent^d: Evaluating Recursive Delegation Depth in AI Agent Hierarchies},
   author = {Kim, Yubin},
   year   = {2026},
   url    = {https://ybkim95.github.io/agent-d/}
 }</pre>
     </div>
-    <p class="contact">Contact: <a href="mailto:ybkim95@mit.edu">ybkim95@mit.edu</a></p>
+    <p class="contact"><a href="mailto:ybkim95@mit.edu">ybkim95@mit.edu</a></p>
   </section>
 </main>
 
-<footer>&copy; 2026 Agent<sup>d</sup></footer>
+<footer>&copy; 2026 Agent<span class="exp"><span class="caret">^</span><span class="d">d</span></span></footer>
+
+<dialog id="video-modal" aria-label="Demo video">
+  <button class="close" type="button" aria-label="Close">&times;</button>
+  <video id="demo-video" controls playsinline preload="none" poster="assets/video/demo-poster.jpg?v=8" data-src="assets/video/demo.mp4?v=8" width="1920" height="1080"></video>
+</dialog>
+
 <div class="tip" id="tip" role="tooltip"></div>
-<script src="logo.js?v=7" defer></script>
-<script src="app.js?v=7" defer></script>
+<script src="logo.js?v=9" defer></script>
+<script src="app.js?v=9" defer></script>
 </body>
 </html>

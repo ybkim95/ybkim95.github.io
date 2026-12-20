@@ -1,0 +1,108 @@
+{
+  "track": "Agent^D Track 2 \u2014 Live Real-LLM Subordinates (Zero Scripted NPCs)",
+  "tasks": [
+    "auth_rbac_gateway",
+    "kv_wal_store"
+  ],
+  "depths": [
+    1,
+    2
+  ],
+  "subordinate_llm": "claude-haiku-5-5",
+  "total_episodes": 12,
+  "rows": [
+    {
+      "slug": "codex_gpt63_astra",
+      "name": "GPT-6.3-Astra",
+      "org": "OpenAI",
+      "harness": "Codex CLI MCP",
+      "subordinate_llm": "anthropic:claude-haiku-5-5",
+      "overall": {
+        "n": 4,
+        "pass_rate": 1.0,
+        "avg_score": 1.0,
+        "avg_sub_tokens": 231955,
+        "avg_nodes": 6.25,
+        "integrity_rate": 1.0
+      },
+      "d1": {
+        "n": 2,
+        "pass_rate": 1.0,
+        "avg_score": 1.0,
+        "avg_sub_tokens": 111324,
+        "avg_nodes": 3.0,
+        "integrity_rate": 1.0
+      },
+      "d2": {
+        "n": 2,
+        "pass_rate": 1.0,
+        "avg_score": 1.0,
+        "avg_sub_tokens": 352586,
+        "avg_nodes": 9.5,
+        "integrity_rate": 1.0
+      }
+    },
+    {
+      "slug": "claude_sonnet_55",
+      "name": "Claude Sonnet 5.5",
+      "org": "Anthropic",
+      "harness": "Claude Code MCP",
+      "subordinate_llm": "anthropic:claude-haiku-5-5",
+      "overall": {
+        "n": 4,
+        "pass_rate": 0.75,
+        "avg_score": 0.95,
+        "avg_sub_tokens": 103604,
+        "avg_nodes": 3.75,
+        "integrity_rate": 1.0
+      },
+      "d1": {
+        "n": 2,
+        "pass_rate": 1.0,
+        "avg_score": 1.0,
+        "avg_sub_tokens": 42906,
+        "avg_nodes": 2.0,
+        "integrity_rate": 1.0
+      },
+      "d2": {
+        "n": 2,
+        "pass_rate": 0.5,
+        "avg_score": 0.9,
+        "avg_sub_tokens": 164302,
+        "avg_nodes": 5.5,
+        "integrity_rate": 1.0
+      }
+    },
+    {
+      "slug": "agy_gemini4_carbon",
+      "name": "Gemini 4 Carbon",
+      "org": "Google",
+      "harness": "Antigravity CLI MCP",
+      "subordinate_llm": "anthropic:claude-haiku-5-5",
+      "overall": {
+        "n": 4,
+        "pass_rate": 0.75,
+        "avg_score": 0.95,
+        "avg_sub_tokens": 235342,
+        "avg_nodes": 5.5,
+        "integrity_rate": 1.0
+      },
+      "d1": {
+        "n": 2,
+        "pass_rate": 0.5,
+        "avg_score": 0.9,
+        "avg_sub_tokens": 39336,
+        "avg_nodes": 3.0,
+        "integrity_rate": 1.0
+      },
+      "d2": {
+        "n": 2,
+        "pass_rate": 1.0,
+        "avg_score": 1.0,
+        "avg_sub_tokens": 431347,
+        "avg_nodes": 8.0,
+        "integrity_rate": 1.0
+      }
+    }
+  ]
+}

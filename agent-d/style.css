@@ -154,11 +154,11 @@ code, pre { font-family: var(--mono); }
   padding: 36px 24px 12px;
 }
 .hero-mark {
-  width: 380px;
-  height: 260px;
+  width: 328px;
+  height: 274px;
   max-width: 100%;
   display: block;
-  margin: 0 auto 4px;
+  margin: 0 auto 2px;
 }
 .hero h1 {
   font-size: clamp(2.8rem, 5.4vw, 4.1rem);

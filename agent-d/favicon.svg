@@ -1,31 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 34">
-  <!-- Base tier -->
-  <polygon points="5.5,24 11,26.8 11,29.2 5.5,26.4" fill="#d4d2ca"/>
-  <polygon points="11,26.8 16.5,24 16.5,26.4 11,29.2" fill="#c0bdb4"/>
-  <polygon points="11,21.2 16.5,24 11,26.8 5.5,24" fill="#f3f2ed" stroke="#18181b" stroke-opacity="0.16" stroke-width="0.6" stroke-linejoin="round"/>
-
-  <polygon points="19.5,24 25,26.8 25,29.2 19.5,26.4" fill="#d4d2ca"/>
-  <polygon points="25,26.8 30.5,24 30.5,26.4 25,29.2" fill="#c0bdb4"/>
-  <polygon points="25,21.2 30.5,24 25,26.8 19.5,24" fill="#f3f2ed" stroke="#18181b" stroke-opacity="0.16" stroke-width="0.6" stroke-linejoin="round"/>
-
-  <polygon points="12.2,26.8 18,29.8 18,32.5 12.2,29.5" fill="#34A853"/>
-  <polygon points="18,29.8 23.8,26.8 23.8,29.5 18,32.5" fill="#23823d"/>
-  <polygon points="18,23.8 23.8,26.8 18,29.8 12.2,26.8" fill="#e6f6ec" stroke="#2c9655" stroke-width="0.7" stroke-linejoin="round"/>
-
-  <!-- Middle tier -->
-  <polygon points="7.5,16 13,18.8 13,21.2 7.5,18.4" fill="#d8d6ce"/>
-  <polygon points="13,18.8 18.5,16 18.5,18.4 13,21.2" fill="#c3c0b7"/>
-  <polygon points="13,13.2 18.5,16 13,18.8 7.5,16" fill="#f4f3ee" stroke="#18181b" stroke-opacity="0.16" stroke-width="0.6" stroke-linejoin="round"/>
-
-  <polygon points="17.2,16 23,19 23,21.6 17.2,18.6" fill="#EA4335"/>
-  <polygon points="23,19 28.8,16 28.8,18.6 23,21.6" fill="#c42f23"/>
-  <polygon points="23,13 28.8,16 23,19 17.2,16" fill="#fdeceb" stroke="#dc4a3a" stroke-width="0.7" stroke-linejoin="round"/>
-
-  <!-- Single active path -->
-  <path d="M18 9.6 C18 11.8, 23 11.8, 23 15.2" fill="none" stroke="#4285F4" stroke-width="1.35" stroke-linecap="round" opacity="0.82"/>
-
-  <!-- Top apex slab -->
-  <polygon points="12,6.2 18,9.3 18,12.1 12,9" fill="#4285F4"/>
-  <polygon points="18,9.3 24,6.2 24,9 18,12.1" fill="#2864d2"/>
-  <polygon points="18,3.1 24,6.2 18,9.3 12,6.2" fill="#e9f1fe" stroke="#3b76e8" stroke-width="0.7" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 36">
+  <!-- Base tier 3D cubes -->
+  <g>
+    <polygon points="3.48,25.2 7.2,27.35 7.2,31.65 3.48,29.5" fill="#4ec87a"/>
+    <polygon points="7.2,27.35 10.92,25.2 10.92,29.5 7.2,31.65" fill="#2b9c53"/>
+    <polygon points="7.2,23.05 10.92,25.2 7.2,27.35 3.48,25.2" fill="#e8f8ee"/>
+    <polygon points="7.2,23.05 10.92,25.2 10.92,29.5 7.2,31.65 3.48,29.5 3.48,25.2" fill="none" stroke="#248641" stroke-width="0.75" stroke-linejoin="round"/>
+  </g>
+  <g>
+    <polygon points="15.28,26.8 19,28.95 19,33.25 15.28,31.1" fill="#dedcd5"/>
+    <polygon points="19,28.95 22.72,26.8 22.72,31.1 19,33.25" fill="#c8c5bc"/>
+    <polygon points="19,24.65 22.72,26.8 19,28.95 15.28,26.8" fill="#f4f3ef"/>
+    <polygon points="19,24.65 22.72,26.8 22.72,31.1 19,33.25 15.28,31.1 15.28,26.8" fill="none" stroke="#18181b" stroke-opacity="0.22" stroke-width="0.75" stroke-linejoin="round"/>
+  </g>
+  <g>
+    <polygon points="27.08,25.2 30.8,27.35 30.8,31.65 27.08,29.5" fill="#4ec87a"/>
+    <polygon points="30.8,27.35 34.52,25.2 34.52,29.5 30.8,31.65" fill="#2b9c53"/>
+    <polygon points="30.8,23.05 34.52,25.2 30.8,27.35 27.08,25.2" fill="#e8f8ee"/>
+    <polygon points="30.8,23.05 34.52,25.2 34.52,29.5 30.8,31.65 27.08,29.5 27.08,25.2" fill="none" stroke="#248641" stroke-width="0.75" stroke-linejoin="round"/>
+  </g>
+  <!-- Branching paths Mid -> Base -->
+  <path d="M12.5 21.0 C12.5 22.4, 7.2 21.8, 7.2 23.0" fill="none" stroke="#34A853" stroke-width="1.1" stroke-linecap="round" opacity="0.8"/>
+  <path d="M25.5 21.0 C25.5 22.4, 30.8 21.8, 30.8 23.0" fill="none" stroke="#34A853" stroke-width="1.1" stroke-linecap="round" opacity="0.8"/>
+  <!-- Mid tier 3D cubes -->
+  <g>
+    <polygon points="8.69,14.8 12.5,17 12.5,21.4 8.69,19.2" fill="#f0685a"/>
+    <polygon points="12.5,17 16.31,14.8 16.31,19.2 12.5,21.4" fill="#d63b2d"/>
+    <polygon points="12.5,12.6 16.31,14.8 12.5,17 8.69,14.8" fill="#feeeed"/>
+    <polygon points="12.5,12.6 16.31,14.8 16.31,19.2 12.5,21.4 8.69,19.2 8.69,14.8" fill="none" stroke="#c63326" stroke-width="0.75" stroke-linejoin="round"/>
+  </g>
+  <g>
+    <polygon points="21.69,14.8 25.5,17 25.5,21.4 21.69,19.2" fill="#f0685a"/>
+    <polygon points="25.5,17 29.31,14.8 29.31,19.2 25.5,21.4" fill="#d63b2d"/>
+    <polygon points="25.5,12.6 29.31,14.8 25.5,17 21.69,14.8" fill="#feeeed"/>
+    <polygon points="25.5,12.6 29.31,14.8 29.31,19.2 25.5,21.4 21.69,19.2 21.69,14.8" fill="none" stroke="#c63326" stroke-width="0.75" stroke-linejoin="round"/>
+  </g>
+  <!-- Branching paths Top -> Mid -->
+  <path d="M19 10.6 C19 12.0, 12.5 11.4, 12.5 12.6" fill="none" stroke="#4285F4" stroke-width="1.1" stroke-linecap="round" opacity="0.82"/>
+  <path d="M19 10.6 C19 12.0, 25.5 11.4, 25.5 12.6" fill="none" stroke="#4285F4" stroke-width="1.1" stroke-linecap="round" opacity="0.82"/>
+  <!-- Top Apex 3D cube -->
+  <g>
+    <polygon points="15.02,4.4 19,6.7 19,11.3 15.02,9" fill="#5c99ff"/>
+    <polygon points="19,6.7 22.98,4.4 22.98,9 19,11.3" fill="#2e6ee0"/>
+    <polygon points="19,2.1 22.98,4.4 19,6.7 15.02,4.4" fill="#eaf2ff"/>
+    <polygon points="19,2.1 22.98,4.4 22.98,9 19,11.3 15.02,9 15.02,4.4" fill="none" stroke="#2962cc" stroke-width="0.75" stroke-linejoin="round"/>
+  </g>
 </svg>

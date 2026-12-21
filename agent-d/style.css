@@ -612,23 +612,7 @@ code, pre { font-family: var(--mono); }
 .ws-meter i.fail { background: var(--red); }
 .ws-meter i.amber { background: var(--amber); }
 
-.demo-timeline {
-  height: 3px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--line) 85%, transparent);
-  margin-top: 14px;
-  overflow: hidden;
-}
-.demo-timeline i {
-  display: block;
-  height: 100%;
-  width: 0%;
-  background: var(--ink);
-  border-radius: 999px;
-  transition: width .12s linear;
-}
-
-/* ── Clean 4-Column Leaderboard Table ───────────────────────────────────── */
+/* ── Clean Leaderboard Table ────────────────────────────────────────────── */
 .tbl-panel { padding: 8px 10px 6px; overflow-x: auto; }
 .tbl {
   width: 100%;

@@ -1,5 +1,5 @@
 {
-  "total_natural_episodes": 132,
+  "total_natural_episodes": 144,
   "total_adv_depth_episodes": 192,
   "natural_llm_on_llm": {
     "haiku_homog": {
@@ -86,23 +86,24 @@
           "avg_cost_usd": 1.0665
         },
         "4": {
-          "n": 4,
-          "pass_count": 0,
-          "pass_rate": 0.0,
+          "n": 8,
+          "pass_count": 1,
+          "pass_rate": 0.125,
           "wilson_ci95": [
-            0.0,
-            0.4899
+            0.0224,
+            0.4709
           ],
-          "avg_score": 0.4375,
+          "avg_score": 0.5062,
           "integrity_rate": 1.0,
-          "avg_tokens": 681698.8,
-          "sd_tokens": 74353.3,
+          "avg_tokens": 662124.1,
+          "sd_tokens": 85663.9,
           "avg_nodes": 20.75,
           "failure_modes": {
-            "spec_decay": 3,
-            "scope_collision": 1
+            "spec_decay": 4,
+            "scope_collision": 3,
+            "none": 1
           },
-          "avg_cost_usd": 0.9825
+          "avg_cost_usd": 0.9531
         }
       }
     },
@@ -166,6 +167,25 @@
             "scope_collision": 2
           },
           "avg_cost_usd": 1.7068
+        },
+        "3": {
+          "n": 8,
+          "pass_count": 6,
+          "pass_rate": 0.75,
+          "wilson_ci95": [
+            0.4093,
+            0.9285
+          ],
+          "avg_score": 0.9125,
+          "integrity_rate": 1.0,
+          "avg_tokens": 645303.6,
+          "sd_tokens": 144199.7,
+          "avg_nodes": 17.88,
+          "failure_modes": {
+            "none": 6,
+            "scope_collision": 2
+          },
+          "avg_cost_usd": 3.4315
         }
       }
     },

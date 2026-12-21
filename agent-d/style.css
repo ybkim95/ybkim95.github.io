@@ -155,10 +155,10 @@ code, pre { font-family: var(--mono); }
 }
 .hero-mark {
   width: 380px;
-  height: 300px;
+  height: 260px;
   max-width: 100%;
   display: block;
-  margin: 0 auto -6px;
+  margin: 0 auto 4px;
 }
 .hero h1 {
   font-size: clamp(2.8rem, 5.4vw, 4.1rem);
@@ -973,7 +973,7 @@ footer {
   .mx-cell { padding: 10px 6px; }
   .mx-rate { font-size: 1rem; }
   .sec { padding-top: 76px; }
-  .hero-mark { width: 300px; height: 237px; }
+  .hero-mark { width: 310px; height: 212px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

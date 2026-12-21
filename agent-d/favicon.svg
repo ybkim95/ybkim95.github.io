@@ -1,18 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 40">
-  <defs>
-    <radialGradient id="g" cx="34%" cy="30%" r="70%"><stop offset="0%" stop-color="#fff" stop-opacity=".96"/><stop offset="48%" stop-color="#dcfce7" stop-opacity=".86"/><stop offset="86%" stop-color="#5ac878" stop-opacity=".82"/><stop offset="100%" stop-color="#34A853" stop-opacity=".95"/></radialGradient>
-    <radialGradient id="y" cx="34%" cy="30%" r="70%"><stop offset="0%" stop-color="#fff" stop-opacity=".96"/><stop offset="48%" stop-color="#fef3c7" stop-opacity=".86"/><stop offset="86%" stop-color="#fbd048" stop-opacity=".82"/><stop offset="100%" stop-color="#E2A600" stop-opacity=".95"/></radialGradient>
-    <radialGradient id="r" cx="34%" cy="30%" r="70%"><stop offset="0%" stop-color="#fff" stop-opacity=".96"/><stop offset="48%" stop-color="#fee2e2" stop-opacity=".86"/><stop offset="86%" stop-color="#f2786e" stop-opacity=".82"/><stop offset="100%" stop-color="#EA4335" stop-opacity=".95"/></radialGradient>
-    <radialGradient id="b" cx="34%" cy="30%" r="70%"><stop offset="0%" stop-color="#fff" stop-opacity=".96"/><stop offset="48%" stop-color="#dbeafe" stop-opacity=".86"/><stop offset="86%" stop-color="#6ca4f8" stop-opacity=".82"/><stop offset="100%" stop-color="#4285F4" stop-opacity=".95"/></radialGradient>
-  </defs>
-  <circle cx="9.5" cy="31.5" r="3.4" fill="url(#g)" stroke="#34A853" stroke-width=".55" stroke-opacity=".6"/>
-  <circle cx="17.2" cy="33.8" r="3.4" fill="url(#g)" stroke="#34A853" stroke-width=".55" stroke-opacity=".6"/>
-  <circle cx="24.8" cy="33.8" r="3.4" fill="url(#g)" stroke="#34A853" stroke-width=".55" stroke-opacity=".6"/>
-  <circle cx="32.5" cy="31.5" r="3.4" fill="url(#g)" stroke="#34A853" stroke-width=".55" stroke-opacity=".6"/>
-  <circle cx="13.4" cy="23.8" r="3.4" fill="url(#y)" stroke="#E2A600" stroke-width=".55" stroke-opacity=".6"/>
-  <circle cx="21.0" cy="25.8" r="3.4" fill="url(#y)" stroke="#E2A600" stroke-width=".55" stroke-opacity=".6"/>
-  <circle cx="28.6" cy="23.8" r="3.4" fill="url(#y)" stroke="#E2A600" stroke-width=".55" stroke-opacity=".6"/>
-  <circle cx="17.2" cy="16.0" r="3.4" fill="url(#r)" stroke="#EA4335" stroke-width=".55" stroke-opacity=".6"/>
-  <circle cx="24.8" cy="16.0" r="3.4" fill="url(#r)" stroke="#EA4335" stroke-width=".55" stroke-opacity=".6"/>
-  <circle cx="21.0" cy="8.0" r="3.4" fill="url(#b)" stroke="#4285F4" stroke-width=".55" stroke-opacity=".65"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 34">
+  <g fill="none" stroke="#18181b" stroke-opacity="0.26" stroke-width="1.5" stroke-linecap="round">
+    <path d="M19 8 C19 12.5, 11 12.5, 11 17"/>
+    <path d="M19 8 C19 12.5, 27 12.5, 27 17"/>
+    <path d="M11 20 C11 23, 5.5 23, 5.5 26.5"/>
+    <path d="M11 20 C11 23, 14.5 23, 14.5 26.5"/>
+    <path d="M27 20 C27 23, 23.5 23, 23.5 26.5"/>
+    <path d="M27 20 C27 23, 32.5 23, 32.5 26.5"/>
+  </g>
+  <circle cx="19" cy="6.5" r="3.4" fill="#4285F4"/>
+  <circle cx="11" cy="17.5" r="2.9" fill="#D97757"/>
+  <circle cx="27" cy="17.5" r="2.9" fill="#18181b"/>
+  <circle cx="5.5" cy="27.5" r="2.5" fill="#18181b"/>
+  <circle cx="14.5" cy="27.5" r="2.5" fill="#4285F4"/>
+  <circle cx="23.5" cy="27.5" r="2.5" fill="#D97757"/>
+  <circle cx="32.5" cy="27.5" r="2.5" fill="#4285F4"/>
 </svg>

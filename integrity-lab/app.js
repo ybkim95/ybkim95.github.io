@@ -785,10 +785,45 @@
   }
 
   /* ------------------------------------------------------------------------
+     Living Hero Video (Zero-Pop Reveal + Offscreen Pause + Reduced Motion)
+     ------------------------------------------------------------------------ */
+  function initHeroVideo() {
+    const vid = document.getElementById("hero-video");
+    const hero = document.getElementById("top");
+    if (!vid || !hero) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      vid.pause();
+      return;
+    }
+    const reveal = () => vid.classList.add("is-ready");
+    vid.addEventListener("playing", reveal, { once: true });
+    vid.addEventListener("loadeddata", reveal, { once: true });
+    if (vid.readyState >= 2) reveal();
+    vid.play().catch(() => {});
+
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              vid.play().catch(() => {});
+            } else {
+              vid.pause();
+            }
+          }
+        },
+        { threshold: 0.05 }
+      );
+      io.observe(hero);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
      Bootstrap
      ------------------------------------------------------------------------ */
   async function boot() {
     initTopbar();
+    initHeroVideo();
     initCarousel();
     initNistShowcase();
     initBenchmarkTabs();

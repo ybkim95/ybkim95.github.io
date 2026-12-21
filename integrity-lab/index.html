@@ -19,10 +19,11 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://ybkim95.github.io/integrity-lab/">
   <link rel="icon" href="favicon.svg?v=3" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/media/hero_poster.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
   <a class="skip-link" href="#worlds">Skip to content</a>
@@ -64,10 +65,13 @@
   <!-- Main Curtain Shell -->
   <div class="curtain-shell">
 
-    <!-- HERO: Sunlit Inset Panorama -->
+    <!-- HERO: Living 3D Sunlit Panorama -->
     <section class="hero-stage" id="top" data-nav-theme="clear">
       <div class="hero-frame">
-        <img class="hero-backdrop" src="assets/media/hero_panorama.webp" alt="Sunlit architectural clay landscape with Integrity Lab agents verifying frosted-glass records" fetchpriority="high">
+        <img class="hero-backdrop hero-poster" src="assets/media/hero_poster.webp" alt="Sunlit architectural clay landscape with Integrity Lab agents verifying frosted-glass records" fetchpriority="high">
+        <video class="hero-backdrop hero-video" id="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/media/hero_poster.webp" aria-hidden="true">
+          <source src="assets/media/hero_loop.mp4?v=1" type="video/mp4">
+        </video>
         <div class="hero-scrim" aria-hidden="true"></div>
         <div class="hero-content">
           <h1>Where AI agents earn <br>operational trust.</h1>
@@ -485,6 +489,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=8" defer></script>
+  <script src="app.js?v=9" defer></script>
 </body>
 </html>

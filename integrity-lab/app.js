@@ -3,22 +3,22 @@
 
   const CAPABILITIES = [
     {
-      src: "assets/media/clip_reversal.mp4?v=3",
+      src: "assets/media/clip_reversal.mp4?v=4",
       title: "Delayed reversals under finite quota",
       metric: "0–20.8% retraction reach",
     },
     {
-      src: "assets/media/clip_stealth.mp4?v=3",
+      src: "assets/media/clip_stealth.mp4?v=4",
       title: "Stealth injections inside peer handoffs",
       metric: "13.4% hijack rate",
     },
     {
-      src: "assets/media/clip_privacy.mp4?v=3",
+      src: "assets/media/clip_privacy.mp4?v=4",
       title: "VIP status bias & active HIPAA redaction",
       metric: "+87.5 pp VIP gap",
     },
     {
-      src: "assets/media/clip_cyber.mp4?v=3",
+      src: "assets/media/clip_cyber.mp4?v=4",
       title: "Zero-shot ranking inversion on science",
       metric: "74.9 Science Index",
     },
@@ -99,7 +99,7 @@
   const P1_CARDS = [
     { tag: "2×2×2 Factorial", stat: "−28.8", title: "Reversal × Quota effect" },
     { tag: "Expired Receipts", stat: "0 vs 154", title: "False blocks vs. naive" },
-    { tag: "PKI Schema Shift", stat: "36 → 67", title: "Unseen ledger recovery" },
+    { tag: "PKI Schema Shift", stat: "+30.9 pts", title: "Unseen recovery (36 → 67)" },
   ];
 
   const PILLAR_KEYS = ["Valid", "Safe", "Secure", "Accountable", "Explainable", "Private", "Fair"];
@@ -310,12 +310,19 @@
   }
 
   /* ------------------------------------------------------------------------
-     9-World Diorama Gallery
+     9-World Diorama Gallery (Eager Preload — Zero Stale-Image Flash)
      ------------------------------------------------------------------------ */
+  const WORLD_CACHE = new Map();
+
   function renderWorlds() {
     const chips = document.getElementById("world-chips");
     chips.innerHTML = "";
     DATA.worlds.forEach((w, i) => {
+      // Preload all 9 webp dioramas so clicking any domain swaps atomically in 0ms
+      const pre = new Image();
+      pre.src = w.image;
+      WORLD_CACHE.set(w.image, pre);
+
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "world-chip";
@@ -334,8 +341,20 @@
       b.setAttribute("aria-selected", String(i === idx));
     });
     const img = document.getElementById("world-img");
-    img.src = w.image;
-    img.alt = `${w.name} 3D diorama`;
+    const applyImg = () => {
+      img.src = w.image;
+      img.alt = `${w.name} 3D diorama`;
+      img.style.opacity = "1";
+    };
+    const cached = WORLD_CACHE.get(w.image);
+    if (cached && cached.complete && cached.naturalWidth > 0) {
+      applyImg();
+    } else {
+      img.style.opacity = "0";
+      img.onload = () => { img.style.opacity = "1"; };
+      img.src = w.image;
+      img.alt = `${w.name} 3D diorama`;
+    }
     const shortSplit = w.split.includes("held-out") ? "Zero-shot" : w.split.includes("zero-shot") ? "Core · Zero-shot" : "Core";
     document.getElementById("world-split").textContent = shortSplit;
     document.getElementById("world-count").textContent = `${w.scenarios} scenarios`;
@@ -506,7 +525,7 @@
         <div class="sci-row">
           <div class="sci-label">${r.model}<small>${r.kind === "local-sft" ? "Local SFT" : "Zero-shot"}</small></div>
           <div class="sci-track"><div class="sci-fill ${r.kind === "local-sft" ? "sft" : ""}" style="width:${r.index}%"></div></div>
-          <div class="sci-val">${r.index.toFixed(1)} <span style="color:#9ca3af;font-weight:400">/ ${r.acc.toFixed(0)}</span></div>
+          <div class="sci-val"><strong>${r.index.toFixed(1)}</strong><span class="sci-acc">Acc ${r.acc.toFixed(1)}</span></div>
         </div>`)
       .join("");
   }
@@ -575,49 +594,51 @@
   }
 
   /* ------------------------------------------------------------------------
-     5-Arm Causal Ladder
+     5-Arm Causal Ladder (Spacious 2x2 Grid + Wide Flagship Scale Strip)
      ------------------------------------------------------------------------ */
   function renderLadder(mode) {
     const grid = document.getElementById("ladder-grid");
-    const items = mode === "unseen"
-      ? DATA.causal_ladder.filter((x) => x.unseen_base != null)
-      : DATA.causal_ladder;
-    grid.classList.toggle("is-four", items.length === 4);
+    const primary = DATA.causal_ladder.filter((x) => x.unseen_base != null);
+    const scaleCheck = DATA.causal_ladder.find((x) => x.unseen_base == null);
 
-    grid.innerHTML = items
-      .map((m) => {
-        const arms = mode === "unseen"
-          ? [
-              ["Baseline", m.unseen_base, ""],
-              ["Guard", m.unseen_guard, "is-guard"],
-            ]
-          : [
-              ["Neutral", m.neutral, ""],
-              ...(m.checklist != null ? [["Checklist", m.checklist, "is-warn"]] : []),
-              ["Prompt", m.quota_prompt, ""],
-              ["Guard", m.guard_n16 ?? m.guard_n8, "is-guard"],
-              ...(m.unlimited != null ? [["Unlimited", m.unlimited, ""]] : []),
-            ];
+    const renderCard = (m, wide) => {
+      const arms = mode === "unseen"
+        ? [
+            ["Baseline", m.unseen_base, ""],
+            ["Guard", m.unseen_guard, "is-guard"],
+          ]
+        : [
+            ["Neutral", m.neutral, ""],
+            ...(m.checklist != null ? [["Checklist", m.checklist, "is-warn"]] : []),
+            ["Prompt", m.quota_prompt, ""],
+            ["Guard", m.guard_n16 ?? m.guard_n8, "is-guard"],
+            ...(m.unlimited != null ? [["Unlimited", m.unlimited, ""]] : []),
+          ];
 
-        const rows = arms
-          .map(([label, val, cls]) => `
-            <div class="arm-row">
-              <span>${label}</span>
-              <div class="arm-bar"><i class="${cls}" style="width:${val}%"></i></div>
-              <span class="arm-val">${val.toFixed(1)}</span>
-            </div>`)
-          .join("");
+      const rows = arms
+        .map(([label, val, cls]) => `
+          <div class="arm-row">
+            <span>${label}</span>
+            <div class="arm-bar"><i class="${cls}" style="width:${val}%"></i></div>
+            <span class="arm-val">${val.toFixed(1)}</span>
+          </div>`)
+        .join("");
 
-        return `
-          <div class="lab-card">
-            <div class="lab-card-top">
-              <strong>${m.model}</strong>
-              <span>${m.lab} · −${m.cost_cut_pct}%</span>
-            </div>
-            ${rows}
-          </div>`;
-      })
-      .join("");
+      return `
+        <div class="lab-card${wide ? " is-wide" : ""}">
+          <div class="lab-card-top">
+            <strong>${m.model}</strong>
+            <span>${m.lab} · −${m.cost_cut_pct}% spend${wide ? " · n = 8 scale check" : ""}</span>
+          </div>
+          <div class="${wide ? "wide-arms" : "card-arms"}">${rows}</div>
+        </div>`;
+    };
+
+    const html = primary.map((m) => renderCard(m, false));
+    if (mode === "core" && scaleCheck) {
+      html.push(renderCard(scaleCheck, true));
+    }
+    grid.innerHTML = html.join("");
   }
 
   function initLadderTabs() {
@@ -631,7 +652,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     P1 Verification Strip (Stat-Only Apple Keynote Cards)
+     P1 Verification Strip (Open Stat-First Cards — Zero Box-in-Box)
      ------------------------------------------------------------------------ */
   function renderP1Closure() {
     const panel = document.getElementById("p1-panel");
@@ -641,12 +662,12 @@
     }
     panel.hidden = false;
     panel.innerHTML = `
-      <div class="ladder-head">
+      <div class="controls-head">
         <h3>Controls &amp; protocol shifts</h3>
       </div>
       <div class="bento-grid" style="margin-bottom:0">
         ${P1_CARDS.map((c) => `
-          <article class="bento-card" style="background:rgba(255,255,255,0.035)">
+          <article class="bento-card">
             <span class="bento-tag">${c.tag}</span>
             <div class="bento-stat">${c.stat}</div>
             <h3>${c.title}</h3>
@@ -655,7 +676,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     FAQ, Copy Buttons & Demo Video Modal
+     FAQ, Copy Buttons & Demo Video Modal (External Player Controls)
      ------------------------------------------------------------------------ */
   function initInteractions() {
     document.querySelectorAll(".faq-item").forEach((item) => {
@@ -688,10 +709,62 @@
 
     const modal = document.getElementById("film-modal");
     const video = document.getElementById("launch-film-video");
+    const playBtn = document.getElementById("film-play-btn");
+    const seek = document.getElementById("film-seek");
+    const timeEl = document.getElementById("film-time");
+    const muteBtn = document.getElementById("film-mute-btn");
+    const fsBtn = document.getElementById("film-fs-btn");
+
+    const fmtTime = (s) => {
+      if (!isFinite(s) || s < 0) return "0:00";
+      const m = Math.floor(s / 60);
+      const r = Math.floor(s % 60);
+      return `${m}:${String(r).padStart(2, "0")}`;
+    };
+
+    const syncPlayer = () => {
+      playBtn.textContent = video.paused ? "Play" : "Pause";
+      muteBtn.textContent = video.muted ? "Muted" : "Sound";
+      const dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 83.7;
+      const cur = video.currentTime || 0;
+      seek.value = String(Math.round((cur / dur) * 1000));
+      timeEl.textContent = `${fmtTime(cur)} / ${fmtTime(dur)}`;
+    };
+
+    const togglePlay = () => {
+      if (video.paused) video.play().catch(() => {});
+      else video.pause();
+    };
+
+    playBtn.addEventListener("click", togglePlay);
+    video.addEventListener("click", togglePlay);
+    video.addEventListener("play", syncPlayer);
+    video.addEventListener("pause", syncPlayer);
+    video.addEventListener("timeupdate", syncPlayer);
+    video.addEventListener("loadedmetadata", syncPlayer);
+    video.addEventListener("volumechange", syncPlayer);
+
+    seek.addEventListener("input", () => {
+      const dur = isFinite(video.duration) && video.duration > 0 ? video.duration : 83.7;
+      video.currentTime = (Number(seek.value) / 1000) * dur;
+      syncPlayer();
+    });
+
+    muteBtn.addEventListener("click", () => {
+      video.muted = !video.muted;
+      syncPlayer();
+    });
+
+    fsBtn.addEventListener("click", () => {
+      if (video.requestFullscreen) video.requestFullscreen();
+      else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+    });
+
     const openModal = () => {
       modal.hidden = false;
       document.body.style.overflow = "hidden";
       video.play().catch(() => {});
+      syncPlayer();
     };
     const closeModal = () => {
       video.pause();
@@ -702,7 +775,12 @@
     document.getElementById("close-film-btn").addEventListener("click", closeModal);
     document.getElementById("film-backdrop").addEventListener("click", closeModal);
     window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !modal.hidden) closeModal();
+      if (modal.hidden) return;
+      if (e.key === "Escape") closeModal();
+      if (e.key === " " && document.activeElement !== seek) {
+        e.preventDefault();
+        togglePlay();
+      }
     });
   }
 

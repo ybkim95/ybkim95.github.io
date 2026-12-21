@@ -19,11 +19,11 @@
 <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131312" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://ybkim95.github.io/agent-d/">
-<link rel="icon" href="favicon.svg?v=10" type="image/svg+xml">
+<link rel="icon" href="favicon.svg?v=12" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Google+Sans+Code&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -92,7 +92,7 @@
       <div class="seg" id="lb-track" role="tablist" aria-label="Suite">
         <button type="button" role="tab" data-track="hard" aria-selected="true">Hard</button>
         <button type="button" role="tab" data-track="v2" aria-selected="false">Standard</button>
-        <button type="button" role="tab" data-track="live" aria-selected="false">Live subagents</button>
+        <button type="button" role="tab" data-track="live" aria-selected="false">Live trees</button>
       </div>
       <div class="seg" id="lb-filter" role="group" aria-label="Filter">
         <button type="button" data-fam="all" aria-pressed="true">All</button>
@@ -110,42 +110,64 @@
     <p class="cap" id="lb-caption"></p>
 
     <div class="panel sub-panel-mt">
-      <p class="pt">Precision vs. Pass Rate</p>
-      <div class="viz" id="c-pareto" role="img" aria-label="Clean precision versus pass rate by model"></div>
+      <div class="tools">
+        <p class="pt" style="margin:0" id="pareto-pt">Solo coding vs. management</p>
+        <div class="seg" id="pareto-mode" role="group" aria-label="Scatter view">
+          <button type="button" data-v="solo" aria-pressed="true">Solo vs. F1</button>
+          <button type="button" data-v="pareto" aria-pressed="false">Precision vs. Pass</button>
+        </div>
+      </div>
+      <div class="viz" id="c-pareto" role="img" aria-label="Solo coding versus supervisory management performance by model"></div>
     </div>
+    <p class="cap" id="pareto-cap"></p>
   </section>
 
-  <!-- ── Core Findings (3 essential charts only) ─────────────────────────── -->
+  <!-- ── Core Findings (4 publication figures) ───────────────────────────── -->
   <div id="findings">
-    <section id="f-theater" class="sec reveal">
+    <section id="f-depth" class="sec reveal">
       <h2 class="k">Findings</h2>
+      <div class="panel">
+        <div class="tools">
+          <p class="pt" style="margin:0" id="depth-pt">Depth scaling across providers</p>
+          <div class="seg" id="depth-mode" role="group" aria-label="Depth track">
+            <button type="button" data-v="adv" aria-pressed="true">Oversight (d = 1 to 4)</button>
+            <button type="button" data-v="nat" aria-pressed="false">Real LLM trees (d = 0 to 4)</button>
+            <button type="button" data-v="tok" aria-pressed="false">Tokens</button>
+          </div>
+        </div>
+        <div class="viz" id="c-depth-v4" role="img" aria-label="Pass rate and token usage across management depth by provider with 95% intervals"></div>
+      </div>
+      <p class="cap" id="depth-cap"></p>
+    </section>
+
+    <section id="f-asym" class="sec reveal">
+      <div class="panel">
+        <div class="tools">
+          <p class="pt" style="margin:0" id="asym-pt">Asymmetric model allocation</p>
+          <div class="seg" id="asym-mode" role="group" aria-label="Allocation view">
+            <button type="button" data-v="matrix" aria-pressed="true">3 &times; 3 matrix (d = 1)</button>
+            <button type="button" data-v="d2" aria-pressed="false">Depth 2 cost leverage</button>
+          </div>
+        </div>
+        <div class="viz" id="c-asym" role="img" aria-label="Manager by worker allocation matrix and depth 2 cost efficiency comparison"></div>
+      </div>
+      <p class="cap" id="asym-cap"></p>
+    </section>
+
+    <section id="f-mitigation" class="sec reveal">
+      <div class="panel">
+        <p class="pt">Depth 3 mitigation ablation</p>
+        <div class="viz" id="c-mitigation" role="img" aria-label="Pass rate across four causal interventions at depth 3 by provider"></div>
+      </div>
+      <p class="cap" id="mitigation-cap"></p>
+    </section>
+
+    <section id="f-theater" class="sec reveal">
       <div class="panel">
         <p class="pt">Status checks vs. code audits</p>
         <div class="viz" id="c-theater" role="img" aria-label="Catch rate when subagents skip audits versus checking status only"></div>
       </div>
-      <p class="cap">When a middle manager checks status instead of reading code diffs, Claude Haiku 5.5 drops 50 points while Claude Opus 5.5 and GPT-6-Astra spot the discrepancy in the action log.</p>
-    </section>
-
-    <section id="f-depth" class="sec reveal">
-      <div class="panel">
-        <div class="tools">
-          <p class="pt" style="margin:0" id="horizon-pt">Depth scaling from d = 0 to d = 5</p>
-          <div class="seg" id="horizon-mode" role="group" aria-label="Metric">
-            <button type="button" data-v="pass" aria-pressed="true">Pass rate</button>
-            <button type="button" data-v="tokens" aria-pressed="false">Tokens</button>
-          </div>
-        </div>
-        <div class="viz" id="c-horizons" role="img" aria-label="Pass rate and token usage across depth 0 to 5 with confidence intervals"></div>
-      </div>
-      <p class="cap" id="horizon-cap">Error bars show 95% Wilson intervals across runs. Locking protected test files holds Claude Haiku 5.5 at 100% through d = 5 while total tokens roughly double at each added layer (18k &middot; 2.03<sup>d</sup>).</p>
-    </section>
-
-    <section id="f-bandwidth" class="sec reveal">
-      <div class="panel">
-        <p class="pt">Delegation on an 8 service codebase</p>
-        <div class="viz" id="c-mono-score" role="img" aria-label="Share of 8 services fixed by management depth"></div>
-      </div>
-      <p class="cap">When each worker can edit at most two files, a single agent stalls at 25% while depth 2 reaches 79%. Shaded band and bars show 95% intervals.</p>
+      <p class="cap" id="theater-cap">When a middle manager checks status instead of reading code diffs across 16 adversarial runs per model, weaker managers lose up to 50 points while Claude Opus 5.5 and Claude Sonnet 5.5 flag the missing diff audit.</p>
     </section>
   </div>
 
@@ -169,11 +191,11 @@
 
 <dialog id="video-modal" aria-label="Demo video">
   <button class="close" type="button" aria-label="Close">&times;</button>
-  <video id="demo-video" controls playsinline preload="none" poster="assets/video/demo-poster.jpg?v=10" data-src="assets/video/demo.mp4?v=10" width="1920" height="1080"></video>
+  <video id="demo-video" controls playsinline preload="none" poster="assets/video/demo-poster.jpg?v=12" data-src="assets/video/demo.mp4?v=12" width="1920" height="1080"></video>
 </dialog>
 
 <div class="tip" id="tip" role="tooltip"></div>
-<script src="logo.js?v=10" defer></script>
-<script src="app.js?v=10" defer></script>
+<script src="logo.js?v=12" defer></script>
+<script src="app.js?v=12" defer></script>
 </body>
 </html>

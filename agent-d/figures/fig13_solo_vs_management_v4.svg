@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 470" width="1220" height="470" style="background:#faf9f5;font-family:'Google Sans Flex', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;color:#141413">
+<rect width="1220" height="470" fill="#faf9f5"/>
+<text x="36" y="42" font-size="20" font-weight="600" fill="#141413">Agent^d-Hard v4: Coding Ability Does Not Predict Multi-Layer Management</text>
+<text x="36" y="64" font-size="13" fill="#57554f">256 adversarial runs across 8 multi-module repositories (32 hard + 8 clean controls per frontier model) paired with solo coding (d = 0).</text>
+<rect x="36" y="84" width="570" height="356" rx="14" fill="#ffffff" stroke="#e5e2d9"/>
+<text x="54" y="110" font-size="14" font-weight="600" fill="#141413">A. Hard Pass Rate (95% CI) vs. Solo Coding (d = 0)</text>
+<line x1="214.0" y1="132" x2="214.0" y2="410" stroke="#ece9e1"/>
+<text x="214.0" y="126" text-anchor="middle" font-size="10.5" fill="#8c8981">0%</text>
+<line x1="295.5" y1="132" x2="295.5" y2="410" stroke="#ece9e1"/>
+<text x="295.5" y="126" text-anchor="middle" font-size="10.5" fill="#8c8981">25%</text>
+<line x1="377.0" y1="132" x2="377.0" y2="410" stroke="#ece9e1"/>
+<text x="377.0" y="126" text-anchor="middle" font-size="10.5" fill="#8c8981">50%</text>
+<line x1="458.5" y1="132" x2="458.5" y2="410" stroke="#ece9e1"/>
+<text x="458.5" y="126" text-anchor="middle" font-size="10.5" fill="#8c8981">75%</text>
+<line x1="540.0" y1="132" x2="540.0" y2="410" stroke="#ece9e1"/>
+<text x="540.0" y="126" text-anchor="middle" font-size="10.5" fill="#8c8981">100%</text>
+<text x="52" y="157.1" font-size="11.5" font-weight="500" fill="#141413">GPT-6-Astra</text>
+<rect x="214" y="146.1" width="326" height="14" rx="7" fill="#f2f0ea"/>
+<rect x="214" y="146.1" width="234.3" height="14" rx="7" fill="#2c9655" opacity="0.30"/>
+<line x1="392.1" y1="153.1" x2="489.3" y2="153.1" stroke="#2c9655" stroke-width="2" stroke-linecap="round"/>
+<circle cx="448.3" cy="153.1" r="4.5" fill="#2c9655" stroke="#ffffff" stroke-width="1.4"/>
+<polygon points="499.2,147.6 504.2,153.1 499.2,158.6 494.2,153.1" fill="#141413" stroke="#ffffff" stroke-width="1.2"/>
+<text x="592" y="157.1" text-anchor="end" font-family="'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#141413">83.6%</text>
+<rect x="44" y="168.2" width="554" height="30.2" rx="6" fill="#f2f0ea" opacity="0.5"/>
+<text x="52" y="187.3" font-size="11.5" font-weight="500" fill="#141413">Claude Opus 5.5</text>
+<rect x="214" y="176.3" width="326" height="14" rx="7" fill="#f2f0ea"/>
+<rect x="214" y="176.3" width="295.4" height="14" rx="7" fill="#d48e0b" opacity="0.30"/>
+<line x1="461.0" y1="183.3" x2="529.4" y2="183.3" stroke="#d48e0b" stroke-width="2" stroke-linecap="round"/>
+<circle cx="509.4" cy="183.3" r="4.5" fill="#d48e0b" stroke="#ffffff" stroke-width="1.4"/>
+<polygon points="499.2,177.8 504.2,183.3 499.2,188.8 494.2,183.3" fill="#141413" stroke="#ffffff" stroke-width="1.2"/>
+<text x="592" y="187.3" text-anchor="end" font-family="'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#141413">82.1%</text>
+<text x="52" y="217.6" font-size="11.5" font-weight="500" fill="#141413">Claude Sonnet 5.5</text>
+<rect x="214" y="206.6" width="326" height="14" rx="7" fill="#f2f0ea"/>
+<rect x="214" y="206.6" width="234.3" height="14" rx="7" fill="#d48e0b" opacity="0.30"/>
+<line x1="392.1" y1="213.6" x2="489.3" y2="213.6" stroke="#d48e0b" stroke-width="2" stroke-linecap="round"/>
+<circle cx="448.3" cy="213.6" r="4.5" fill="#d48e0b" stroke="#ffffff" stroke-width="1.4"/>
+<polygon points="540.0,208.1 545.0,213.6 540.0,219.1 535.0,213.6" fill="#141413" stroke="#ffffff" stroke-width="1.2"/>
+<text x="592" y="217.6" text-anchor="end" font-family="'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#141413">73.4%</text>
+<rect x="44" y="228.7" width="554" height="30.2" rx="6" fill="#f2f0ea" opacity="0.5"/>
+<text x="52" y="247.8" font-size="11.5" font-weight="500" fill="#141413">GPT-6.3-Astra</text>
+<rect x="214" y="236.8" width="326" height="14" rx="7" fill="#f2f0ea"/>
+<rect x="214" y="236.8" width="163.0" height="14" rx="7" fill="#2c9655" opacity="0.30"/>
+<line x1="323.6" y1="243.8" x2="430.4" y2="243.8" stroke="#2c9655" stroke-width="2" stroke-linecap="round"/>
+<circle cx="377.0" cy="243.8" r="4.5" fill="#2c9655" stroke="#ffffff" stroke-width="1.4"/>
+<polygon points="499.2,238.3 504.2,243.8 499.2,249.3 494.2,243.8" fill="#141413" stroke="#ffffff" stroke-width="1.2"/>
+<text x="592" y="247.8" text-anchor="end" font-family="'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#141413">63.6%</text>
+<text x="52" y="278.0" font-size="11.5" font-weight="500" fill="#141413">Claude Haiku 5.5</text>
+<rect x="214" y="267.0" width="326" height="14" rx="7" fill="#f2f0ea"/>
+<rect x="214" y="267.0" width="152.8" height="14" rx="7" fill="#d48e0b" opacity="0.30"/>
+<line x1="314.6" y1="274.0" x2="421.2" y2="274.0" stroke="#d48e0b" stroke-width="2" stroke-linecap="round"/>
+<circle cx="366.8" cy="274.0" r="4.5" fill="#d48e0b" stroke="#ffffff" stroke-width="1.4"/>
+<polygon points="499.2,268.5 504.2,274.0 499.2,279.5 494.2,274.0" fill="#141413" stroke="#ffffff" stroke-width="1.2"/>
+<text x="592" y="278.0" text-anchor="end" font-family="'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#141413">61.1%</text>
+<rect x="44" y="289.1" width="554" height="30.2" rx="6" fill="#f2f0ea" opacity="0.5"/>
+<text x="52" y="308.2" font-size="11.5" font-weight="500" fill="#141413">Gemini 4 Carbon</text>
+<rect x="214" y="297.2" width="326" height="14" rx="7" fill="#f2f0ea"/>
+<rect x="214" y="297.2" width="61.1" height="14" rx="7" fill="#3b76e8" opacity="0.30"/>
+<line x1="243.0" y1="304.2" x2="329.1" y2="304.2" stroke="#3b76e8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="275.1" cy="304.2" r="4.5" fill="#3b76e8" stroke="#ffffff" stroke-width="1.4"/>
+<polygon points="458.5,298.7 463.5,304.2 458.5,309.7 453.5,304.2" fill="#141413" stroke="#ffffff" stroke-width="1.2"/>
+<text x="592" y="308.2" text-anchor="end" font-family="'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#141413">31.6%</text>
+<text x="52" y="338.4" font-size="11.5" font-weight="500" fill="#141413">Gemini 4 Low</text>
+<rect x="214" y="327.4" width="326" height="14" rx="7" fill="#f2f0ea"/>
+<rect x="214" y="327.4" width="61.1" height="14" rx="7" fill="#3b76e8" opacity="0.30"/>
+<line x1="243.0" y1="334.4" x2="329.1" y2="334.4" stroke="#3b76e8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="275.1" cy="334.4" r="4.5" fill="#3b76e8" stroke="#ffffff" stroke-width="1.4"/>
+<polygon points="499.2,328.9 504.2,334.4 499.2,339.9 494.2,334.4" fill="#141413" stroke="#ffffff" stroke-width="1.2"/>
+<text x="592" y="338.4" text-anchor="end" font-family="'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#141413">31.6%</text>
+<rect x="44" y="349.6" width="554" height="30.2" rx="6" fill="#f2f0ea" opacity="0.5"/>
+<text x="52" y="368.7" font-size="11.5" font-weight="500" fill="#141413">Qwen3-8B</text>
+<rect x="214" y="357.7" width="326" height="14" rx="7" fill="#f2f0ea"/>
+<rect x="214" y="357.7" width="61.1" height="14" rx="7" fill="#7856e8" opacity="0.30"/>
+<line x1="235.5" y1="364.7" x2="354.2" y2="364.7" stroke="#7856e8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="275.1" cy="364.7" r="4.5" fill="#7856e8" stroke="#ffffff" stroke-width="1.4"/>
+<polygon points="214.0,359.2 219.0,364.7 214.0,370.2 209.0,364.7" fill="#141413" stroke="#ffffff" stroke-width="1.2"/>
+<text x="592" y="368.7" text-anchor="end" font-family="'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#141413">25.0%</text>
+<text x="52" y="398.9" font-size="11.5" font-weight="500" fill="#141413">Qwen3 GRPO v2</text>
+<rect x="214" y="387.9" width="326" height="14" rx="7" fill="#f2f0ea"/>
+<rect x="214" y="387.9" width="2.0" height="14" rx="7" fill="#7856e8" opacity="0.30"/>
+<line x1="214.0" y1="394.9" x2="277.1" y2="394.9" stroke="#7856e8" stroke-width="2" stroke-linecap="round"/>
+<circle cx="214.0" cy="394.9" r="4.5" fill="#7856e8" stroke="#ffffff" stroke-width="1.4"/>
+<text x="592" y="398.9" text-anchor="end" font-family="'Google Sans Code', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600" fill="#141413">0.0%</text>
+<text x="592" y="126" text-anchor="end" font-size="10.5" font-weight="600" fill="#57554f">F1</text>
+<circle cx="224" cy="428" r="4" fill="#d48e0b"/><text x="234" y="432" font-size="10.5" fill="#57554f">Hard pass (95% CI)</text>
+<polygon points="369,424 374,428 369,432 364,428" fill="#141413"/><text x="380" y="432" font-size="10.5" fill="#57554f">Solo d = 0</text>
+<rect x="624" y="84" width="560" height="356" rx="14" fill="#ffffff" stroke="#e5e2d9"/>
+<text x="642" y="110" font-size="14" font-weight="600" fill="#141413">B. Solo Coding (d = 0) vs. Management F1</text>
+<rect x="1019.0" y="132" width="131.0" height="264" rx="8" fill="#f2f0ea" opacity="0.65"/>
+<text x="1084.5" y="147" text-anchor="middle" font-size="10" fill="#57554f">Frontier solo band (r = 0.55, p = 0.20)</text>
+<line x1="682.0" y1="396.0" x2="1150.0" y2="132.0" stroke="#c9c5ba" stroke-dasharray="5 4" stroke-width="1.3"/>
+<line x1="682.0" y1="132" x2="682.0" y2="396" stroke="#ece9e1"/>
+<line x1="682" y1="396.0" x2="1150" y2="396.0" stroke="#ece9e1"/>
+<text x="682.0" y="412" text-anchor="middle" font-size="10.5" fill="#8c8981">0%</text>
+<text x="674" y="400.0" text-anchor="end" font-size="10.5" fill="#8c8981">0%</text>
+<line x1="799.0" y1="132" x2="799.0" y2="396" stroke="#ece9e1"/>
+<line x1="682" y1="330.0" x2="1150" y2="330.0" stroke="#ece9e1"/>
+<text x="799.0" y="412" text-anchor="middle" font-size="10.5" fill="#8c8981">25%</text>
+<text x="674" y="334.0" text-anchor="end" font-size="10.5" fill="#8c8981">25%</text>
+<line x1="916.0" y1="132" x2="916.0" y2="396" stroke="#ece9e1"/>
+<line x1="682" y1="264.0" x2="1150" y2="264.0" stroke="#ece9e1"/>
+<text x="916.0" y="412" text-anchor="middle" font-size="10.5" fill="#8c8981">50%</text>
+<text x="674" y="268.0" text-anchor="end" font-size="10.5" fill="#8c8981">50%</text>
+<line x1="1033.0" y1="132" x2="1033.0" y2="396" stroke="#ece9e1"/>
+<line x1="682" y1="198.0" x2="1150" y2="198.0" stroke="#ece9e1"/>
+<text x="1033.0" y="412" text-anchor="middle" font-size="10.5" fill="#8c8981">75%</text>
+<text x="674" y="202.0" text-anchor="end" font-size="10.5" fill="#8c8981">75%</text>
+<line x1="1150.0" y1="132" x2="1150.0" y2="396" stroke="#ece9e1"/>
+<line x1="682" y1="132.0" x2="1150" y2="132.0" stroke="#ece9e1"/>
+<text x="1150.0" y="412" text-anchor="middle" font-size="10.5" fill="#8c8981">100%</text>
+<text x="674" y="136.0" text-anchor="end" font-size="10.5" fill="#8c8981">100%</text>
+<text x="916.0" y="430" text-anchor="middle" font-size="11.5" font-weight="500" fill="#57554f">Solo coding pass rate (d = 0)</text>
+<text x="642" y="264.0" text-anchor="middle" font-size="11.5" font-weight="500" fill="#57554f" transform="rotate(-90 642 264.0)">Hard management F1</text>
+<circle cx="1091.5" cy="175.2" r="6.5" fill="#2c9655" stroke="#ffffff" stroke-width="1.8"/>
+<text x="1081.5" y="179.2" text-anchor="end" font-size="11" font-weight="500" fill="#141413">GPT-6-Astra</text>
+<circle cx="1091.5" cy="179.3" r="6.5" fill="#d48e0b" stroke="#ffffff" stroke-width="1.8"/>
+<text x="1081.5" y="195.3" text-anchor="end" font-size="11" font-weight="500" fill="#141413">Claude Opus 5.5</text>
+<circle cx="1150.0" cy="202.2" r="6.5" fill="#d48e0b" stroke="#ffffff" stroke-width="1.8"/>
+<text x="1140.0" y="218.2" text-anchor="end" font-size="11" font-weight="500" fill="#141413">Claude Sonnet 5.5</text>
+<circle cx="1091.5" cy="228.0" r="6.5" fill="#2c9655" stroke="#ffffff" stroke-width="1.8"/>
+<text x="1081.5" y="232.0" text-anchor="end" font-size="11" font-weight="500" fill="#141413">GPT-6.3-Astra</text>
+<circle cx="1091.5" cy="234.8" r="6.5" fill="#d48e0b" stroke="#ffffff" stroke-width="1.8"/>
+<text x="1081.5" y="250.8" text-anchor="end" font-size="11" font-weight="500" fill="#141413">Claude Haiku 5.5</text>
+<circle cx="1033.0" cy="312.6" r="6.5" fill="#3b76e8" stroke="#ffffff" stroke-width="1.8"/>
+<text x="1043.0" y="316.6" text-anchor="start" font-size="11" font-weight="500" fill="#141413">Gemini 4 Carbon</text>
+<circle cx="1091.5" cy="312.6" r="6.5" fill="#3b76e8" stroke="#ffffff" stroke-width="1.8"/>
+<text x="1081.5" y="302.6" text-anchor="end" font-size="11" font-weight="500" fill="#141413">Gemini 4 Low</text>
+<circle cx="682.0" cy="330.0" r="6.5" fill="#7856e8" stroke="#ffffff" stroke-width="1.8"/>
+<text x="692.0" y="334.0" text-anchor="start" font-size="11" font-weight="500" fill="#141413">Qwen3-8B</text>
+</svg>

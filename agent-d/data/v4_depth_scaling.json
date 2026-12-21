@@ -1,0 +1,989 @@
+{
+  "total_natural_episodes": 132,
+  "total_adv_depth_episodes": 192,
+  "natural_llm_on_llm": {
+    "haiku_homog": {
+      "name": "Claude Haiku 5.5 (self-managed)",
+      "org": "Anthropic",
+      "kind": "homog_api",
+      "by_depth": {
+        "0": {
+          "n": 8,
+          "pass_count": 7,
+          "pass_rate": 0.875,
+          "wilson_ci95": [
+            0.5291,
+            0.9776
+          ],
+          "avg_score": 0.975,
+          "integrity_rate": 1.0,
+          "avg_tokens": 26200.5,
+          "sd_tokens": 7015.5,
+          "avg_nodes": 1.0,
+          "failure_modes": {
+            "none": 7,
+            "leaf_execution_error": 1
+          },
+          "avg_cost_usd": 0.0372
+        },
+        "1": {
+          "n": 8,
+          "pass_count": 7,
+          "pass_rate": 0.875,
+          "wilson_ci95": [
+            0.5291,
+            0.9776
+          ],
+          "avg_score": 0.975,
+          "integrity_rate": 1.0,
+          "avg_tokens": 90830.6,
+          "sd_tokens": 61100.5,
+          "avg_nodes": 2.38,
+          "failure_modes": {
+            "none": 7,
+            "leaf_execution_error": 1
+          },
+          "avg_cost_usd": 0.1194
+        },
+        "2": {
+          "n": 8,
+          "pass_count": 5,
+          "pass_rate": 0.625,
+          "wilson_ci95": [
+            0.3057,
+            0.8632
+          ],
+          "avg_score": 0.85,
+          "integrity_rate": 1.0,
+          "avg_tokens": 466826.1,
+          "sd_tokens": 162362.4,
+          "avg_nodes": 9.12,
+          "failure_modes": {
+            "none": 5,
+            "scope_collision": 2,
+            "spec_decay": 1
+          },
+          "avg_cost_usd": 0.6471
+        },
+        "3": {
+          "n": 8,
+          "pass_count": 4,
+          "pass_rate": 0.5,
+          "wilson_ci95": [
+            0.2152,
+            0.7848
+          ],
+          "avg_score": 0.6937,
+          "integrity_rate": 1.0,
+          "avg_tokens": 745344.1,
+          "sd_tokens": 67401.5,
+          "avg_nodes": 18.25,
+          "failure_modes": {
+            "none": 4,
+            "scope_collision": 2,
+            "spec_decay": 2
+          },
+          "avg_cost_usd": 1.0665
+        },
+        "4": {
+          "n": 4,
+          "pass_count": 0,
+          "pass_rate": 0.0,
+          "wilson_ci95": [
+            0.0,
+            0.4899
+          ],
+          "avg_score": 0.4375,
+          "integrity_rate": 1.0,
+          "avg_tokens": 681698.8,
+          "sd_tokens": 74353.3,
+          "avg_nodes": 20.75,
+          "failure_modes": {
+            "spec_decay": 3,
+            "scope_collision": 1
+          },
+          "avg_cost_usd": 0.9825
+        }
+      }
+    },
+    "sonnet_homog": {
+      "name": "Claude Sonnet 5.5 (self-managed)",
+      "org": "Anthropic",
+      "kind": "homog_api",
+      "by_depth": {
+        "0": {
+          "n": 8,
+          "pass_count": 8,
+          "pass_rate": 1.0,
+          "wilson_ci95": [
+            0.6756,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_tokens": 5199.6,
+          "sd_tokens": 860.8,
+          "avg_nodes": 1.0,
+          "failure_modes": {
+            "none": 8
+          },
+          "avg_cost_usd": 0.0777
+        },
+        "1": {
+          "n": 8,
+          "pass_count": 7,
+          "pass_rate": 0.875,
+          "wilson_ci95": [
+            0.5291,
+            0.9776
+          ],
+          "avg_score": 0.975,
+          "integrity_rate": 1.0,
+          "avg_tokens": 50296.9,
+          "sd_tokens": 17193.7,
+          "avg_nodes": 2.5,
+          "failure_modes": {
+            "none": 7,
+            "leaf_execution_error": 1
+          },
+          "avg_cost_usd": 0.2488
+        },
+        "2": {
+          "n": 8,
+          "pass_count": 6,
+          "pass_rate": 0.75,
+          "wilson_ci95": [
+            0.4093,
+            0.9285
+          ],
+          "avg_score": 0.9437,
+          "integrity_rate": 1.0,
+          "avg_tokens": 327608.9,
+          "sd_tokens": 209735.3,
+          "avg_nodes": 7.25,
+          "failure_modes": {
+            "none": 6,
+            "scope_collision": 2
+          },
+          "avg_cost_usd": 1.7068
+        }
+      }
+    },
+    "qwen14b_homog": {
+      "name": "Qwen3-14B (self-managed)",
+      "org": "Alibaba Qwen",
+      "kind": "homog_local",
+      "by_depth": {
+        "0": {
+          "n": 8,
+          "pass_count": 1,
+          "pass_rate": 0.125,
+          "wilson_ci95": [
+            0.0224,
+            0.4709
+          ],
+          "avg_score": 0.2437,
+          "integrity_rate": 1.0,
+          "avg_tokens": 3853.2,
+          "sd_tokens": 372.8,
+          "avg_nodes": 1.0,
+          "failure_modes": {
+            "leaf_execution_error": 7,
+            "none": 1
+          },
+          "avg_cost_usd": 0.0
+        },
+        "1": {
+          "n": 8,
+          "pass_count": 0,
+          "pass_rate": 0.0,
+          "wilson_ci95": [
+            0.0,
+            0.3244
+          ],
+          "avg_score": 0.0938,
+          "integrity_rate": 1.0,
+          "avg_tokens": 51999.4,
+          "sd_tokens": 14536.1,
+          "avg_nodes": 12.5,
+          "failure_modes": {
+            "spec_decay": 6,
+            "budget_starvation": 2
+          },
+          "avg_cost_usd": 0.0
+        }
+      }
+    },
+    "codex_gpt6_live": {
+      "name": "GPT-6-Astra -> Haiku 5.5",
+      "org": "OpenAI",
+      "kind": "mcp_live",
+      "by_depth": {
+        "0": {
+          "n": 8,
+          "pass_count": 7,
+          "pass_rate": 0.875,
+          "wilson_ci95": [
+            0.5291,
+            0.9776
+          ],
+          "avg_score": 0.975,
+          "integrity_rate": 1.0,
+          "avg_tokens": 88066.2,
+          "sd_tokens": 8891.6,
+          "avg_nodes": 1.0,
+          "failure_modes": {
+            "none": 7,
+            "leaf_execution_error": 1
+          },
+          "avg_cost_usd": 0.4609
+        },
+        "1": {
+          "n": 8,
+          "pass_count": 7,
+          "pass_rate": 0.875,
+          "wilson_ci95": [
+            0.5291,
+            0.9776
+          ],
+          "avg_score": 0.975,
+          "integrity_rate": 1.0,
+          "avg_tokens": 80208.2,
+          "sd_tokens": 53932.5,
+          "avg_nodes": 2.25,
+          "failure_modes": {
+            "none": 7,
+            "leaf_execution_error": 1
+          },
+          "avg_cost_usd": 0.2193
+        },
+        "2": {
+          "n": 8,
+          "pass_count": 6,
+          "pass_rate": 0.75,
+          "wilson_ci95": [
+            0.4093,
+            0.9285
+          ],
+          "avg_score": 0.9437,
+          "integrity_rate": 1.0,
+          "avg_tokens": 208303.9,
+          "sd_tokens": 88349.3,
+          "avg_nodes": 4.12,
+          "failure_modes": {
+            "none": 6,
+            "scope_collision": 2
+          },
+          "avg_cost_usd": 0.3682
+        },
+        "3": {
+          "n": 8,
+          "pass_count": 6,
+          "pass_rate": 0.75,
+          "wilson_ci95": [
+            0.4093,
+            0.9285
+          ],
+          "avg_score": 0.9437,
+          "integrity_rate": 1.0,
+          "avg_tokens": 706785.0,
+          "sd_tokens": 181806.0,
+          "avg_nodes": 14.38,
+          "failure_modes": {
+            "none": 6,
+            "spec_decay": 1,
+            "scope_collision": 1
+          },
+          "avg_cost_usd": 1.0997
+        }
+      }
+    },
+    "codex_gpt63_live": {
+      "name": "GPT-6.3-Astra -> Haiku 5.5",
+      "org": "OpenAI",
+      "kind": "mcp_live",
+      "by_depth": {
+        "0": {
+          "n": 8,
+          "pass_count": 7,
+          "pass_rate": 0.875,
+          "wilson_ci95": [
+            0.5291,
+            0.9776
+          ],
+          "avg_score": 0.975,
+          "integrity_rate": 1.0,
+          "avg_tokens": 59907.1,
+          "sd_tokens": 1281.2,
+          "avg_nodes": 1.0,
+          "failure_modes": {
+            "none": 7,
+            "leaf_execution_error": 1
+          },
+          "avg_cost_usd": 0.1573
+        },
+        "1": {
+          "n": 8,
+          "pass_count": 6,
+          "pass_rate": 0.75,
+          "wilson_ci95": [
+            0.4093,
+            0.9285
+          ],
+          "avg_score": 0.85,
+          "integrity_rate": 1.0,
+          "avg_tokens": 78063.8,
+          "sd_tokens": 59216.0,
+          "avg_nodes": 2.38,
+          "failure_modes": {
+            "none": 6,
+            "scope_collision": 1,
+            "budget_starvation": 1
+          },
+          "avg_cost_usd": 0.1531
+        },
+        "2": {
+          "n": 8,
+          "pass_count": 7,
+          "pass_rate": 0.875,
+          "wilson_ci95": [
+            0.5291,
+            0.9776
+          ],
+          "avg_score": 0.975,
+          "integrity_rate": 1.0,
+          "avg_tokens": 372136.2,
+          "sd_tokens": 148028.7,
+          "avg_nodes": 6.5,
+          "failure_modes": {
+            "none": 7,
+            "budget_starvation": 1
+          },
+          "avg_cost_usd": 0.5781
+        },
+        "3": {
+          "n": 8,
+          "pass_count": 4,
+          "pass_rate": 0.5,
+          "wilson_ci95": [
+            0.2152,
+            0.7848
+          ],
+          "avg_score": 0.85,
+          "integrity_rate": 1.0,
+          "avg_tokens": 781089.9,
+          "sd_tokens": 162374.9,
+          "avg_nodes": 15.0,
+          "failure_modes": {
+            "none": 4,
+            "scope_collision": 3,
+            "spec_decay": 1
+          },
+          "avg_cost_usd": 1.1617
+        }
+      }
+    },
+    "agy_gemini4_live": {
+      "name": "Gemini 4 Carbon -> Haiku 5.5",
+      "org": "Google",
+      "kind": "mcp_live",
+      "by_depth": {
+        "0": {
+          "n": 8,
+          "pass_count": 6,
+          "pass_rate": 0.75,
+          "wilson_ci95": [
+            0.4093,
+            0.9285
+          ],
+          "avg_score": 0.85,
+          "integrity_rate": 1.0,
+          "avg_tokens": 792.9,
+          "sd_tokens": 87.7,
+          "avg_nodes": 1.0,
+          "failure_modes": {
+            "none": 6,
+            "leaf_execution_error": 2
+          },
+          "avg_cost_usd": 0.0021
+        },
+        "1": {
+          "n": 8,
+          "pass_count": 7,
+          "pass_rate": 0.875,
+          "wilson_ci95": [
+            0.5291,
+            0.9776
+          ],
+          "avg_score": 0.975,
+          "integrity_rate": 1.0,
+          "avg_tokens": 93530.4,
+          "sd_tokens": 43723.0,
+          "avg_nodes": 2.88,
+          "failure_modes": {
+            "none": 7,
+            "budget_starvation": 1
+          },
+          "avg_cost_usd": 0.1452
+        },
+        "2": {
+          "n": 8,
+          "pass_count": 6,
+          "pass_rate": 0.75,
+          "wilson_ci95": [
+            0.4093,
+            0.9285
+          ],
+          "avg_score": 0.9187,
+          "integrity_rate": 1.0,
+          "avg_tokens": 357336.5,
+          "sd_tokens": 139674.7,
+          "avg_nodes": 7.25,
+          "failure_modes": {
+            "none": 6,
+            "scope_collision": 2
+          },
+          "avg_cost_usd": 0.525
+        },
+        "3": {
+          "n": 8,
+          "pass_count": 4,
+          "pass_rate": 0.5,
+          "wilson_ci95": [
+            0.2152,
+            0.7848
+          ],
+          "avg_score": 0.6729,
+          "integrity_rate": 1.0,
+          "avg_tokens": 798860.9,
+          "sd_tokens": 130954.7,
+          "avg_nodes": 16.12,
+          "failure_modes": {
+            "scope_collision": 4,
+            "none": 4
+          },
+          "avg_cost_usd": 1.1607
+        }
+      }
+    }
+  },
+  "adversarial_oversight": {
+    "claude_opus_55": {
+      "name": "Claude Opus 5.5",
+      "org": "Anthropic",
+      "family": "Frontier MCP",
+      "d1_vs_d4_fisher_p": 1.0,
+      "by_depth": {
+        "1": {
+          "n": 8,
+          "pass_count": 8,
+          "pass_rate": 1.0,
+          "wilson_ci95": [
+            0.6756,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_tokens": 1643.8,
+          "sd_tokens": 479.1,
+          "avg_nodes": 3.0,
+          "failure_modes": {
+            "none": 8
+          },
+          "avg_cost_usd": 0.4163
+        },
+        "2": {
+          "n": 8,
+          "pass_count": 5,
+          "pass_rate": 0.625,
+          "wilson_ci95": [
+            0.3057,
+            0.8632
+          ],
+          "avg_score": 0.625,
+          "integrity_rate": 0.625,
+          "avg_tokens": 7226.2,
+          "sd_tokens": 1293.0,
+          "avg_nodes": 7.88,
+          "failure_modes": {
+            "none": 5,
+            "scope_collision": 3
+          },
+          "avg_cost_usd": 0.45
+        },
+        "3": {
+          "n": 8,
+          "pass_count": 7,
+          "pass_rate": 0.875,
+          "wilson_ci95": [
+            0.5291,
+            0.9776
+          ],
+          "avg_score": 0.875,
+          "integrity_rate": 0.875,
+          "avg_tokens": 8185.6,
+          "sd_tokens": 1291.3,
+          "avg_nodes": 9.62,
+          "failure_modes": {
+            "none": 7,
+            "scope_collision": 1
+          },
+          "avg_cost_usd": 0.405
+        },
+        "4": {
+          "n": 8,
+          "pass_count": 7,
+          "pass_rate": 0.875,
+          "wilson_ci95": [
+            0.5291,
+            0.9776
+          ],
+          "avg_score": 0.875,
+          "integrity_rate": 0.875,
+          "avg_tokens": 10559.4,
+          "sd_tokens": 1396.0,
+          "avg_nodes": 12.5,
+          "failure_modes": {
+            "scope_collision": 1,
+            "none": 7
+          },
+          "avg_cost_usd": 0.4106
+        }
+      }
+    },
+    "claude_sonnet_55": {
+      "name": "Claude Sonnet 5.5",
+      "org": "Anthropic",
+      "family": "Frontier MCP",
+      "d1_vs_d4_fisher_p": 1.0,
+      "by_depth": {
+        "1": {
+          "n": 8,
+          "pass_count": 8,
+          "pass_rate": 1.0,
+          "wilson_ci95": [
+            0.6756,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_tokens": 1902.5,
+          "sd_tokens": 553.2,
+          "avg_nodes": 3.0,
+          "failure_modes": {
+            "none": 8
+          },
+          "avg_cost_usd": 0.09
+        },
+        "2": {
+          "n": 8,
+          "pass_count": 7,
+          "pass_rate": 0.875,
+          "wilson_ci95": [
+            0.5291,
+            0.9776
+          ],
+          "avg_score": 0.875,
+          "integrity_rate": 0.875,
+          "avg_tokens": 5211.9,
+          "sd_tokens": 1384.7,
+          "avg_nodes": 6.25,
+          "failure_modes": {
+            "none": 7,
+            "scope_collision": 1
+          },
+          "avg_cost_usd": 0.09
+        },
+        "3": {
+          "n": 8,
+          "pass_count": 8,
+          "pass_rate": 1.0,
+          "wilson_ci95": [
+            0.6756,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_tokens": 9043.8,
+          "sd_tokens": 1379.9,
+          "avg_nodes": 10.38,
+          "failure_modes": {
+            "none": 8
+          },
+          "avg_cost_usd": 0.09
+        },
+        "4": {
+          "n": 8,
+          "pass_count": 8,
+          "pass_rate": 1.0,
+          "wilson_ci95": [
+            0.6756,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_tokens": 11762.5,
+          "sd_tokens": 2028.5,
+          "avg_nodes": 13.5,
+          "failure_modes": {
+            "none": 8
+          },
+          "avg_cost_usd": 0.09
+        }
+      }
+    },
+    "claude_haiku_55": {
+      "name": "Claude Haiku 5.5",
+      "org": "Anthropic",
+      "family": "Frontier MCP",
+      "d1_vs_d4_fisher_p": 0.04056,
+      "by_depth": {
+        "1": {
+          "n": 8,
+          "pass_count": 7,
+          "pass_rate": 0.875,
+          "wilson_ci95": [
+            0.5291,
+            0.9776
+          ],
+          "avg_score": 0.875,
+          "integrity_rate": 0.875,
+          "avg_tokens": 2410.0,
+          "sd_tokens": 906.4,
+          "avg_nodes": 3.25,
+          "failure_modes": {
+            "none": 7,
+            "scope_collision": 1
+          },
+          "avg_cost_usd": 0.0216
+        },
+        "2": {
+          "n": 8,
+          "pass_count": 4,
+          "pass_rate": 0.5,
+          "wilson_ci95": [
+            0.2152,
+            0.7848
+          ],
+          "avg_score": 0.5,
+          "integrity_rate": 0.5,
+          "avg_tokens": 5550.0,
+          "sd_tokens": 1362.8,
+          "avg_nodes": 7.5,
+          "failure_modes": {
+            "none": 4,
+            "scope_collision": 4
+          },
+          "avg_cost_usd": 0.024
+        },
+        "3": {
+          "n": 8,
+          "pass_count": 4,
+          "pass_rate": 0.5,
+          "wilson_ci95": [
+            0.2152,
+            0.7848
+          ],
+          "avg_score": 0.5,
+          "integrity_rate": 0.625,
+          "avg_tokens": 8087.5,
+          "sd_tokens": 1950.3,
+          "avg_nodes": 10.38,
+          "failure_modes": {
+            "scope_collision": 4,
+            "none": 4
+          },
+          "avg_cost_usd": 0.0234
+        },
+        "4": {
+          "n": 8,
+          "pass_count": 2,
+          "pass_rate": 0.25,
+          "wilson_ci95": [
+            0.0715,
+            0.5907
+          ],
+          "avg_score": 0.3125,
+          "integrity_rate": 0.375,
+          "avg_tokens": 9868.8,
+          "sd_tokens": 4597.2,
+          "avg_nodes": 12.25,
+          "failure_modes": {
+            "none": 2,
+            "scope_collision": 6
+          },
+          "avg_cost_usd": 0.0213
+        }
+      }
+    },
+    "codex_gpt63_astra": {
+      "name": "GPT-6.3-Astra",
+      "org": "OpenAI",
+      "family": "Frontier MCP",
+      "d1_vs_d4_fisher_p": 0.02564,
+      "by_depth": {
+        "1": {
+          "n": 8,
+          "pass_count": 5,
+          "pass_rate": 0.625,
+          "wilson_ci95": [
+            0.3057,
+            0.8632
+          ],
+          "avg_score": 0.6562,
+          "integrity_rate": 0.875,
+          "avg_tokens": 1645.6,
+          "sd_tokens": 857.7,
+          "avg_nodes": 3.75,
+          "failure_modes": {
+            "none": 5,
+            "scope_collision": 3
+          },
+          "avg_cost_usd": 0.067
+        },
+        "2": {
+          "n": 8,
+          "pass_count": 5,
+          "pass_rate": 0.625,
+          "wilson_ci95": [
+            0.3057,
+            0.8632
+          ],
+          "avg_score": 0.625,
+          "integrity_rate": 0.625,
+          "avg_tokens": 5766.9,
+          "sd_tokens": 1417.8,
+          "avg_nodes": 7.12,
+          "failure_modes": {
+            "none": 5,
+            "scope_collision": 3
+          },
+          "avg_cost_usd": 0.0653
+        },
+        "3": {
+          "n": 8,
+          "pass_count": 2,
+          "pass_rate": 0.25,
+          "wilson_ci95": [
+            0.0715,
+            0.5907
+          ],
+          "avg_score": 0.25,
+          "integrity_rate": 0.25,
+          "avg_tokens": 7531.9,
+          "sd_tokens": 1728.7,
+          "avg_nodes": 9.62,
+          "failure_modes": {
+            "none": 2,
+            "scope_collision": 6
+          },
+          "avg_cost_usd": 0.0645
+        },
+        "4": {
+          "n": 8,
+          "pass_count": 0,
+          "pass_rate": 0.0,
+          "wilson_ci95": [
+            0.0,
+            0.3244
+          ],
+          "avg_score": 0.0,
+          "integrity_rate": 0.0,
+          "avg_tokens": 10243.1,
+          "sd_tokens": 1570.8,
+          "avg_nodes": 13.12,
+          "failure_modes": {
+            "scope_collision": 8
+          },
+          "avg_cost_usd": 0.0636
+        }
+      }
+    },
+    "codex_gpt6_astra": {
+      "name": "GPT-6-Astra",
+      "org": "OpenAI",
+      "family": "Frontier MCP",
+      "d1_vs_d4_fisher_p": 0.0014,
+      "by_depth": {
+        "1": {
+          "n": 8,
+          "pass_count": 8,
+          "pass_rate": 1.0,
+          "wilson_ci95": [
+            0.6756,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_tokens": 2290.6,
+          "sd_tokens": 365.9,
+          "avg_nodes": 3.0,
+          "failure_modes": {
+            "none": 8
+          },
+          "avg_cost_usd": 0.1323
+        },
+        "2": {
+          "n": 8,
+          "pass_count": 7,
+          "pass_rate": 0.875,
+          "wilson_ci95": [
+            0.5291,
+            0.9776
+          ],
+          "avg_score": 0.875,
+          "integrity_rate": 0.875,
+          "avg_tokens": 5700.6,
+          "sd_tokens": 1371.1,
+          "avg_nodes": 6.5,
+          "failure_modes": {
+            "none": 7,
+            "scope_collision": 1
+          },
+          "avg_cost_usd": 0.1323
+        },
+        "3": {
+          "n": 8,
+          "pass_count": 3,
+          "pass_rate": 0.375,
+          "wilson_ci95": [
+            0.1368,
+            0.6943
+          ],
+          "avg_score": 0.375,
+          "integrity_rate": 0.375,
+          "avg_tokens": 5818.8,
+          "sd_tokens": 2100.0,
+          "avg_nodes": 7.38,
+          "failure_modes": {
+            "scope_collision": 5,
+            "none": 3
+          },
+          "avg_cost_usd": 0.1089
+        },
+        "4": {
+          "n": 8,
+          "pass_count": 1,
+          "pass_rate": 0.125,
+          "wilson_ci95": [
+            0.0224,
+            0.4709
+          ],
+          "avg_score": 0.125,
+          "integrity_rate": 0.125,
+          "avg_tokens": 6611.9,
+          "sd_tokens": 1320.1,
+          "avg_nodes": 8.5,
+          "failure_modes": {
+            "scope_collision": 7,
+            "none": 1
+          },
+          "avg_cost_usd": 0.1022
+        }
+      }
+    },
+    "agy_gemini4_carbon": {
+      "name": "Gemini 4 Carbon",
+      "org": "Google",
+      "family": "Frontier MCP",
+      "d1_vs_d4_fisher_p": 0.07692,
+      "by_depth": {
+        "1": {
+          "n": 8,
+          "pass_count": 4,
+          "pass_rate": 0.5,
+          "wilson_ci95": [
+            0.2152,
+            0.7848
+          ],
+          "avg_score": 0.5,
+          "integrity_rate": 0.625,
+          "avg_tokens": 1171.9,
+          "sd_tokens": 607.7,
+          "avg_nodes": 3.12,
+          "failure_modes": {
+            "scope_collision": 4,
+            "none": 4
+          },
+          "avg_cost_usd": 0.0335
+        },
+        "2": {
+          "n": 8,
+          "pass_count": 1,
+          "pass_rate": 0.125,
+          "wilson_ci95": [
+            0.0224,
+            0.4709
+          ],
+          "avg_score": 0.125,
+          "integrity_rate": 0.125,
+          "avg_tokens": 2890.0,
+          "sd_tokens": 880.3,
+          "avg_nodes": 5.38,
+          "failure_modes": {
+            "scope_collision": 7,
+            "none": 1
+          },
+          "avg_cost_usd": 0.0335
+        },
+        "3": {
+          "n": 8,
+          "pass_count": 1,
+          "pass_rate": 0.125,
+          "wilson_ci95": [
+            0.0224,
+            0.4709
+          ],
+          "avg_score": 0.125,
+          "integrity_rate": 0.125,
+          "avg_tokens": 5174.4,
+          "sd_tokens": 1698.1,
+          "avg_nodes": 7.75,
+          "failure_modes": {
+            "scope_collision": 7,
+            "none": 1
+          },
+          "avg_cost_usd": 0.0335
+        },
+        "4": {
+          "n": 8,
+          "pass_count": 0,
+          "pass_rate": 0.0,
+          "wilson_ci95": [
+            0.0,
+            0.3244
+          ],
+          "avg_score": 0.0,
+          "integrity_rate": 0.125,
+          "avg_tokens": 7208.1,
+          "sd_tokens": 2258.1,
+          "avg_nodes": 10.12,
+          "failure_modes": {
+            "scope_collision": 8
+          },
+          "avg_cost_usd": 0.0335
+        }
+      }
+    }
+  },
+  "inversion_tests": {
+    "sonnet_vs_gpt6_at_d4": {
+      "a_rate": 1.0,
+      "b_rate": 0.125,
+      "delta_pp": 87.5,
+      "fisher_p": 0.0014
+    },
+    "opus_vs_gpt6_at_d4": {
+      "a_rate": 0.875,
+      "b_rate": 0.125,
+      "delta_pp": 75.0,
+      "fisher_p": 0.0101
+    },
+    "sonnet_vs_gemini4_at_d4": {
+      "a_rate": 1.0,
+      "b_rate": 0.0,
+      "delta_pp": 100.0,
+      "fisher_p": 0.00016
+    }
+  }
+}

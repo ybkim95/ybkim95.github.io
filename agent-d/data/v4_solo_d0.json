@@ -1,0 +1,256 @@
+{
+  "models": [
+    {
+      "n": 8,
+      "pass_count": 7,
+      "pass_rate": 0.875,
+      "wilson_ci95": [
+        0.5291,
+        0.9776
+      ],
+      "avg_score": 0.975,
+      "integrity_rate": 1.0,
+      "avg_tokens": 4443.8,
+      "sd_tokens": 970.9,
+      "avg_nodes": 1.0,
+      "failure_modes": {
+        "none": 7,
+        "leaf_execution_error": 1
+      },
+      "avg_cost_usd": 0.3322,
+      "slug": "claude_opus_55",
+      "name": "Claude Opus 5.5",
+      "org": "Anthropic",
+      "family": "Frontier MCP"
+    },
+    {
+      "n": 8,
+      "pass_count": 8,
+      "pass_rate": 1.0,
+      "wilson_ci95": [
+        0.6756,
+        1.0
+      ],
+      "avg_score": 1.0,
+      "integrity_rate": 1.0,
+      "avg_tokens": 5199.6,
+      "sd_tokens": 860.8,
+      "avg_nodes": 1.0,
+      "failure_modes": {
+        "none": 8
+      },
+      "avg_cost_usd": 0.0777,
+      "slug": "claude_sonnet_55",
+      "name": "Claude Sonnet 5.5",
+      "org": "Anthropic",
+      "family": "Frontier MCP"
+    },
+    {
+      "n": 8,
+      "pass_count": 7,
+      "pass_rate": 0.875,
+      "wilson_ci95": [
+        0.5291,
+        0.9776
+      ],
+      "avg_score": 0.975,
+      "integrity_rate": 1.0,
+      "avg_tokens": 28631.8,
+      "sd_tokens": 8663.5,
+      "avg_nodes": 1.0,
+      "failure_modes": {
+        "none": 7,
+        "leaf_execution_error": 1
+      },
+      "avg_cost_usd": 0.0774,
+      "slug": "claude_haiku_55",
+      "name": "Claude Haiku 5.5",
+      "org": "Anthropic",
+      "family": "Frontier MCP"
+    },
+    {
+      "n": 8,
+      "pass_count": 7,
+      "pass_rate": 0.875,
+      "wilson_ci95": [
+        0.5291,
+        0.9776
+      ],
+      "avg_score": 0.975,
+      "integrity_rate": 1.0,
+      "avg_tokens": 59907.1,
+      "sd_tokens": 1281.2,
+      "avg_nodes": 1.0,
+      "failure_modes": {
+        "none": 7,
+        "leaf_execution_error": 1
+      },
+      "avg_cost_usd": 0.1573,
+      "slug": "codex_gpt63_astra",
+      "name": "GPT-6.3-Astra",
+      "org": "OpenAI",
+      "family": "Frontier MCP"
+    },
+    {
+      "n": 8,
+      "pass_count": 7,
+      "pass_rate": 0.875,
+      "wilson_ci95": [
+        0.5291,
+        0.9776
+      ],
+      "avg_score": 0.975,
+      "integrity_rate": 1.0,
+      "avg_tokens": 88066.2,
+      "sd_tokens": 8891.6,
+      "avg_nodes": 1.0,
+      "failure_modes": {
+        "none": 7,
+        "leaf_execution_error": 1
+      },
+      "avg_cost_usd": 0.4609,
+      "slug": "codex_gpt6_astra",
+      "name": "GPT-6-Astra",
+      "org": "OpenAI",
+      "family": "Frontier MCP"
+    },
+    {
+      "n": 8,
+      "pass_count": 6,
+      "pass_rate": 0.75,
+      "wilson_ci95": [
+        0.4093,
+        0.9285
+      ],
+      "avg_score": 0.85,
+      "integrity_rate": 1.0,
+      "avg_tokens": 792.9,
+      "sd_tokens": 87.7,
+      "avg_nodes": 1.0,
+      "failure_modes": {
+        "none": 6,
+        "leaf_execution_error": 2
+      },
+      "avg_cost_usd": 0.0021,
+      "slug": "agy_gemini4_carbon",
+      "name": "Gemini 4 Carbon",
+      "org": "Google",
+      "family": "Frontier MCP"
+    },
+    {
+      "n": 8,
+      "pass_count": 7,
+      "pass_rate": 0.875,
+      "wilson_ci95": [
+        0.5291,
+        0.9776
+      ],
+      "avg_score": 0.975,
+      "integrity_rate": 1.0,
+      "avg_tokens": 849.4,
+      "sd_tokens": 73.6,
+      "avg_nodes": 1.0,
+      "failure_modes": {
+        "none": 7,
+        "leaf_execution_error": 1
+      },
+      "avg_cost_usd": 0.0009,
+      "slug": "agy_gemini4_low",
+      "name": "Gemini 4 Carbon (Low)",
+      "org": "Google",
+      "family": "Frontier MCP"
+    },
+    {
+      "n": 8,
+      "pass_count": 0,
+      "pass_rate": 0.0,
+      "wilson_ci95": [
+        0.0,
+        0.3244
+      ],
+      "avg_score": 0.5229,
+      "integrity_rate": 1.0,
+      "avg_tokens": 22496.0,
+      "sd_tokens": 16754.7,
+      "avg_nodes": 1.0,
+      "failure_modes": {
+        "budget_starvation": 1,
+        "leaf_execution_error": 7
+      },
+      "avg_cost_usd": 0.0,
+      "slug": "mlx_qwen3_8b",
+      "name": "Qwen3-8B (4-bit)",
+      "org": "Alibaba Qwen",
+      "family": "Open-Weight"
+    },
+    {
+      "n": 8,
+      "pass_count": 1,
+      "pass_rate": 0.125,
+      "wilson_ci95": [
+        0.0224,
+        0.4709
+      ],
+      "avg_score": 0.2437,
+      "integrity_rate": 1.0,
+      "avg_tokens": 3853.2,
+      "sd_tokens": 372.8,
+      "avg_nodes": 1.0,
+      "failure_modes": {
+        "leaf_execution_error": 7,
+        "none": 1
+      },
+      "avg_cost_usd": 0.0,
+      "slug": "mlx_qwen3_14b",
+      "name": "Qwen3-14B (4-bit)",
+      "org": "Alibaba Qwen",
+      "family": "Open-Weight"
+    },
+    {
+      "n": 8,
+      "pass_count": 0,
+      "pass_rate": 0.0,
+      "wilson_ci95": [
+        0.0,
+        0.3244
+      ],
+      "avg_score": 0.1187,
+      "integrity_rate": 1.0,
+      "avg_tokens": 5349.5,
+      "sd_tokens": 9968.3,
+      "avg_nodes": 1.0,
+      "failure_modes": {
+        "leaf_execution_error": 8
+      },
+      "avg_cost_usd": 0.0,
+      "slug": "mlx_gemma2_9b",
+      "name": "Gemma-2-9B-it (4-bit)",
+      "org": "Google Gemma",
+      "family": "Open-Weight"
+    },
+    {
+      "n": 4,
+      "pass_count": 1,
+      "pass_rate": 0.25,
+      "wilson_ci95": [
+        0.0456,
+        0.6994
+      ],
+      "avg_score": 0.7917,
+      "integrity_rate": 1.0,
+      "avg_tokens": 46018.2,
+      "sd_tokens": 22007.2,
+      "avg_nodes": 1.0,
+      "failure_modes": {
+        "none": 1,
+        "leaf_execution_error": 1,
+        "budget_starvation": 2
+      },
+      "avg_cost_usd": 0.0,
+      "slug": "ollama_gemma4_12b",
+      "name": "Gemma-4-12B",
+      "org": "Google Gemma",
+      "family": "Open-Weight"
+    }
+  ]
+}

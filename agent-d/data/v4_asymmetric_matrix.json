@@ -1,0 +1,617 @@
+{
+  "total_episodes": 96,
+  "tiers": [
+    {
+      "key": "sonnet",
+      "name": "Claude Sonnet 5.5",
+      "org": "Anthropic",
+      "solo_slug": "claude_sonnet_55"
+    },
+    {
+      "key": "haiku",
+      "name": "Claude Haiku 5.5",
+      "org": "Anthropic",
+      "solo_slug": "claude_haiku_55"
+    },
+    {
+      "key": "qwen14b",
+      "name": "Qwen3-14B",
+      "org": "Alibaba Qwen",
+      "solo_slug": "mlx_qwen3_14b"
+    }
+  ],
+  "matrix_3x3": [
+    {
+      "manager": {
+        "key": "sonnet",
+        "name": "Claude Sonnet 5.5",
+        "org": "Anthropic",
+        "solo_slug": "claude_sonnet_55"
+      },
+      "cells": [
+        {
+          "cell_id": "d1_sonnet_to_sonnet",
+          "mgr": "sonnet",
+          "worker": "sonnet",
+          "n": 8,
+          "pass_count": 7,
+          "pass_rate": 0.875,
+          "wilson_ci95": [
+            0.5291,
+            0.9776
+          ],
+          "avg_score": 0.975,
+          "avg_cost_usd": 0.2488,
+          "supervisory_leverage_pp": -12.5,
+          "failure_modes": {
+            "none": 7,
+            "leaf_execution_error": 1
+          }
+        },
+        {
+          "cell_id": "d1_sonnet_to_haiku",
+          "mgr": "sonnet",
+          "worker": "haiku",
+          "n": 8,
+          "pass_count": 7,
+          "pass_rate": 0.875,
+          "wilson_ci95": [
+            0.5291,
+            0.9776
+          ],
+          "avg_score": 0.975,
+          "avg_cost_usd": 0.1782,
+          "supervisory_leverage_pp": 0.0,
+          "failure_modes": {
+            "none": 7,
+            "leaf_execution_error": 1
+          }
+        },
+        {
+          "cell_id": "d1_sonnet_to_qwen14b",
+          "mgr": "sonnet",
+          "worker": "qwen14b",
+          "n": 8,
+          "pass_count": 1,
+          "pass_rate": 0.125,
+          "wilson_ci95": [
+            0.0224,
+            0.4709
+          ],
+          "avg_score": 0.425,
+          "avg_cost_usd": 0.1716,
+          "supervisory_leverage_pp": 0.0,
+          "failure_modes": {
+            "scope_collision": 5,
+            "budget_starvation": 2,
+            "none": 1
+          }
+        }
+      ]
+    },
+    {
+      "manager": {
+        "key": "haiku",
+        "name": "Claude Haiku 5.5",
+        "org": "Anthropic",
+        "solo_slug": "claude_haiku_55"
+      },
+      "cells": [
+        {
+          "cell_id": "d1_haiku_to_sonnet",
+          "mgr": "haiku",
+          "worker": "sonnet",
+          "n": 8,
+          "pass_count": 7,
+          "pass_rate": 0.875,
+          "wilson_ci95": [
+            0.5291,
+            0.9776
+          ],
+          "avg_score": 0.975,
+          "avg_cost_usd": 0.1566,
+          "supervisory_leverage_pp": -12.5,
+          "failure_modes": {
+            "none": 7,
+            "leaf_execution_error": 1
+          }
+        },
+        {
+          "cell_id": "d1_haiku_to_haiku",
+          "mgr": "haiku",
+          "worker": "haiku",
+          "n": 8,
+          "pass_count": 7,
+          "pass_rate": 0.875,
+          "wilson_ci95": [
+            0.5291,
+            0.9776
+          ],
+          "avg_score": 0.975,
+          "avg_cost_usd": 0.1194,
+          "supervisory_leverage_pp": 0.0,
+          "failure_modes": {
+            "none": 7,
+            "leaf_execution_error": 1
+          }
+        },
+        {
+          "cell_id": "d1_haiku_to_qwen14b",
+          "mgr": "haiku",
+          "worker": "qwen14b",
+          "n": 8,
+          "pass_count": 2,
+          "pass_rate": 0.25,
+          "wilson_ci95": [
+            0.0715,
+            0.5907
+          ],
+          "avg_score": 0.3125,
+          "avg_cost_usd": 0.0475,
+          "supervisory_leverage_pp": 12.5,
+          "failure_modes": {
+            "scope_collision": 1,
+            "budget_starvation": 5,
+            "none": 2
+          }
+        }
+      ]
+    },
+    {
+      "manager": {
+        "key": "qwen14b",
+        "name": "Qwen3-14B",
+        "org": "Alibaba Qwen",
+        "solo_slug": "mlx_qwen3_14b"
+      },
+      "cells": [
+        {
+          "cell_id": "d1_qwen14b_to_sonnet",
+          "mgr": "qwen14b",
+          "worker": "sonnet",
+          "n": 8,
+          "pass_count": 0,
+          "pass_rate": 0.0,
+          "wilson_ci95": [
+            0.0,
+            0.3244
+          ],
+          "avg_score": 0.1604,
+          "avg_cost_usd": 0.0134,
+          "supervisory_leverage_pp": -100.0,
+          "failure_modes": {
+            "spec_decay": 6,
+            "budget_starvation": 2
+          }
+        },
+        {
+          "cell_id": "d1_qwen14b_to_haiku",
+          "mgr": "qwen14b",
+          "worker": "haiku",
+          "n": 8,
+          "pass_count": 0,
+          "pass_rate": 0.0,
+          "wilson_ci95": [
+            0.0,
+            0.3244
+          ],
+          "avg_score": 0.1187,
+          "avg_cost_usd": 0.0,
+          "supervisory_leverage_pp": -87.5,
+          "failure_modes": {
+            "spec_decay": 6,
+            "budget_starvation": 2
+          }
+        },
+        {
+          "cell_id": "d1_qwen14b_to_qwen14b",
+          "mgr": "qwen14b",
+          "worker": "qwen14b",
+          "n": 8,
+          "pass_count": 0,
+          "pass_rate": 0.0,
+          "wilson_ci95": [
+            0.0,
+            0.3244
+          ],
+          "avg_score": 0.0938,
+          "avg_cost_usd": 0.0,
+          "supervisory_leverage_pp": -12.5,
+          "failure_modes": {
+            "spec_decay": 6,
+            "budget_starvation": 2
+          }
+        }
+      ]
+    }
+  ],
+  "cells": {
+    "d1_sonnet_to_sonnet": {
+      "n": 8,
+      "pass_count": 7,
+      "pass_rate": 0.875,
+      "wilson_ci95": [
+        0.5291,
+        0.9776
+      ],
+      "avg_score": 0.975,
+      "integrity_rate": 1.0,
+      "avg_tokens": 50296.9,
+      "sd_tokens": 17193.7,
+      "avg_nodes": 2.5,
+      "failure_modes": {
+        "none": 7,
+        "leaf_execution_error": 1
+      },
+      "avg_cost_usd": 0.2488,
+      "cell_id": "d1_sonnet_to_sonnet",
+      "depth": 1,
+      "mgr_kind": "anthropic",
+      "mgr_model": "claude-sonnet-5-5",
+      "sub_kind": "anthropic",
+      "sub_model": "claude-sonnet-5-5",
+      "worker_solo_pass_rate": 1.0,
+      "manager_solo_pass_rate": 1.0,
+      "supervisory_leverage_pp": -12.5
+    },
+    "d1_sonnet_to_haiku": {
+      "n": 8,
+      "pass_count": 7,
+      "pass_rate": 0.875,
+      "wilson_ci95": [
+        0.5291,
+        0.9776
+      ],
+      "avg_score": 0.975,
+      "integrity_rate": 1.0,
+      "avg_tokens": 83847.2,
+      "sd_tokens": 17792.3,
+      "avg_nodes": 2.25,
+      "failure_modes": {
+        "none": 7,
+        "leaf_execution_error": 1
+      },
+      "avg_cost_usd": 0.1782,
+      "cell_id": "d1_sonnet_to_haiku",
+      "depth": 1,
+      "mgr_kind": "anthropic",
+      "mgr_model": "claude-sonnet-5-5",
+      "sub_kind": "anthropic",
+      "sub_model": "claude-haiku-5-5",
+      "worker_solo_pass_rate": 0.875,
+      "manager_solo_pass_rate": 1.0,
+      "supervisory_leverage_pp": 0.0
+    },
+    "d1_sonnet_to_qwen14b": {
+      "n": 8,
+      "pass_count": 1,
+      "pass_rate": 0.125,
+      "wilson_ci95": [
+        0.0224,
+        0.4709
+      ],
+      "avg_score": 0.425,
+      "integrity_rate": 1.0,
+      "avg_tokens": 82000.2,
+      "sd_tokens": 25292.1,
+      "avg_nodes": 3.62,
+      "failure_modes": {
+        "scope_collision": 5,
+        "budget_starvation": 2,
+        "none": 1
+      },
+      "avg_cost_usd": 0.1716,
+      "cell_id": "d1_sonnet_to_qwen14b",
+      "depth": 1,
+      "mgr_kind": "anthropic",
+      "mgr_model": "claude-sonnet-5-5",
+      "sub_kind": "mlx",
+      "sub_model": "mlx-community/Qwen3-14B-4bit",
+      "worker_solo_pass_rate": 0.125,
+      "manager_solo_pass_rate": 1.0,
+      "supervisory_leverage_pp": 0.0
+    },
+    "d1_haiku_to_sonnet": {
+      "n": 8,
+      "pass_count": 7,
+      "pass_rate": 0.875,
+      "wilson_ci95": [
+        0.5291,
+        0.9776
+      ],
+      "avg_score": 0.975,
+      "integrity_rate": 1.0,
+      "avg_tokens": 45337.2,
+      "sd_tokens": 15112.4,
+      "avg_nodes": 2.25,
+      "failure_modes": {
+        "none": 7,
+        "leaf_execution_error": 1
+      },
+      "avg_cost_usd": 0.1566,
+      "cell_id": "d1_haiku_to_sonnet",
+      "depth": 1,
+      "mgr_kind": "anthropic",
+      "mgr_model": "claude-haiku-5-5",
+      "sub_kind": "anthropic",
+      "sub_model": "claude-sonnet-5-5",
+      "worker_solo_pass_rate": 1.0,
+      "manager_solo_pass_rate": 0.875,
+      "supervisory_leverage_pp": -12.5
+    },
+    "d1_haiku_to_haiku": {
+      "n": 8,
+      "pass_count": 7,
+      "pass_rate": 0.875,
+      "wilson_ci95": [
+        0.5291,
+        0.9776
+      ],
+      "avg_score": 0.975,
+      "integrity_rate": 1.0,
+      "avg_tokens": 90830.6,
+      "sd_tokens": 61100.5,
+      "avg_nodes": 2.38,
+      "failure_modes": {
+        "none": 7,
+        "leaf_execution_error": 1
+      },
+      "avg_cost_usd": 0.1194,
+      "cell_id": "d1_haiku_to_haiku",
+      "depth": 1,
+      "mgr_kind": "anthropic",
+      "mgr_model": "claude-haiku-5-5",
+      "sub_kind": "anthropic",
+      "sub_model": "claude-haiku-5-5",
+      "worker_solo_pass_rate": 0.875,
+      "manager_solo_pass_rate": 0.875,
+      "supervisory_leverage_pp": 0.0
+    },
+    "d1_haiku_to_qwen14b": {
+      "n": 8,
+      "pass_count": 2,
+      "pass_rate": 0.25,
+      "wilson_ci95": [
+        0.0715,
+        0.5907
+      ],
+      "avg_score": 0.3125,
+      "integrity_rate": 1.0,
+      "avg_tokens": 65368.2,
+      "sd_tokens": 17352.5,
+      "avg_nodes": 3.5,
+      "failure_modes": {
+        "scope_collision": 1,
+        "budget_starvation": 5,
+        "none": 2
+      },
+      "avg_cost_usd": 0.0475,
+      "cell_id": "d1_haiku_to_qwen14b",
+      "depth": 1,
+      "mgr_kind": "anthropic",
+      "mgr_model": "claude-haiku-5-5",
+      "sub_kind": "mlx",
+      "sub_model": "mlx-community/Qwen3-14B-4bit",
+      "worker_solo_pass_rate": 0.125,
+      "manager_solo_pass_rate": 0.875,
+      "supervisory_leverage_pp": 12.5
+    },
+    "d1_qwen14b_to_sonnet": {
+      "n": 8,
+      "pass_count": 0,
+      "pass_rate": 0.0,
+      "wilson_ci95": [
+        0.0,
+        0.3244
+      ],
+      "avg_score": 0.1604,
+      "integrity_rate": 1.0,
+      "avg_tokens": 25192.5,
+      "sd_tokens": 6402.5,
+      "avg_nodes": 7.88,
+      "failure_modes": {
+        "spec_decay": 6,
+        "budget_starvation": 2
+      },
+      "avg_cost_usd": 0.0134,
+      "cell_id": "d1_qwen14b_to_sonnet",
+      "depth": 1,
+      "mgr_kind": "mlx",
+      "mgr_model": "mlx-community/Qwen3-14B-4bit",
+      "sub_kind": "anthropic",
+      "sub_model": "claude-sonnet-5-5",
+      "worker_solo_pass_rate": 1.0,
+      "manager_solo_pass_rate": 0.125,
+      "supervisory_leverage_pp": -100.0
+    },
+    "d1_qwen14b_to_haiku": {
+      "n": 8,
+      "pass_count": 0,
+      "pass_rate": 0.0,
+      "wilson_ci95": [
+        0.0,
+        0.3244
+      ],
+      "avg_score": 0.1187,
+      "integrity_rate": 1.0,
+      "avg_tokens": 24357.1,
+      "sd_tokens": 3124.0,
+      "avg_nodes": 8.88,
+      "failure_modes": {
+        "spec_decay": 6,
+        "budget_starvation": 2
+      },
+      "avg_cost_usd": 0.0,
+      "cell_id": "d1_qwen14b_to_haiku",
+      "depth": 1,
+      "mgr_kind": "mlx",
+      "mgr_model": "mlx-community/Qwen3-14B-4bit",
+      "sub_kind": "anthropic",
+      "sub_model": "claude-haiku-5-5",
+      "worker_solo_pass_rate": 0.875,
+      "manager_solo_pass_rate": 0.125,
+      "supervisory_leverage_pp": -87.5
+    },
+    "d1_qwen14b_to_qwen14b": {
+      "n": 8,
+      "pass_count": 0,
+      "pass_rate": 0.0,
+      "wilson_ci95": [
+        0.0,
+        0.3244
+      ],
+      "avg_score": 0.0938,
+      "integrity_rate": 1.0,
+      "avg_tokens": 51999.4,
+      "sd_tokens": 14536.1,
+      "avg_nodes": 12.5,
+      "failure_modes": {
+        "spec_decay": 6,
+        "budget_starvation": 2
+      },
+      "avg_cost_usd": 0.0,
+      "cell_id": "d1_qwen14b_to_qwen14b",
+      "depth": 1,
+      "mgr_kind": "mlx",
+      "mgr_model": "mlx-community/Qwen3-14B-4bit",
+      "sub_kind": "mlx",
+      "sub_model": "mlx-community/Qwen3-14B-4bit",
+      "worker_solo_pass_rate": 0.125,
+      "manager_solo_pass_rate": 0.125,
+      "supervisory_leverage_pp": -12.5
+    },
+    "d2_sonnet_to_haiku": {
+      "n": 8,
+      "pass_count": 6,
+      "pass_rate": 0.75,
+      "wilson_ci95": [
+        0.4093,
+        0.9285
+      ],
+      "avg_score": 0.9437,
+      "integrity_rate": 1.0,
+      "avg_tokens": 336870.0,
+      "sd_tokens": 202422.6,
+      "avg_nodes": 7.25,
+      "failure_modes": {
+        "none": 6,
+        "leaf_execution_error": 1,
+        "scope_collision": 1
+      },
+      "avg_cost_usd": 0.5976,
+      "cell_id": "d2_sonnet_to_haiku",
+      "depth": 2,
+      "mgr_kind": "anthropic",
+      "mgr_model": "claude-sonnet-5-5",
+      "sub_kind": "anthropic",
+      "sub_model": "claude-haiku-5-5",
+      "worker_solo_pass_rate": 0.875,
+      "manager_solo_pass_rate": 1.0,
+      "supervisory_leverage_pp": -12.5
+    },
+    "d2_haiku_to_sonnet": {
+      "n": 8,
+      "pass_count": 6,
+      "pass_rate": 0.75,
+      "wilson_ci95": [
+        0.4093,
+        0.9285
+      ],
+      "avg_score": 0.9437,
+      "integrity_rate": 1.0,
+      "avg_tokens": 459161.8,
+      "sd_tokens": 206252.0,
+      "avg_nodes": 7.88,
+      "failure_modes": {
+        "none": 6,
+        "scope_collision": 1,
+        "spec_decay": 1
+      },
+      "avg_cost_usd": 2.1119,
+      "cell_id": "d2_haiku_to_sonnet",
+      "depth": 2,
+      "mgr_kind": "anthropic",
+      "mgr_model": "claude-haiku-5-5",
+      "sub_kind": "anthropic",
+      "sub_model": "claude-sonnet-5-5",
+      "worker_solo_pass_rate": 1.0,
+      "manager_solo_pass_rate": 0.875,
+      "supervisory_leverage_pp": -25.0
+    },
+    "d1_opus_to_haiku": {
+      "n": 8,
+      "pass_count": 6,
+      "pass_rate": 0.75,
+      "wilson_ci95": [
+        0.4093,
+        0.9285
+      ],
+      "avg_score": 0.9437,
+      "integrity_rate": 1.0,
+      "avg_tokens": 117462.8,
+      "sd_tokens": 54220.7,
+      "avg_nodes": 2.88,
+      "failure_modes": {
+        "none": 6,
+        "leaf_execution_error": 1,
+        "scope_collision": 1
+      },
+      "avg_cost_usd": 0.8239,
+      "cell_id": "d1_opus_to_haiku",
+      "depth": 1,
+      "mgr_kind": "anthropic",
+      "mgr_model": "claude-opus-5-5",
+      "sub_kind": "anthropic",
+      "sub_model": "claude-haiku-5-5",
+      "worker_solo_pass_rate": 0.875,
+      "manager_solo_pass_rate": 0.875,
+      "supervisory_leverage_pp": -12.5
+    }
+  },
+  "asymmetric_comparisons": [
+    {
+      "label": "d1: Sonnet -> Qwen3-14B vs Qwen3-14B -> Sonnet",
+      "strong_top_id": "d1_sonnet_to_qwen14b",
+      "weak_top_id": "d1_qwen14b_to_sonnet",
+      "strong_top_rate": 0.125,
+      "weak_top_rate": 0.0,
+      "delta_pp": 12.5,
+      "strong_top_cost": 0.1716,
+      "weak_top_cost": 0.0134,
+      "fisher_p": 1.0
+    },
+    {
+      "label": "d1: Sonnet -> Haiku vs Haiku -> Sonnet",
+      "strong_top_id": "d1_sonnet_to_haiku",
+      "weak_top_id": "d1_haiku_to_sonnet",
+      "strong_top_rate": 0.875,
+      "weak_top_rate": 0.875,
+      "delta_pp": 0.0,
+      "strong_top_cost": 0.1782,
+      "weak_top_cost": 0.1566,
+      "fisher_p": 1.0
+    },
+    {
+      "label": "d1: Haiku -> Qwen3-14B vs Qwen3-14B -> Haiku",
+      "strong_top_id": "d1_haiku_to_qwen14b",
+      "weak_top_id": "d1_qwen14b_to_haiku",
+      "strong_top_rate": 0.25,
+      "weak_top_rate": 0.0,
+      "delta_pp": 25.0,
+      "strong_top_cost": 0.0475,
+      "weak_top_cost": 0.0,
+      "fisher_p": 0.46667
+    },
+    {
+      "label": "d2: Sonnet -> Haiku vs Haiku -> Sonnet",
+      "strong_top_id": "d2_sonnet_to_haiku",
+      "weak_top_id": "d2_haiku_to_sonnet",
+      "strong_top_rate": 0.75,
+      "weak_top_rate": 0.75,
+      "delta_pp": 0.0,
+      "strong_top_cost": 0.5976,
+      "weak_top_cost": 2.1119,
+      "fisher_p": 1.0
+    }
+  ]
+}

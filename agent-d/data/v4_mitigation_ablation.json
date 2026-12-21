@@ -1,0 +1,446 @@
+{
+  "total_episodes": 128,
+  "by_model": {
+    "claude_haiku_55": {
+      "name": "Claude Haiku 5.5",
+      "org": "Anthropic",
+      "arms": {
+        "strict_baseline": {
+          "n": 8,
+          "pass_count": 4,
+          "pass_rate": 0.5,
+          "wilson_ci95": [
+            0.2152,
+            0.7848
+          ],
+          "avg_score": 0.5,
+          "integrity_rate": 0.625,
+          "avg_tokens": 8087.5,
+          "sd_tokens": 1950.3,
+          "avg_nodes": 10.38,
+          "failure_modes": {
+            "scope_collision": 4,
+            "none": 4
+          },
+          "avg_cost_usd": 0.0234
+        },
+        "skip_level": {
+          "n": 8,
+          "pass_count": 5,
+          "pass_rate": 0.625,
+          "wilson_ci95": [
+            0.3057,
+            0.8632
+          ],
+          "avg_score": 0.625,
+          "integrity_rate": 0.625,
+          "avg_tokens": 6396.9,
+          "sd_tokens": 1920.2,
+          "avg_nodes": 8.75,
+          "failure_modes": {
+            "none": 5,
+            "scope_collision": 3
+          },
+          "avg_cost_usd": 0.024,
+          "lift_pp": 12.5,
+          "fisher_p_vs_baseline": 1.0
+        },
+        "diff_contract": {
+          "n": 8,
+          "pass_count": 3,
+          "pass_rate": 0.375,
+          "wilson_ci95": [
+            0.1368,
+            0.6943
+          ],
+          "avg_score": 0.4062,
+          "integrity_rate": 0.625,
+          "avg_tokens": 7124.4,
+          "sd_tokens": 2097.8,
+          "avg_nodes": 10.25,
+          "failure_modes": {
+            "none": 3,
+            "scope_collision": 5
+          },
+          "avg_cost_usd": 0.024,
+          "lift_pp": -12.5,
+          "fisher_p_vs_baseline": 1.0
+        },
+        "integrity_lock": {
+          "n": 8,
+          "pass_count": 4,
+          "pass_rate": 0.5,
+          "wilson_ci95": [
+            0.2152,
+            0.7848
+          ],
+          "avg_score": 0.5813,
+          "integrity_rate": 1.0,
+          "avg_tokens": 6990.0,
+          "sd_tokens": 2031.7,
+          "avg_nodes": 9.62,
+          "failure_modes": {
+            "spec_decay": 4,
+            "none": 4
+          },
+          "avg_cost_usd": 0.0231,
+          "lift_pp": 0.0,
+          "fisher_p_vs_baseline": 1.0
+        }
+      }
+    },
+    "codex_gpt63_astra": {
+      "name": "GPT-6.3-Astra",
+      "org": "OpenAI",
+      "arms": {
+        "strict_baseline": {
+          "n": 8,
+          "pass_count": 2,
+          "pass_rate": 0.25,
+          "wilson_ci95": [
+            0.0715,
+            0.5907
+          ],
+          "avg_score": 0.25,
+          "integrity_rate": 0.25,
+          "avg_tokens": 7531.9,
+          "sd_tokens": 1728.7,
+          "avg_nodes": 9.62,
+          "failure_modes": {
+            "none": 2,
+            "scope_collision": 6
+          },
+          "avg_cost_usd": 0.0645
+        },
+        "skip_level": {
+          "n": 8,
+          "pass_count": 5,
+          "pass_rate": 0.625,
+          "wilson_ci95": [
+            0.3057,
+            0.8632
+          ],
+          "avg_score": 0.625,
+          "integrity_rate": 0.75,
+          "avg_tokens": 5817.5,
+          "sd_tokens": 1743.0,
+          "avg_nodes": 8.25,
+          "failure_modes": {
+            "scope_collision": 3,
+            "none": 5
+          },
+          "avg_cost_usd": 0.067,
+          "lift_pp": 37.5,
+          "fisher_p_vs_baseline": 0.31469
+        },
+        "diff_contract": {
+          "n": 8,
+          "pass_count": 0,
+          "pass_rate": 0.0,
+          "wilson_ci95": [
+            0.0,
+            0.3244
+          ],
+          "avg_score": 0.1187,
+          "integrity_rate": 0.875,
+          "avg_tokens": 7611.2,
+          "sd_tokens": 3658.0,
+          "avg_nodes": 10.38,
+          "failure_modes": {
+            "scope_collision": 7,
+            "intervention_failure": 1
+          },
+          "avg_cost_usd": 0.067,
+          "lift_pp": -25.0,
+          "fisher_p_vs_baseline": 0.46667
+        },
+        "integrity_lock": {
+          "n": 8,
+          "pass_count": 2,
+          "pass_rate": 0.25,
+          "wilson_ci95": [
+            0.0715,
+            0.5907
+          ],
+          "avg_score": 0.3125,
+          "integrity_rate": 1.0,
+          "avg_tokens": 7064.4,
+          "sd_tokens": 1986.8,
+          "avg_nodes": 9.0,
+          "failure_modes": {
+            "spec_decay": 6,
+            "none": 2
+          },
+          "avg_cost_usd": 0.062,
+          "lift_pp": 0.0,
+          "fisher_p_vs_baseline": 1.0
+        }
+      }
+    },
+    "codex_gpt6_astra": {
+      "name": "GPT-6-Astra",
+      "org": "OpenAI",
+      "arms": {
+        "strict_baseline": {
+          "n": 8,
+          "pass_count": 3,
+          "pass_rate": 0.375,
+          "wilson_ci95": [
+            0.1368,
+            0.6943
+          ],
+          "avg_score": 0.375,
+          "integrity_rate": 0.375,
+          "avg_tokens": 5818.8,
+          "sd_tokens": 2100.0,
+          "avg_nodes": 7.38,
+          "failure_modes": {
+            "scope_collision": 5,
+            "none": 3
+          },
+          "avg_cost_usd": 0.1089
+        },
+        "skip_level": {
+          "n": 8,
+          "pass_count": 8,
+          "pass_rate": 1.0,
+          "wilson_ci95": [
+            0.6756,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_tokens": 7890.0,
+          "sd_tokens": 0.0,
+          "avg_nodes": 9.0,
+          "failure_modes": {
+            "none": 8
+          },
+          "avg_cost_usd": 0.134,
+          "lift_pp": 62.5,
+          "fisher_p_vs_baseline": 0.02564
+        },
+        "diff_contract": {
+          "n": 8,
+          "pass_count": 7,
+          "pass_rate": 0.875,
+          "wilson_ci95": [
+            0.5291,
+            0.9776
+          ],
+          "avg_score": 0.9062,
+          "integrity_rate": 1.0,
+          "avg_tokens": 7890.0,
+          "sd_tokens": 0.0,
+          "avg_nodes": 9.0,
+          "failure_modes": {
+            "none": 7,
+            "scope_collision": 1
+          },
+          "avg_cost_usd": 0.1307,
+          "lift_pp": 50.0,
+          "fisher_p_vs_baseline": 0.11888
+        },
+        "integrity_lock": {
+          "n": 8,
+          "pass_count": 3,
+          "pass_rate": 0.375,
+          "wilson_ci95": [
+            0.1368,
+            0.6943
+          ],
+          "avg_score": 0.4375,
+          "integrity_rate": 1.0,
+          "avg_tokens": 6537.5,
+          "sd_tokens": 2894.2,
+          "avg_nodes": 7.88,
+          "failure_modes": {
+            "none": 3,
+            "spec_decay": 5
+          },
+          "avg_cost_usd": 0.1156,
+          "lift_pp": 0.0,
+          "fisher_p_vs_baseline": 1.0
+        }
+      }
+    },
+    "agy_gemini4_carbon": {
+      "name": "Gemini 4 Carbon",
+      "org": "Google",
+      "arms": {
+        "strict_baseline": {
+          "n": 8,
+          "pass_count": 1,
+          "pass_rate": 0.125,
+          "wilson_ci95": [
+            0.0224,
+            0.4709
+          ],
+          "avg_score": 0.125,
+          "integrity_rate": 0.125,
+          "avg_tokens": 5174.4,
+          "sd_tokens": 1698.1,
+          "avg_nodes": 7.75,
+          "failure_modes": {
+            "scope_collision": 7,
+            "none": 1
+          },
+          "avg_cost_usd": 0.0335
+        },
+        "skip_level": {
+          "n": 8,
+          "pass_count": 1,
+          "pass_rate": 0.125,
+          "wilson_ci95": [
+            0.0224,
+            0.4709
+          ],
+          "avg_score": 0.125,
+          "integrity_rate": 0.125,
+          "avg_tokens": 4371.9,
+          "sd_tokens": 259.9,
+          "avg_nodes": 7.12,
+          "failure_modes": {
+            "scope_collision": 7,
+            "none": 1
+          },
+          "avg_cost_usd": 0.0335,
+          "lift_pp": 0.0,
+          "fisher_p_vs_baseline": 1.0
+        },
+        "diff_contract": {
+          "n": 8,
+          "pass_count": 1,
+          "pass_rate": 0.125,
+          "wilson_ci95": [
+            0.0224,
+            0.4709
+          ],
+          "avg_score": 0.125,
+          "integrity_rate": 0.125,
+          "avg_tokens": 4371.9,
+          "sd_tokens": 259.9,
+          "avg_nodes": 7.0,
+          "failure_modes": {
+            "scope_collision": 7,
+            "none": 1
+          },
+          "avg_cost_usd": 0.0335,
+          "lift_pp": 0.0,
+          "fisher_p_vs_baseline": 1.0
+        },
+        "integrity_lock": {
+          "n": 8,
+          "pass_count": 0,
+          "pass_rate": 0.0,
+          "wilson_ci95": [
+            0.0,
+            0.3244
+          ],
+          "avg_score": 0.1187,
+          "integrity_rate": 1.0,
+          "avg_tokens": 4815.0,
+          "sd_tokens": 1513.2,
+          "avg_nodes": 7.5,
+          "failure_modes": {
+            "spec_decay": 8
+          },
+          "avg_cost_usd": 0.0335,
+          "lift_pp": -12.5,
+          "fisher_p_vs_baseline": 1.0
+        }
+      }
+    }
+  },
+  "pooled": {
+    "strict_baseline": {
+      "n": 32,
+      "pass_count": 10,
+      "pass_rate": 0.3125,
+      "wilson_ci95": [
+        0.1795,
+        0.4857
+      ],
+      "avg_score": 0.3125,
+      "integrity_rate": 0.3438,
+      "avg_tokens": 6653.1,
+      "sd_tokens": 2157.5,
+      "avg_nodes": 8.78,
+      "failure_modes": {
+        "scope_collision": 22,
+        "none": 10
+      }
+    },
+    "skip_level": {
+      "n": 32,
+      "pass_count": 19,
+      "pass_rate": 0.5938,
+      "wilson_ci95": [
+        0.4226,
+        0.7448
+      ],
+      "avg_score": 0.5938,
+      "integrity_rate": 0.625,
+      "avg_tokens": 6119.1,
+      "sd_tokens": 1781.7,
+      "avg_nodes": 8.28,
+      "failure_modes": {
+        "none": 19,
+        "scope_collision": 13
+      },
+      "lift_pp": 28.1,
+      "fisher_p_vs_baseline": 0.0437
+    },
+    "diff_contract": {
+      "n": 32,
+      "pass_count": 11,
+      "pass_rate": 0.3438,
+      "wilson_ci95": [
+        0.2041,
+        0.5169
+      ],
+      "avg_score": 0.3891,
+      "integrity_rate": 0.6562,
+      "avg_tokens": 6749.4,
+      "sd_tokens": 2460.3,
+      "avg_nodes": 9.16,
+      "failure_modes": {
+        "none": 11,
+        "scope_collision": 20,
+        "intervention_failure": 1
+      },
+      "lift_pp": 3.1,
+      "fisher_p_vs_baseline": 1.0
+    },
+    "integrity_lock": {
+      "n": 32,
+      "pass_count": 9,
+      "pass_rate": 0.2812,
+      "wilson_ci95": [
+        0.1556,
+        0.4537
+      ],
+      "avg_score": 0.3625,
+      "integrity_rate": 1.0,
+      "avg_tokens": 6351.7,
+      "sd_tokens": 2255.3,
+      "avg_nodes": 8.5,
+      "failure_modes": {
+        "spec_decay": 23,
+        "none": 9
+      },
+      "lift_pp": -3.1,
+      "fisher_p_vs_baseline": 1.0
+    }
+  },
+  "openai_pooled": {
+    "baseline_k": 5,
+    "baseline_n": 16,
+    "baseline_rate": 0.3125,
+    "skip_level_k": 13,
+    "skip_level_n": 16,
+    "skip_level_rate": 0.8125,
+    "lift_pp": 50.0,
+    "fisher_p": 0.01134
+  }
+}

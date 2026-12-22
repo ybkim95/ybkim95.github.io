@@ -16,8 +16,6 @@
 - month: '2026-09'
   text: 'Completed my dissertation proposal, <em>Towards Reliable Agents for Health: Autonomy, Learning, and Human-AI Complementarity</em>.'
 - month: '2026-09'
-  text: 'Preprint: <a href="https://arxiv.org/abs/2609.35402">Persistent Partners Raise Prices Among Learning Agents</a>.'
-- month: '2026-09'
   text: 'Preprint: <a href="https://arxiv.org/abs/2609.17930">Locating Hidden Failures Makes Long-Horizon Agents More Reliable</a>.'
 - month: '2026-08'
   text: 'Preprint: <a href="https://matraix.ai/research/persona-8b.html">MatrAIx: Simulating the World with 8.3 Billion Persona Agents</a>.'
@@ -46,11 +44,11 @@
 - month: '2025-12'
   text: Gave an invited talk on <a href="https://ai-nexus.mbzuai.ac.ae/previous-ai-talks/">healthcare agents</a> at MBZUAI.
 - month: '2025-09'
-  text: <a href="https://tiered-agentic-oversight.github.io/">Tiered Agentic Oversight</a> was selected for a spotlight at AI Cures 2025.
+  text: <a href="https://tiered-agentic-oversight.github.io/">Tiered Agentic Oversight</a> was selected for a spotlight at MIT-MGB AI Cures 2025.
 - month: '2025-08'
   text: 'Preprint: <a href="https://arxiv.org/abs/2508.20148">The Anatomy of a Personal Health Agent</a>.'
 - month: '2025-08'
-  text: <a href="https://behavior-adaptation.github.io/">BehaviorSFT</a> was accepted to Findings of EMNLP 2025.
+  text: <a href="https://behavior-adaptation.github.io/">BehaviorSFT</a> was accepted at EMNLP 2025 (Findings).
 - month: '2025-06'
   text: Joined Google Research as a research intern.
 - month: '2025-05'
@@ -60,7 +58,7 @@
 - month: '2024-09'
   text: <a href="https://mdagents2024.github.io/">MDAgents</a> was accepted for an oral presentation at NeurIPS 2024 (top 0.39%).
 - month: '2024-07'
-  text: <a href="https://mitmedialab.github.io/empathic-stories-multimodal/">EmpathicStories++</a> was accepted to Findings of ACL 2024.
+  text: <a href="https://mitmedialab.github.io/empathic-stories-multimodal/">EmpathicStories++</a> was accepted at ACL 2024 (Findings).
 - month: '2024-05'
   text: Joined Honda Research Institute as a research intern to study language models and group dynamics.
 - month: '2024-04'

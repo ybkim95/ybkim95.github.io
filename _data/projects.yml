@@ -21,7 +21,7 @@
   authors: Yubin Kim, Salman Rahman, Samuel Schmidgall, Chunjong Park, et al.
   summary: Across three studies, AI agents screened wearable data for candidate biomarkers. In WEAR-ME, a higher fitness index based on steps and resting heart rate was linked to lower insulin resistance.
   impact:
-    prefix: Our framework helped shape
+    prefix: Our framework is integrated into
     label: Google Antigravity’s Science Skills
     url: https://antigravity.google/use-cases/science/
     text: and
@@ -101,8 +101,9 @@
     label: An independent study
     url: https://pubmed.ncbi.nlm.nih.gov/40336004/
     text: ranked MDAgents first with 89.97% accuracy on 1,062 Spanish-language medical exam prep questions.
-  image: new_mdagents.webp
-  alt: MDAgents routes medical questions to individual clinicians or specialist teams
+  image: mdagents-team.webp
+  full_image: new_mdagents.webp
+  alt: A moderator coordinates a team of three clinical agents
   links:
     Paper: https://proceedings.neurips.cc/paper_files/paper/2024/hash/90d1fc07f46e31387978b88e7e057a31-Abstract-Conference.html
     Project: https://mdagents2024.github.io/
@@ -114,8 +115,10 @@
   venue: Under review at Nature Machine Intelligence
   authors: Sean Wu, Aneesh Pappu, Jiaru Zou, Yubin Kim, et al.
   summary: We tested 19 models on 240 teamwork tasks. Models with similar individual abilities differed by up to 11 points as teammates.
-  image: ci.webp
-  alt: Eight dimensions of teamwork and the benchmark's solo and team settings
+  image: ci-preview.webp
+  full_image: ci.webp
+  full_bleed: true
+  alt: Collaborative Intelligence Benchmark
   links:
     Paper: https://arxiv.org/abs/2611.02633
     Benchmark: https://zou-group.github.io/collaborative-intelligence/
@@ -127,10 +130,13 @@
   year: 2027
   authors: Chanwoo Park, Jaywoong Jeong, Zachary Wojtowicz, Yubin Kim, et al.
   summary: Across eight models, splitting key facts among teammates lowered success rates by 22.9 percentage points on average compared with giving one agent all the facts.
-  image: teamgym.webp
-  alt: Private information flows through a team discussion into a joint decision
+  image: teamgym-preview.webp
+  full_image: teamgym-comparison.webp
+  alt: Four teammates each hold a different fact needed to answer a payroll question
   links:
     Paper: https://arxiv.org/abs/2610.37571
+    Project: https://teamgym.vercel.app/
+    Code: https://github.com/chanwoo-park-official/TeamGym
     PDF: https://arxiv.org/pdf/2610.37571
 
 - title: Training language models in simulation for psychiatric intake
@@ -139,23 +145,12 @@
   year: 2026
   authors: Samuel Schmidgall, Tim Strother, Alex Bijamov, &hellip;, Yubin Kim, et al.
   summary: In a blinded evaluation by psychiatrists, the simulation-trained agent outperformed the base model in 46 of 60 matched interview pairs.
-  image: intake.webp
-  alt: Simulation training and evaluation with standardized patients
+  image: intake-ratings.webp
+  full_image: intake.webp
+  alt: Clinical ratings of the base model and the simulation-trained model across eight dimensions
   links:
     Paper: https://arxiv.org/abs/2610.40476
     PDF: https://arxiv.org/pdf/2610.40476
-
-- title: Persistent Partners Raise Prices Among Learning Agents
-  topics: [Agents, Safety]
-  venue: Preprint
-  year: 2026
-  authors: Paul-Peter Arslan, Yubin Kim, Xiao Xiao
-  summary: Pricing agents learned to charge more when they repeatedly faced the same competitor instead of rotating among competitors.
-  image: partners.webp
-  alt: Pricing outcomes for fixed and shuffled pairs of learning agents
-  links:
-    Paper: https://arxiv.org/abs/2609.35402
-    PDF: https://arxiv.org/pdf/2609.35402
 
 - title: Locating Hidden Failures Makes Long-Horizon Agents More Reliable
   topics: [Agents, Safety]
@@ -163,8 +158,9 @@
   year: 2026
   authors: Salman Rahman, Yubin Kim, Mihir Parmar, et al.
   summary: We classified 6,967 mistakes across 2,518 agent runs and trained Scout to locate the first error, even when the final answer looked correct.
-  image: failure.webp
-  alt: A hidden failure in an apparently successful run and how the Scout verifier locates errors
+  image: scout-results.webp
+  full_image: scout-comparison.webp
+  alt: Scout selects successful runs 90.2% of the time on Terminal-Bench 2.0 and 78.0% on SWE-Bench Verified
   links:
     Paper: https://arxiv.org/abs/2609.17930
     PDF: https://arxiv.org/pdf/2609.17930
@@ -174,8 +170,9 @@
   venue: Under revision at Nature
   authors: Xiaomin Li, Yuexing Hao, Jianheng Hou, &hellip;, Yubin Kim, et al.
   summary: MatrAIx uses simulated users drawn from 8.3 billion persona profiles to test how different populations interact with AI systems.
-  image: matraix.webp
-  alt: Persona generation, simulated users and product testing in MatrAIx
+  image: matraix-personas.webp
+  full_image: matraix.webp
+  alt: Six example personas from the MatrAIx population
   links:
     Paper: https://arxiv.org/abs/2608.04205
     Project: https://matraix.ai/research/persona-8b.html
@@ -186,8 +183,9 @@
   year: 2026
   authors: Yubin Kim, Chanwoo Park, Taehan Kim, Eugene Park, et al.
   summary: Separate permissions for planning, execution and verification reveal when a team succeeds without actually coordinating.
-  image: teambench_teaser.webp
-  alt: TeamBench tasks, roles and isolated workspaces
+  image: teambench-roles.webp
+  full_image: teambench_teaser.webp
+  alt: A planner delegates a coding task to an executor and a verifier with different permissions
   links:
     Paper: https://arxiv.org/abs/2605.07073
     Project: https://teambench.github.io/
@@ -200,8 +198,10 @@
   year: 2026
   authors: Girish Narayanswamy, Maxwell A. Xu, &hellip;, Yubin Kim, &hellip;, Daniel McDuff
   summary: We trained SensorFM on over a trillion minutes of wearable data from five million people and evaluated it on 35 health prediction tasks.
-  image: wearable_health_teaser.webp
-  alt: Sensor representations for wearable health prediction
+  image: sensorfm.webp
+  full_image: sensorfm-agent.webp
+  full_bleed: true
+  alt: SensorFM processes movement, heart rate, sleep and other wearable signals
   links:
     Paper: https://arxiv.org/abs/2605.22759
     PDF: https://arxiv.org/pdf/2605.22759
@@ -213,10 +213,12 @@
   year: 2026
   authors: Dong Won Lee, Yubin Kim, Sooyeon Jeong, Denison Guvenoz, et al.
   summary: SHREC tests whether models can spot and explain social errors in 400 videos of real interactions between people and robots.
-  image: shrec.webp
-  alt: Eight tasks for evaluating social reasoning in human-robot conversations
+  image: shrec-logo.webp
+  full_image: shrec.webp
+  alt: SHREC, Social Human Robot Embodied Conversation
   links:
     Paper: https://roboticsproceedings.org/rss22/p113.html
+    Code: https://github.com/mitmedialab/SHREC
     PDF: https://arxiv.org/pdf/2504.13898
 
 - title: 'VocalAgent: Large Language Models for Vocal Health Diagnostics with Safety-Aware Evaluation'
@@ -226,7 +228,8 @@
   distinction: Oral
   authors: Yubin Kim, Taehan Kim, Wonjune Kang, Eugene Park, et al.
   summary: We trained VocalAgent on three datasets of patient recordings and tested how accurately and safely it classified voice disorders across languages.
-  image: vocal.webp
+  image: vocal-encoder.webp
+  full_image: vocal.webp
   alt: VocalAgent processes a voice sample and a clinical question using an audio encoder and a language model
   links:
     Paper: https://www.isca-archive.org/interspeech_2025/kim25_interspeech.html
@@ -235,25 +238,31 @@
 
 - title: 'BehaviorSFT: Behavioral Token Conditioning for Health Agents Across the Proactivity Spectrum'
   topics: [Health, Agents, Safety]
-  venue: Findings of EMNLP
+  venue: EMNLP
   year: 2025
+  distinction: Findings
   authors: Yubin Kim, Zhiyuan Hu, Hyewon Jeong, Eugene W Park, et al.
   summary: BehaviorSFT trains health agents to decide when to answer directly and when to flag missing information or risks.
-  image: behavior.webp
-  alt: Examples of proactive and reactive behaviors in clinical conversations
+  image: behavior-modes.webp
+  full_image: behavior.webp
+  alt: Reactive and proactive responses from a health agent
   links:
     Paper: https://aclanthology.org/2025.findings-emnlp.520/
     Project: https://behavior-adaptation.github.io/
 
 - title: 'Tiered Agentic Oversight: A Hierarchical Multi-Agent System for Healthcare Safety'
   topics: [Safety, Agents, Health]
-  venue: ICML Multi-Agent Systems Workshop
+  venue: MIT-MGB AI Cures
   year: 2025
-  distinction: AI Cures Spotlight
+  distinction: Spotlight
+  also_at:
+    venue: ICML MAS Workshop
+    year: 2025
   authors: Yubin Kim, Hyewon Jeong, Chanwoo Park, Eugene Park, et al.
   summary: The system routes higher-risk medical questions to additional reviewers while allowing simpler cases to proceed with less oversight.
-  image: tao_main5.webp
-  alt: A medical agent router escalates cases through three levels of oversight
+  image: tao-tiers.webp
+  full_image: tao_main5.webp
+  alt: Three levels of oversight, from initial triage to specialized review and expert consultation
   links:
     Paper: https://arxiv.org/abs/2506.12482
     Project: https://tiered-agentic-oversight.github.io/
@@ -288,12 +297,14 @@
 
 - title: 'EmpathicStories++: A Multimodal Dataset for Empathy towards Personal Experiences'
   topics: [Human-AI]
-  venue: Findings of ACL
+  venue: ACL
   year: 2024
+  distinction: Findings
   authors: Jocelyn Shen*, Yubin Kim*, Mohit Hulse, et al.
   summary: EmpathicStories++ connects personal stories with listeners' facial expressions, speech and self-reported empathy.
-  image: empathy.webp
-  alt: Facial expressions, audio and text from storytelling sessions
+  image: empathy-signals.webp
+  full_image: empathy.webp
+  alt: Facial landmarks and speech waveforms from two storytelling sessions
   links:
     Paper: https://aclanthology.org/2024.findings-acl.268/
     Project: https://mitmedialab.github.io/empathic-stories-multimodal/
@@ -304,7 +315,8 @@
   year: 2024
   authors: Hyunwoo Ryu, Jiwoo Kim, Hyunseok An, &hellip;, Yubin Kim, et al.
   summary: With just 5 to 10 human demonstrations, the model learned to pick up and place unfamiliar objects in under an hour of training.
-  image: diffusion.webp
+  image: diffusion-mug.webp
+  full_image: diffusion.webp
   alt: A robot learns to pick up a mug and place it on a hanger
   links:
     Paper: https://arxiv.org/abs/2309.02685
@@ -317,8 +329,9 @@
   year: 2024
   authors: Yubin Kim, Xuhai Xu, Daniel McDuff, Cynthia Breazeal, Hae Won Park
   summary: Our model, HealthAlpaca, ranked first on 8 of 10 health prediction tasks using wearable data, including measures of activity, sleep and mental health.
-  image: health-llm.webp
-  alt: Health-LLM connects wearable sensor data to health prediction tasks
+  image: health-llm-tasks.webp
+  full_image: health-llm.webp
+  alt: Health-LLM connects wearable data and survey responses to stress, activity and sleep prediction
   links:
     Paper: https://proceedings.mlr.press/v248/kim24b.html
     Project: https://health-llm.github.io/
@@ -330,8 +343,9 @@
   year: 2023
   authors: Yubin Kim, Dong Won Lee, Paul Pu Liang, et al.
   summary: HIINT tracks how each speaker's words and behavior shape engagement and rapport over a conversation.
-  image: hiint.webp
-  alt: Cross-person memory connects earlier and later interactions across speakers
+  image: hiint-exchange.webp
+  full_image: hiint-interactions.webp
+  alt: Changes in gaze and speech as a parent and child read a story together
   links:
     Paper: https://arxiv.org/abs/2305.12369
     PDF: https://arxiv.org/pdf/2305.12369
@@ -342,8 +356,9 @@
   year: 2023
   authors: Dong Won Lee, Yubin Kim, Rosalind Picard, Cynthia Breazeal, Hae Won Park
   summary: Multipar-T models how participants in a group conversation respond to one another over time.
-  image: multipart.webp
-  alt: Cross-person attention and temporal modeling for multiparty conversations
+  image: multi-frames.webp
+  full_image: multipart-figure.webp
+  alt: A listener responds to another speaker's laughter, alongside the model's attention map
   links:
     Paper: https://www.ijcai.org/proceedings/2023/0433.pdf
     PDF: https://arxiv.org/pdf/2304.12204
@@ -355,8 +370,9 @@
   distinction: Oral
   authors: Yubin Kim, Huili Chen, Sharifa Algohwinem, Cynthia Breazeal, Hae Won Park
   summary: We tested how video augmentation helps models recognize when people are engaged in a shared activity with a robot.
-  image: item-1-hcai.webp
-  alt: Video frames from the joint engagement study
+  image: joint-engagement.webp
+  full_image: item-1-hcai.webp
+  alt: Joint engagement between a child, a parent and Jibo during play
   links:
     Paper: https://www.ifaamas.org/Proceedings/aamas2023/pdfs/p698.pdf
     Project: /xai.html
@@ -366,6 +382,7 @@
   year: 2022
   summary: A conversational agent uses Fitbit data to help older adults reflect on their well-being and keep track of medication.
   image: item-2-elder-care.webp
+  full_bleed: true
   alt: A Jibo robot with medication and a glass of water
   links:
     Project: /conversational.html
@@ -375,18 +392,10 @@
   year: 2022
   summary: Parents and children can start shared reading sessions at home without a researcher present.
   image: dyadic.webp
+  full_bleed: true
   alt: The shared reading app and its story selection screen
   links:
     Project: /dyadic_app.html
-
-- title: 'MineRL: Training AI Agents in Open-World Environments'
-  topics: [Agents]
-  year: 2022
-  summary: We broke a long Minecraft task into subtasks and compared how agents learned to gather resources.
-  image: item-4-minerl.webp
-  alt: Minecraft environment used to train MineRL agents
-  links:
-    Project: /minerl.html
 
 - title: 'Servi: An Indoor Serving Robot'
   topics: [Robotics]
@@ -402,18 +411,20 @@
 
 - title: ICRA RoboMaster AI Challenge
   topics: [Robotics]
-  venue: Team Roboin, Yonsei University
+  venue: Yonsei University
   year: 2019
+  distinction: 3rd Prize
   youtube: oJdBfSafWjM
   duration: '4:36'
   video_title: ICRA 2019 RoboMaster AI Challenge, Team Roboin technical report
-  summary: Our team from Yonsei University took third prize at the international final in Montreal.
+  summary: I competed with Team Roboin in the international final in Montreal.
   image: icra.webp
   links:
     Project: /icra.html
 
 - title: Digital Companion Robot Design for Older Adults
   topics: [Robotics, Health, Human-AI]
+  venue: Technology and Design Research Center, Yonsei University
   year: 2018
   summary: We studied daily routines with 22 older adults and used their feedback to design a companion robot.
   image: item-3-digital-companion.webp

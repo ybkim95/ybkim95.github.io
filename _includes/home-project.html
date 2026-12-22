@@ -22,6 +22,9 @@
       {{ project.venue | default: 'Project' }}{% if project.year %} <span>{{ project.year }}</span>{% endif %}
       {% if project.distinction %}<strong>{{ project.distinction }}</strong>{% endif %}
     </div>
+    {% if project.also_at %}
+      <div class="venue">{{ project.also_at.venue }} <span>{{ project.also_at.year }}</span></div>
+    {% endif %}
     <h3><a href="{{ primary[1] }}">{{ project.title | escape }}</a></h3>
     {% if project.authors %}
       <p class="authors">{{ project.authors | replace: 'Yubin Kim', '<strong>Yubin Kim</strong>' }}</p>

@@ -154,11 +154,11 @@ code, pre { font-family: var(--mono); }
   padding: 26px 24px 12px;
 }
 .hero-mark {
-  width: min(296px, 84vw);
-  aspect-ratio: 324 / 264;
+  width: min(286px, 82vw);
+  aspect-ratio: 304 / 266;
   height: auto;
   display: block;
-  margin: 0 auto 26px;
+  margin: 0 auto 28px;
 }
 .hero h1 {
   font-size: clamp(2.8rem, 5.4vw, 4.1rem);
@@ -973,7 +973,7 @@ footer {
   .mx-cell { padding: 10px 6px; }
   .mx-rate { font-size: 1rem; }
   .sec { padding-top: 76px; }
-  .hero-mark { width: min(264px, 82vw); height: auto; margin-bottom: 22px; }
+  .hero-mark { width: min(256px, 80vw); height: auto; margin-bottom: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

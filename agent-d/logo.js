@@ -311,26 +311,26 @@
       ctx.closePath();
 
       if (dark) {
-        const baseC = isRightSide ? [72, 82, 108] : [148, 162, 196];
-        ctx.fillStyle = rgba(mixRgb(baseC, acc, 0.24 + deckAct * 0.55), (0.20 + deckAct * 0.24) * rimTint);
+        const baseC = isRightSide ? [82, 94, 122] : [164, 178, 212];
+        ctx.fillStyle = rgba(mixRgb(baseC, acc, 0.28 + deckAct * 0.56), (0.14 + deckAct * 0.22) * rimTint);
       } else {
-        const baseC = isRightSide ? [184, 185, 184] : [214, 214, 212];
-        ctx.fillStyle = rgba(mixRgb(baseC, acc, 0.12 + deckAct * 0.42), 0.78);
+        const baseC = isRightSide ? [168, 174, 184] : [196, 202, 210];
+        ctx.fillStyle = rgba(mixRgb(baseC, acc, 0.16 + deckAct * 0.48), 0.34 + deckAct * 0.18);
       }
       ctx.fill();
     }
 
-    // 3. Pure Airy Translucent Frosted-Glass Top Surface
+    // 3. Gossamer Crystal-Clear Transparent Optical Glass Top Surface
     tracePoly(ctx, topPts);
     const surfG = ctx.createLinearGradient(cBL.x, cBL.y, cFR.x, cFR.y);
     if (dark) {
-      surfG.addColorStop(0.00, rgba(mixRgb([62, 66, 80], acc, 0.06 + deckAct * 0.16), 0.25 + deckAct * 0.07));
-      surfG.addColorStop(0.55, rgba(mixRgb([34, 37, 46], acc, 0.05 + deckAct * 0.12), 0.19 + deckAct * 0.05));
-      surfG.addColorStop(1.00, rgba(mixRgb([24, 26, 34], acc, 0.07 + deckAct * 0.16), 0.27 + deckAct * 0.07));
+      surfG.addColorStop(0.00, rgba(mixRgb([110, 122, 152], acc, 0.10 + deckAct * 0.24), 0.12 + deckAct * 0.05));
+      surfG.addColorStop(0.55, rgba(mixRgb([62, 68, 86],   acc, 0.08 + deckAct * 0.18), 0.055 + deckAct * 0.035));
+      surfG.addColorStop(1.00, rgba(mixRgb([88, 98, 126],  acc, 0.12 + deckAct * 0.24), 0.11 + deckAct * 0.05));
     } else {
-      surfG.addColorStop(0.00, rgba(mixRgb([255, 255, 255], acc, deckAct * 0.035), 0.80));
-      surfG.addColorStop(0.55, rgba(mixRgb([249, 248, 245], acc, 0.01 + deckAct * 0.035), 0.62));
-      surfG.addColorStop(1.00, rgba(mixRgb([242, 241, 238], acc, 0.02 + deckAct * 0.055), 0.72));
+      surfG.addColorStop(0.00, rgba(mixRgb([255, 255, 255], acc, 0.04 + deckAct * 0.08), 0.32 + deckAct * 0.06));
+      surfG.addColorStop(0.55, rgba(mixRgb([244, 246, 250], acc, 0.03 + deckAct * 0.07), 0.13 + deckAct * 0.05));
+      surfG.addColorStop(1.00, rgba(mixRgb([232, 236, 242], acc, 0.05 + deckAct * 0.10), 0.22 + deckAct * 0.06));
     }
     ctx.fillStyle = surfG;
     ctx.fill();
@@ -343,8 +343,8 @@
     const divs = spec.tier === 0 ? 3 : spec.tier === 1 ? 2 : 1;
     if (divs > 1) {
       ctx.strokeStyle = dark
-        ? `rgba(255,255,255,${(0.052 + deckAct * 0.025).toFixed(3)})`
-        : `rgba(28,32,40,${(0.042 + deckAct * 0.020).toFixed(3)})`;
+        ? `rgba(255,255,255,${(0.060 + deckAct * 0.030).toFixed(3)})`
+        : `rgba(28,34,46,${(0.055 + deckAct * 0.025).toFixed(3)})`;
       ctx.lineWidth = 0.6;
       ctx.beginPath();
       for (let i = 1; i < divs; i++) {
@@ -357,10 +357,10 @@
       ctx.stroke();
     }
 
-    // Silky diagonal specular glass sweep
+    // Silky subtle diagonal specular glass reflection glint
     const reflG = ctx.createLinearGradient(cFL.x, cBL.y, cBR.x, cFR.y);
     reflG.addColorStop(0.00, "rgba(255,255,255,0)");
-    reflG.addColorStop(0.36, dark ? "rgba(255,255,255,0.042)" : "rgba(255,255,255,0.38)");
+    reflG.addColorStop(0.37, dark ? "rgba(255,255,255,0.055)" : "rgba(255,255,255,0.28)");
     reflG.addColorStop(0.52, "rgba(255,255,255,0)");
     ctx.fillStyle = reflG;
     ctx.fillRect(0, 0, W, H);
@@ -421,12 +421,12 @@
     }
     ctx.restore(); // end top surface clip
 
-    // 5. Ultra-Refined Optical Glass Hairline Rim (NEVER thick cartoon outlines!)
+    // 5. Ultra-Refined Optical Glass Hairline Rim (keeps crystal-clear panes crisp & unmistakable!)
     tracePoly(ctx, topPts);
     ctx.strokeStyle = dark
-      ? rgba(mixRgb([255, 255, 255], acc, 0.16 + deckAct * 0.48), 0.16 + deckAct * 0.24)
-      : rgba(mixRgb([42, 46, 56], acc, 0.10 + deckAct * 0.36), 0.11 + deckAct * 0.16);
-    ctx.lineWidth = 0.7;
+      ? rgba(mixRgb([255, 255, 255], acc, 0.20 + deckAct * 0.52), 0.22 + deckAct * 0.26)
+      : rgba(mixRgb([42, 48, 62], acc, 0.14 + deckAct * 0.42), 0.16 + deckAct * 0.20);
+    ctx.lineWidth = 0.75;
     ctx.stroke();
 
     // Crisp pure-white specular lip along the curved front-top glass edge (indices 8..21)
@@ -434,9 +434,9 @@
     ctx.moveTo(topPts[8].x, topPts[8].y);
     for (let i = 9; i <= 21; i++) ctx.lineTo(topPts[i].x, topPts[i].y);
     ctx.strokeStyle = dark
-      ? `rgba(255,255,255,${(0.26 + deckAct * 0.28).toFixed(3)})`
-      : `rgba(255,255,255,${(0.86 + deckAct * 0.14).toFixed(3)})`;
-    ctx.lineWidth = 0.85;
+      ? `rgba(255,255,255,${(0.28 + deckAct * 0.30).toFixed(3)})`
+      : `rgba(255,255,255,${(0.84 + deckAct * 0.14).toFixed(3)})`;
+    ctx.lineWidth = 0.9;
     ctx.stroke();
 
     ctx.restore();

@@ -240,7 +240,8 @@ footer { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wr
 .fbrand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink2); font-weight: 500; }
 dialog { border: 0; padding: 0; background: #000; border-radius: 16px; width: min(92vw, 1280px); overflow: visible; }
 dialog::backdrop { background: rgba(0,0,0,.72); }
-dialog video { display: block; width: 100%; height: auto; border-radius: 16px; }
+dialog video { display: block; width: 100%; height: auto; border-radius: 16px 16px 0 0; }
+.video-note { margin: 0; padding: 10px 16px; font-size: .82rem; line-height: 1.5; color: #bdc1c6; background: #131314; border-radius: 0 0 16px 16px; }
 .close { position: absolute; top: -44px; right: 0; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,.15); color: #fff; font-size: 22px; cursor: pointer; }
 
 @media (max-width: 900px) {

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Health-CUA: clinical computer using agents in the EHR</title>
-<meta name="description" content="Health-CUA evaluates clinical computer using agents (CUAs). An agent receives the same clinical task on the same patient record through the EHR's API or through the screens that clinicians use, and the grader checks the orders and notes saved in the record.">
+<title>Health-CUA: clinical computer-using agents in the EHR</title>
+<meta name="description" content="Health-CUA evaluates clinical computer-using agents (CUAs). An agent receives the same clinical task on the same patient record through the FHIR API or through the screens that clinicians use, and the grader checks the orders and notes saved in the record.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Health-CUA: Evaluating Clinical Computer Using Agents in Electronic Health Records">
-<meta property="og:description" content="355 clinical tasks, 20 language models and three interfaces, the API and the GUI on one patient record and OpenMRS, an open source EHR.">
+<meta property="og:title" content="Health-CUA: Evaluating Clinical Computer-Using Agents in Electronic Health Records">
+<meta property="og:description" content="355 clinical tasks, 20 leaderboard models (22 evaluated overall) and three interfaces: the FHIR API and GUI on one patient record, plus OpenMRS.">
 <meta property="og:url" content="https://ybkim95.github.io/health-cua/">
 <meta property="og:image" content="https://ybkim95.github.io/health-cua/assets/brand/og-card.png">
 <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&family=Google+Sans+Code&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612081200">
+<link rel="stylesheet" href="style.css?v=202612212320">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -61,7 +61,7 @@
 <section class="glance" aria-label="At a glance">
   <ul>
     <li><b>355</b><span>clinical tasks</span></li>
-    <li><b>20</b><span>models</span></li>
+    <li><b>20</b><span>leaderboard models (22 overall)</span></li>
     <li><b>13</b><span>fields of medicine</span></li>
     <li><b>3</b><span class="one-line">interfaces (API, GUI and OpenMRS)</span></li>
   </ul>
@@ -105,11 +105,12 @@
     </div>
   </div>
   <div class="lanes" id="lanes"></div>
+  <p class="caption">The interactive demo shows a separate run in the redesigned GUI. Leaderboard scores below use the corrected GUI described in Table 2 of the paper.</p>
 </section>
 
 <section id="leaderboard" class="band">
   <h2>Leaderboard</h2>
-  <p class="lead one">Success on real specialist consultations, three attempts per task through each interface.</p>
+  <p class="lead one">Success on real specialist consultations, up to three attempts per task through each interface (signed orders and safety checks, with notes graded separately).</p>
   <div class="lb-head">
     <div class="cats" id="cats" role="tablist" aria-label="Task category"></div>
     <div class="seg mseg" role="group" aria-label="Measure" id="measure-seg">
@@ -118,7 +119,7 @@
     </div>
   </div>
   <div class="lb"><p class="key lb-key"><i class="sw api"></i>API <i class="sw gui"></i>GUI</p><div id="lb"></div></div>
-  <div class="lb-foot"><p class="caption">pass@1 is the mean success over three attempts and pass<sup>3</sup> needs all three. Lines show 95% intervals.</p></div>
+  <div class="lb-foot"><p class="caption">pass@1 is the mean success over up to three attempts and pass<sup>3</sup> needs all three. Lines show 95% intervals.</p></div>
   <div class="costfig">
     <div class="cost-head"><h3>Pareto frontier</h3><div class="cost-segs"><div class="seg mseg" role="group" aria-label="Measure"><button type="button" data-v="" aria-pressed="true">pass@1</button><button type="button" data-v="_all3" aria-pressed="false">pass<sup>3</sup></button></div><div class="seg" role="group" aria-label="Interface" id="cost-seg"><button type="button" data-v="gui" aria-pressed="true">GUI</button><button type="button" data-v="api" aria-pressed="false">API</button></div></div></div>
     <div id="lb-cost"></div>
@@ -153,12 +154,13 @@
       <h3>Agents say they are done while a required order is missing</h3>
       <p class="sub">Completion claims that left out a required order, by frontier model and interface</p>
       <div class="big" id="c-claims"></div>
-      <p class="caption">The orders that the reports named were in the record 98% of the time. Of the claims that missed a required order, a third never mentioned it and one in seven said it was placed.</p>
+      <p class="caption">Across the nine frontier models, 98% of 5,723 reported orders were signed in the record, yet 375 of 1,926 completion reports (19.5%) missed a required order. Of those 375 reports, a third never mentioned the missing order and 15% said it was placed.</p>
     </article>
     <article class="card">
-      <h3>Three screenshots are not enough</h3>
+      <h3>Three screenshots are not enough for Claude Sonnet 5.5</h3>
       <p class="sub"><img class="lg" src="assets/logos/anthropic.png" alt="" width="16" height="16">Claude Sonnet 5.5 on screen, last three screenshots or full history</p>
       <div class="big" id="c-mem"></div>
+      <p class="caption">GPT-6.1 Sol (63% to 26%) and GPT-6.1 Terra (54% to 28%) likewise dropped sharply under three screenshots, whereas neither Gemini 4 Neon nor Gemini 4 Hydrogen declined.</p>
     </article>
     <article class="card">
       <h3>In OpenMRS, success drops 16 to 19 points</h3>
@@ -195,9 +197,9 @@
 
 <section id="grader" class="band">
   <h2>Grader validation</h2>
-  <p class="lead">PhysicianBench's checks rejected nearly half of the correct alternatives and passed a script that ordered everything. Our grader fixes both.</p>
+  <p class="lead">PhysicianBench's checks rejected nearly half of the correct alternatives and passed a script that ordered everything. Our grader rejected the order-everything script on all 39 tasks and accepted 40 of 43 applicable alternatives (while still crediting 4 of 12 tenfold-dose checks, 2 episodes passing).</p>
   <div class="viz grader" id="c-grader"></div>
-  <p class="caption">A pass needs every required order, no wrong order, at most six extra orders, a signed note and a closed request.</p>
+  <p class="caption">The consultation leaderboard scores signed orders and prespecified safety checks, with consultation notes evaluated separately by a language model. Synthetic tasks also require a signed note, no pending drafts and a closed request.</p>
   <div class="phys" id="phys">
     <h3 id="phys-title"></h3>
     <p class="sub" id="phys-sub"></p>
@@ -244,7 +246,7 @@
   <div class="bib">
     <button class="btn small" type="button" data-copy="bibtex">Copy BibTeX</button>
 <pre id="bibtex">@misc{healthcua2026,
-  title        = {Health-CUA: Evaluating Clinical Computer Using Agents in Electronic Health Records},
+  title        = {Health-CUA: Evaluating Clinical Computer-Using Agents in Electronic Health Records},
   author       = {{Health-CUA Team}},
   year         = {2026},
   howpublished = {\url{https://ybkim95.github.io/health-cua/}}
@@ -264,11 +266,12 @@
 <dialog id="video-modal" aria-label="Overview video">
   <button class="close" type="button" aria-label="Close">×</button>
   <video id="video" controls playsinline preload="none" poster="assets/video/overview-poster.jpg?v=202612041530" data-src="assets/video/overview.mp4?v=202612100900" width="1920" height="1080"></video>
+  <p class="video-note">Note: at 2:06 the agent signed both a CT angiogram and an ophthalmology referral while omitting the required neurointerventional referral. At 2:11, a passing note alone cannot establish task completion.</p>
 </dialog>
 
 <script src="logo.js?v=202611110400" defer></script>
 <script src="viewer.js?v=202611282100" defer></script>
-<script src="app.js?v=202612081245" defer></script>
+<script src="app.js?v=202612212320" defer></script>
 <script src="tasks.js?v=202611260100" defer></script>
 </body>
 </html>

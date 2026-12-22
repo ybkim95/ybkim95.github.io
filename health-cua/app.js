@@ -384,7 +384,7 @@ function grader(rows) {
 // physicians who saw neither the interface nor the grade, on held out episodes (paper Section 4.8)
 function physicians(P) {
   const acc = (100 - P.material_pass).toFixed(0);
-  q('#phys-title').textContent = `Physicians would accept ${acc}% of the episodes our grader passed`;
+  q('#phys-title').textContent = `Physicians accepted ${acc}% of ratings of episodes our grader passed`;
   q('#phys-sub').innerHTML = `${P.physicians} physicians · ${P.ratings} ratings of ${P.episodes} held out episodes · interface, model and grade hidden`;
   const el = q('#c-phys');
   el.innerHTML = '<p class="key"><i class="sw rev"></i>Accepted as recorded or after minor edits <i class="sw miss"></i>Material correction needed</p>';
@@ -397,7 +397,7 @@ function physicians(P) {
   P.causes.forEach((c) => { const b = bar('miss', 100 * c.n / total, null, `${c.n} of ${total}`); b.prepend(h('span', 'blab', c.label)); g.append(b); });
   right.append(g);
   el.append(left, right);
-  q('#phys-cap').textContent = `Passed episodes needed a material correction ${Math.round(P.gui)}% of the time through the GUI and ${Math.round(P.api)}% through the API, ${P.severe} with possibly severe harm. Physicians often disagreed (Fleiss' κ ${P.kappa < 0 ? 'below zero' : P.kappa.toFixed(2)}).`;
+  q('#phys-cap').textContent = `Material corrections were requested in ${P.gui.toFixed(1)}% of GUI ratings and ${P.api.toFixed(1)}% of FHIR API ratings of grader-passed episodes (${P.severe} with possibly severe harm), while physicians accepted 17 of 18 ratings (94.4%) across six FHIR API episodes failing solely on the extra-order cap. Raters agreed closely on material corrections (93.7% pairwise, Gwet's AC1 0.93) but often differed on minor edits (Fleiss' κ ${P.kappa < 0 ? 'below zero' : P.kappa.toFixed(2)}).`;
 }
 
 // ------------------------------------------------------------------ task donuts

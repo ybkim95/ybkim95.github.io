@@ -154,9 +154,9 @@ code, pre { font-family: var(--mono); }
   padding: 36px 24px 12px;
 }
 .hero-mark {
-  width: 340px;
-  height: 300px;
-  max-width: 100%;
+  width: min(430px, 100%);
+  aspect-ratio: 430 / 348;
+  height: auto;
   display: block;
   margin: 0 auto 2px;
 }
@@ -973,7 +973,7 @@ footer {
   .mx-cell { padding: 10px 6px; }
   .mx-rate { font-size: 1rem; }
   .sec { padding-top: 76px; }
-  .hero-mark { width: 310px; height: 212px; }
+  .hero-mark { width: min(360px, 100%); height: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

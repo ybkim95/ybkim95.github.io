@@ -1,8 +1,9 @@
-/* Agent^d emblem: Sculptural 3D translucent optical crystal cube pyramid (1 -> 3 -> 6).
- * Crisp, 100% upright (1:1) official vector logos (Gemini, Claude, OpenAI) suspended inside
- * true equilateral 3D frosted glass cubes with interior depth edges, 3-tone crystal facets,
- * feathered specular bevels, and top-down branching optical cascades (1 -> 2 -> 4 / 1 -> 1 -> 3)
- * that fan out wider at deeper layers with exact 5-pass 3D painter's occlusion. */
+/* Agent^d emblem: Google DeepMind-inspired true 3D perspective layered glass architecture.
+ * Three stepped translucent frosted-glass decks (1x1 Top -> 2x2 Mid -> 3x3 Base) rendered through
+ * a genuine 3D perspective camera (3/4 architectural angle) holding 14 uniform-scale optical crystal
+ * cubes with crisp, un-squashed official vector logos (Gemini, Claude, OpenAI) aligned flush to each
+ * cube's front glass window. Branching 3D optical light streams (1 -> 2 -> 4 / 1 -> 1 -> 3) refract
+ * cleanly down through the glass decks with glowing surface caustics and zero line/logo overlap. */
 (function (root) {
   "use strict";
 
@@ -30,88 +31,182 @@
     return PATHS;
   }
 
-  // ── Sculptural 1 -> 3 -> 6 True Equilateral 3D Crystal Cube Geometry ────────
-  const W = 340;
-  const H = 300;
-  const OX = 170;
-  const OY = 216;
+  // ── True 3D Perspective Camera & Layered Glass Architecture Constants ──────
+  const W = 430;
+  const H = 348;
 
-  // True architectural 3D glass cube (41.6w x 48.0h px!) — zero overlap between all 10 cubes!
-  // Slightly refined 26.5-deg camera elevation (EY = 0.45*E) separates the top Y-bevel cleanly above the cube center!
-  const E = 24.5;
-  const EX = E * 0.875;     // 21.44px horizontal half-width
-  const EY = E * 0.455;     // 11.15px vertical top-diamond half-height (crisp architectural 3D cube!)
-  const SX = 82.0;          // horizontal pitch within each depth row
-  const SY = 32.0;          // isometric depth pitch between rows
-  const LIFT_MAX = 5.5;     // serene upward levitation on active cubes
+  // Refined Cinema4D / DeepMind 3/4 architectural telephoto perspective camera!
+  // Front cube faces are nearly 1:1 square (0.99 aspect ratio -> zero logo squashing!)
+  // while right walls, top roofs, and converging glass decks read unmistakably 3D!
+  const YAW = (-28.5 * Math.PI) / 180;
+  const PITCH = (26.5 * Math.PI) / 180;
+  const COS_Y = Math.cos(YAW), SIN_Y = Math.sin(YAW);
+  const COS_P = Math.cos(PITCH), SIN_P = Math.sin(PITCH);
+  const CAM_DIST = 16.0;
+  const FOV = 570.0;
 
-  // Clean zero-overlap floating deck elevations (+15px Top->Mid, +14px Mid->Base!)
-  const TIER_H = [0.0, 108.5, 187.5]; // 0: Base (6), 1: Mid (3), 2: Top (1)
+  // All 14 cubes have IDENTICAL physical 3D world size (natural perspective handles depth!)
+  const CUBE_R = 0.425;     // cube edge = 0.85 world units (~30..38px tall!)
+  const DECK_TH = 0.105;    // crisp physical optical glass slab thickness
+  const LIFT_MAX = 0.32;    // smooth 3D vertical levitation above the glass deck
 
-  // Refined Google crystal-accent colors per tier
-  const TIER_ACCENT = [
-    { light: [42, 157, 86],  dark: [78, 204, 128] }, // Tier 0 (Base): Google Green
-    { light: [232, 82, 58],  dark: [246, 118, 96] }, // Tier 1 (Mid):  Google Coral-Red
-    { light: [58, 126, 246], dark: [110, 166, 255] }, // Tier 2 (Top):  Google Blue
+  // Three stepped square frosted-glass platforms (harmonious ~18px inter-tier floating gaps!)
+  const DECK_SPECS = [
+    { tier: 0, y: 0.00, half: 2.74, gridStep: 1.74 }, // Base 3x3 glass deck
+    { tier: 1, y: 3.16, half: 1.76, gridStep: 0.96 }, // Mid  2x2 glass deck
+    { tier: 2, y: 5.20, half: 0.92, gridStep: 0.00 }, // Top  1x1 glass deck
   ];
 
-  // Build 10 uniform 3D Crystal Cubes ordered strictly back-to-front within each tier!
-  function buildCubes() {
-    const base = [
-      { id: "B0", tier: 0, rx:  0.0,     ry: -1.0 * SY, fam: "openai", phase: 0.3 },
-      { id: "B1", tier: 0, rx: -0.5 * SX, ry:  0.0 * SY, fam: "gemini", phase: 1.1 },
-      { id: "B2", tier: 0, rx:  0.5 * SX, ry:  0.0 * SY, fam: "claude", phase: 1.9 },
-      { id: "B3", tier: 0, rx: -1.0 * SX, ry:  1.0 * SY, fam: "openai", phase: 2.7 },
-      { id: "B4", tier: 0, rx:  0.0,     ry:  1.0 * SY, fam: "claude", phase: 3.5 },
-      { id: "B5", tier: 0, rx:  1.0 * SX, ry:  1.0 * SY, fam: "gemini", phase: 4.3 },
-    ];
-    const mid = [
-      { id: "M0", tier: 1, rx:  0.0,     ry: -0.5 * SY, fam: "gemini", phase: 0.8 },
-      { id: "M1", tier: 1, rx: -0.5 * SX, ry:  0.5 * SY, fam: "claude", phase: 2.0 },
-      { id: "M2", tier: 1, rx:  0.5 * SX, ry:  0.5 * SY, fam: "openai", phase: 3.2 },
-    ];
-    const top = [
-      { id: "T0", tier: 2, rx:  0.0,     ry:  0.0,      fam: "gemini", phase: 0.0 },
-    ];
-    const all = [...base, ...mid, ...top];
-    all.forEach((c) => {
-      c.prevFam = c.fam;
-      c.swapStart = -10;
-    });
-    return { base, mid, top, byId: new Map(all.map((c) => [c.id, c])), all };
+  // Refined Google / DeepMind crystal accents (edge refraction, caustics, optical streams)
+  const TIER_ACCENT = [
+    { light: [38, 156, 86],  dark: [78, 206, 130] }, // Tier 0 (Base): Google Green
+    { light: [232, 82, 58],  dark: [248, 120, 98] }, // Tier 1 (Mid):  Google Coral-Red
+    { light: [56, 126, 246], dark: [110, 168, 255] }, // Tier 2 (Top):  Google Blue
+  ];
+
+  // Auto-compute exact centering origin (OX, OY) once from the 3D scene bounds
+  function rawProject(x, y, z) {
+    const x1 = x * COS_Y + z * SIN_Y;
+    const z1 = -x * SIN_Y + z * COS_Y;
+    const y2 = y * COS_P - z1 * SIN_P;
+    const z2 = y * SIN_P + z1 * COS_P;
+    const dep = CAM_DIST - z2;
+    const sc = FOV / dep;
+    return { x: x1 * sc, y: -y2 * sc, dep, sc };
   }
 
-  // Curated top-down multi-strand branching waves (fanning out wider at deeper layers: 1 -> 2 -> 4 & 1 -> 1 -> 3!)
-  // Every wave is 100% zero-crossing in 3D space and leaves calm frosted sibling cubes at rest for clarity.
+  let OX = W * 0.5;
+  let OY = H * 0.72;
+  (function computeOrigin() {
+    let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+    for (const d of DECK_SPECS) {
+      for (const sx of [-d.half, d.half]) {
+        for (const sz of [-d.half, d.half]) {
+          const p = rawProject(sx, d.y - DECK_TH, sz);
+          if (p.x < minX) minX = p.x;
+          if (p.x > maxX) maxX = p.x;
+          if (p.y < minY) minY = p.y;
+          if (p.y > maxY) maxY = p.y;
+        }
+      }
+      const pTop = rawProject(0, d.y + CUBE_R * 2 + LIFT_MAX, 0);
+      if (pTop.y < minY) minY = pTop.y;
+    }
+    OX = W * 0.5 - (minX + maxX) * 0.5;
+    OY = H * 0.5 - (minY + maxY) * 0.5 + 3;
+  })();
+
+  function proj(x, y, z) {
+    const p = rawProject(x, y, z);
+    return { x: OX + p.x, y: OY + p.y, dep: p.dep, sc: p.sc };
+  }
+
+  // Build all 14 uniform physical 3D cubes on the 3 glass decks
+  function buildCubes() {
+    const baseFam = {
+      "-1,-1": "openai", "0,-1": "claude", "1,-1": "gemini",
+      "-1,0":  "gemini", "0,0":  "openai", "1,0":  "claude",
+      "-1,1":  "claude", "0,1":  "gemini", "1,1":  "openai",
+    };
+    const midFam = {
+      "-1,-1": "gemini", "1,-1": "openai",
+      "-1,1":  "claude", "1,1":  "gemini",
+    };
+
+    const base = [];
+    let bi = 0;
+    for (const gx of [-1, 0, 1]) {
+      for (const gz of [-1, 0, 1]) {
+        const fam = baseFam[`${gx},${gz}`];
+        base.push({
+          id: `B_${gx}_${gz}`,
+          tier: 0,
+          gx, gz,
+          wx: gx * DECK_SPECS[0].gridStep,
+          wz: gz * DECK_SPECS[0].gridStep,
+          wy: DECK_SPECS[0].y,
+          fam, prevFam: fam, swapStart: -10,
+          phase: bi * 0.68,
+        });
+        bi++;
+      }
+    }
+
+    const mid = [];
+    let mi = 0;
+    for (const gx of [-1, 1]) {
+      for (const gz of [-1, 1]) {
+        const fam = midFam[`${gx},${gz}`];
+        mid.push({
+          id: `M_${gx}_${gz}`,
+          tier: 1,
+          gx, gz,
+          wx: gx * DECK_SPECS[1].gridStep,
+          wz: gz * DECK_SPECS[1].gridStep,
+          wy: DECK_SPECS[1].y,
+          fam, prevFam: fam, swapStart: -10,
+          phase: 0.9 + mi * 1.15,
+        });
+        mi++;
+      }
+    }
+
+    const top = [
+      {
+        id: "T_0_0",
+        tier: 2,
+        gx: 0, gz: 0,
+        wx: 0, wz: 0,
+        wy: DECK_SPECS[2].y,
+        fam: "gemini", prevFam: "gemini", swapStart: -10,
+        phase: 0.0,
+      },
+    ];
+
+    const all = [...base, ...mid, ...top];
+    return { base, mid, top, all, byId: new Map(all.map((c) => [c.id, c])) };
+  }
+
+  // Curated spatially pure 3D branching cascades (expanding downward: 1 -> 2 -> 4 and 1 -> 1 -> 3!)
+  // Every Mid cube exclusively oversees its own quadrant directly below it in 3D space (zero crossings!)
   const WAVE_SEQUENCE = [
     {
-      // Opening Hero: Symmetric 1 -> 2 -> 4 (Gemini Top -> Claude + OpenAI Mid -> 4 Base workers!)
-      seg1: [["T0", "M1"], ["T0", "M2"]],
-      seg2: [["M1", "B1"], ["M1", "B3"], ["M2", "B2"], ["M2", "B5"]],
+      // Opening Hero (1 -> 2 -> 4): Top Gemini -> Mid Front-Left (Claude) + Mid Back-Right (OpenAI) -> 4 Base cubes!
+      seg1: [["T_0_0", "M_-1_1"], ["T_0_0", "M_1_-1"]],
+      seg2: [
+        ["M_-1_1", "B_-1_0"], ["M_-1_1", "B_-1_1"],
+        ["M_1_-1", "B_1_-1"], ["M_1_-1", "B_1_0"],
+      ],
     },
     {
-      // Focused Left Fan-Out: 1 -> 1 -> 3 (single branch splits into 3 simultaneous base strands!)
-      seg1: [["T0", "M1"]],
-      seg2: [["M1", "B1"], ["M1", "B3"], ["M1", "B4"]],
+      // Focused Right-Front Fan-Out (1 -> 1 -> 3): 1 strand splits simultaneously into 3 Base cubes!
+      seg1: [["T_0_0", "M_1_1"]],
+      seg2: [["M_1_1", "B_0_1"], ["M_1_1", "B_1_0"], ["M_1_1", "B_1_1"]],
     },
     {
-      // Back + Right Asymmetric Fan-Out: 1 -> 2 -> 4
-      seg1: [["T0", "M0"], ["T0", "M2"]],
-      seg2: [["M0", "B0"], ["M0", "B1"], ["M2", "B4"], ["M2", "B5"]],
+      // Diagonal Cross-Quad (1 -> 2 -> 4): Back-Left + Front-Right -> 4 Base cubes!
+      seg1: [["T_0_0", "M_-1_-1"], ["T_0_0", "M_1_1"]],
+      seg2: [
+        ["M_-1_-1", "B_-1_-1"], ["M_-1_-1", "B_0_-1"],
+        ["M_1_1",   "B_0_1"],   ["M_1_1",   "B_1_1"],
+      ],
     },
     {
-      // Focused Right Fan-Out: 1 -> 1 -> 3
-      seg1: [["T0", "M2"]],
-      seg2: [["M2", "B2"], ["M2", "B4"], ["M2", "B5"]],
+      // Focused Left-Front Fan-Out (1 -> 1 -> 3): 1 strand splits simultaneously into 3 Base cubes!
+      seg1: [["T_0_0", "M_-1_1"]],
+      seg2: [["M_-1_1", "B_-1_0"], ["M_-1_1", "B_-1_1"], ["M_-1_1", "B_0_1"]],
     },
     {
-      // Back + Left Asymmetric Fan-Out: 1 -> 2 -> 4
-      seg1: [["T0", "M0"], ["T0", "M1"]],
-      seg2: [["M0", "B0"], ["M0", "B2"], ["M1", "B3"], ["M1", "B4"]],
+      // Front Twin Fan-Out (1 -> 2 -> 4): Front-Left + Front-Right -> 4 outer/front Base cubes!
+      seg1: [["T_0_0", "M_-1_1"], ["T_0_0", "M_1_1"]],
+      seg2: [
+        ["M_-1_1", "B_-1_1"], ["M_-1_1", "B_0_1"],
+        ["M_1_1",  "B_1_0"],  ["M_1_1",  "B_1_1"],
+      ],
     },
   ];
 
-  // ── Math & Color Helpers ───────────────────────────────────────────────────
+  // ── Math & Color Utilities ─────────────────────────────────────────────────
   const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
   const lerp = (a, b, t) => a + (b - a) * t;
   const smoothstep = (e0, e1, x) => {
@@ -119,6 +214,7 @@
     return t * t * (3 - 2 * t);
   };
   const easeOutCubic = (t) => 1 - Math.pow(1 - clamp01(t), 3);
+  const easeOutQuart = (t) => 1 - Math.pow(1 - clamp01(t), 4);
   const easeInOutCubic = (t) => {
     const x = clamp01(t);
     return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
@@ -136,83 +232,229 @@
     return !!(typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
   }
 
-  // Cube top-face center position in 2D canvas coordinates
-  function cubeOrigin(cube, lift) {
-    return {
-      x: OX + cube.rx,
-      y: OY + cube.ry - TIER_H[cube.tier] - (lift || 0),
-    };
+  function tracePoly(ctx, pts) {
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+    ctx.closePath();
   }
 
-  // Exact 8 isometric vertices of a true architectural 3D cube centered at top-face (cx, cy)
-  function cubeVerts(cx, cy, edge) {
-    const e = edge || E;
-    const ex = e * 0.875;
-    const ey = e * 0.455;
-    return {
-      TN: [cx,      cy - ey],
-      TE: [cx + ex, cy],
-      TS: [cx,      cy + ey],
-      TW: [cx - ex, cy],
-      BN: [cx,      cy - ey + e], // interior rear-bottom vertex!
-      BE: [cx + ex, cy + e],
-      BS: [cx,      cy + ey + e],
-      BW: [cx - ex, cy + e],
-      C:  [cx,      cy + 0.52 * e], // exact 3D volumetric center slightly clear of TS bevel!
-    };
-  }
-
-  // Trace subtly chamfered-rounded polygon (Apple/Google machined glass feel — zero harsh spikes!)
-  function traceRoundedPoly(ctx, pts, radius) {
+  // Trace subtly rounded 3D projected polygon (machined optical glass edges!)
+  function traceRoundedProjPoly(ctx, pts, radius) {
     const n = pts.length;
     ctx.beginPath();
     for (let i = 0; i < n; i++) {
       const prev = pts[(i - 1 + n) % n];
       const curr = pts[i];
       const next = pts[(i + 1) % n];
-      const v1x = prev[0] - curr[0], v1y = prev[1] - curr[1];
-      const v2x = next[0] - curr[0], v2y = next[1] - curr[1];
+      const v1x = prev.x - curr.x, v1y = prev.y - curr.y;
+      const v2x = next.x - curr.x, v2y = next.y - curr.y;
       const d1 = Math.hypot(v1x, v1y) || 1;
       const d2 = Math.hypot(v2x, v2y) || 1;
-      const r = Math.min(radius, d1 * 0.35, d2 * 0.35);
-      const pA = [curr[0] + (v1x / d1) * r, curr[1] + (v1y / d1) * r];
-      const pB = [curr[0] + (v2x / d2) * r, curr[1] + (v2y / d2) * r];
-      if (i === 0) ctx.moveTo(pA[0], pA[1]);
-      else ctx.lineTo(pA[0], pA[1]);
-      ctx.quadraticCurveTo(curr[0], curr[1], pB[0], pB[1]);
+      const r = Math.min(radius, d1 * 0.34, d2 * 0.34);
+      const ax = curr.x + (v1x / d1) * r, ay = curr.y + (v1y / d1) * r;
+      const bx = curr.x + (v2x / d2) * r, by = curr.y + (v2y / d2) * r;
+      if (i === 0) ctx.moveTo(ax, ay);
+      else ctx.lineTo(ax, ay);
+      ctx.quadraticCurveTo(curr.x, curr.y, bx, by);
     }
     ctx.closePath();
   }
 
-  // Sample left or right half of the outer hexagonal cube rim from TN -> BS for dual rim light-chase
-  function sampleCubeHalfRim(v, side, t0, t1, steps) {
-    const segs = side === "L"
-      ? [[v.TN, v.TW], [v.TW, v.BW], [v.BW, v.BS]]
-      : [[v.TN, v.TE], [v.TE, v.BE], [v.BE, v.BS]];
-    const evalP = (s) => {
-      const p = clamp01(s) * 3;
-      const idx = Math.min(2, Math.floor(p));
-      const f = p - idx;
-      const [a, b] = segs[idx];
-      return [lerp(a[0], b[0], f), lerp(a[1], b[1], f)];
-    };
-    const out = [];
-    for (let i = 0; i <= steps; i++) out.push(evalP(lerp(t0, t1, i / steps)));
-    return out;
+  // ── Draw One Google DeepMind Translucent 3D Frosted-Glass Architectural Deck ──
+  function drawGlassDeck(ctx, spec, cubesOnDeck, activeMap, liftMap, piercePoints, dark) {
+    const h = spec.half;
+    const y = spec.y;
+    const acc = dark ? TIER_ACCENT[spec.tier].dark : TIER_ACCENT[spec.tier].light;
+
+    // 4 top corners & 4 bottom corners in true 3D perspective:
+    // 0: back-left (-h,-h), 1: back-right (+h,-h), 2: front-right (+h,+h), 3: front-left (-h,+h)
+    const tC = [
+      proj(-h, y, -h), proj( h, y, -h),
+      proj( h, y,  h), proj(-h, y,  h),
+    ];
+    const bC = [
+      proj(-h, y - DECK_TH, -h), proj( h, y - DECK_TH, -h),
+      proj( h, y - DECK_TH,  h), proj(-h, y - DECK_TH,  h),
+    ];
+
+    // Check max activation on this deck so the glass deck subtly responds to activity!
+    let deckAct = 0;
+    for (const c of cubesOnDeck) {
+      const a = activeMap.get(c.id) || 0;
+      if (a > deckAct) deckAct = a;
+    }
+
+    // 1. Soft studio ambient shadow beneath the Base glass deck (grounds the entire 3D sculpture!)
+    if (spec.tier === 0) {
+      ctx.save();
+      ctx.filter = "blur(11px)";
+      const shC = [
+        proj(-h * 1.03, y - 0.34, -h * 1.03), proj( h * 1.03, y - 0.34, -h * 1.03),
+        proj( h * 1.03, y - 0.34,  h * 1.03), proj(-h * 1.03, y - 0.34,  h * 1.03),
+      ];
+      tracePoly(ctx, shC);
+      ctx.fillStyle = dark ? "rgba(0,0,0,0.62)" : "rgba(24,23,20,0.095)";
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 2. Physical 3D Beveled Front-Left (3->2) & Front-Right (1->2) Glass Thickness Edges!
+    // Front edge (z = +h: t3 -> t2 -> b2 -> b3) — sunlit optical glass edge
+    ctx.save();
+    tracePoly(ctx, [tC[3], tC[2], bC[2], bC[3]]);
+    const edgeFrontG = ctx.createLinearGradient(tC[3].x, tC[3].y, tC[2].x, tC[2].y);
+    if (dark) {
+      edgeFrontG.addColorStop(0, rgba(mixRgb([170, 185, 215], acc, 0.25 + deckAct * 0.55), 0.22 + deckAct * 0.24));
+      edgeFrontG.addColorStop(1, rgba(mixRgb([120, 136, 168], acc, 0.25 + deckAct * 0.55), 0.16 + deckAct * 0.22));
+    } else {
+      edgeFrontG.addColorStop(0, rgba(mixRgb([205, 206, 202], acc, 0.16 + deckAct * 0.52), 0.72));
+      edgeFrontG.addColorStop(1, rgba(mixRgb([178, 180, 176], acc, 0.18 + deckAct * 0.55), 0.80));
+    }
+    ctx.fillStyle = edgeFrontG;
+    ctx.fill();
+
+    // Right edge (x = +h: t2 -> t1 -> b1 -> b2) — cool shaded optical glass edge
+    tracePoly(ctx, [tC[2], tC[1], bC[1], bC[2]]);
+    ctx.fillStyle = dark
+      ? rgba(mixRgb([70, 82, 108], acc, 0.20 + deckAct * 0.50), 0.24 + deckAct * 0.20)
+      : rgba(mixRgb([154, 156, 154], acc, 0.14 + deckAct * 0.48), 0.76);
+    ctx.fill();
+
+    // 3. Translucent Frosted Optical Glass Top Surface
+    tracePoly(ctx, tC);
+    const surfG = ctx.createLinearGradient(tC[0].x, tC[0].y, tC[2].x, tC[2].y);
+    if (dark) {
+      surfG.addColorStop(0.0, rgba(mixRgb([62, 66, 78], acc, 0.08 + deckAct * 0.18), 0.28 + deckAct * 0.08));
+      surfG.addColorStop(0.55, rgba(mixRgb([38, 41, 50], acc, 0.06 + deckAct * 0.14), 0.22 + deckAct * 0.06));
+      surfG.addColorStop(1.0, rgba(mixRgb([26, 28, 36], acc, 0.08 + deckAct * 0.18), 0.30 + deckAct * 0.08));
+    } else {
+      surfG.addColorStop(0.0, rgba(mixRgb([255, 255, 255], acc, deckAct * 0.05), 0.78));
+      surfG.addColorStop(0.55, rgba(mixRgb([247, 246, 242], acc, 0.015 + deckAct * 0.05), 0.64));
+      surfG.addColorStop(1.0, rgba(mixRgb([238, 237, 233], acc, 0.03 + deckAct * 0.08), 0.74));
+    }
+    ctx.fillStyle = surfG;
+    ctx.fill();
+
+    // 4. Subtle DeepMind Architectural Etched Micro-Grid inside the Glass Deck (grounds 3D perspective!)
+    ctx.save();
+    tracePoly(ctx, tC);
+    ctx.clip();
+    const divs = spec.tier === 0 ? 3 : spec.tier === 1 ? 2 : 1;
+    if (divs > 1) {
+      ctx.strokeStyle = dark
+        ? `rgba(255,255,255,${(0.065 + deckAct * 0.035).toFixed(3)})`
+        : `rgba(28,30,36,${(0.055 + deckAct * 0.03).toFixed(3)})`;
+      ctx.lineWidth = 0.75;
+      ctx.beginPath();
+      for (let i = 1; i < divs; i++) {
+        const u = lerp(-h, h, i / divs);
+        const a1 = proj(u, y, -h), a2 = proj(u, y, h);
+        const b1 = proj(-h, y, u), b2 = proj(h, y, u);
+        ctx.moveTo(a1.x, a1.y); ctx.lineTo(a2.x, a2.y);
+        ctx.moveTo(b1.x, b1.y); ctx.lineTo(b2.x, b2.y);
+      }
+      ctx.stroke();
+    }
+
+    // 5. Diagonal studio glass reflection band across the deck surface
+    const reflG = ctx.createLinearGradient(tC[3].x, tC[0].y, tC[1].x, tC[2].y);
+    reflG.addColorStop(0.0, "rgba(255,255,255,0)");
+    reflG.addColorStop(0.38, dark ? "rgba(255,255,255,0.045)" : "rgba(255,255,255,0.34)");
+    reflG.addColorStop(0.54, "rgba(255,255,255,0)");
+    ctx.fillStyle = reflG;
+    ctx.fillRect(0, 0, W, H);
+
+    // 6. Luminous Optical Refraction Caustic Rings where downward beams pierce THROUGH this glass deck!
+    if (piercePoints && piercePoints.length) {
+      for (const pp of piercePoints) {
+        if (pp.alpha <= 0.01) continue;
+        const cPt = proj(pp.wx, y, pp.wz);
+        const rx = 12.5 * (pp.sc || 1);
+        const ry = rx * 0.48;
+        const pg = ctx.createRadialGradient(cPt.x, cPt.y, 0.5, cPt.x, cPt.y, rx * 1.45);
+        pg.addColorStop(0.0, rgba(mixRgb(pp.col, [255, 255, 255], 0.45), pp.alpha * (dark ? 0.65 : 0.48)));
+        pg.addColorStop(0.45, rgba(pp.col, pp.alpha * (dark ? 0.30 : 0.22)));
+        pg.addColorStop(1.0, rgba(pp.col, 0));
+        ctx.save();
+        ctx.translate(cPt.x, cPt.y);
+        ctx.scale(1, ry / rx);
+        ctx.fillStyle = pg;
+        ctx.beginPath();
+        ctx.arc(0, 0, rx * 1.45, 0, PI2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    // 7. Physical Contact Shadows & Colored Caustic Pools Directly Beneath Every Cube on This Deck!
+    for (const c of cubesOnDeck) {
+      const act = activeMap.get(c.id) || 0;
+      const lift = liftMap.get(c.id) || 0;
+      const shR = CUBE_R * (1.06 + lift * 0.32);
+      const scPts = [
+        proj(c.wx - shR, y, c.wz - shR), proj(c.wx + shR, y, c.wz - shR),
+        proj(c.wx + shR, y, c.wz + shR), proj(c.wx - shR, y, c.wz + shR),
+      ];
+      ctx.save();
+      ctx.filter = `blur(${(2.6 + lift * 6.5).toFixed(1)}px)`;
+      tracePoly(ctx, scPts);
+      if (dark) {
+        ctx.fillStyle = act > 0.02
+          ? rgba(acc, 0.16 + act * 0.38)
+          : "rgba(0,0,0,0.52)";
+      } else {
+        const baseA = Math.max(0.045, 0.155 - lift * 0.16);
+        ctx.fillStyle = act > 0.02
+          ? rgba(mixRgb([24, 26, 32], acc, act * 0.72), baseA + act * 0.16)
+          : `rgba(22,24,28,${baseA.toFixed(4)})`;
+      }
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore(); // end top-face clip
+
+    // 8. Precision-Machined Outer Optical Glass Deck Border & Crisp Front Specular Lip
+    tracePoly(ctx, tC);
+    ctx.strokeStyle = dark
+      ? rgba(mixRgb([255, 255, 255], acc, 0.18 + deckAct * 0.50), 0.18 + deckAct * 0.28)
+      : rgba(mixRgb([38, 42, 52], acc, 0.14 + deckAct * 0.45), 0.16 + deckAct * 0.24);
+    ctx.lineWidth = 0.9;
+    ctx.stroke();
+
+    // Specular white catchlight along the sunlit front-top glass rim (t3 -> t2 -> t1)
+    ctx.beginPath();
+    ctx.moveTo(tC[3].x, tC[3].y);
+    ctx.lineTo(tC[2].x, tC[2].y);
+    ctx.lineTo(tC[1].x, tC[1].y);
+    ctx.strokeStyle = dark
+      ? `rgba(255,255,255,${(0.24 + deckAct * 0.26).toFixed(3)})`
+      : `rgba(255,255,255,${(0.82 + deckAct * 0.16).toFixed(3)})`;
+    ctx.lineWidth = 1.05;
+    ctx.stroke();
+    ctx.restore();
   }
 
-  // ── Draw 100% Upright (1:1), Razor-Crisp Official Vector Logo Suspended Inside Cube ──
-  function drawSuspendedLogo(ctx, fam, cx, cy, alpha, scaleMult, dark) {
+  // ── Draw Crisp Official Vector Logo Aligned Flush to Cube's 3D Front Crystal Face ──
+  // Because the 3/4 camera views the front face almost head-on (aspect 0.99:1!),
+  // aligning the logo to the front face basis gives TRUE 3D orientation with ZERO vertical squashing!
+  function drawCubeFrontLogo(ctx, fam, b3, b2, t2, t3, alpha, scaleMult, dark) {
     const paths = getPaths();
     if (!paths || alpha <= 0.01) return;
 
-    // Full 1:1 upright vector emblem (~22.5px x 22.5px -> ~56 x 56 Retina px, ZERO squashing!)
-    const logoSize = 22.5 * (scaleMult || 1);
-    const s = logoSize / 24.0;
+    // Exact center & tangent vectors of the cube's front glass window
+    const cx = (b3.x + b2.x + t2.x + t3.x) * 0.25;
+    const cy = (b3.y + b2.y + t2.y + t3.y) * 0.25;
+    const ux = ((b2.x + t2.x) * 0.5 - (b3.x + t3.x) * 0.5); // full face width vector
+    const uy = ((b2.y + t2.y) * 0.5 - (b3.y + t3.y) * 0.5);
+    const vx = ((b3.x + b2.x) * 0.5 - (t3.x + t2.x) * 0.5); // full face height vector (downward)
+    const vy = ((b3.y + b2.y) * 0.5 - (t3.y + t2.y) * 0.5);
+
+    // Fill 64% of the front crystal window cleanly with generous optical margin on all 4 sides
+    const k = (0.64 * (scaleMult || 1)) / 24.0;
 
     ctx.save();
-    ctx.translate(cx, cy);
-    ctx.scale(s, s);
+    ctx.transform(ux * k, uy * k, vx * k, vy * k, cx, cy);
     ctx.translate(-12, -12);
     ctx.globalAlpha = clamp01(alpha);
 
@@ -238,330 +480,189 @@
       ctx.fillStyle = g2;
       ctx.fill(paths.gemini);
     } else if (fam === "claude") {
-      ctx.fillStyle = dark ? "#EA8B68" : "#D97757";
+      ctx.fillStyle = dark ? "#EF926E" : "#D97757";
       ctx.fill(paths.claude);
     } else {
-      ctx.fillStyle = dark ? "#F2F5FC" : "#181A20";
+      ctx.fillStyle = dark ? "#F3F6FC" : "#181A20";
       ctx.fill(paths.openai, "evenodd");
     }
 
     ctx.restore();
   }
 
-  // ── Draw Soft Studio Floor Ambient Shadows Beneath Base Cubes ──────────────
-  function drawFloorShadows(ctx, baseCubes, activeMap, liftMap, dark) {
-    ctx.save();
-    for (const cube of baseCubes) {
-      const act = activeMap.get(cube.id) || 0;
-      const lift = liftMap.get(cube.id) || 0;
-      const o = cubeOrigin(cube, 0);
-      const dropY = o.y + E + 7.0;
-      const sc = 1.0 + lift * 0.022;
-      const v = cubeVerts(o.x, dropY, E * sc);
-
-      ctx.save();
-      ctx.filter = "blur(6.5px)";
-      traceRoundedPoly(ctx, [v.TN, v.TE, v.TS, v.TW], 3.0);
-      if (dark) {
-        const acc = TIER_ACCENT[0].dark;
-        ctx.fillStyle = act > 0.02
-          ? rgba(acc, 0.14 + act * 0.28)
-          : "rgba(0,0,0,0.52)";
-      } else {
-        const baseA = Math.max(0.04, 0.115 - lift * 0.006);
-        ctx.fillStyle = act > 0.02
-          ? rgba(mixRgb([22, 22, 20], TIER_ACCENT[0].light, act * 0.62), baseA + act * 0.07)
-          : `rgba(22,21,18,${baseA.toFixed(4)})`;
-      }
-      ctx.fill();
-      ctx.restore();
-    }
-    ctx.restore();
-  }
-
-  // ── Draw One Museum-Grade 3D Translucent Optical Crystal Cube ──────────────
-  function drawCrystalCube(ctx, cube, active, lift, rimChase, focusDim, tSec, dark) {
+  // ── Draw One True 3D Perspective Translucent Optical Crystal Cube ──────────
+  function drawPerspectiveCube(ctx, cube, active, lift, roofPulse, focusDim, tSec, dark) {
     const acc = dark ? TIER_ACCENT[cube.tier].dark : TIER_ACCENT[cube.tier].light;
-    const o = cubeOrigin(cube, lift);
-    const v = cubeVerts(o.x, o.y, E);
-    const hexPts = [v.TN, v.TE, v.BE, v.BS, v.BW, v.TW];
-    const R = 3.2; // precision machined glass chamfer corner radius
+    const r = CUBE_R;
+    const y0 = cube.wy + 0.02 + lift;
+    const y1 = y0 + 2 * r;
+    const cx = cube.wx, cz = cube.wz;
 
-    // 1. Floating under-cube caustic glow (or whisper suspended shadow for upper tiers)
-    if (active > 0.015) {
-      ctx.save();
-      ctx.translate(v.BS[0], v.BS[1] + 2.5);
-      ctx.scale(1.0, 0.46);
-      const gr = EX * 1.38;
-      const ug = ctx.createRadialGradient(0, 0, 2, 0, 0, gr);
-      ug.addColorStop(0.0, rgba(acc, active * (dark ? 0.42 : 0.24)));
-      ug.addColorStop(0.55, rgba(acc, active * (dark ? 0.16 : 0.08)));
-      ug.addColorStop(1.0, rgba(acc, 0));
-      ctx.fillStyle = ug;
-      ctx.beginPath();
-      ctx.arc(0, 0, gr, 0, PI2);
-      ctx.fill();
-      ctx.restore();
-    } else if (cube.tier > 0) {
-      ctx.save();
-      ctx.filter = "blur(5px)";
-      const sv = cubeVerts(o.x, o.y + E + 4.5, E * 0.90);
-      traceRoundedPoly(ctx, [sv.TN, sv.TE, sv.TS, sv.TW], 2.5);
-      ctx.fillStyle = dark ? "rgba(0,0,0,0.34)" : "rgba(24,23,20,0.06)";
-      ctx.fill();
-      ctx.restore();
-    }
+    // Exact 8 perspective-projected 3D corners of this physical cube:
+    // 0: back-left (-,-), 1: back-right (+,-), 2: front-right (+,+), 3: front-left (-,+)
+    const b0 = proj(cx - r, y0, cz - r), b1 = proj(cx + r, y0, cz - r);
+    const b2 = proj(cx + r, y0, cz + r), b3 = proj(cx - r, y0, cz + r);
+    const t0 = proj(cx - r, y1, cz - r), t1 = proj(cx + r, y1, cz - r);
+    const t2 = proj(cx + r, y1, cz + r), t3 = proj(cx - r, y1, cz + r);
 
-    // 2. Translucent Optical Glass Cube Body & 3D Interior Chamber (clipped to rounded hexagon!)
+    // Outer 6-vertex silhouette of the 3D perspective cube (with YAW < 0: front=+z, right=+x, top=+y)
+    const outerSil = [t0, t1, b1, b2, b3, t3];
+
     ctx.save();
-    traceRoundedPoly(ctx, hexPts, R);
-    ctx.clip();
 
-    // 2a. Clear optical glass base chamber (stays crisp light crystal / deep obsidian so logos pop!)
-    const chamberG = ctx.createLinearGradient(v.TW[0], v.TN[1], v.BE[0], v.BS[1]);
+    // 1. Subtle interior back-chamber & floor plane (drawn BEHIND suspended logo for real glass depth!)
+    tracePoly(ctx, outerSil);
+    const bodyG = ctx.createLinearGradient(t3.x, t0.y, b2.x, b2.y);
     if (dark) {
-      const cHi = mixRgb([44, 46, 52], acc, 0.04 + active * 0.14);
-      const cLo = mixRgb([20, 21, 26], acc, 0.04 + active * 0.14);
-      chamberG.addColorStop(0, rgba(cHi, 0.88));
-      chamberG.addColorStop(1, rgba(cLo, 0.94));
+      bodyG.addColorStop(0, rgba(mixRgb([38, 40, 46], acc, 0.05 + active * 0.16), 0.86));
+      bodyG.addColorStop(1, rgba(mixRgb([18, 20, 25], acc, 0.06 + active * 0.18), 0.92));
     } else {
-      const cHi = mixRgb([255, 255, 255], acc, active * 0.045);
-      const cLo = mixRgb([242, 240, 235], acc, 0.02 + active * 0.09);
-      chamberG.addColorStop(0, rgba(cHi, 0.92));
-      chamberG.addColorStop(1, rgba(cLo, 0.94));
+      bodyG.addColorStop(0, rgba(mixRgb([255, 255, 255], acc, active * 0.05), 0.86));
+      bodyG.addColorStop(1, rgba(mixRgb([242, 240, 235], acc, 0.02 + active * 0.10), 0.90));
     }
-    ctx.fillStyle = chamberG;
-    ctx.fillRect(o.x - EX - 2, o.y - EY - 2, EX * 2 + 4, E * 2 + 4);
-
-    // 2b. Edge-lit translucent interior floor plane (BN -> BE -> BS -> BW) — unmistakable 3D hollow cube base!
-    ctx.beginPath();
-    ctx.moveTo(v.BN[0], v.BN[1]);
-    ctx.lineTo(v.BE[0], v.BE[1]);
-    ctx.lineTo(v.BS[0], v.BS[1]);
-    ctx.lineTo(v.BW[0], v.BW[1]);
-    ctx.closePath();
-    const flG = ctx.createLinearGradient(v.BN[0], v.BN[1], v.BS[0], v.BS[1]);
-    flG.addColorStop(0, rgba(acc, dark ? (0.05 + active * 0.22) : (0.04 + active * 0.16)));
-    flG.addColorStop(1, rgba(acc, dark ? (0.16 + active * 0.44) : (0.12 + active * 0.36)));
-    ctx.fillStyle = flG;
+    ctx.fillStyle = bodyG;
     ctx.fill();
 
-    // 2c. Crisp whisper rear interior 3D cube edges converging at BN (drawn BEHIND suspended logo!)
+    // Interior translucent base floor (b0 -> b1 -> b2 -> b3)
+    tracePoly(ctx, [b0, b1, b2, b3]);
+    ctx.fillStyle = rgba(acc, dark ? (0.08 + active * 0.34) : (0.05 + active * 0.24));
+    ctx.fill();
+
+    // Whisper interior rear cube edges (b0 -> t0, b0 -> b1, b0 -> b3)
     ctx.strokeStyle = dark
-      ? rgba(mixRgb([255, 255, 255], acc, 0.22 + active * 0.55), 0.14 + active * 0.18)
-      : rgba(mixRgb([40, 42, 52], acc, 0.18 + active * 0.58), 0.11 + active * 0.16);
-    ctx.lineWidth = 0.8;
+      ? rgba(mixRgb([255, 255, 255], acc, 0.25 + active * 0.55), 0.11 + active * 0.14)
+      : rgba(mixRgb([42, 46, 56], acc, 0.18 + active * 0.55), 0.08 + active * 0.12);
+    ctx.lineWidth = 0.7;
     ctx.beginPath();
-    ctx.moveTo(v.TN[0], v.TN[1]); ctx.lineTo(v.BN[0], v.BN[1]);
-    ctx.moveTo(v.BW[0], v.BW[1]); ctx.lineTo(v.BN[0], v.BN[1]);
-    ctx.moveTo(v.BE[0], v.BE[1]); ctx.lineTo(v.BN[0], v.BN[1]);
+    ctx.moveTo(b0.x, b0.y); ctx.lineTo(t0.x, t0.y);
+    ctx.moveTo(b0.x, b0.y); ctx.lineTo(b1.x, b1.y);
+    ctx.moveTo(b0.x, b0.y); ctx.lineTo(b3.x, b3.y);
     ctx.stroke();
 
-    // 2d. Optical crystal core clarity cushion right behind emblem (keeps Gemini-on-Blue & Claude-on-Coral 100% crisp!)
-    const coreR = E * 0.68;
-    const cg = ctx.createRadialGradient(v.C[0], v.C[1], 1, v.C[0], v.C[1], coreR);
+    // 2. Front Translucent Crystal Window Base (clean optical clarity behind logo!)
+    tracePoly(ctx, [b3, b2, t2, t3]);
+    const frontBaseG = ctx.createLinearGradient(t3.x, t3.y, b2.x, b2.y);
     if (dark) {
-      cg.addColorStop(0.0, rgba(mixRgb([18, 20, 25], acc, active * 0.14), 0.58));
-      cg.addColorStop(1.0, rgba([18, 20, 25], 0));
+      frontBaseG.addColorStop(0, rgba(mixRgb([34, 36, 44], acc, 0.04 + active * 0.16), 0.72));
+      frontBaseG.addColorStop(1, rgba(mixRgb([18, 20, 26], acc, 0.05 + active * 0.20), 0.80));
     } else {
-      cg.addColorStop(0.0, `rgba(255,255,255,${(0.72 + active * 0.16).toFixed(3)})`);
-      cg.addColorStop(0.68, `rgba(255,255,255,${(0.28 + active * 0.10).toFixed(3)})`);
-      cg.addColorStop(1.0, "rgba(255,255,255,0)");
+      frontBaseG.addColorStop(0, rgba(mixRgb([255, 255, 255], acc, active * 0.045), 0.88));
+      frontBaseG.addColorStop(1, rgba(mixRgb([246, 245, 241], acc, 0.015 + active * 0.095), 0.86));
     }
-    ctx.fillStyle = cg;
-    ctx.beginPath();
-    ctx.arc(v.C[0], v.C[1], coreR, 0, PI2);
+    ctx.fillStyle = frontBaseG;
     ctx.fill();
 
-    // 3. SUSPENDED 100% UPRIGHT OFFICIAL VECTOR LOGO AT 3D VOLUMETRIC HEART OF CUBE!
-    const logoAlpha = lerp(1.0 - focusDim * 0.18, 1.0, active);
-    const logoScale = 1.0 + active * 0.065;
-    const logoY = v.C[1] - active * 0.5;
+    // 3. Crisp Official Vector Logo Aligned Flush Inside the Front Crystal Window!
+    // ZERO line crossing over the logo, ZERO squashing (0.99:1 true aspect!)
+    const logoAlpha = lerp(1.0 - focusDim * 0.22, 1.0, active);
+    const logoScale = 1.0 + active * 0.055;
     const rawSw = (tSec - cube.swapStart) / 0.62;
     if (rawSw > 0 && rawSw < 1 && cube.prevFam !== cube.fam) {
       const u = easeInOutCubic(rawSw);
-      drawSuspendedLogo(ctx, cube.prevFam, v.C[0], logoY, logoAlpha * clamp01(1 - u * 1.15), logoScale * lerp(1.0, 0.82, u), dark);
-      drawSuspendedLogo(ctx, cube.fam,     v.C[0], logoY, logoAlpha * clamp01((u - 0.08) / 0.92), logoScale * lerp(0.82, 1.0, u), dark);
+      drawCubeFrontLogo(ctx, cube.prevFam, b3, b2, t2, t3, logoAlpha * clamp01(1 - u * 1.15), logoScale * lerp(1.0, 0.82, u), dark);
+      drawCubeFrontLogo(ctx, cube.fam,     b3, b2, t2, t3, logoAlpha * clamp01((u - 0.08) / 0.92), logoScale * lerp(0.82, 1.0, u), dark);
     } else {
-      drawSuspendedLogo(ctx, cube.fam, v.C[0], logoY, logoAlpha, logoScale, dark);
+      drawCubeFrontLogo(ctx, cube.fam, b3, b2, t2, t3, logoAlpha, logoScale, dark);
     }
 
-    // 4. High-Contrast 3-Tone Optical Glass Front Facets (Bright Top / Sunlit Left / Cool Shaded Right!)
-    // Strong directional lighting separation makes every cube unmistakably SOLID 3D CUBIC!
+    // 4. Delicate Front Glass Anti-Reflective Diagonal Sheen (drawn over front crystal window!)
+    ctx.save();
+    tracePoly(ctx, [b3, b2, t2, t3]);
+    ctx.clip();
+    const fSheen = ctx.createLinearGradient(t3.x, t3.y, b2.x, b2.y);
+    fSheen.addColorStop(0.00, dark ? `rgba(255,255,255,${(0.11 + active * 0.08).toFixed(3)})` : `rgba(255,255,255,${(0.36 + active * 0.14).toFixed(3)})`);
+    fSheen.addColorStop(0.42, "rgba(255,255,255,0)");
+    fSheen.addColorStop(1.00, rgba(acc, dark ? (active * 0.16) : (active * 0.10)));
+    ctx.fillStyle = fSheen;
+    ctx.fillRect(0, 0, W, H);
+    ctx.restore();
 
-    // 4a. Luminous studio-lit TOP face (TN -> TE -> TS -> TW)
-    ctx.beginPath();
-    ctx.moveTo(v.TN[0], v.TN[1]);
-    ctx.lineTo(v.TE[0], v.TE[1]);
-    ctx.lineTo(v.TS[0], v.TS[1]);
-    ctx.lineTo(v.TW[0], v.TW[1]);
-    ctx.closePath();
-    const topG = ctx.createLinearGradient(v.TN[0], v.TN[1], v.TS[0], v.TS[1]);
+    // 5. Cool Shaded Right Crystal Side Wall (b2 -> b1 -> t1 -> t2) — unmistakable Cinema4D 3D volume!
+    tracePoly(ctx, [b2, b1, t1, t2]);
+    const rightG = ctx.createLinearGradient(t2.x, t2.y, b1.x, b1.y);
     if (dark) {
-      topG.addColorStop(0, rgba(mixRgb([255, 255, 255], acc, active * 0.25), 0.22 + active * 0.14));
-      topG.addColorStop(1, rgba(mixRgb([255, 255, 255], acc, active * 0.35), 0.06 + active * 0.08));
+      rightG.addColorStop(0, rgba(mixRgb([38, 42, 54], acc, 0.16 + active * 0.72), 0.78));
+      rightG.addColorStop(1, rgba(mixRgb([18, 20, 28], acc, 0.18 + active * 0.76), 0.88));
     } else {
-      topG.addColorStop(0, rgba([255, 255, 255], 0.72 + active * 0.14));
-      topG.addColorStop(1, rgba(mixRgb([255, 255, 255], acc, active * 0.22), 0.22 + active * 0.08));
-    }
-    ctx.fillStyle = topG;
-    ctx.fill();
-
-    // 4b. Sunlit LEFT front crystal wall (TW -> TS -> BS -> BW) — edge-lit along outer left/bottom rim!
-    ctx.beginPath();
-    ctx.moveTo(v.TW[0], v.TW[1]);
-    ctx.lineTo(v.TS[0], v.TS[1]);
-    ctx.lineTo(v.BS[0], v.BS[1]);
-    ctx.lineTo(v.BW[0], v.BW[1]);
-    ctx.closePath();
-    const leftG = ctx.createLinearGradient(v.TW[0], v.TW[1], v.BS[0], v.BS[1]);
-    if (dark) {
-      leftG.addColorStop(0, rgba(mixRgb([200, 210, 232], acc, 0.20 + active * 0.65), 0.07 + active * 0.16));
-      leftG.addColorStop(1, rgba(acc, 0.06 + active * 0.24));
-    } else {
-      leftG.addColorStop(0, rgba(mixRgb([224, 222, 216], acc, 0.14 + active * 0.60), 0.08 + active * 0.08));
-      leftG.addColorStop(1, rgba(mixRgb([184, 182, 175], acc, 0.18 + active * 0.78), 0.14 + active * 0.24));
-    }
-    ctx.fillStyle = leftG;
-    ctx.fill();
-
-    // 4c. Cool shaded RIGHT front crystal wall (TS -> TE -> BE -> BS) — distinct 3D architectural shadow plane!
-    ctx.beginPath();
-    ctx.moveTo(v.TS[0], v.TS[1]);
-    ctx.lineTo(v.TE[0], v.TE[1]);
-    ctx.lineTo(v.BE[0], v.BE[1]);
-    ctx.lineTo(v.BS[0], v.BS[1]);
-    ctx.closePath();
-    const rightG = ctx.createLinearGradient(v.TS[0], v.TE[1], v.BE[0], v.BS[1]);
-    if (dark) {
-      rightG.addColorStop(0, rgba(mixRgb([8, 10, 16], acc, active * 0.28), 0.28));
-      rightG.addColorStop(1, rgba(mixRgb([4, 6, 12], acc, active * 0.45), 0.44));
-    } else {
-      rightG.addColorStop(0, rgba(mixRgb([62, 66, 78], acc, 0.12 + active * 0.65), 0.13 + active * 0.12));
-      rightG.addColorStop(1, rgba(mixRgb([36, 40, 54], acc, 0.18 + active * 0.78), 0.24 + active * 0.22));
+      rightG.addColorStop(0, rgba(mixRgb([214, 214, 210], acc, 0.12 + active * 0.78), 0.88));
+      rightG.addColorStop(1, rgba(mixRgb([188, 188, 184], acc, 0.16 + active * 0.84), 0.92));
     }
     ctx.fillStyle = rightG;
     ctx.fill();
 
-    // 4d. Crisp Architectural Front Y-Bevel Ridges (crisp outer glass bevels + delicate crystalline center!)
-    const drawCubeRidge = (fromPt, toCenterPt) => {
-      const fg = ctx.createLinearGradient(fromPt[0], fromPt[1], toCenterPt[0], toCenterPt[1]);
-      const col = dark
-        ? mixRgb([255, 255, 255], acc, active * 0.45)
-        : mixRgb([255, 255, 255], acc, active * 0.18);
-      fg.addColorStop(0.00, rgba(col, dark ? (0.58 + active * 0.34) : (0.92 + active * 0.08)));
-      fg.addColorStop(0.50, rgba(col, dark ? (0.28 + active * 0.22) : (0.48 + active * 0.18)));
-      fg.addColorStop(1.00, rgba(col, dark ? (0.12 + active * 0.10) : (0.18 + active * 0.10)));
-      ctx.strokeStyle = fg;
-      ctx.lineWidth = 1.05;
-      ctx.beginPath();
-      ctx.moveTo(fromPt[0], fromPt[1]);
-      ctx.lineTo(toCenterPt[0], toCenterPt[1]);
-      ctx.stroke();
-    };
-    drawCubeRidge(v.TW, v.TS);
-    drawCubeRidge(v.TE, v.TS);
-    drawCubeRidge(v.BS, v.TS);
-
-    // 4e. Subtle inner refractive glass wall thickness rim along the bottom two cube edges (BW -> BS -> BE)
-    ctx.strokeStyle = rgba(mixRgb(acc, [255, 255, 255], dark ? 0.32 : 0.25), dark ? (0.18 + active * 0.56) : (0.16 + active * 0.54));
-    ctx.lineWidth = 2.2;
-    ctx.beginPath();
-    ctx.moveTo(v.TW[0] + 1.2, v.TW[1] + 2);
-    ctx.lineTo(v.BW[0] + 1.2, v.BW[1] - 0.8);
-    ctx.lineTo(v.BS[0], v.BS[1] - 1.2);
-    ctx.lineTo(v.BE[0] - 1.2, v.BE[1] - 0.8);
-    ctx.lineTo(v.TE[0] - 1.2, v.TE[1] + 2);
-    ctx.stroke();
-
-    // 4f. Delicate diagonal studio softbox sheen across upper-left glass corner
-    const sheen = ctx.createLinearGradient(v.TW[0], v.TN[1], o.x + 6, o.y + 10);
-    sheen.addColorStop(0.0, dark ? `rgba(255,255,255,${(0.14 + active * 0.08).toFixed(3)})` : `rgba(255,255,255,${(0.36 + active * 0.14).toFixed(3)})`);
-    sheen.addColorStop(0.45, "rgba(255,255,255,0)");
-    ctx.fillStyle = sheen;
-    ctx.fillRect(o.x - EX - 2, o.y - EY - 2, EX * 2 + 4, E * 2 + 4);
-
-    ctx.restore(); // end hexagon clip
-
-    // 5. Precision-Machined Outer Hexagonal Glass Cube Rim Stroke
-    ctx.save();
-    traceRoundedPoly(ctx, hexPts, R);
-    if (active > 0.02) {
-      ctx.strokeStyle = rgba(mixRgb(acc, [255, 255, 255], dark ? 0.22 : 0.04), lerp(0.24, dark ? 0.96 : 0.90, active));
-      ctx.lineWidth = lerp(0.95, 1.55, active);
+    // 6. Bright Studio-Lit Top Crystal Roof (t0 -> t1 -> t2 -> t3)
+    tracePoly(ctx, [t0, t1, t2, t3]);
+    const topG = ctx.createLinearGradient(t0.x, t0.y, t2.x, t2.y);
+    if (dark) {
+      topG.addColorStop(0, rgba(mixRgb([76, 80, 92], acc, 0.14 + active * 0.62), 0.76));
+      topG.addColorStop(1, rgba(mixRgb([48, 52, 64], acc, 0.12 + active * 0.56), 0.72));
     } else {
-      ctx.strokeStyle = dark
-        ? "rgba(255,255,255,0.18)"
-        : "rgba(32,30,26,0.16)";
-      ctx.lineWidth = 0.95;
+      topG.addColorStop(0, rgba(mixRgb([255, 255, 255], acc, 0.05 + active * 0.24), 0.94));
+      topG.addColorStop(1, rgba(mixRgb([244, 243, 239], acc, 0.06 + active * 0.34), 0.90));
     }
+    ctx.fillStyle = topG;
+    ctx.fill();
+
+    // 7. Top Roof Optical Touchdown Pulse (blooms right on the cube's roof when beam lands!)
+    if (roofPulse > 0.005 && roofPulse < 0.995) {
+      const rp = easeOutQuart(roofPulse);
+      const rEnv = (1 - rp) * smoothstep(0.0, 0.14, roofPulse);
+      const s = lerp(0.18, 1.0, rp);
+      const rPts = [
+        proj(cx - r * s, y1, cz - r * s), proj(cx + r * s, y1, cz - r * s),
+        proj(cx + r * s, y1, cz + r * s), proj(cx - r * s, y1, cz + r * s),
+      ];
+      tracePoly(ctx, rPts);
+      ctx.strokeStyle = rgba(mixRgb(acc, [255, 255, 255], dark ? 0.55 : 0.35), rEnv * 0.95);
+      ctx.lineWidth = lerp(2.2, 0.75, rp);
+      ctx.stroke();
+    }
+
+    // 8. Precision-Machined 3D Cube Edge Bevels & Specular Rim Catchlights!
+    // Outer silhouette stroke
+    tracePoly(ctx, outerSil);
+    ctx.strokeStyle = active > 0.02
+      ? rgba(mixRgb(acc, [255, 255, 255], dark ? 0.26 : 0.05), lerp(0.24, dark ? 0.96 : 0.88, active))
+      : (dark ? "rgba(255,255,255,0.19)" : "rgba(32,34,42,0.17)");
+    ctx.lineWidth = lerp(0.85, 1.35, active);
     ctx.stroke();
 
-    // Subtle crisp top-edge specular catchlight (TW -> TN -> TE)
+    // Inner front Y-bevel edges (t3 -> t2, t1 -> t2, b2 -> t2) — completely off the logo!
     ctx.beginPath();
-    ctx.moveTo(v.TW[0] + 1.5, v.TW[1] - 0.8);
-    ctx.lineTo(v.TN[0], v.TN[1] + 0.5);
-    ctx.lineTo(v.TE[0] - 1.5, v.TE[1] - 0.8);
+    ctx.moveTo(t3.x, t3.y); ctx.lineTo(t2.x, t2.y);
+    ctx.lineTo(t1.x, t1.y);
+    ctx.moveTo(t2.x, t2.y); ctx.lineTo(b2.x, b2.y);
     ctx.strokeStyle = dark
-      ? `rgba(255,255,255,${(0.22 + active * 0.30).toFixed(3)})`
-      : `rgba(255,255,255,${(0.75 + active * 0.20).toFixed(3)})`;
-    ctx.lineWidth = 0.85;
+      ? rgba(mixRgb([255, 255, 255], acc, active * 0.45), 0.30 + active * 0.45)
+      : rgba(mixRgb([255, 255, 255], acc, active * 0.18), 0.76 + active * 0.20);
+    ctx.lineWidth = 0.95;
     ctx.stroke();
 
-    // 6. Symmetric Dual-Arm Hexagonal Rim Light-Chase (glides smoothly TN -> TW/TE -> BW/BE -> BS!)
-    if (rimChase > 0.005 && rimChase < 0.995) {
-      const head = easeOutCubic(rimChase);
-      const tail = Math.max(0, head - 0.50);
-      const env = smoothstep(0.0, 0.12, rimChase) * smoothstep(1.0, 0.72, rimChase);
-      const hiCol = mixRgb(acc, [255, 255, 255], dark ? 0.62 : 0.48);
-      if (dark) ctx.globalCompositeOperation = "lighter";
-      ctx.lineCap = "round";
-
-      for (const side of ["L", "R"]) {
-        const pts = sampleCubeHalfRim(v, side, tail, head, 18);
-        if (pts.length < 2) continue;
-        const pS = pts[0], pE = pts[pts.length - 1];
-        const rg = ctx.createLinearGradient(pS[0], pS[1], pE[0], pE[1]);
-        rg.addColorStop(0.0, rgba(acc, 0));
-        rg.addColorStop(0.68, rgba(hiCol, env * (dark ? 0.82 : 0.68)));
-        rg.addColorStop(1.0, `rgba(255,255,255,${(env * 0.98).toFixed(3)})`);
-        ctx.strokeStyle = rg;
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-        ctx.moveTo(pts[0][0], pts[0][1]);
-        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
-        ctx.stroke();
-      }
-    }
     ctx.restore();
   }
 
-  // ── Draw One Rim-Docked Branching Optical Light Strand (Parent BS -> Child TN!) ──
-  function bezPt(p0, c1, c2, p3, t) {
+  // ── Draw True 3D Cubic Bézier Branching Light Beam (Parent Deck Underside -> Child Cube Roof!) ──
+  function bez3(p0, c1, c2, p3, t) {
     const u = 1 - t;
+    const a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t;
     return [
-      u * u * u * p0[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t * t * t * p3[0],
-      u * u * u * p0[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t * t * t * p3[1],
+      a * p0[0] + b * c1[0] + c * c2[0] + d * p3[0],
+      a * p0[1] + b * c1[1] + c * c2[1] + d * p3[1],
+      a * p0[2] + b * c1[2] + c * c2[2] + d * p3[2],
     ];
   }
 
-  function drawBranchStrand(ctx, parentCube, childCube, liftP, liftC, travelProg, holdAlpha, shimmerT, dark) {
+  function draw3DBranchBeam(ctx, parentCube, childCube, liftP, liftC, travelProg, holdAlpha, shimmerT, dark) {
     if (travelProg <= 0.002 && holdAlpha <= 0.002) return;
 
-    const oP = cubeOrigin(parentCube, liftP);
-    const oC = cubeOrigin(childCube, liftC);
-    const vP = cubeVerts(oP.x, oP.y, E);
-    const vC = cubeVerts(oC.x, oC.y, E);
-
-    // Exits cleanly from parent cube's bottom crystal vertex BS;
-    // Docks cleanly into child cube's top-back crystal vertex TN — ZERO overlap with any cube face or logo!
-    const p0 = [vP.BS[0], vP.BS[1] - 0.5];
-    const p3 = [vC.TN[0], vC.TN[1] + 0.5];
-    const spanY = Math.max(16, p3[1] - p0[1]);
-
-    // Graceful engineered vertical-entry S-curve
-    const c1 = [p0[0], p0[1] + spanY * 0.50];
-    const c2 = [p3[0], p3[1] - spanY * 0.50];
+    // Exact 3D coordinates:
+    // Start cleanly at the underside of Parent's glass deck directly under Parent Cube;
+    // Land cleanly on the exact 3D top roof center of Child Cube (NEVER crossing front face!)
+    const p0 = [parentCube.wx, parentCube.wy - DECK_TH, parentCube.wz];
+    const p3 = [childCube.wx, childCube.wy + 0.02 + liftC + CUBE_R * 2, childCube.wz];
+    const dy = p0[1] - p3[1];
+    const c1 = [p0[0], p0[1] - dy * 0.48, p0[2]];
+    const c2 = [p3[0], p3[1] + dy * 0.48, p3[2]];
 
     const colFrom = dark ? TIER_ACCENT[parentCube.tier].dark : TIER_ACCENT[parentCube.tier].light;
     const colTo = dark ? TIER_ACCENT[childCube.tier].dark : TIER_ACCENT[childCube.tier].light;
@@ -570,87 +671,94 @@
     const drawEnd = holdAlpha > 0.01 ? 1.0 : head;
     if (drawEnd <= 0.004) return;
 
+    const N = 26;
+    const pts = [];
+    for (let i = 0; i <= N; i++) {
+      const q = bez3(p0, c1, c2, p3, drawEnd * (i / N));
+      pts.push(proj(q[0], q[1], q[2]));
+    }
+    const startPt = pts[0];
+    const endPt = pts[pts.length - 1];
+    const endCol = mixRgb(colFrom, colTo, drawEnd);
+
+    const baseVis = Math.max(smoothstep(0.0, 0.16, travelProg) * 0.74, holdAlpha * 0.78);
+
     ctx.save();
     ctx.lineCap = "round";
     if (dark) ctx.globalCompositeOperation = "lighter";
 
-    const N = 26;
-    const pts = [];
-    for (let i = 0; i <= N; i++) pts.push(bezPt(p0, c1, c2, p3, drawEnd * (i / N)));
-    const endPt = pts[pts.length - 1];
-    const endCol = mixRgb(colFrom, colTo, drawEnd);
-
-    const baseVis = Math.max(smoothstep(0.0, 0.16, travelProg) * 0.72, holdAlpha * 0.76);
-
-    // 1. Airy soft glass-light ribbon
-    const haloG = ctx.createLinearGradient(p0[0], p0[1], endPt[0], endPt[1]);
-    haloG.addColorStop(0.00, rgba(colFrom, baseVis * (dark ? 0.06 : 0.04)));
-    haloG.addColorStop(0.18, rgba(colFrom, baseVis * (dark ? 0.24 : 0.14)));
-    haloG.addColorStop(0.84, rgba(endCol,  baseVis * (dark ? 0.28 : 0.16)));
-    haloG.addColorStop(1.00, rgba(endCol,  baseVis * (dark ? 0.14 : 0.08)));
+    // 1. Airy soft DeepMind optical light ribbon
+    const haloG = ctx.createLinearGradient(startPt.x, startPt.y, endPt.x, endPt.y);
+    haloG.addColorStop(0.00, rgba(colFrom, baseVis * (dark ? 0.10 : 0.06)));
+    haloG.addColorStop(0.18, rgba(colFrom, baseVis * (dark ? 0.28 : 0.16)));
+    haloG.addColorStop(0.84, rgba(endCol,  baseVis * (dark ? 0.32 : 0.18)));
+    haloG.addColorStop(1.00, rgba(endCol,  baseVis * (dark ? 0.16 : 0.09)));
     ctx.strokeStyle = haloG;
-    ctx.lineWidth = 4.4;
+    ctx.lineWidth = 4.6;
     ctx.beginPath();
-    ctx.moveTo(pts[0][0], pts[0][1]);
-    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
     ctx.stroke();
 
-    // 2. Razor-clean translucent optical filament
-    const coreG = ctx.createLinearGradient(p0[0], p0[1], endPt[0], endPt[1]);
-    coreG.addColorStop(0.00, rgba(colFrom, baseVis * (dark ? 0.36 : 0.32)));
-    coreG.addColorStop(0.16, rgba(colFrom, baseVis * (dark ? 0.86 : 0.76)));
-    coreG.addColorStop(0.86, rgba(endCol,  baseVis * (dark ? 0.90 : 0.82)));
-    coreG.addColorStop(1.00, rgba(endCol,  baseVis * (dark ? 0.56 : 0.50)));
+    // 2. Razor-clean precision glass fiber filament
+    const coreG = ctx.createLinearGradient(startPt.x, startPt.y, endPt.x, endPt.y);
+    coreG.addColorStop(0.00, rgba(colFrom, baseVis * (dark ? 0.44 : 0.36)));
+    coreG.addColorStop(0.16, rgba(colFrom, baseVis * (dark ? 0.88 : 0.78)));
+    coreG.addColorStop(0.86, rgba(endCol,  baseVis * (dark ? 0.92 : 0.84)));
+    coreG.addColorStop(1.00, rgba(endCol,  baseVis * (dark ? 0.62 : 0.56)));
     ctx.strokeStyle = coreG;
-    ctx.lineWidth = 1.35;
+    ctx.lineWidth = 1.4;
     ctx.beginPath();
-    ctx.moveTo(pts[0][0], pts[0][1]);
-    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
     ctx.stroke();
 
-    // 3. Traveling specular light comet + pinpoint prism head
+    // 3. Traveling specular light comet + crisp photon bead
     const drawComet = (prog, strength) => {
       if (prog <= 0.01 || prog >= 0.995 || strength <= 0.01) return;
       const h = easeInOutCubic(prog);
       const t0 = Math.max(0, h - 0.42);
       const env = smoothstep(0.0, 0.10, prog) * smoothstep(1.0, 0.86, prog) * strength;
       const cPts = [];
-      for (let i = 0; i <= 16; i++) cPts.push(bezPt(p0, c1, c2, p3, lerp(t0, h, i / 16)));
+      for (let i = 0; i <= 16; i++) {
+        const q = bez3(p0, c1, c2, p3, lerp(t0, h, i / 16));
+        cPts.push(proj(q[0], q[1], q[2]));
+      }
       const cS = cPts[0], cE = cPts[cPts.length - 1];
       const cCol = mixRgb(colFrom, colTo, h);
 
-      const cg = ctx.createLinearGradient(cS[0], cS[1], cE[0], cE[1]);
+      const cg = ctx.createLinearGradient(cS.x, cS.y, cE.x, cE.y);
       cg.addColorStop(0.0, rgba(cCol, 0));
-      cg.addColorStop(0.60, rgba(mixRgb(cCol, [255, 255, 255], 0.50), env * 0.92));
+      cg.addColorStop(0.60, rgba(mixRgb(cCol, [255, 255, 255], 0.52), env * 0.94));
       cg.addColorStop(1.0, `rgba(255,255,255,${(env * 0.98).toFixed(3)})`);
       ctx.strokeStyle = cg;
-      ctx.lineWidth = 2.05;
+      ctx.lineWidth = 2.15;
       ctx.beginPath();
-      ctx.moveTo(cPts[0][0], cPts[0][1]);
-      for (let i = 1; i < cPts.length; i++) ctx.lineTo(cPts[i][0], cPts[i][1]);
+      ctx.moveTo(cPts[0].x, cPts[0].y);
+      for (let i = 1; i < cPts.length; i++) ctx.lineTo(cPts[i].x, cPts[i].y);
       ctx.stroke();
 
-      const beadR = 6.0;
-      const bg = ctx.createRadialGradient(cE[0], cE[1], 0, cE[0], cE[1], beadR);
+      const beadR = 6.2;
+      const bg = ctx.createRadialGradient(cE.x, cE.y, 0, cE.x, cE.y, beadR);
       bg.addColorStop(0.00, `rgba(255,255,255,${(env * 0.98).toFixed(3)})`);
-      bg.addColorStop(0.32, rgba(cCol, env * (dark ? 0.86 : 0.72)));
+      bg.addColorStop(0.32, rgba(cCol, env * (dark ? 0.88 : 0.74)));
       bg.addColorStop(1.00, rgba(cCol, 0));
       ctx.fillStyle = bg;
       ctx.beginPath();
-      ctx.arc(cE[0], cE[1], beadR, 0, PI2);
+      ctx.arc(cE.x, cE.y, beadR, 0, PI2);
       ctx.fill();
     };
 
     if (travelProg > 0.01 && travelProg < 0.995) {
       drawComet(travelProg, 1.0);
     } else if (holdAlpha > 0.05 && shimmerT > 0 && shimmerT < 1) {
-      drawComet(shimmerT, holdAlpha * 0.50);
+      drawComet(shimmerT, holdAlpha * 0.52);
     }
 
     ctx.restore();
   }
 
-  // ── Mount Interactive 60 FPS 3D Crystal Cube Cascade Emblem (#hero-mark) ──
+  // ── Mount Interactive 60 FPS DeepMind 3D Layered Glass Architecture (#hero-mark) ──
   function mountCanvas(canvas) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return { stop() {} };
@@ -667,7 +775,13 @@
     }
     syncSize();
 
-    const { base, mid, top, byId, all } = buildCubes();
+    const { base, mid, top, all, byId } = buildCubes();
+
+    // Sort cubes within each deck strictly back-to-front by true 3D camera depth!
+    const sortBackToFront = (arr) =>
+      arr.slice().sort((a, b) => proj(b.wx, b.wy, b.wz).dep - proj(a.wx, a.wy, a.wz).dep);
+    const baseSorted = sortBackToFront(base);
+    const midSorted  = sortBackToFront(mid);
 
     function swapInactive(tSec, activeIds, count) {
       const pool = all.filter((c) => !activeIds.has(c.id));
@@ -683,7 +797,7 @@
       });
     }
 
-    const CYCLE = 5.0; // Unhurried, musical top-down branching cascade cadence
+    const CYCLE = 5.0;
     let waveCursor = 0;
     let lastCycleIdx = 0;
     let lastSwapCycle = -1;
@@ -695,10 +809,10 @@
     const onClick = () => {
       waveCursor = (waveCursor + 1) % WAVE_SEQUENCE.length;
       const w = WAVE_SEQUENCE[waveCursor];
-      const actIds = new Set(["T0"]);
+      const actIds = new Set(["T_0_0"]);
       w.seg1.forEach(([, to]) => actIds.add(to));
       w.seg2.forEach(([, to]) => actIds.add(to));
-      swapInactive(simTime, actIds, 2);
+      swapInactive(simTime, actIds, 3);
       const cyc = Math.floor((simTime + timeOffset) / CYCLE);
       timeOffset = cyc * CYCLE - simTime + 0.05;
       lastCycleIdx = cyc;
@@ -727,36 +841,24 @@
       const wave = WAVE_SEQUENCE[waveCursor % WAVE_SEQUENCE.length];
       const activeMidIds = new Set(wave.seg1.map(([, to]) => to));
       const activeBaseIds = new Set(wave.seg2.map(([, to]) => to));
-      const allActiveIds = new Set(["T0", ...activeMidIds, ...activeBaseIds]);
+      const allActiveIds = new Set(["T_0_0", ...activeMidIds, ...activeBaseIds]);
 
-      // Quietly refresh 2 inactive cubes during the calm breath between waves
       if (!rm && phaseT > 4.42 && lastSwapCycle !== cycleIdx) {
         lastSwapCycle = cycleIdx;
         swapInactive(rawSec, allActiveIds, 2);
       }
 
       // ── Strictly Sequential Top-Down Multi-Strand Branching Choreography ──
-      // 0.04..0.54s : Apex (1 cube) activates & levitates in Google Blue
-      // 0.48..1.38s : Simultaneous Top -> Mid strands fan out (1 -> 2 or 1 -> 1)
-      // 1.32..1.98s : Target Mid cubes catch dual rim-chase, levitate & glow Google Coral
-      // 1.78..2.70s : Simultaneous Mid -> Base strands fan out wider (2 -> 4 or 1 -> 3!)
-      // 2.64..3.35s : Target Base cubes catch dual rim-chase, levitate & glow Google Green
-      // 2.78..3.80s : Entire branching sub-tree holds cleanly illuminated in 3D harmony
-      // 3.80..4.60s : Strands & levitation release gracefully top-to-bottom
-      const actApex  = smoothstep(0.04, 0.52, phaseT) * smoothstep(4.36, 3.68, phaseT);
-      const rimApex  = clamp01((phaseT - 0.06) / 0.68);
+      const actApex  = smoothstep(0.04, 0.50, phaseT) * smoothstep(4.36, 3.68, phaseT);
+      const ripApex  = clamp01((phaseT - 0.06) / 0.65);
 
-      const seg1Prog = clamp01((phaseT - 0.48) / 0.88);
       const seg1Hold = smoothstep(1.28, 1.44, phaseT) * smoothstep(4.26, 3.68, phaseT);
-
       const actMid   = smoothstep(1.30, 1.72, phaseT) * smoothstep(4.46, 3.80, phaseT);
-      const rimMid   = clamp01((phaseT - 1.32) / 0.70);
+      const ripMid   = clamp01((phaseT - 1.32) / 0.68);
 
-      const seg2Prog = clamp01((phaseT - 1.78) / 0.90);
       const seg2Hold = smoothstep(2.60, 2.76, phaseT) * smoothstep(4.42, 3.84, phaseT);
-
       const actBase  = smoothstep(2.64, 3.06, phaseT) * smoothstep(4.62, 3.94, phaseT);
-      const rimBase  = clamp01((phaseT - 2.66) / 0.72);
+      const ripBase  = clamp01((phaseT - 2.66) / 0.70);
 
       const shimmer1 = clamp01((phaseT - 2.90) / 0.72);
       const shimmer2 = clamp01((phaseT - 3.22) / 0.72);
@@ -764,92 +866,79 @@
 
       const activeMap = new Map();
       const liftMap   = new Map();
-      const rimMap    = new Map();
+      const pulseMap  = new Map();
 
-      activeMap.set("T0", actApex);
-      rimMap.set("T0", rimApex);
-      activeMidIds.forEach((id) => {
-        activeMap.set(id, actMid);
-        rimMap.set(id, rimMid);
-      });
-      activeBaseIds.forEach((id) => {
-        activeMap.set(id, actBase);
-        rimMap.set(id, rimBase);
-      });
+      activeMap.set("T_0_0", actApex);
+      pulseMap.set("T_0_0", ripApex);
+      activeMidIds.forEach((id) => { activeMap.set(id, actMid); pulseMap.set(id, ripMid); });
+      activeBaseIds.forEach((id) => { activeMap.set(id, actBase); pulseMap.set(id, ripBase); });
 
       for (const cube of all) {
         const act = activeMap.get(cube.id) || 0;
-        const breathe = rm ? 0 : Math.sin(rawSec * 1.08 + cube.phase) * 0.85;
+        const breathe = rm ? 0 : Math.sin(rawSec * 1.1 + cube.phase) * 0.025;
         liftMap.set(cube.id, easeOutCubic(act) * LIFT_MAX + breathe);
+      }
+
+      // Compute glowing glass-refraction rings where active beams pierce down through the Top & Mid glass decks!
+      const seg1Vis = Math.max(smoothstep(0.46, 0.70, phaseT) * smoothstep(4.26, 3.68, phaseT), seg1Hold);
+      const seg2Vis = Math.max(smoothstep(1.76, 2.02, phaseT) * smoothstep(4.42, 3.84, phaseT), seg2Hold);
+      const topPierces = seg1Vis > 0.01 ? [{
+        wx: 0, wz: 0, alpha: seg1Vis,
+        col: dark ? TIER_ACCENT[2].dark : TIER_ACCENT[2].light,
+        sc: 1.0,
+      }] : [];
+      const midPierces = [];
+      if (seg2Vis > 0.01) {
+        activeMidIds.forEach((id) => {
+          const mc = byId.get(id);
+          midPierces.push({
+            wx: mc.wx, wz: mc.wz, alpha: seg2Vis,
+            col: dark ? TIER_ACCENT[1].dark : TIER_ACCENT[1].light,
+            sc: 0.95,
+          });
+        });
       }
 
       ctx.save();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
 
-      // ══ EXACT 5-PASS 3D PAINTER'S ORDER (100% PHYSICALLY EXACT OCCLUSION!) ══
-      // Pass 0: Soft studio floor ambient shadows beneath Base 6 cubes
-      drawFloorShadows(ctx, base, activeMap, liftMap, dark);
+      // ══ EXACT 8-PASS TRUE 3D PERSPECTIVE PAINTER'S ORDER ══
+      // Pass 0: Base 3x3 Frosted Glass Deck + studio ground shadow + cube contact shadows
+      drawGlassDeck(ctx, DECK_SPECS[0], baseSorted, activeMap, liftMap, null, dark);
 
-      // Pass 1: Base Deck (6 cubes, back-to-front by depth row)
-      for (const cube of base) {
-        drawCrystalCube(
-          ctx, cube,
-          activeMap.get(cube.id) || 0,
-          liftMap.get(cube.id) || 0,
-          rimMap.get(cube.id) || 0,
-          focusDim, rawSec, dark
-        );
+      // Pass 1: Base 3x3 3D Optical Crystal Cubes (sorted strictly back-to-front by camera depth!)
+      for (const c of baseSorted) {
+        drawPerspectiveCube(ctx, c, activeMap.get(c.id) || 0, liftMap.get(c.id) || 0, pulseMap.get(c.id) || 0, focusDim, rawSec, dark);
       }
 
-      // Pass 2: Segment 2 Multi-Strand Branching Beams (Active Mid BS -> Active Base TN)
+      // Pass 2: Segment 2 Branching 3D Beams (piercing from underneath Mid Deck -> Base Cube roofs!)
       wave.seg2.forEach(([fromId, toId], i) => {
-        const pCube = byId.get(fromId);
-        const cCube = byId.get(toId);
-        // Subtle 25ms organic stagger across parallel base strands so branching feels fluid!
-        const st = i * 0.025;
-        const pProg = clamp01((phaseT - (1.78 + st)) / 0.88);
-        drawBranchStrand(
-          ctx, pCube, cCube,
-          liftMap.get(fromId) || 0,
-          liftMap.get(toId) || 0,
-          pProg, seg2Hold, shimmer2, dark
-        );
+        const pC = byId.get(fromId), cC = byId.get(toId);
+        const pProg = clamp01((phaseT - (1.78 + i * 0.025)) / 0.88);
+        draw3DBranchBeam(ctx, pC, cC, liftMap.get(fromId) || 0, liftMap.get(toId) || 0, pProg, seg2Hold, shimmer2, dark);
       });
 
-      // Pass 3: Middle Deck (3 cubes, back-to-front by depth row)
-      for (const cube of mid) {
-        drawCrystalCube(
-          ctx, cube,
-          activeMap.get(cube.id) || 0,
-          liftMap.get(cube.id) || 0,
-          rimMap.get(cube.id) || 0,
-          focusDim, rawSec, dark
-        );
+      // Pass 3: Mid 2x2 Frosted Glass Deck + glowing beam-pierce caustics + cube contact shadows
+      drawGlassDeck(ctx, DECK_SPECS[1], midSorted, activeMap, liftMap, midPierces, dark);
+
+      // Pass 4: Mid 2x2 3D Optical Crystal Cubes (sorted strictly back-to-front by camera depth!)
+      for (const c of midSorted) {
+        drawPerspectiveCube(ctx, c, activeMap.get(c.id) || 0, liftMap.get(c.id) || 0, pulseMap.get(c.id) || 0, focusDim, rawSec, dark);
       }
 
-      // Pass 4: Segment 1 Branching Beams (Apex BS -> Active Mid TN)
+      // Pass 5: Segment 1 Branching 3D Beams (piercing from underneath Top Deck -> Mid Cube roofs!)
       wave.seg1.forEach(([fromId, toId], i) => {
-        const pCube = byId.get(fromId);
-        const cCube = byId.get(toId);
-        const st = i * 0.03;
-        const pProg = clamp01((phaseT - (0.48 + st)) / 0.86);
-        drawBranchStrand(
-          ctx, pCube, cCube,
-          liftMap.get(fromId) || 0,
-          liftMap.get(toId) || 0,
-          pProg, seg1Hold, shimmer1, dark
-        );
+        const pC = byId.get(fromId), cC = byId.get(toId);
+        const pProg = clamp01((phaseT - (0.48 + i * 0.03)) / 0.86);
+        draw3DBranchBeam(ctx, pC, cC, liftMap.get(fromId) || 0, liftMap.get(toId) || 0, pProg, seg1Hold, shimmer1, dark);
       });
 
-      // Pass 5: Top Apex Cube (1 cube, floating cleanly above all)
-      drawCrystalCube(
-        ctx, top[0],
-        activeMap.get("T0") || 0,
-        liftMap.get("T0") || 0,
-        rimMap.get("T0") || 0,
-        focusDim, rawSec, dark
-      );
+      // Pass 6: Top 1x1 Frosted Glass Deck + beam-pierce caustic + cube contact shadow
+      drawGlassDeck(ctx, DECK_SPECS[2], top, activeMap, liftMap, topPierces, dark);
+
+      // Pass 7: Top 1x1 Apex 3D Optical Crystal Cube
+      drawPerspectiveCube(ctx, top[0], activeMap.get("T_0_0") || 0, liftMap.get("T_0_0") || 0, pulseMap.get("T_0_0") || 0, focusDim, rawSec, dark);
 
       ctx.restore();
     }
@@ -883,10 +972,10 @@
     };
   }
 
-  // ── Matching 3D Isometric Crystal Cube Pyramid Brand Mark for Sticky Navbar (#brand-mark) ──
+  // ── Matching 3D Perspective Layered Glass-Deck & Cube Brand Mark (#brand-mark) ──
   function mountMiniSvg(svg) {
     while (svg.firstChild) svg.removeChild(svg.firstChild);
-    svg.setAttribute("viewBox", "0 0 38 36");
+    svg.setAttribute("viewBox", "0 0 38 34");
 
     const el = (tag, attrs, parent) => {
       const n = document.createElementNS(NS, tag);
@@ -895,54 +984,37 @@
       return n;
     };
 
-    const drawMiniCube = (cx, cy, e, topFill, leftFill, rightFill, stroke) => {
-      const ex = e * 0.866;
-      const ey = e * 0.5;
+    const drawDeck = (pts, fill, stroke) => {
+      el("polygon", { points: pts, fill, stroke, "stroke-width": "0.75", "stroke-linejoin": "round" }, svg);
+    };
+    const drawFrontCube = (x, y, w, h, d, frontFill, rightFill, topFill, stroke) => {
       const g = el("g", {}, svg);
-      // Left wall
+      // Right side wall
+      el("polygon", { points: `${x + w},${y} ${x + w + d},${y - d * 0.55} ${x + w + d},${y + h - d * 0.55} ${x + w},${y + h}`, fill: rightFill }, g);
+      // Top roof
+      el("polygon", { points: `${x},${y} ${x + d},${y - d * 0.55} ${x + w + d},${y - d * 0.55} ${x + w},${y}`, fill: topFill }, g);
+      // Front face
+      el("rect", { x, y, width: w, height: h, fill: frontFill }, g);
+      // Outer silhouette
       el("polygon", {
-        points: `${(cx - ex).toFixed(2)},${cy.toFixed(2)} ${cx.toFixed(2)},${(cy + ey).toFixed(2)} ${cx.toFixed(2)},${(cy + ey + e).toFixed(2)} ${(cx - ex).toFixed(2)},${(cy + e).toFixed(2)}`,
-        fill: leftFill,
-      }, g);
-      // Right wall
-      el("polygon", {
-        points: `${cx.toFixed(2)},${(cy + ey).toFixed(2)} ${(cx + ex).toFixed(2)},${cy.toFixed(2)} ${(cx + ex).toFixed(2)},${(cy + e).toFixed(2)} ${cx.toFixed(2)},${(cy + ey + e).toFixed(2)}`,
-        fill: rightFill,
-      }, g);
-      // Top face
-      el("polygon", {
-        points: `${cx.toFixed(2)},${(cy - ey).toFixed(2)} ${(cx + ex).toFixed(2)},${cy.toFixed(2)} ${cx.toFixed(2)},${(cy + ey).toFixed(2)} ${(cx - ex).toFixed(2)},${cy.toFixed(2)}`,
-        fill: topFill,
-      }, g);
-      // Crisp outer hex border
-      el("polygon", {
-        points: `${cx.toFixed(2)},${(cy - ey).toFixed(2)} ${(cx + ex).toFixed(2)},${cy.toFixed(2)} ${(cx + ex).toFixed(2)},${(cy + e).toFixed(2)} ${cx.toFixed(2)},${(cy + ey + e).toFixed(2)} ${(cx - ex).toFixed(2)},${(cy + e).toFixed(2)} ${(cx - ex).toFixed(2)},${cy.toFixed(2)}`,
-        fill: "none",
-        stroke: stroke,
-        "stroke-width": "0.75",
-        "stroke-linejoin": "round",
+        points: `${x},${y} ${x + d},${y - d * 0.55} ${x + w + d},${y - d * 0.55} ${x + w + d},${y + h - d * 0.55} ${x + w},${y + h} ${x},${y + h}`,
+        fill: "none", stroke, "stroke-width": "0.7", "stroke-linejoin": "round",
       }, g);
     };
 
-    // Base tier (3 cubes — outer two Emerald, center frosted)
-    drawMiniCube(7.2,  25.2, 4.3, "#e8f8ee", "#4ec87a", "#2b9c53", "#248641");
-    drawMiniCube(19.0, 26.8, 4.3, "#f4f3ef", "#dedcd5", "#c8c5bc", "rgba(24,24,22,0.22)");
-    drawMiniCube(30.8, 25.2, 4.3, "#e8f8ee", "#4ec87a", "#2b9c53", "#248641");
+    // Base frosted glass deck + 2 Emerald cubes
+    drawDeck("3,27.5 14,23.5 35,26.8 24,31.2", "rgba(52,168,83,0.12)", "rgba(44,150,85,0.45)");
+    drawFrontCube(8.2,  22.6, 5.2, 5.0, 2.3, "#eaf8ef", "#2e9c56", "#ffffff", "#248641");
+    drawFrontCube(21.4, 24.0, 5.2, 5.0, 2.3, "#eaf8ef", "#2e9c56", "#ffffff", "#248641");
 
-    // Branching paths Mid -> Base
-    el("path", { d: "M12.5 21.0 C12.5 22.4, 7.2 21.8, 7.2 23.0", fill: "none", stroke: "#34A853", "stroke-width": "1.05", "stroke-linecap": "round", opacity: "0.75" }, svg);
-    el("path", { d: "M25.5 21.0 C25.5 22.4, 30.8 21.8, 30.8 23.0", fill: "none", stroke: "#34A853", "stroke-width": "1.05", "stroke-linecap": "round", opacity: "0.75" }, svg);
+    // Mid frosted glass deck + 2 Coral cubes
+    drawDeck("7,18.2 16,15.0 31.5,17.4 22.5,20.8", "rgba(234,67,53,0.12)", "rgba(220,74,58,0.45)");
+    drawFrontCube(11.4, 13.4, 5.0, 4.8, 2.2, "#fef0ee", "#d94335", "#ffffff", "#c43025");
+    drawFrontCube(20.6, 14.4, 5.0, 4.8, 2.2, "#fef0ee", "#d94335", "#ffffff", "#c43025");
 
-    // Middle tier (2 cubes — Coral)
-    drawMiniCube(12.5, 14.8, 4.4, "#feeeed", "#f0685a", "#d63b2d", "#c63326");
-    drawMiniCube(25.5, 14.8, 4.4, "#feeeed", "#f0685a", "#d63b2d", "#c63326");
-
-    // Branching paths Top -> Mid
-    el("path", { d: "M19 10.6 C19 12.0, 12.5 11.4, 12.5 12.6", fill: "none", stroke: "#4285F4", "stroke-width": "1.05", "stroke-linecap": "round", opacity: "0.78" }, svg);
-    el("path", { d: "M19 10.6 C19 12.0, 25.5 11.4, 25.5 12.6", fill: "none", stroke: "#4285F4", "stroke-width": "1.05", "stroke-linecap": "round", opacity: "0.78" }, svg);
-
-    // Top Apex cube (Google Blue)
-    drawMiniCube(19.0, 4.4, 4.6, "#eaf2ff", "#5c99ff", "#2e6ee0", "#2962cc");
+    // Top frosted glass deck + 1 Blue Apex cube
+    drawDeck("13.2,9.2 18.8,7.2 26.2,8.4 20.6,10.5", "rgba(66,133,244,0.14)", "rgba(59,118,232,0.52)");
+    drawFrontCube(16.0, 4.0, 5.4, 5.2, 2.4, "#ecf3ff", "#3474e6", "#ffffff", "#2860cc");
 
     return { stop() {} };
   }

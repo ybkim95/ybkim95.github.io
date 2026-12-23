@@ -125,7 +125,7 @@ code, pre { font-family: var(--mono); }
   font-size: 1rem;
   letter-spacing: -.02em;
 }
-.brand-mark { width: 34px; height: 28px; overflow: visible; flex-shrink: 0; }
+.brand-mark { width: 34px; height: 26px; overflow: visible; flex-shrink: 0; }
 .mk-floor line { stroke: color-mix(in srgb, var(--ink) 20%, var(--bg)); stroke-width: .7; }
 .mk-shadows path { fill: var(--ink); }
 .mk-tiles { stroke: rgba(20, 20, 19, .22); }
@@ -154,8 +154,8 @@ code, pre { font-family: var(--mono); }
   padding: 26px 24px 12px;
 }
 .hero-mark {
-  width: min(286px, 82vw);
-  aspect-ratio: 304 / 266;
+  width: min(304px, 86vw);
+  aspect-ratio: 296 / 224;
   height: auto;
   display: block;
   margin: 0 auto 28px;
@@ -973,7 +973,7 @@ footer {
   .mx-cell { padding: 10px 6px; }
   .mx-rate { font-size: 1rem; }
   .sec { padding-top: 76px; }
-  .hero-mark { width: min(256px, 80vw); height: auto; margin-bottom: 24px; }
+  .hero-mark { width: min(272px, 84vw); height: auto; margin-bottom: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

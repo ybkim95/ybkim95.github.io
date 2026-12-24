@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Google+Sans+Code&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=41">
+<link rel="stylesheet" href="style.css?v=42">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -71,12 +71,10 @@
       <p class="demo-desc" id="demo-desc"></p>
 
       <div class="radial-scrub-wrap">
-        <div class="wave-meta" aria-hidden="true">
-          <span class="wave-title">Active agents over time</span>
-          <span class="wave-scale" id="demo-wave-scale">0 to 24</span>
-        </div>
+        <div class="wave-y-axis" aria-hidden="true">Active agents</div>
         <div class="wave-box">
-          <svg class="radial-wave" id="demo-wave" viewBox="0 0 1000 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div class="wave-key" id="demo-wave-key" aria-hidden="true"></div>
+          <svg class="radial-wave" id="demo-wave" viewBox="0 0 1000 54" preserveAspectRatio="none" aria-hidden="true"></svg>
           <input class="radial-scrub" id="demo-scrub" type="range" min="0" max="1000" value="0" aria-label="Replay timeline">
         </div>
       </div>
@@ -123,11 +121,6 @@
         <button type="button" role="tab" data-track="hard" aria-selected="true">Adversarial (d = 0 to 3)</button>
         <button type="button" role="tab" data-track="live" aria-selected="false">Live trees (d = 0 to 4)</button>
         <button type="button" role="tab" data-track="unified" aria-selected="false">Unified API (d = 1 to 4)</button>
-      </div>
-      <div class="seg" id="lb-filter" role="group" aria-label="Filter">
-        <button type="button" data-fam="all" aria-pressed="true">All</button>
-        <button type="button" data-fam="Frontier MCP" aria-pressed="false">Frontier</button>
-        <button type="button" data-fam="Open-Weight" aria-pressed="false">Open</button>
       </div>
     </div>
 
@@ -219,6 +212,6 @@
 
 <div class="tip" id="tip" role="tooltip"></div>
 <script src="logo.js?v=39" defer></script>
-<script src="app.js?v=41" defer></script>
+<script src="app.js?v=42" defer></script>
 </body>
 </html>

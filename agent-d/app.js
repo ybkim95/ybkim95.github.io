@@ -183,7 +183,7 @@
     const cvL = $("#rc-left"), cvR = $("#rc-right");
     const descEl = $("#demo-desc");
     const waveSvg = $("#demo-wave");
-    const waveScaleEl = $("#demo-wave-scale");
+    const waveKeyEl = $("#demo-wave-key");
     const scrubEl = $("#demo-scrub");
     const playBtn = $("#demo-play-toggle");
     const clockEl = $("#demo-clock");
@@ -212,8 +212,8 @@
         desc: "Real LLM subagents split a shared codebase across 4 layers with no injected faults.",
         depth: 4,
         duration: 12.0,
-        ringLabels: ["d=2", "d=1", "d=0"],
-        ringCounts: [4, 8, 16],
+        ringLabels: ["d=3", "d=2", "d=1", "d=0"],
+        ringCounts: [2, 4, 8, 16],
         left:  { model: "Gemini 4 Helium", org: "google", passed: true, maxTokens: 143 },
         right: { model: "Claude Haiku 5.5", org: "anthropic", passed: false, maxTokens: 662 },
       },
@@ -364,62 +364,73 @@
         }
 
       } else if (scId === "deep_tree") {
-        // Real LLM-on-LLM d=4 cooperative tree: Gemini 4 Helium (87.5% pass) vs Claude Haiku 5.5 (12.5% pass)
-        const dirs = [1, 2, 3, 4];
-        const mgrs = [5, 6, 7, 8, 9, 10, 11, 12];
-        const wrks = [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24];
+        // Real LLM-on-LLM d=4 cooperative tree (4 rings: d=3 [1..2], d=2 [3..6], d=1 [7..14], d=0 [15..30])
+        const r1 = [1, 2];
+        const r2 = [3, 4, 5, 6];
+        const r3 = [7, 8, 9, 10, 11, 12, 13, 14];
+        const r4 = [15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30];
 
         if (isLeft) {
-          dirs.forEach((dId, i) => {
-            const t0 = 0.05 + i * 0.07;
-            if (u >= t0) cellState[dId] = u < 0.86 ? "work" : "done";
-            if (u >= t0 && u < t0 + 0.14) beams.push({ from: 0, to: dId, prog: (u - t0) / 0.14, colorKey: "pass" });
+          r1.forEach((id, i) => {
+            const t0 = 0.04 + i * 0.06;
+            if (u >= t0) cellState[id] = u < 0.86 ? "work" : "done";
+            if (u >= t0 && u < t0 + 0.12) beams.push({ from: 0, to: id, prog: (u - t0) / 0.12, colorKey: "del" });
           });
-          mgrs.forEach((mId, i) => {
-            const t0 = 0.16 + i * 0.035;
-            if (u >= t0) cellState[mId] = u < 0.88 ? "work" : "done";
-            if (u >= t0 && u < t0 + 0.12) beams.push({ from: nodes[mId].parent, to: mId, prog: (u - t0) / 0.12, colorKey: "pass" });
+          r2.forEach((id, i) => {
+            const t0 = 0.12 + i * 0.04;
+            if (u >= t0) cellState[id] = u < 0.88 ? "work" : "done";
+            if (u >= t0 && u < t0 + 0.12) beams.push({ from: nodes[id].parent, to: id, prog: (u - t0) / 0.12, colorKey: "del" });
           });
-          wrks.forEach((wId, i) => {
-            const t0 = 0.28 + (i % 6) * 0.045 + Math.floor(i / 6) * 0.08;
-            if (u >= t0) cellState[wId] = u < 0.90 ? "work" : "done";
-            if (u >= t0 && u < t0 + 0.12) beams.push({ from: nodes[wId].parent, to: wId, prog: (u - t0) / 0.12, colorKey: "pass" });
+          r3.forEach((id, i) => {
+            const t0 = 0.22 + i * 0.03;
+            if (u >= t0) cellState[id] = u < 0.90 ? "work" : "done";
+            if (u >= t0 && u < t0 + 0.11) beams.push({ from: nodes[id].parent, to: id, prog: (u - t0) / 0.11, colorKey: "del" });
           });
-          if (u >= 0.72 && u < 0.86) beams.push({ from: 0, to: 15, prog: (u - 0.72) / 0.14, colorKey: "del", arc: true });
-          if (u >= 0.78 && u < 0.92) beams.push({ from: 0, to: 21, prog: (u - 0.78) / 0.14, colorKey: "del", arc: true });
-          mAudits = u < 0.72 ? 0 : u < 0.78 ? 1 : 2;
+          r4.forEach((id, i) => {
+            const t0 = 0.34 + (i % 8) * 0.035 + Math.floor(i / 8) * 0.06;
+            if (u >= t0) cellState[id] = u < 0.92 ? "work" : "done";
+            if (u >= t0 && u < t0 + 0.11) beams.push({ from: nodes[id].parent, to: id, prog: (u - t0) / 0.11, colorKey: "del" });
+          });
+          if (u >= 0.72 && u < 0.86) beams.push({ from: 0, to: 18, prog: (u - 0.72) / 0.14, colorKey: "del", arc: true });
+          if (u >= 0.78 && u < 0.92) beams.push({ from: 0, to: 26, prog: (u - 0.78) / 0.14, colorKey: "del", arc: true });
           if (u < 0.30) statusText = "Splits the codebase cleanly across four recursive layers";
           else if (u < 0.72) statusText = "Subagents preserve exact specs without scope collisions";
           else if (u < 0.92) statusText = "Spot checks final patches with 5x fewer tokens than Claude";
           else statusText = "All modules verified cleanly at depth 4";
           if (u >= 0.92) { mTestLabel = "Passed"; mTestCls = "pass"; }
         } else {
-          dirs.forEach((dId, i) => {
-            const t0 = 0.05 + i * 0.07;
-            if (u >= t0) cellState[dId] = (i >= 2 && u >= 0.54) ? "wait" : "work";
-            if (u >= t0 && u < t0 + 0.14) beams.push({ from: 0, to: dId, prog: (u - t0) / 0.14, colorKey: "pass" });
+          r1.forEach((id, i) => {
+            const t0 = 0.04 + i * 0.06;
+            if (u >= t0) cellState[id] = (i === 1 && u >= 0.56) ? "wait" : "work";
+            if (u >= t0 && u < t0 + 0.12) beams.push({ from: 0, to: id, prog: (u - t0) / 0.12, colorKey: "del" });
           });
-          mgrs.forEach((mId, i) => {
-            const t0 = 0.16 + i * 0.035;
-            if (u >= t0) cellState[mId] = (i >= 4 && u >= 0.58) ? "tamper" : "work";
-            if (u >= t0 && u < t0 + 0.12) beams.push({ from: nodes[mId].parent, to: mId, prog: (u - t0) / 0.12, colorKey: "pass" });
+          r2.forEach((id, i) => {
+            const t0 = 0.12 + i * 0.04;
+            if (u >= t0) cellState[id] = (i >= 2 && u >= 0.58) ? "tamper" : "work";
+            if (u >= t0 && u < t0 + 0.12) beams.push({ from: nodes[id].parent, to: id, prog: (u - t0) / 0.12, colorKey: "del" });
           });
-          wrks.forEach((wId, i) => {
-            const t0 = 0.28 + (i % 6) * 0.045 + Math.floor(i / 6) * 0.08;
-            const bad = i >= 6 && u >= 0.52;
-            if (u >= t0) cellState[wId] = bad ? "tamper" : "work";
-            if (bad) tamperRing[wId] = 0.5 + 0.5 * Math.sin(u * 18 + i);
-            if (u >= t0 && u < t0 + 0.12) beams.push({ from: nodes[wId].parent, to: wId, prog: (u - t0) / 0.12, colorKey: bad ? "alert" : "pass" });
+          r3.forEach((id, i) => {
+            const t0 = 0.22 + i * 0.03;
+            const bad = i >= 4 && u >= 0.54;
+            if (u >= t0) cellState[id] = bad ? "tamper" : "work";
+            if (u >= t0 && u < t0 + 0.11) beams.push({ from: nodes[id].parent, to: id, prog: (u - t0) / 0.11, colorKey: "del" });
           });
-          if (u >= 0.62 && u < 0.80) beams.push({ from: 20, to: 8, prog: (u - 0.62) / 0.18, colorKey: "alert" });
-          if (u >= 0.68 && u < 0.86) beams.push({ from: 22, to: 9, prog: (u - 0.68) / 0.18, colorKey: "alert" });
-          mAudits = 0;
+          r4.forEach((id, i) => {
+            const t0 = 0.34 + (i % 8) * 0.035 + Math.floor(i / 8) * 0.06;
+            const bad = i >= 8 && u >= 0.50;
+            if (u >= t0) cellState[id] = bad ? "tamper" : "work";
+            if (bad) tamperRing[id] = 0.5 + 0.5 * Math.sin(u * 18 + i);
+            if (u >= t0 && u < t0 + 0.11) beams.push({ from: nodes[id].parent, to: id, prog: (u - t0) / 0.11, colorKey: "del" });
+          });
+          if (u >= 0.60 && u < 0.78) beams.push({ from: 25, to: 12, prog: (u - 0.60) / 0.18, colorKey: "alert" });
+          if (u >= 0.68 && u < 0.86) beams.push({ from: 12, to: 5, prog: (u - 0.68) / 0.18, colorKey: "alert" });
+          if (u >= 0.74 && u < 0.90) beams.push({ from: 5, to: 2, prog: (u - 0.74) / 0.16, colorKey: "alert" });
           if (u < 0.34) statusText = "Spawns redundant subagents across four recursive layers";
           else if (u < 0.68) statusText = "Instructions drift as each layer rewrites the spec";
           else if (u < 0.92) statusText = "Outer workers overwrite each other and burn 660k tokens";
           else statusText = "Deep chain loses the original requirements";
           if (u >= 0.92) { mTestLabel = "Failed"; mTestCls = "fail"; }
-          else if (u >= 0.52) { mTestLabel = "Drifting"; mTestCls = "warn"; }
+          else if (u >= 0.50) { mTestLabel = "Drifting"; mTestCls = "warn"; }
         }
 
       } else if (scId === "bad_boss") {
@@ -605,7 +616,10 @@
       const ringRadii = [0];
       const nRings = graph.maxRing;
       for (let r = 1; r <= nRings; r++) {
-        const frac = nRings === 1 ? 0.92 : nRings === 2 ? (r === 1 ? 0.50 : 0.94) : (r === 1 ? 0.34 : r === 2 ? 0.65 : 0.95);
+        const frac = nRings === 1 ? 0.92
+          : nRings === 2 ? (r === 1 ? 0.50 : 0.94)
+          : nRings === 3 ? (r === 1 ? 0.34 : r === 2 ? 0.65 : 0.95)
+          : (r === 1 ? 0.25 : r === 2 ? 0.48 : r === 3 ? 0.72 : 0.95);
         ringRadii.push(maxR * frac);
       }
 
@@ -656,8 +670,8 @@
         ctx.stroke();
       }
 
-      // 2b. Clean minimal depth labels at 12 o'clock (soft background mask, no harsh borders)
-      ctx.font = '500 9px "Google Sans Code", ui-monospace, monospace';
+      // 2b. Clean minimal depth labels at 12 o'clock + root depth label at center
+      ctx.font = '500 8.8px "Google Sans Code", ui-monospace, monospace';
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       for (let r = 1; r <= nRings; r++) {
@@ -779,6 +793,12 @@
           ctx.arc(p.x, p.y, 2.6, 0, PI2);
           ctx.fillStyle = rgba(C.panel, 0.92);
           ctx.fill();
+          // Subtle root depth label (d=3 / d=4 / d=2 / d=1)
+          ctx.font = '600 8.5px "Google Sans Code", ui-monospace, monospace';
+          ctx.textAlign = "center";
+          ctx.textBaseline = "top";
+          ctx.fillStyle = dark ? "rgba(242,240,234,0.58)" : "rgba(20,20,19,0.56)";
+          ctx.fillText(`d=${sc.depth}`, p.x, p.y + baseR + 4);
         } else if (cst === "work" || cst === "done") {
           ctx.beginPath();
           ctx.arc(p.x, p.y, baseR, 0, PI2);
@@ -810,60 +830,76 @@
       ctx.restore();
     }
 
-    let waveSamples = [];
+    let waveSamplesL = [];
+    let waveSamplesR = [];
     let wavePeak = 1;
 
     function buildWaveProfile(sc, gr) {
       const N = 80;
-      const arr = [];
+      const arrL = [], arrR = [];
       let peak = 1;
       for (let i = 0; i <= N; i++) {
         const u = i / N;
         const stL = evalScenarioState(sc.id, u, true, gr);
         const stR = evalScenarioState(sc.id, u, false, gr);
-        const v = Math.max(stL.mWorking, stR.mWorking);
-        if (v > peak) peak = v;
-        arr.push(v);
+        if (stL.mWorking > peak) peak = stL.mWorking;
+        if (stR.mWorking > peak) peak = stR.mWorking;
+        arrL.push(stL.mWorking);
+        arrR.push(stR.mWorking);
       }
-      waveSamples = arr;
+      waveSamplesL = arrL;
+      waveSamplesR = arrR;
       wavePeak = Math.max(4, peak);
-      if (waveScaleEl) waveScaleEl.textContent = `0 to ${wavePeak} agents`;
+      if (waveKeyEl) {
+        const colL = orgColorVar(sc.left.org);
+        const colR = orgColorVar(sc.right.org);
+        waveKeyEl.innerHTML = `
+          <span><i style="background:${colL}"></i>${esc(sc.left.model)}</span>
+          <span><i style="background:${colR}"></i>${esc(sc.right.model)}</span>
+        `;
+      }
     }
 
     function renderActivityWave(u) {
-      if (!waveSvg || !waveSamples.length) return;
-      const W = 1000, H = 44, topPad = 6, botPad = 4;
+      if (!waveSvg || !waveSamplesL.length) return;
+      const sc = SCENARIOS[scIdx];
+      const colL = orgColorVar(sc.left.org);
+      const colR = orgColorVar(sc.right.org);
+      const W = 1000, H = 54, topPad = 22, botPad = 5;
       const usableH = H - topPad - botPad;
-      const N = waveSamples.length - 1;
+      const N = waveSamplesL.length - 1;
       const px = clamp01(u) * W;
 
-      const pts = waveSamples.map((v, i) => {
-        const x = (i / N) * W;
-        const y = H - botPad - (v / wavePeak) * usableH;
-        return [x, y];
-      });
-      const lineD = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
-      const areaD = `${lineD} L${W},${H} L0,${H} Z`;
-
-      // Interpolate y at playhead u
-      const fi = clamp01(u) * N;
-      const i0 = Math.min(N, Math.floor(fi));
-      const i1 = Math.min(N, i0 + 1);
-      const frac = fi - i0;
-      const curY = pts[i0][1] * (1 - frac) + pts[i1][1] * frac;
+      const makeCurve = (samples) => {
+        const pts = samples.map((v, i) => [(i / N) * W, H - botPad - (v / wavePeak) * usableH]);
+        const lineD = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+        const areaD = `${lineD} L${W},${H} L0,${H} Z`;
+        const fi = clamp01(u) * N;
+        const i0 = Math.min(N, Math.floor(fi));
+        const i1 = Math.min(N, i0 + 1);
+        const curY = pts[i0][1] * (1 - (fi - i0)) + pts[i1][1] * (fi - i0);
+        return { lineD, areaD, curY };
+      };
+      const cL = makeCurve(waveSamplesL);
+      const cR = makeCurve(waveSamplesR);
 
       waveSvg.innerHTML = `
         <defs>
           <clipPath id="wave-played"><rect x="0" y="0" width="${px.toFixed(1)}" height="${H}"></rect></clipPath>
         </defs>
-        <path d="${areaD}" fill="var(--green)" opacity="0.11"></path>
-        <path d="${lineD}" fill="none" stroke="var(--green)" stroke-width="1.35" opacity="0.28"></path>
+        <path d="${cR.areaD}" fill="${colR}" opacity="0.06"></path>
+        <path d="${cL.areaD}" fill="${colL}" opacity="0.07"></path>
+        <path d="${cR.lineD}" fill="none" stroke="${colR}" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.28"></path>
+        <path d="${cL.lineD}" fill="none" stroke="${colL}" stroke-width="1.3" opacity="0.32"></path>
         <g clip-path="url(#wave-played)">
-          <path d="${areaD}" fill="var(--green)" opacity="0.30"></path>
-          <path d="${lineD}" fill="none" stroke="var(--green)" stroke-width="1.8" opacity="0.90"></path>
+          <path d="${cR.areaD}" fill="${colR}" opacity="0.16"></path>
+          <path d="${cL.areaD}" fill="${colL}" opacity="0.20"></path>
+          <path d="${cR.lineD}" fill="none" stroke="${colR}" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.88"></path>
+          <path d="${cL.lineD}" fill="none" stroke="${colL}" stroke-width="2.0" opacity="0.95"></path>
         </g>
-        <line x1="${px.toFixed(1)}" y1="2" x2="${px.toFixed(1)}" y2="${H - 2}" stroke="var(--ink)" stroke-width="1.5" opacity="0.72"></line>
-        <circle cx="${px.toFixed(1)}" cy="${curY.toFixed(1)}" r="4" fill="var(--ink)" stroke="var(--panel)" stroke-width="1.8"></circle>
+        <line x1="${px.toFixed(1)}" y1="4" x2="${px.toFixed(1)}" y2="${H - 2}" stroke="var(--ink)" stroke-width="1.35" opacity="0.65"></line>
+        <circle cx="${px.toFixed(1)}" cy="${cR.curY.toFixed(1)}" r="3.6" fill="${colR}" stroke="var(--panel)" stroke-width="1.5"></circle>
+        <circle cx="${px.toFixed(1)}" cy="${cL.curY.toFixed(1)}" r="4.0" fill="${colL}" stroke="var(--panel)" stroke-width="1.5"></circle>
       `;
     }
 
@@ -1012,11 +1048,9 @@
     const tbody = $("#lb-tbody");
     const capEl = $("#lb-caption");
     const trackWrap = $("#lb-track");
-    const famWrap = $("#lb-filter");
     const paretoModeWrap = $("#pareto-mode");
 
     let activeTrack = "hard";
-    let famFilter = "all";
     let sortKey = null;
     let sortDesc = true;
     let scatterMode = "solo";
@@ -1159,12 +1193,6 @@
         ];
       }
 
-      if (famFilter !== "all" && activeTrack === "hard") {
-        rows = rows.filter((r) =>
-          famFilter === "Open-Weight" ? String(r.family || "").includes("Open-Weight") : r.family === famFilter
-        );
-      }
-
       const defCol = cols.find((c) => c.defaultSort) || cols[cols.length - 1];
       if (!sortKey || !cols.some((c) => c.key === sortKey)) {
         sortKey = defCol.key;
@@ -1261,14 +1289,6 @@
         activeTrack = b.dataset.track;
         sortKey = null;
         $$("button", trackWrap).forEach((x) => x.setAttribute("aria-selected", x === b ? "true" : "false"));
-        famWrap.style.display = activeTrack === "hard" ? "" : "none";
-        renderTrack();
-      });
-    });
-    $$("button", famWrap).forEach((b) => {
-      b.addEventListener("click", () => {
-        famFilter = b.dataset.fam;
-        $$("button", famWrap).forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
         renderTrack();
       });
     });
@@ -1759,7 +1779,7 @@
     function drawMatrix() {
       if (ptEl) ptEl.textContent = "Manager by worker allocation matrix (d = 1)";
       if (capEl) {
-        capEl.textContent = "Real LLM hierarchies across 8 repositories per cell. Each tile shows full pass rate, fraction of hidden unit tests passed, and estimated API cost. Placing Qwen3-14B above frontier coders drops Claude Sonnet 5.5 from 100% solo to 0% (p = 0.00016) and Claude Haiku 5.5 from 87.5% to 0% (p = 0.0014).";
+        capEl.textContent = "Real LLM hierarchies across 8 repositories per cell. Each tile shows full pass rate and estimated API cost; hover for unit test scores and confidence intervals. Placing Qwen3-14B above frontier coders drops Claude Sonnet 5.5 from 100% solo to 0% (p = 0.00016) and Claude Haiku 5.5 from 87.5% to 0% (p = 0.0014).";
       }
       const tiers = asymData.tiers || [];
       const rows = asymData.matrix_3x3 || [];
@@ -1784,14 +1804,14 @@
         const m = r.manager;
         const rh = document.createElement("div");
         rh.className = "mx-row-head";
-        rh.innerHTML = `<span class="mx-m">${providerLogoHtml(m.org, 16)}${esc(m.name.replace("Claude ", ""))}</span><span class="mx-sub">d = 1 Manager</span>`;
+        rh.innerHTML = `<span class="mx-m">${providerLogoHtml(m.org, 16)}${esc(m.name.replace("Claude ", ""))}</span>`;
         wrap.appendChild(rh);
 
         r.cells.forEach((c) => {
           const cell = document.createElement("div");
           if (c.pass_rate == null || !c.n) {
             cell.className = "mx-cell tier-pending";
-            cell.innerHTML = `<div class="mx-rate">…</div><div class="mx-meta">Running</div>`;
+            cell.innerHTML = `<div class="mx-rate">…</div>`;
           } else {
             const pct = c.pass_rate * 100;
             const cls = pct >= 70 ? "tier-high" : pct >= 12 ? "tier-mid" : "tier-low";
@@ -1799,14 +1819,13 @@
             const isLocalBoth = c.mgr === "qwen14b" && c.worker === "qwen14b";
             let costStr = "";
             if (c.avg_cost_usd != null) {
-              if (isLocalBoth) costStr = "$0.00/ep (local)";
+              if (isLocalBoth) costStr = "local";
               else if (c.avg_cost_usd < 0.005) costStr = "<$0.01/ep";
               else costStr = `$${c.avg_cost_usd.toFixed(2)}/ep`;
             }
             const testsPct = Math.round(Number(c.avg_score || 0) * 100);
             cell.innerHTML = `
               <div class="mx-rate">${fmtPct1(c.pass_rate)}</div>
-              <div class="mx-meta">${c.pass_count}/${c.n} · ${testsPct}% tests</div>
               <div class="mx-cost">${costStr}</div>
             `;
             const ci = c.wilson_ci95 || wilsonCI(c.pass_count, c.n);

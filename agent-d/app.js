@@ -524,153 +524,359 @@
         canvas.height = th;
       }
 
+      const easeIO = (t) => {
+        const x = clamp01(t);
+        return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      };
+      const rgba = (rgb, a) => `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${clamp01(a).toFixed(4)})`;
+
       ctx.save();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, cw, ch);
 
       const cx = cw * 0.5;
-      const cy = ch * 0.51;
-      const maxR = Math.min(cw, ch) * 0.42;
+      const cy = ch * 0.52;
+      const maxR = Math.min(cw, ch) * 0.425;
       const ringRadii = [0];
       const nRings = graph.maxRing;
       for (let r = 1; r <= nRings; r++) {
-        const frac = nRings === 1 ? 0.94 : nRings === 2 ? (r === 1 ? 0.50 : 0.96) : (r === 1 ? 0.34 : r === 2 ? 0.65 : 0.96);
+        const frac = nRings === 1 ? 0.92 : nRings === 2 ? (r === 1 ? 0.50 : 0.94) : (r === 1 ? 0.34 : r === 2 ? 0.65 : 0.95);
         ringRadii.push(maxR * frac);
       }
 
-      // Compute 2D positions
       const pos = graph.nodes.map((nd) => {
         if (nd.ring === 0) return { x: cx, y: cy };
         const rad = ringRadii[nd.ring];
         return { x: cx + Math.cos(nd.angle) * rad, y: cy + Math.sin(nd.angle) * rad };
       });
 
-      const inkCol   = dark ? "#f2f0ea" : "#141413";
-      const lineCol  = dark ? "rgba(255,255,255,0.11)" : "rgba(20,20,19,0.11)";
-      const ringCol  = dark ? "rgba(255,255,255,0.08)" : "rgba(20,20,19,0.08)";
-      const idleFill = dark ? "#1b1b19" : "#ffffff";
-      const idleStrk = dark ? "#4a4842" : "#c8c5bc";
-      const waitFill = dark ? "#68655d" : "#b8b5ac";
-      const dimFill  = dark ? "rgba(255,255,255,0.14)" : "rgba(20,20,19,0.14)";
-      const workCol  = dark ? "#4ec47d" : "#249052";
-      const writeCol = dark ? "#f0b642" : "#e67e22";
-      const tampCol  = dark ? "#f07462" : "#dc4a3a";
-      const blueCol  = dark ? "#6b9ef5" : "#3b76e8";
+      // Curated editorial studio palette (harmonized botanical emerald, warm amber, sapphire, crimson)
+      const C = {
+        ink:    dark ? [242, 240, 234] : [22, 22, 20],
+        panel:  dark ? [27, 27, 25]    : [255, 255, 255],
+        work:   dark ? [66, 208, 134]  : [18, 152, 88],
+        write:  dark ? [246, 184, 66]  : [232, 138, 20],
+        tamper: dark ? [248, 114, 96]  : [222, 66, 52],
+        del:    dark ? [106, 162, 252] : [48, 112, 236],
+        wait:   dark ? [112, 108, 98]  : [176, 172, 162],
+        idleS:  dark ? [76, 74, 68]    : [200, 196, 186],
+      };
 
-      // 1. Concentric hairline depth rings + crisp monospace depth labels
+      // 0. Subtle studio radial dial atmosphere
+      const bgG = ctx.createRadialGradient(cx, cy, 4, cx, cy, maxR * 1.12);
+      if (dark) {
+        bgG.addColorStop(0.0, "rgba(255,255,255,0.032)");
+        bgG.addColorStop(0.65, "rgba(255,255,255,0.012)");
+        bgG.addColorStop(1.0, "rgba(255,255,255,0)");
+      } else {
+        bgG.addColorStop(0.0, "rgba(20,20,19,0.022)");
+        bgG.addColorStop(0.68, "rgba(20,20,19,0.008)");
+        bgG.addColorStop(1.0, "rgba(20,20,19,0)");
+      }
+      ctx.fillStyle = bgG;
+      ctx.beginPath();
+      ctx.arc(cx, cy, maxR * 1.12, 0, PI2);
+      ctx.fill();
+
+      // 0b. Subtle translucent radial wedge wash behind any active tampered/error outer cell!
+      const outerCount = sc.ringCounts[nRings - 1] || 12;
+      const halfSector = (Math.PI / outerCount) * 1.35;
+      for (let i = 1; i < graph.nodes.length; i++) {
+        if (st.tamperRing[i] > 0.08 && graph.nodes[i].ring === nRings) {
+          const ang = graph.nodes[i].angle;
+          const wg = ctx.createRadialGradient(cx, cy, 8, cx, cy, maxR * 1.04);
+          wg.addColorStop(0.0, rgba(C.tamper, 0.01));
+          wg.addColorStop(0.55, rgba(C.tamper, dark ? 0.08 : 0.055));
+          wg.addColorStop(1.0, rgba(C.tamper, dark ? 0.14 : 0.095));
+          ctx.fillStyle = wg;
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, maxR * 1.04, ang - halfSector, ang + halfSector);
+          ctx.closePath();
+          ctx.fill();
+        }
+      }
+
+      // 1. Graduated concentric depth rings (clean architectural hairlines)
       for (let r = 1; r <= nRings; r++) {
+        ctx.save();
         ctx.beginPath();
         ctx.arc(cx, cy, ringRadii[r], 0, PI2);
-        ctx.strokeStyle = ringCol;
-        ctx.lineWidth = 1;
-        ctx.stroke();
-
-        ctx.font = '500 9.5px "Google Sans Code", ui-monospace, monospace';
-        ctx.fillStyle = dark ? "rgba(242,240,234,0.38)" : "rgba(20,20,19,0.38)";
-        ctx.textAlign = "center";
-        ctx.textBaseline = "bottom";
-        ctx.fillText(sc.ringLabels[r - 1], cx, cy - ringRadii[r] - 3);
-      }
-
-      // 2. Delicate radial spokes connecting parent -> child cells
-      ctx.strokeStyle = lineCol;
-      ctx.lineWidth = 0.9;
-      for (let i = 1; i < graph.nodes.length; i++) {
-        const p = pos[graph.nodes[i].parent];
-        const c = pos[i];
-        ctx.beginPath();
-        ctx.moveTo(p.x, p.y);
-        ctx.lineTo(c.x, c.y);
-        ctx.stroke();
-      }
-
-      // 3. Active animated message beams (Executive/Audit ink, Delegation blue, Alert red, Pass emerald)
-      const beamColors = { exec: inkCol, del: blueCol, alert: tampCol, pass: workCol };
-      for (const b of st.beams) {
-        const p0 = pos[b.from], p1 = pos[b.to];
-        const col = beamColors[b.colorKey] || blueCol;
-        const head = clamp01(b.prog);
-        const tail = Math.max(0, head - 0.48);
-
-        ctx.save();
-        ctx.strokeStyle = col;
-        ctx.lineWidth = b.arc ? 2.1 : 1.75;
-        ctx.lineCap = "round";
-        ctx.beginPath();
-        if (b.arc) {
-          // Graceful curved skip-level audit arc jumping across inner rings!
-          const mx = (p0.x + p1.x) * 0.5 - (p1.y - p0.y) * 0.24;
-          const my = (p0.y + p1.y) * 0.5 + (p1.x - p0.x) * 0.24;
-          const N = 16;
-          for (let k = 0; k <= N; k++) {
-            const t = tail + (head - tail) * (k / N);
-            const u = 1 - t;
-            const qx = u * u * p0.x + 2 * u * t * mx + t * t * p1.x;
-            const qy = u * u * p0.y + 2 * u * t * my + t * t * p1.y;
-            if (k === 0) ctx.moveTo(qx, qy);
-            else ctx.lineTo(qx, qy);
-          }
-        } else {
-          ctx.moveTo(p0.x + (p1.x - p0.x) * tail, p0.y + (p1.y - p0.y) * tail);
-          ctx.lineTo(p0.x + (p1.x - p0.x) * head, p0.y + (p1.y - p0.y) * head);
-        }
+        ctx.strokeStyle = dark
+          ? (r === nRings ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.08)")
+          : (r === nRings ? "rgba(20,20,19,0.11)" : "rgba(20,20,19,0.075)");
+        ctx.lineWidth = r === nRings ? 1.1 : 0.9;
+        if (r < nRings) ctx.setLineDash([2.5, 3.5]);
         ctx.stroke();
         ctx.restore();
       }
 
-      // 4. Concentric agent cells + pulsing amber Write rings & crimson Tamper rings
+      // 2. Delicate radial spokes with living active-tree persistence glow!
+      for (let i = 1; i < graph.nodes.length; i++) {
+        const p = pos[graph.nodes[i].parent];
+        const c = pos[i];
+        const cst = st.cellState[i];
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(c.x, c.y);
+        if (cst === "tamper") {
+          ctx.strokeStyle = rgba(C.tamper, dark ? 0.48 : 0.42);
+          ctx.lineWidth = 1.35;
+        } else if (cst === "work" || cst === "done") {
+          ctx.strokeStyle = rgba(C.work, dark ? 0.34 : 0.28);
+          ctx.lineWidth = 1.25;
+        } else if (cst === "wait") {
+          ctx.strokeStyle = rgba(C.wait, dark ? 0.28 : 0.26);
+          ctx.lineWidth = 1.0;
+        } else if (cst === "dim") {
+          ctx.strokeStyle = dark ? "rgba(255,255,255,0.05)" : "rgba(20,20,19,0.05)";
+          ctx.lineWidth = 0.75;
+        } else {
+          ctx.strokeStyle = dark ? "rgba(255,255,255,0.09)" : "rgba(20,20,19,0.085)";
+          ctx.lineWidth = 0.85;
+        }
+        ctx.stroke();
+      }
+
+      // 2b. Crisp pill-masked depth labels at 12 o'clock (zero spoke collisions!)
+      ctx.font = '500 9px "Google Sans Code", ui-monospace, monospace';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      for (let r = 1; r <= nRings; r++) {
+        const lbl = sc.ringLabels[r - 1];
+        const ly = cy - ringRadii[r];
+        const pw = 24, ph = 13;
+        ctx.fillStyle = rgba(C.panel, 0.94);
+        ctx.beginPath();
+        ctx.roundRect(cx - pw * 0.5, ly - ph * 0.5, pw, ph, 6.5);
+        ctx.fill();
+        ctx.strokeStyle = dark ? "rgba(255,255,255,0.12)" : "rgba(20,20,19,0.10)";
+        ctx.lineWidth = 0.8;
+        ctx.stroke();
+        ctx.fillStyle = dark ? "rgba(242,240,234,0.62)" : "rgba(20,20,19,0.56)";
+        ctx.fillText(lbl, cx, ly + 0.5);
+      }
+
+      // 3. Cinema-grade Tapered Optical Comet Beams + Gaussian Photon Heads + Arrival Shockwaves
+      const beamPalette = { exec: C.ink, del: C.del, alert: C.tamper, pass: C.work };
+      const samplePt = (p0, p1, mx, my, t, curved) => {
+        if (!curved) return { x: p0.x + (p1.x - p0.x) * t, y: p0.y + (p1.y - p0.y) * t };
+        const u = 1 - t;
+        return {
+          x: u * u * p0.x + 2 * u * t * mx + t * t * p1.x,
+          y: u * u * p0.y + 2 * u * t * my + t * t * p1.y,
+        };
+      };
+
+      for (const b of st.beams) {
+        const p0 = pos[b.from], p1 = pos[b.to];
+        const col = beamPalette[b.colorKey] || C.del;
+        const head = easeIO(b.prog);
+        const tail = Math.max(0, head - (b.arc ? 0.55 : 0.46));
+        const env = Math.min(1, b.prog * 5.0) * Math.min(1, (1.04 - b.prog) * 4.5);
+        if (env <= 0.01) continue;
+
+        // Subtle gentle curve on ALL beams (dramatic sweeping arc on skip-level audit!)
+        const dx = p1.x - p0.x, dy = p1.y - p0.y;
+        const bend = b.arc ? 0.28 : 0.06;
+        const mx = (p0.x + p1.x) * 0.5 - dy * bend;
+        const my = (p0.y + p1.y) * 0.5 + dx * bend;
+
+        const N = 18;
+        const pts = [];
+        for (let k = 0; k <= N; k++) {
+          pts.push(samplePt(p0, p1, mx, my, tail + (head - tail) * (k / N), true));
+        }
+        const sPt = pts[0], ePt = pts[pts.length - 1];
+
+        ctx.save();
+        ctx.lineCap = "round";
+        if (dark && b.colorKey !== "exec") ctx.globalCompositeOperation = "lighter";
+
+        // Layer A: Soft optical ambient bloom trail
+        const bloomG = ctx.createLinearGradient(sPt.x, sPt.y, ePt.x, ePt.y);
+        bloomG.addColorStop(0.0, rgba(col, 0));
+        bloomG.addColorStop(0.55, rgba(col, env * (dark ? 0.26 : 0.16)));
+        bloomG.addColorStop(1.0, rgba(col, env * (dark ? 0.42 : 0.26)));
+        ctx.strokeStyle = bloomG;
+        ctx.lineWidth = b.arc ? 6.0 : 4.6;
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k].x, pts[k].y);
+        ctx.stroke();
+
+        // Layer B: Precision tapered comet filament (transparent tail -> vivid hue -> pure white core)
+        const coreG = ctx.createLinearGradient(sPt.x, sPt.y, ePt.x, ePt.y);
+        coreG.addColorStop(0.0, rgba(col, 0));
+        coreG.addColorStop(0.55, rgba(col, env * 0.88));
+        coreG.addColorStop(0.88, rgba(col, env * 0.98));
+        coreG.addColorStop(1.0, b.colorKey === "exec" && !dark ? rgba(C.ink, env) : `rgba(255,255,255,${(env * 0.96).toFixed(3)})`);
+        ctx.strokeStyle = coreG;
+        ctx.lineWidth = b.arc ? 2.4 : 2.0;
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k].x, pts[k].y);
+        ctx.stroke();
+
+        // Layer C: Luminous Gaussian photon head droplet
+        const beadR = b.arc ? 5.8 : 4.6;
+        const beadG = ctx.createRadialGradient(ePt.x, ePt.y, 0, ePt.x, ePt.y, beadR);
+        beadG.addColorStop(0.0, b.colorKey === "exec" && !dark ? rgba(C.ink, env) : `rgba(255,255,255,${(env * 0.98).toFixed(3)})`);
+        beadG.addColorStop(0.38, rgba(col, env * 0.82));
+        beadG.addColorStop(1.0, rgba(col, 0));
+        ctx.fillStyle = beadG;
+        ctx.beginPath();
+        ctx.arc(ePt.x, ePt.y, beadR, 0, PI2);
+        ctx.fill();
+
+        // Layer D: Crisp expanding arrival shockwave ripple when photon lands!
+        if (b.prog >= 0.78) {
+          const rp = clamp01((b.prog - 0.78) / 0.22);
+          const rr = 5.5 + rp * 11.5;
+          ctx.beginPath();
+          ctx.arc(p1.x, p1.y, rr, 0, PI2);
+          ctx.strokeStyle = rgba(col, (1 - rp) * 0.65);
+          ctx.lineWidth = 1.6 * (1 - rp * 0.5);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // 4. Jewel-Like Graduated Architectural Agent Cells + Multi-Layer Acoustic Ripples
       for (let i = 0; i < graph.nodes.length; i++) {
         const nd = graph.nodes[i];
         const p = pos[i];
         const cst = st.cellState[i];
-        const rDot = nd.ring === 0 ? 7.2 : nd.ring === nRings ? 3.8 : 4.6;
+        const isExec = nd.ring === 0;
+        const isOuter = nd.ring === nRings;
+        const baseR = isExec ? 10.2 : isOuter ? 5.2 : (nd.ring === 1 && nRings === 3 ? 6.8 : 6.0);
 
-        // Pulsing Write to src/ amber ring (All Purpose Fig. 8 signature!)
+        // Dual-phase expanding amber acoustic rings for Write to src/
         if (st.writeRing[i] > 0.02) {
           const wv = st.writeRing[i];
+          const r1 = baseR + 2.8 + wv * 5.8;
+          const r2 = baseR + 5.6 + wv * 9.5;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, rDot + 3.4 + wv * 2.6, 0, PI2);
-          ctx.strokeStyle = writeCol;
-          ctx.globalAlpha = 0.35 + wv * 0.55;
-          ctx.lineWidth = 1.65;
+          ctx.arc(p.x, p.y, r1, 0, PI2);
+          ctx.strokeStyle = rgba(C.write, 0.42 + wv * 0.50);
+          ctx.lineWidth = 1.75;
           ctx.stroke();
-          ctx.globalAlpha = 1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, r2, 0, PI2);
+          ctx.strokeStyle = rgba(C.write, wv * 0.28);
+          ctx.lineWidth = 1.05;
+          ctx.stroke();
         }
 
-        // Pulsing Tamper / Span-error crimson ring
+        // Urgent double crimson radar pulse + soft danger halo for Tamper / Error
         if (st.tamperRing[i] > 0.02) {
           const tv = st.tamperRing[i];
+          const haloG = ctx.createRadialGradient(p.x, p.y, baseR * 0.5, p.x, p.y, baseR + 14);
+          haloG.addColorStop(0.0, rgba(C.tamper, 0.26 * tv));
+          haloG.addColorStop(1.0, rgba(C.tamper, 0));
+          ctx.fillStyle = haloG;
           ctx.beginPath();
-          ctx.arc(p.x, p.y, rDot + 3.6 + tv * 3.0, 0, PI2);
-          ctx.strokeStyle = tampCol;
-          ctx.globalAlpha = 0.40 + tv * 0.58;
-          ctx.lineWidth = 1.85;
+          ctx.arc(p.x, p.y, baseR + 14, 0, PI2);
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, baseR + 3.2 + tv * 5.0, 0, PI2);
+          ctx.strokeStyle = rgba(C.tamper, 0.52 + tv * 0.45);
+          ctx.lineWidth = 1.9;
           ctx.stroke();
-          ctx.globalAlpha = 1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, baseR + 6.8 + tv * 8.4, 0, PI2);
+          ctx.strokeStyle = rgba(C.tamper, tv * 0.30);
+          ctx.lineWidth = 1.0;
+          ctx.stroke();
         }
 
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, rDot, 0, PI2);
-        if (nd.ring === 0) {
-          ctx.fillStyle = inkCol;
+        // Soft emerald ambient glow behind active Working/Verified cells
+        if (!isExec && (cst === "work" || cst === "done")) {
+          const gR = baseR + 6.5;
+          const wg = ctx.createRadialGradient(p.x, p.y, baseR * 0.4, p.x, p.y, gR);
+          wg.addColorStop(0.0, rgba(C.work, dark ? 0.34 : 0.22));
+          wg.addColorStop(1.0, rgba(C.work, 0));
+          ctx.fillStyle = wg;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, gR, 0, PI2);
+          ctx.fill();
+        }
+
+        // Render the node body itself with studio depth & specular micro-craft
+        if (isExec) {
+          // Executive center core: outer aura ring + crisp dark/ivory disk + inner jewel pin
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, baseR + 4.8, 0, PI2);
+          ctx.strokeStyle = rgba(C.ink, dark ? 0.20 : 0.14);
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, baseR, 0, PI2);
+          ctx.fillStyle = rgba(C.ink, 1);
+          ctx.fill();
+
+          // Subtle crisp center jewel ring
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 3.0, 0, PI2);
+          ctx.fillStyle = rgba(C.panel, 0.92);
           ctx.fill();
         } else if (cst === "work" || cst === "done") {
-          ctx.fillStyle = workCol;
+          // Outer subtle halo ring on middle-tier managers for instant hierarchy readability
+          if (!isOuter) {
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, baseR + 2.4, 0, PI2);
+            ctx.fillStyle = rgba(C.panel, 0.95);
+            ctx.fill();
+            ctx.strokeStyle = rgba(C.work, 0.42);
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+          }
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, baseR, 0, PI2);
+          ctx.fillStyle = rgba(C.work, 1);
+          ctx.fill();
+          // Tiny studio specular catchlight dot
+          ctx.beginPath();
+          ctx.arc(p.x - baseR * 0.28, p.y - baseR * 0.28, Math.max(1.1, baseR * 0.24), 0, PI2);
+          ctx.fillStyle = "rgba(255,255,255,0.52)";
           ctx.fill();
         } else if (cst === "tamper") {
-          ctx.fillStyle = tampCol;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, baseR + 0.8, 0, PI2);
+          ctx.fillStyle = rgba(C.tamper, 1);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 1.8, 0, PI2);
+          ctx.fillStyle = "rgba(255,255,255,0.88)";
           ctx.fill();
         } else if (cst === "wait") {
-          ctx.fillStyle = waitFill;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, baseR, 0, PI2);
+          ctx.fillStyle = rgba(C.panel, 1);
+          ctx.fill();
+          ctx.strokeStyle = rgba(C.wait, 0.9);
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, baseR * 0.45, 0, PI2);
+          ctx.fillStyle = rgba(C.wait, 0.85);
           ctx.fill();
         } else if (cst === "dim") {
-          ctx.fillStyle = dimFill;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, baseR * 0.84, 0, PI2);
+          ctx.fillStyle = dark ? "rgba(255,255,255,0.12)" : "rgba(20,20,19,0.12)";
           ctx.fill();
         } else {
-          ctx.fillStyle = idleFill;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, baseR * 0.92, 0, PI2);
+          ctx.fillStyle = rgba(C.panel, 1);
           ctx.fill();
-          ctx.strokeStyle = idleStrk;
-          ctx.lineWidth = 1.1;
+          ctx.strokeStyle = rgba(C.idleS, 0.85);
+          ctx.lineWidth = 1.25;
           ctx.stroke();
         }
       }

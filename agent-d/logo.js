@@ -32,7 +32,7 @@
   }
 
   // ── Preload Unified Raytraced Assets (Cubes + Rounded-Triangle Glass Decks) ──
-  const ASSET_VER = "35";
+  const ASSET_VER = "39";
   const CELL = 160;
   const atlasImgs = { light: null, dark: null };
   const deckImgs = { light: [null, null, null], dark: [null, null, null] };
@@ -81,35 +81,35 @@
     }
   }
 
-  // ── Locked True 3D Triangular Pyramid 1 -> 3 (1+2) -> 6 (1+2+3) Geometry ────
-  // Exact match to bake_v35_pyramid.py (SAT gap >= +7.44px cubes, >= +10.00px decks, W/H = 1.21)
-  const W = 308;
-  const H = 228;
+  // ── Locked Compact Equilateral Triangular Pyramid 1 -> 3 (1+2) -> 6 (1+2+3) ─
+  // Exact match to bake_v35_pyramid.py (SAT gap >= +6.85px cubes, >= +8.05px decks, W/H = 1.08)
+  const W = 276;
+  const H = 222;
 
-  const YAW = (-14.5 * Math.PI) / 180;
-  const PITCH = (29.5 * Math.PI) / 180;
+  const YAW = (-12.5 * Math.PI) / 180;
+  const PITCH = (30.5 * Math.PI) / 180;
   const COS_Y = Math.cos(YAW), SIN_Y = Math.sin(YAW);
   const COS_P = Math.cos(PITCH), SIN_P = Math.sin(PITCH);
-  const CAM_DIST = 21.5;
-  const FOV = 452.0;
+  const CAM_DIST = 21.0;
+  const FOV = 446.0;
 
-  const CUBE_R = 0.45;
+  const CUBE_R = 0.44;
   const DECK_TH = 0.095;
-  const LIFT_MAX = 0.18;
+  const LIFT_MAX = 0.17;
   const SPRITE_SCALE_K = (3.40 / 0.94) * CUBE_R;
 
   // Exact raytraced front crystal window normalized centroid & span (from front_flat SDF mask)
-  const FRONT_WIN_CX = -0.0685;
-  const FRONT_WIN_CY =  0.1258;
-  const FRONT_WIN_SPAN = 0.5062;
+  const FRONT_WIN_CX = -0.0593;
+  const FRONT_WIN_CY =  0.1308;
+  const FRONT_WIN_SPAN = 0.4969;
 
-  const Y_MID = 3.68;
-  const Y_TOP = 6.00;
+  const Y_MID = 3.62;
+  const Y_TOP = 5.90;
 
   const DECK_SPECS = [
-    { tier: 0, y: 0.00,  r: 0.68, verts: [[0.00, -2.84], [-4.90, 2.24], [4.90, 2.24]] },
-    { tier: 1, y: Y_MID, r: 0.58, verts: [[0.00, -1.88], [-2.62, 1.28], [2.62, 1.28]] },
-    { tier: 2, y: Y_TOP, r: 0.46, verts: [[0.00, -0.76], [-0.94, 0.52], [0.94, 0.52]] },
+    { tier: 0, y: 0.00,  r: 0.64, verts: [[0.00, -2.94], [-4.18, 2.38], [4.18, 2.38]] },
+    { tier: 1, y: Y_MID, r: 0.56, verts: [[0.00, -2.06], [-2.48, 1.38], [2.48, 1.38]] },
+    { tier: 2, y: Y_TOP, r: 0.44, verts: [[0.00, -0.74], [-0.88, 0.50], [0.88, 0.50]] },
   ];
 
   const TIER_ATLAS_COL = [3, 2, 1];
@@ -222,20 +222,20 @@
     DECK_SPECS[0].verts, DECK_SPECS[0].r * 1.04, -0.34, 5
   ).map((p) => proj(p[0], p[1], p[2]));
 
-  // Build 10 uniform-scale optical crystal cubes in TRUE triangular pyramid: 1 -> (1+2) -> (1+2+3)
+  // Build 10 uniform-scale optical crystal cubes in compact equilateral pyramid: 1 -> (1+2) -> (1+2+3)
   function buildCubes() {
     const base = [
-      { id: "B0", tier: 0, wx:  0.00, wz: -1.92, wy: 0.00, fam: "claude", phase: 0.3 }, // Back apex (1)
-      { id: "B1", tier: 0, wx: -2.04, wz:  0.00, wy: 0.00, fam: "openai", phase: 1.2 }, // Mid-left  (2)
-      { id: "B2", tier: 0, wx:  2.04, wz:  0.00, wy: 0.00, fam: "gemini", phase: 2.1 }, // Mid-right
-      { id: "B3", tier: 0, wx: -4.08, wz:  1.92, wy: 0.00, fam: "gemini", phase: 3.0 }, // Front-left (3)
-      { id: "B4", tier: 0, wx:  0.00, wz:  1.92, wy: 0.00, fam: "claude", phase: 3.9 }, // Front-center
-      { id: "B5", tier: 0, wx:  4.08, wz:  1.92, wy: 0.00, fam: "openai", phase: 4.8 }, // Front-right
+      { id: "B0", tier: 0, wx:  0.00, wz: -2.06, wy: 0.00, fam: "claude", phase: 0.3 }, // Back apex (1)
+      { id: "B1", tier: 0, wx: -1.72, wz:  0.00, wy: 0.00, fam: "openai", phase: 1.2 }, // Mid-left  (2)
+      { id: "B2", tier: 0, wx:  1.72, wz:  0.00, wy: 0.00, fam: "gemini", phase: 2.1 }, // Mid-right
+      { id: "B3", tier: 0, wx: -3.44, wz:  2.06, wy: 0.00, fam: "gemini", phase: 3.0 }, // Front-left (3)
+      { id: "B4", tier: 0, wx:  0.00, wz:  2.06, wy: 0.00, fam: "claude", phase: 3.9 }, // Front-center
+      { id: "B5", tier: 0, wx:  3.44, wz:  2.06, wy: 0.00, fam: "openai", phase: 4.8 }, // Front-right
     ];
     const mid = [
-      { id: "M0", tier: 1, wx:  0.00, wz: -1.04, wy: Y_MID, fam: "openai", phase: 0.9 }, // Back apex (1)
-      { id: "M1", tier: 1, wx: -1.82, wz:  0.94, wy: Y_MID, fam: "claude", phase: 2.3 }, // Front-left (2)
-      { id: "M2", tier: 1, wx:  1.82, wz:  0.94, wy: Y_MID, fam: "gemini", phase: 3.7 }, // Front-right
+      { id: "M0", tier: 1, wx:  0.00, wz: -1.20, wy: Y_MID, fam: "openai", phase: 0.9 }, // Back apex (1)
+      { id: "M1", tier: 1, wx: -1.72, wz:  1.04, wy: Y_MID, fam: "claude", phase: 2.3 }, // Front-left (2)
+      { id: "M2", tier: 1, wx:  1.72, wz:  1.04, wy: Y_MID, fam: "gemini", phase: 3.7 }, // Front-right
     ];
     const top = [
       { id: "T0", tier: 2, wx:  0.00, wz:  0.00, wy: Y_TOP, fam: "gemini", phase: 0.0 }, // Pyramid apex (1)

@@ -1,9 +1,9 @@
-/* Agent^d emblem: Unified physically raytraced 3D optical glass monument (1 -> 3 -> 6)
- * resting on three raytraced transparent rounded-bevel optical glass decks in true 3D perspective.
- * Mathematically verified zero-overlap geometry (SAT gap >= +6.48px between every pair of
- * cubes and >= +7.16px between decks and lifted lower cubes, landscape silhouette W/H = 1.12).
- * 2x supersampled SDF raytraced back/front glass shells encase dead-center native Path2D official
- * logos (Gemini, Claude, OpenAI), connected by zero-crossing optical fiber branching streams. */
+/* Agent^d emblem: True 3D triangular pyramid (1 -> 3 -> 6 = 10 cubes) on three unified
+ * SDF-raytraced rounded-triangle optical glass decks with genuine ASYNCHRONOUS multi-agent
+ * delegation threads (staggered independent dispatches, variable worker durations, overlapping
+ * concurrent branches, and quiet background LLM family swaps).
+ * Mathematically verified SAT zero-overlap: >= +7.44px between all cube pairs, >= +10.00px
+ * between decks and lifted lower cubes, wide pyramid silhouette W/H = 1.21. */
 (function (root) {
   "use strict";
 
@@ -31,9 +31,8 @@
     return PATHS;
   }
 
-  // ── Preload Unified Raytraced Assets (Cubes + Transparent Rounded Glass Decks) ──
-  // Cube atlas (640x320): 4 cols [0:Idle, 1:Blue, 2:Coral, 3:Emerald] x 2 rows [0:Back, 1:Front]
-  const ASSET_VER = "34";
+  // ── Preload Unified Raytraced Assets (Cubes + Rounded-Triangle Glass Decks) ──
+  const ASSET_VER = "35";
   const CELL = 160;
   const atlasImgs = { light: null, dark: null };
   const deckImgs = { light: [null, null, null], dark: [null, null, null] };
@@ -82,36 +81,37 @@
     }
   }
 
-  // ── Locked Zero-Overlap Wide Landscape 1 -> 3 -> 6 Perspective Geometry ─────
-  // Verified SAT separation: >= +6.48px between ALL cube pairs, >= +7.16px between decks & lifted lower cubes!
-  // Exact match to bake_v34_assets.py raytracer camera & coordinates.
-  const W = 296;
-  const H = 224;
+  // ── Locked True 3D Triangular Pyramid 1 -> 3 (1+2) -> 6 (1+2+3) Geometry ────
+  // Exact match to bake_v35_pyramid.py (SAT gap >= +7.44px cubes, >= +10.00px decks, W/H = 1.21)
+  const W = 308;
+  const H = 228;
 
-  const YAW = (-18.0 * Math.PI) / 180;
-  const PITCH = (31.0 * Math.PI) / 180;
+  const YAW = (-14.5 * Math.PI) / 180;
+  const PITCH = (29.5 * Math.PI) / 180;
   const COS_Y = Math.cos(YAW), SIN_Y = Math.sin(YAW);
   const COS_P = Math.cos(PITCH), SIN_P = Math.sin(PITCH);
-  const CAM_DIST = 19.5;
-  const FOV = 468.0;
+  const CAM_DIST = 21.5;
+  const FOV = 452.0;
 
-  const CUBE_R = 0.44;
+  const CUBE_R = 0.45;
   const DECK_TH = 0.095;
-  const LIFT_MAX = 0.19;
+  const LIFT_MAX = 0.18;
   const SPRITE_SCALE_K = (3.40 / 0.94) * CUBE_R;
 
-  // Exact raytraced front crystal window normalized centroid & span (measured from front_flat SDF mask!)
-  const FRONT_WIN_CX = -0.0840;
-  const FRONT_WIN_CY =  0.1292;
-  const FRONT_WIN_SPAN = 0.5031;
+  // Exact raytraced front crystal window normalized centroid & span (from front_flat SDF mask)
+  const FRONT_WIN_CX = -0.0685;
+  const FRONT_WIN_CY =  0.1258;
+  const FRONT_WIN_SPAN = 0.5062;
+
+  const Y_MID = 3.68;
+  const Y_TOP = 6.00;
 
   const DECK_SPECS = [
-    { tier: 0, y: 0.00, hx: 4.24, hz: 2.52, cornerR: 0.38 }, // Base 3x2 glass deck (6 cubes)
-    { tier: 1, y: 2.98, hx: 3.52, hz: 0.96, cornerR: 0.30 }, // Mid  3x1 glass deck (3 cubes)
-    { tier: 2, y: 5.02, hx: 1.06, hz: 0.96, cornerR: 0.26 }, // Top  1x1 glass deck (1 cube)
+    { tier: 0, y: 0.00,  r: 0.68, verts: [[0.00, -2.84], [-4.90, 2.24], [4.90, 2.24]] },
+    { tier: 1, y: Y_MID, r: 0.58, verts: [[0.00, -1.88], [-2.62, 1.28], [2.62, 1.28]] },
+    { tier: 2, y: Y_TOP, r: 0.46, verts: [[0.00, -0.76], [-0.94, 0.52], [0.94, 0.52]] },
   ];
 
-  // Column index in raytraced sprite atlas: Tier 2 -> col 1 (Blue), Tier 1 -> col 2 (Coral), Tier 0 -> col 3 (Emerald)
   const TIER_ATLAS_COL = [3, 2, 1];
   const TIER_ACCENT = [
     { light: [34, 162, 92],  dark: [76, 214, 138] }, // Tier 0 (Base): Emerald
@@ -119,94 +119,7 @@
     { light: [52, 124, 248], dark: [112, 170, 255] }, // Tier 2 (Top):  Blue
   ];
 
-  function rawProj(x, y, z) {
-    const x1 = x * COS_Y + z * SIN_Y;
-    const z1 = -x * SIN_Y + z * COS_Y;
-    const y2 = y * COS_P - z1 * SIN_P;
-    const z2 = y * SIN_P + z1 * COS_P;
-    const dep = CAM_DIST - z2;
-    const sc = FOV / dep;
-    return { x: x1 * sc, y: -y2 * sc, dep, sc };
-  }
-
-  let OX = W * 0.5, OY = H * 0.72;
-  (function computeOrigin() {
-    let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
-    for (const d of DECK_SPECS) {
-      for (const sx of [-d.hx, d.hx]) {
-        for (const sz of [-d.hz, d.hz]) {
-          const p = rawProj(sx, d.y - DECK_TH, sz);
-          if (p.x < minX) minX = p.x;
-          if (p.x > maxX) maxX = p.x;
-          if (p.y < minY) minY = p.y;
-          if (p.y > maxY) maxY = p.y;
-        }
-      }
-      const pt = rawProj(0, d.y + 2 * CUBE_R + LIFT_MAX, 0);
-      if (pt.y < minY) minY = pt.y;
-    }
-    OX = W * 0.5 - (minX + maxX) * 0.5;
-    OY = H * 0.5 - (minY + maxY) * 0.5 + 1.0;
-  })();
-
-  function proj(x, y, z) {
-    const p = rawProj(x, y, z);
-    return { x: OX + p.x, y: OY + p.y, dep: p.dep, sc: p.sc };
-  }
-
-  // Build 10 uniform-scale optical crystal cubes (1 -> 3 -> 6)
-  function buildCubes() {
-    const base = [
-      { id: "B0", tier: 0, wx: -2.86, wz: -1.60, wy: 0.00, fam: "openai", phase: 0.3 },
-      { id: "B1", tier: 0, wx:  0.00, wz: -1.60, wy: 0.00, fam: "claude", phase: 1.1 },
-      { id: "B2", tier: 0, wx:  2.86, wz: -1.60, wy: 0.00, fam: "gemini", phase: 1.9 },
-      { id: "B3", tier: 0, wx: -2.86, wz:  1.60, wy: 0.00, fam: "gemini", phase: 2.7 },
-      { id: "B4", tier: 0, wx:  0.00, wz:  1.60, wy: 0.00, fam: "openai", phase: 3.5 },
-      { id: "B5", tier: 0, wx:  2.86, wz:  1.60, wy: 0.00, fam: "claude", phase: 4.3 },
-    ];
-    const mid = [
-      { id: "M0", tier: 1, wx: -2.32, wz:  0.00, wy: 2.98, fam: "claude", phase: 0.8 },
-      { id: "M1", tier: 1, wx:  0.00, wz:  0.00, wy: 2.98, fam: "gemini", phase: 2.1 },
-      { id: "M2", tier: 1, wx:  2.32, wz:  0.00, wy: 2.98, fam: "openai", phase: 3.4 },
-    ];
-    const top = [
-      { id: "T0", tier: 2, wx:  0.00, wz:  0.00, wy: 5.02, fam: "gemini", phase: 0.0 },
-    ];
-    const all = [...base, ...mid, ...top];
-    all.forEach((c) => { c.prevFam = c.fam; c.swapStart = -10; });
-    return { base, mid, top, all, byId: new Map(all.map((c) => [c.id, c])) };
-  }
-
-  // Zero-crossing branching waves expanding downward (each Mid cube governs its own 2-cube Base column!)
-  const WAVE_SEQUENCE = [
-    {
-      // Wave 1 (Opening Hero): Balanced 1 -> 2 -> 4 outer wings (leaves center spine calm quartz for crisp contrast)
-      seg1: [["T0", "M0"], ["T0", "M2"]],
-      seg2: [["M0", "B0"], ["M0", "B3"], ["M2", "B2"], ["M2", "B5"]],
-    },
-    {
-      // Wave 2 (Full Org): Complete 1 -> 3 -> 6 pyramid delegation cascade!
-      seg1: [["T0", "M0"], ["T0", "M1"], ["T0", "M2"]],
-      seg2: [["M0", "B0"], ["M0", "B3"], ["M1", "B1"], ["M1", "B4"], ["M2", "B2"], ["M2", "B5"]],
-    },
-    {
-      // Wave 3 (Left + Center): 1 -> 2 -> 4
-      seg1: [["T0", "M0"], ["T0", "M1"]],
-      seg2: [["M0", "B0"], ["M0", "B3"], ["M1", "B1"], ["M1", "B4"]],
-    },
-    {
-      // Wave 4 (Focused Center Spine): 1 -> 1 -> 2
-      seg1: [["T0", "M1"]],
-      seg2: [["M1", "B1"], ["M1", "B4"]],
-    },
-    {
-      // Wave 5 (Center + Right): 1 -> 2 -> 4
-      seg1: [["T0", "M1"], ["T0", "M2"]],
-      seg2: [["M1", "B1"], ["M1", "B4"], ["M2", "B2"], ["M2", "B5"]],
-    },
-  ];
-
-  // ── Math & Color Utilities ─────────────────────────────────────────────────
+  // ── Math & Projection Utilities ────────────────────────────────────────────
   const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
   const lerp = (a, b, t) => a + (b - a) * t;
   const smoothstep = (e0, e1, x) => {
@@ -232,6 +145,68 @@
     return !!(typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
   }
 
+  function rawProj(x, y, z) {
+    const x1 = x * COS_Y + z * SIN_Y;
+    const z1 = -x * SIN_Y + z * COS_Y;
+    const y2 = y * COS_P - z1 * SIN_P;
+    const z2 = y * SIN_P + z1 * COS_P;
+    const dep = CAM_DIST - z2;
+    const sc = FOV / dep;
+    return { x: x1 * sc, y: -y2 * sc, dep, sc };
+  }
+
+  // Exact rounded-triangle perimeter in XZ plane (matches bake_v35_pyramid.py 1:1)
+  function roundedTri3D(verts, r, y, steps) {
+    const outN = [];
+    for (let i = 0; i < 3; i++) {
+      const a = verts[i], b = verts[(i + 1) % 3], opp = verts[(i + 2) % 3];
+      const ex = b[0] - a[0], ez = b[1] - a[1];
+      const len = Math.hypot(ex, ez) || 1;
+      let nx = ez / len, nz = -ex / len;
+      if (nx * (opp[0] - a[0]) + nz * (opp[1] - a[1]) > 0) {
+        nx = -nx; nz = -nz;
+      }
+      outN.push([nx, nz]);
+    }
+    const pts = [];
+    for (let i = 0; i < 3; i++) {
+      const np = outN[(i + 2) % 3], nn = outN[i];
+      const a0 = Math.atan2(np[1], np[0]);
+      const a1 = Math.atan2(nn[1], nn[0]);
+      let da = a1 - a0;
+      while (da <= -Math.PI) da += PI2;
+      while (da > Math.PI) da -= PI2;
+      for (let s = 0; s <= steps; s++) {
+        const ang = a0 + da * (s / steps);
+        pts.push([verts[i][0] + Math.cos(ang) * r, y, verts[i][1] + Math.sin(ang) * r]);
+      }
+    }
+    return pts;
+  }
+
+  let OX = W * 0.5, OY = H * 0.72;
+  (function computeOrigin() {
+    let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+    for (const d of DECK_SPECS) {
+      for (const wp of roundedTri3D(d.verts, d.r, d.y - DECK_TH, 6)) {
+        const p = rawProj(wp[0], wp[1], wp[2]);
+        if (p.x < minX) minX = p.x;
+        if (p.x > maxX) maxX = p.x;
+        if (p.y < minY) minY = p.y;
+        if (p.y > maxY) maxY = p.y;
+      }
+      const pt = rawProj(0, d.y + 2 * CUBE_R + LIFT_MAX, 0);
+      if (pt.y < minY) minY = pt.y;
+    }
+    OX = W * 0.5 - (minX + maxX) * 0.5;
+    OY = H * 0.5 - (minY + maxY) * 0.5 + 1.0;
+  })();
+
+  function proj(x, y, z) {
+    const p = rawProj(x, y, z);
+    return { x: OX + p.x, y: OY + p.y, dep: p.dep, sc: p.sc };
+  }
+
   function tracePoly(ctx, pts) {
     ctx.beginPath();
     ctx.moveTo(pts[0].x, pts[0].y);
@@ -239,34 +214,45 @@
     ctx.closePath();
   }
 
-  // Smooth 3D rounded rectangle perimeter (used strictly for floor shadow & internal surface clipping)
-  function roundedRect3D(hx, hz, r, y, steps) {
-    const kx = hx - r, kz = hz - r;
-    const corners = [
-      { cx: -kx, cz: -kz, a0: Math.PI,       a1: Math.PI * 1.5 },
-      { cx:  kx, cz: -kz, a0: Math.PI * 1.5, a1: Math.PI * 2.0 },
-      { cx:  kx, cz:  kz, a0: 0,             a1: Math.PI * 0.5 },
-      { cx: -kx, cz:  kz, a0: Math.PI * 0.5, a1: Math.PI },
-    ];
-    const pts = [];
-    for (const c of corners) {
-      for (let i = 0; i <= steps; i++) {
-        const a = lerp(c.a0, c.a1, i / steps);
-        pts.push([c.cx + Math.cos(a) * r, y, c.cz + Math.sin(a) * r]);
-      }
-    }
-    return pts;
-  }
-
-  // Precompute top surface clip polygons once for 60 FPS efficiency
+  // Precompute rounded-triangle top clip polygons + Base ambient shadow polygon
   const DECK_TOP_POLYS = DECK_SPECS.map((d) =>
-    roundedRect3D(d.hx, d.hz, d.cornerR, d.y, 5).map((p) => proj(p[0], p[1], p[2]))
+    roundedTri3D(d.verts, d.r, d.y, 6).map((p) => proj(p[0], p[1], p[2]))
   );
-  const BASE_FLOOR_SHADOW_POLY = roundedRect3D(
-    DECK_SPECS[0].hx * 1.01, DECK_SPECS[0].hz * 1.01, DECK_SPECS[0].cornerR * 1.01, -0.34, 4
+  const BASE_FLOOR_SHADOW_POLY = roundedTri3D(
+    DECK_SPECS[0].verts, DECK_SPECS[0].r * 1.04, -0.34, 5
   ).map((p) => proj(p[0], p[1], p[2]));
 
-  // ── Draw Physically Raytraced Transparent Optical Glass Deck + Dynamic Caustics ──
+  // Build 10 uniform-scale optical crystal cubes in TRUE triangular pyramid: 1 -> (1+2) -> (1+2+3)
+  function buildCubes() {
+    const base = [
+      { id: "B0", tier: 0, wx:  0.00, wz: -1.92, wy: 0.00, fam: "claude", phase: 0.3 }, // Back apex (1)
+      { id: "B1", tier: 0, wx: -2.04, wz:  0.00, wy: 0.00, fam: "openai", phase: 1.2 }, // Mid-left  (2)
+      { id: "B2", tier: 0, wx:  2.04, wz:  0.00, wy: 0.00, fam: "gemini", phase: 2.1 }, // Mid-right
+      { id: "B3", tier: 0, wx: -4.08, wz:  1.92, wy: 0.00, fam: "gemini", phase: 3.0 }, // Front-left (3)
+      { id: "B4", tier: 0, wx:  0.00, wz:  1.92, wy: 0.00, fam: "claude", phase: 3.9 }, // Front-center
+      { id: "B5", tier: 0, wx:  4.08, wz:  1.92, wy: 0.00, fam: "openai", phase: 4.8 }, // Front-right
+    ];
+    const mid = [
+      { id: "M0", tier: 1, wx:  0.00, wz: -1.04, wy: Y_MID, fam: "openai", phase: 0.9 }, // Back apex (1)
+      { id: "M1", tier: 1, wx: -1.82, wz:  0.94, wy: Y_MID, fam: "claude", phase: 2.3 }, // Front-left (2)
+      { id: "M2", tier: 1, wx:  1.82, wz:  0.94, wy: Y_MID, fam: "gemini", phase: 3.7 }, // Front-right
+    ];
+    const top = [
+      { id: "T0", tier: 2, wx:  0.00, wz:  0.00, wy: Y_TOP, fam: "gemini", phase: 0.0 }, // Pyramid apex (1)
+    ];
+    const all = [...base, ...mid, ...top];
+    all.forEach((c) => { c.prevFam = c.fam; c.swapStart = -10; });
+    return { base, mid, top, all, byId: new Map(all.map((c) => [c.id, c])) };
+  }
+
+  // Symmetric local triangular sector children for each Mid manager (zero crossing!)
+  const MID_SECTORS = {
+    M0: ["B0", "B1", "B2"], // Back sub-triangle
+    M1: ["B3", "B4", "B1"], // Front-left sub-triangle
+    M2: ["B5", "B4", "B2"], // Front-right sub-triangle
+  };
+
+  // ── Draw Physically Raytraced Rounded-Triangle Glass Deck + Dynamic Optical Caustics ──
   function drawGlassDeck(ctx, spec, cubesOnDeck, activeMap, liftMap, piercePoints, dark) {
     const { y, tier } = spec;
     const acc = dark ? TIER_ACCENT[tier].dark : TIER_ACCENT[tier].light;
@@ -278,7 +264,6 @@
       if (a > deckAct) deckAct = a;
     }
 
-    // 1. Soft studio ambient floor shadow beneath Base deck
     if (tier === 0) {
       ctx.save();
       ctx.filter = "blur(8px)";
@@ -288,35 +273,31 @@
       ctx.restore();
     }
 
-    // 2. Unified 2x Retina SDF Raytraced Optical Glass Deck Plate (zero Canvas2D wireframe!)
     const deckImg = dark ? deckImgs.dark[tier] : deckImgs.light[tier];
     if (deckImg && deckImg.complete && deckImg.naturalWidth > 0) {
       ctx.drawImage(deckImg, 0, 0, W, H);
     }
 
-    // 3. Live Optical Surface Interactions Clipped Cleanly Inside the Glass Top Surface
     ctx.save();
     tracePoly(ctx, topP);
     ctx.clip();
 
-    // Subtle tier ambient light breath across the glass plate when active
     if (deckAct > 0.01) {
-      ctx.fillStyle = rgba(acc, deckAct * (dark ? 0.045 : 0.032));
+      ctx.fillStyle = rgba(acc, deckAct * (dark ? 0.042 : 0.028));
       ctx.fillRect(0, 0, W, H);
     }
 
-    // Concentric optical refraction caustics where downward fiber-optic beams pierce THROUGH the glass
     if (piercePoints && piercePoints.length) {
       for (const pp of piercePoints) {
         if (pp.alpha <= 0.01) continue;
         const cPt = proj(pp.wx, y, pp.wz);
-        const rx = 9.5 * (pp.sc || 1);
-        const ry = rx * 0.50;
+        const rx = 9.0 * (pp.sc || 1);
+        const ry = rx * 0.48;
         ctx.save();
         ctx.translate(cPt.x, cPt.y);
         ctx.scale(1, ry / rx);
         const pg = ctx.createRadialGradient(0, 0, 0.4, 0, 0, rx * 1.45);
-        pg.addColorStop(0.00, rgba(mixRgb(pp.col, [255, 255, 255], 0.55), pp.alpha * (dark ? 0.58 : 0.42)));
+        pg.addColorStop(0.00, rgba(mixRgb(pp.col, [255, 255, 255], 0.55), pp.alpha * (dark ? 0.56 : 0.40)));
         pg.addColorStop(0.42, rgba(pp.col, pp.alpha * (dark ? 0.24 : 0.16)));
         pg.addColorStop(1.00, rgba(pp.col, 0));
         ctx.fillStyle = pg;
@@ -324,8 +305,8 @@
         ctx.arc(0, 0, rx * 1.45, 0, PI2);
         ctx.fill();
 
-        ctx.strokeStyle = rgba(mixRgb(pp.col, [255, 255, 255], 0.45), pp.alpha * (dark ? 0.44 : 0.28));
-        ctx.lineWidth = 0.7;
+        ctx.strokeStyle = rgba(mixRgb(pp.col, [255, 255, 255], 0.45), pp.alpha * (dark ? 0.42 : 0.26));
+        ctx.lineWidth = 0.68;
         ctx.beginPath();
         ctx.arc(0, 0, rx * 0.65, 0, PI2);
         ctx.stroke();
@@ -333,7 +314,6 @@
       }
     }
 
-    // Physical contact shadows & colored caustic pools directly beneath each cube
     for (const c of cubesOnDeck) {
       const act = activeMap.get(c.id) || 0;
       const lift = liftMap.get(c.id) || 0;
@@ -361,16 +341,14 @@
     ctx.restore();
   }
 
-  // ── Draw Dead-Center Crisp Official Vector Logo Inside Raytraced Front Crystal Window ──
+  // ── Draw Dead-Center Crisp Official Vector Logo Inside Front Crystal Window ──
   function drawEncasedLogo(ctx, fam, cProj, drawSz, cx, y0, y1, cz, r, alpha, scaleMult, dark) {
     const paths = getPaths();
     if (!paths || alpha <= 0.01) return;
 
-    // Exact screen centroid measured directly from raytracer front_flat mask (zero bevel clipping!)
     const mx = cProj.x + FRONT_WIN_CX * drawSz;
     const my = cProj.y + FRONT_WIN_CY * drawSz;
 
-    // Subtle true-3D perspective basis matching front face (+z) orientation at YAW = -18°, PITCH = 31°
     const zFace = cz + r;
     const pBL = proj(cx - r, y0, zFace);
     const pBR = proj(cx + r, y0, zFace);
@@ -382,7 +360,6 @@
     const vx = (pBL.x + pBR.x) * 0.5 - (pTL.x + pTR.x) * 0.5;
     const vy = (pBL.y + pBR.y) * 0.5 - (pTL.y + pTR.y) * 0.5;
 
-    // Normalize basis length to match the exact safe crystal window span (~64% of inner clear pane!)
     const uLen = Math.hypot(ux, uy) || 1;
     const vLen = Math.hypot(vx, vy) || 1;
     const targetPx = FRONT_WIN_SPAN * drawSz * 0.65 * (scaleMult || 1);
@@ -426,8 +403,8 @@
     ctx.restore();
   }
 
-  // ── Draw One Physically Raytraced Optical Glass Cube (Back Shell -> Logo -> Front Specular Shell) ──
-  function drawRaytracedCube(ctx, cube, active, lift, roofPulse, focusDim, tSec, dark) {
+  // ── Draw One Physically Raytraced Optical Glass Cube ───────────────────────
+  function drawRaytracedCube(ctx, cube, active, lift, roofPulse, tSec, dark) {
     const r = CUBE_R;
     const y0 = cube.wy + 0.015 + lift;
     const y1 = y0 + 2 * r;
@@ -442,7 +419,6 @@
     const hasAtlas = atlas && atlas.complete && atlas.naturalWidth > 0;
     const acc = dark ? TIER_ACCENT[cube.tier].dark : TIER_ACCENT[cube.tier].light;
 
-    // 1. Raytraced BACK Interior Optical Glass Shell
     if (hasAtlas) {
       ctx.save();
       if (active < 0.995) {
@@ -456,8 +432,7 @@
       ctx.restore();
     }
 
-    // 2. Dead-Center Native Vector Official Logo Inside Front Crystal Window
-    const logoAlpha = lerp(1.0 - focusDim * 0.14, 1.0, active);
+    const logoAlpha = lerp(0.88, 1.0, active);
     const logoScale = 1.0 + active * 0.05;
     const rawSw = (tSec - cube.swapStart) / 0.62;
     if (rawSw > 0 && rawSw < 1 && cube.prevFam !== cube.fam) {
@@ -468,7 +443,6 @@
       drawEncasedLogo(ctx, cube.fam, cProj, drawSz, cx, y0, y1, cz, r, logoAlpha, logoScale, dark);
     }
 
-    // 3. Raytraced FRONT Glossy Refractive Shell OVER the Logo
     if (hasAtlas) {
       ctx.save();
       if (active < 0.995) {
@@ -482,7 +456,6 @@
       ctx.restore();
     }
 
-    // 4. Delicate Top Roof Touchdown Ripple Ring when incoming light beam lands
     if (roofPulse > 0.005 && roofPulse < 0.995) {
       const rp = easeOutQuart(roofPulse);
       const rEnv = (1 - rp) * smoothstep(0.0, 0.14, roofPulse);
@@ -500,7 +473,7 @@
     }
   }
 
-  // ── Draw Razor-Fine Precision 3D Fiber-Optic Branching Beam ────────────────
+  // ── Draw Razor-Fine Asynchronous 3D Fiber-Optic Stream (Dispatch + Optional Return Ack) ──
   function bez3(p0, c1, c2, p3, t) {
     const u = 1 - t;
     const a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t;
@@ -511,14 +484,14 @@
     ];
   }
 
-  function draw3DBranchBeam(ctx, parentCube, childCube, liftC, travelProg, holdAlpha, shimmerT, dark) {
+  function drawAsyncBeam(ctx, parentCube, childCube, liftC, travelProg, holdAlpha, returnProg, dark) {
     if (travelProg <= 0.002 && holdAlpha <= 0.002) return;
 
     const p0 = [parentCube.wx, parentCube.wy - DECK_TH, parentCube.wz];
     const p3 = [childCube.wx, childCube.wy + 0.015 + liftC + CUBE_R * 2, childCube.wz];
     const dy = p0[1] - p3[1];
-    const c1 = [p0[0], p0[1] - dy * 0.48, p0[2]];
-    const c2 = [p3[0], p3[1] + dy * 0.48, p3[2]];
+    const c1 = [p0[0], p0[1] - dy * 0.46, p0[2]];
+    const c2 = [p3[0], p3[1] + dy * 0.46, p3[2]];
 
     const colFrom = dark ? TIER_ACCENT[parentCube.tier].dark : TIER_ACCENT[parentCube.tier].light;
     const colTo = dark ? TIER_ACCENT[childCube.tier].dark : TIER_ACCENT[childCube.tier].light;
@@ -541,20 +514,18 @@
     ctx.lineCap = "round";
     if (dark) ctx.globalCompositeOperation = "lighter";
 
-    // Airy soft optical glass bloom
     const haloG = ctx.createLinearGradient(startPt.x, startPt.y, endPt.x, endPt.y);
     haloG.addColorStop(0.00, rgba(colFrom, baseVis * (dark ? 0.07 : 0.035)));
     haloG.addColorStop(0.18, rgba(colFrom, baseVis * (dark ? 0.22 : 0.11)));
     haloG.addColorStop(0.84, rgba(endCol,  baseVis * (dark ? 0.25 : 0.13)));
     haloG.addColorStop(1.00, rgba(endCol,  baseVis * (dark ? 0.10 : 0.05)));
     ctx.strokeStyle = haloG;
-    ctx.lineWidth = 2.9;
+    ctx.lineWidth = 2.8;
     ctx.beginPath();
     ctx.moveTo(pts[0].x, pts[0].y);
     for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
     ctx.stroke();
 
-    // Precision fiber-optic core filament
     const coreG = ctx.createLinearGradient(startPt.x, startPt.y, endPt.x, endPt.y);
     coreG.addColorStop(0.00, rgba(colFrom, baseVis * (dark ? 0.38 : 0.32)));
     coreG.addColorStop(0.16, rgba(colFrom, baseVis * (dark ? 0.86 : 0.74)));
@@ -567,15 +538,15 @@
     for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
     ctx.stroke();
 
-    // Smooth Gaussian pinpoint light droplet
-    const drawComet = (prog, strength) => {
+    const drawPhoton = (prog, strength, upward) => {
       if (prog <= 0.01 || prog >= 0.995 || strength <= 0.01) return;
-      const h = easeInOutCubic(prog);
-      const t0 = Math.max(0, h - 0.38);
+      const hRaw = easeInOutCubic(prog);
+      const h = upward ? 1 - hRaw : hRaw;
+      const tTail = upward ? Math.min(1, h + 0.34) : Math.max(0, h - 0.38);
       const env = smoothstep(0.0, 0.10, prog) * smoothstep(1.0, 0.86, prog) * strength;
       const cPts = [];
       for (let i = 0; i <= 16; i++) {
-        const q = bez3(p0, c1, c2, p3, lerp(t0, h, i / 16));
+        const q = bez3(p0, c1, c2, p3, lerp(tTail, h, i / 16));
         cPts.push(proj(q[0], q[1], q[2]));
       }
       const cS = cPts[0], cE = cPts[cPts.length - 1];
@@ -586,13 +557,13 @@
       cg.addColorStop(0.60, rgba(mixRgb(cCol, [255, 255, 255], 0.55), env * 0.90));
       cg.addColorStop(1.0, `rgba(255,255,255,${(env * 0.98).toFixed(3)})`);
       ctx.strokeStyle = cg;
-      ctx.lineWidth = 1.5;
+      ctx.lineWidth = upward ? 1.25 : 1.5;
       ctx.beginPath();
       ctx.moveTo(cPts[0].x, cPts[0].y);
       for (let i = 1; i < cPts.length; i++) ctx.lineTo(cPts[i].x, cPts[i].y);
       ctx.stroke();
 
-      const beadR = 3.4;
+      const beadR = upward ? 2.8 : 3.4;
       const hiCol = mixRgb(cCol, [255, 255, 255], dark ? 0.55 : 0.44);
       const bg = ctx.createRadialGradient(cE.x, cE.y, 0, cE.x, cE.y, beadR);
       bg.addColorStop(0.00, `rgba(255,255,255,${(env * 0.96).toFixed(3)})`);
@@ -606,15 +577,16 @@
     };
 
     if (travelProg > 0.01 && travelProg < 0.995) {
-      drawComet(travelProg, 1.0);
-    } else if (holdAlpha > 0.05 && shimmerT > 0 && shimmerT < 1) {
-      drawComet(shimmerT, holdAlpha * 0.50);
+      drawPhoton(travelProg, 1.0, false);
+    } else if (holdAlpha > 0.05 && returnProg > 0.01 && returnProg < 0.995) {
+      // Subtle asynchronous upward report-back photon pulse as child completes work!
+      drawPhoton(returnProg, holdAlpha * 0.68, true);
     }
 
     ctx.restore();
   }
 
-  // ── Mount Interactive 60 FPS Unified Raytraced Optical Glass Mark (#hero-mark) ──
+  // ── Mount Genuine ASYNCHRONOUS Multi-Agent 1-3-6 Pyramid Mark (#hero-mark) ──
   function mountCanvas(canvas) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return { stop() {} };
@@ -636,40 +608,136 @@
     const baseSorted = sortDepth(base);
     const midSorted  = sortDepth(mid);
 
-    function swapInactive(tSec, activeIds, count) {
-      const pool = all.filter((c) => !activeIds.has(c.id));
-      for (let i = pool.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [pool[i], pool[j]] = [pool[j], pool[i]];
+    // Deterministic-smooth pseudo-random helper so async timings stay musical and organic
+    let seed = 1337;
+    function rand() {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    }
+    function randRange(a, b) {
+      return a + rand() * (b - a);
+    }
+
+    // ── Asynchronous Delegation Thread Scheduler ──
+    // Each thread represents one independent top -> mid -> {1..2 staggered base workers} task!
+    // Multiple threads overlap asynchronously at completely different lifecycle stages.
+    const threads = [];
+    const midOrder = ["M1", "M2", "M0"];
+    let midPickIdx = 0;
+    let nextDispatchTime = 0.0;
+    let nextSwapTime = 2.6;
+    let simTime = 0;
+
+    function isNodeBusy(id, t) {
+      for (const th of threads) {
+        if (th.midId === id && t < th.midEnd - 0.15) return true;
+        for (const ch of th.children) {
+          if (ch.baseId === id && t < ch.end - 0.15) return true;
+        }
       }
-      const chosen = pool.length ? pool.slice(0, count) : all.slice(0, 2);
-      chosen.forEach((cube, order) => {
-        const choices = FAMILIES.filter((f) => f !== cube.fam);
-        cube.prevFam = cube.fam;
-        cube.fam = choices[Math.floor(Math.random() * choices.length)];
-        cube.swapStart = tSec + order * 0.1;
+      return false;
+    }
+
+    function spawnAsyncThread(tStart, forcedMidId, forcedChildren) {
+      // Choose an idle middle manager (or cycle if all busy)
+      let midId = forcedMidId;
+      if (!midId) {
+        for (let k = 0; k < 3; k++) {
+          const cand = midOrder[(midPickIdx + k) % 3];
+          if (!isNodeBusy(cand, tStart)) {
+            midId = cand;
+            midPickIdx = (midPickIdx + k + 1) % 3;
+            break;
+          }
+        }
+        if (!midId) {
+          midId = midOrder[midPickIdx % 3];
+          midPickIdx = (midPickIdx + 1) % 3;
+        }
+      }
+
+      const d1 = randRange(0.68, 0.88);
+      const tMidArrive = tStart + d1;
+
+      // Pick 1 or 2 base workers from this mid manager's local triangular sector (staggered!)
+      const sector = MID_SECTORS[midId];
+      let chosenBases = forcedChildren;
+      if (!chosenBases) {
+        const free = sector.filter((bid) => !isNodeBusy(bid, tMidArrive));
+        const pool = free.length ? free : sector.slice();
+        // Usually 2 staggered workers (75%) or 1 focused worker (25%) for organic async rhythm
+        const want = rand() < 0.78 ? Math.min(2, pool.length) : 1;
+        // Shuffle copy slightly while favoring primary outer vertex
+        const shuffled = pool.slice();
+        if (shuffled.length > 1 && rand() < 0.45) {
+          [shuffled[0], shuffled[1]] = [shuffled[1], shuffled[0]];
+        }
+        chosenBases = shuffled.slice(0, want);
+      }
+
+      const children = [];
+      let latestChildEnd = tMidArrive + 1.2;
+      chosenBases.forEach((baseId, idx) => {
+        // Staggered asynchronous dispatch delay per child!
+        const launchDelay = idx === 0 ? randRange(0.20, 0.36) : randRange(0.72, 1.18);
+        const cStart = tMidArrive + launchDelay;
+        const d2 = randRange(0.70, 0.94);
+        const cArrive = cStart + d2;
+        const workDur = randRange(1.35, 2.25);
+        const returnDur = randRange(0.56, 0.72);
+        const cEnd = cArrive + workDur + returnDur;
+        if (cEnd > latestChildEnd) latestChildEnd = cEnd;
+        children.push({
+          baseId,
+          start: cStart,
+          d2,
+          arrive: cArrive,
+          workEnd: cArrive + workDur,
+          returnDur,
+          end: cEnd,
+        });
+      });
+
+      const midReturnDur = randRange(0.54, 0.70);
+      const midEnd = latestChildEnd + midReturnDur + 0.15;
+
+      threads.push({
+        midId,
+        start: tStart,
+        d1,
+        midArrive: tMidArrive,
+        midWorkEnd: latestChildEnd,
+        midReturnDur,
+        midEnd,
+        children,
       });
     }
 
-    const CYCLE = 4.9;
-    let waveCursor = 0;
-    let lastCycleIdx = 0;
-    let lastSwapCycle = -1;
-    let timeOffset = 0;
-    let simTime = 0;
+    // Pre-seed 2 overlapping asynchronous threads at t = 0 so the VERY FIRST FRAME is alive & async!
+    // Thread A (left sector M1 -> B3 already working, B4 mid-dispatch)
+    spawnAsyncThread(-2.15, "M1", ["B3", "B4"]);
+    // Thread B (right sector M2 -> T0->M2 beam actively descending, M2 about to fan out to B5 & B2!)
+    spawnAsyncThread(-0.55, "M2", ["B5", "B2"]);
+    // Next async dispatch to M0 (back apex sector) fires naturally at t ~ 1.35s!
+    midPickIdx = 2; // M0 next!
+    nextDispatchTime = 1.35;
+
+    function swapOneIdle(tSec, activeMap) {
+      const idle = all.filter((c) => (activeMap.get(c.id) || 0) < 0.08 && tSec - c.swapStart > 3.0);
+      if (!idle.length) return;
+      const cube = idle[Math.floor(rand() * idle.length)];
+      const choices = FAMILIES.filter((f) => f !== cube.fam);
+      cube.prevFam = cube.fam;
+      cube.fam = choices[Math.floor(rand() * choices.length)];
+      cube.swapStart = tSec;
+    }
 
     canvas.style.cursor = "pointer";
-    canvas.title = "Click for next delegation cascade";
+    canvas.title = "Click to dispatch a new asynchronous delegation thread";
     const onClick = () => {
-      waveCursor = (waveCursor + 1) % WAVE_SEQUENCE.length;
-      const w = WAVE_SEQUENCE[waveCursor];
-      const actIds = new Set(["T0"]);
-      w.seg1.forEach(([, to]) => actIds.add(to));
-      w.seg2.forEach(([, to]) => actIds.add(to));
-      swapInactive(simTime, actIds, 2);
-      const cyc = Math.floor((simTime + timeOffset) / CYCLE);
-      timeOffset = cyc * CYCLE - simTime + 0.05;
-      lastCycleIdx = cyc;
+      // Immediately launch a new async branch from T0 into the next middle manager!
+      spawnAsyncThread(simTime, null, null);
+      nextDispatchTime = simTime + randRange(1.55, 2.20);
     };
     canvas.addEventListener("click", onClick);
 
@@ -678,78 +746,117 @@
     let rafId = 0;
     let startTs = 0;
 
-    function renderFrame(rawSec) {
-      simTime = rawSec;
-      const tSec = rawSec + timeOffset;
+    function renderFrame(tSec) {
+      simTime = tSec;
       syncSize();
       const dark = isDarkMode();
 
-      const cycleIdx = Math.floor(tSec / CYCLE);
-      const phaseT = tSec - cycleIdx * CYCLE;
-
-      if (!rm && cycleIdx > lastCycleIdx) {
-        lastCycleIdx = cycleIdx;
-        waveCursor = (waveCursor + 1) % WAVE_SEQUENCE.length;
+      // Advance asynchronous scheduler (only when animating)
+      if (!rm) {
+        // Prune finished threads
+        for (let i = threads.length - 1; i >= 0; i--) {
+          if (tSec > threads[i].midEnd + 0.5) threads.splice(i, 1);
+        }
+        // Spawn new staggered async thread independently of existing threads!
+        if (tSec >= nextDispatchTime) {
+          spawnAsyncThread(tSec, null, null);
+          nextDispatchTime = tSec + randRange(1.45, 2.25);
+        }
       }
 
-      const wave = WAVE_SEQUENCE[waveCursor % WAVE_SEQUENCE.length];
-      const activeMidIds = new Set(wave.seg1.map(([, to]) => to));
-      const activeBaseIds = new Set(wave.seg2.map(([, to]) => to));
-      const allActiveIds = new Set(["T0", ...activeMidIds, ...activeBaseIds]);
-
-      if (!rm && phaseT > 4.35 && lastSwapCycle !== cycleIdx) {
-        lastSwapCycle = cycleIdx;
-        swapInactive(rawSec, allActiveIds, 2);
-      }
-
-      // Strictly sequential top-down multi-strand branching envelope
-      const actApex  = smoothstep(0.04, 0.50, phaseT) * smoothstep(4.30, 3.62, phaseT);
-      const ripApex  = clamp01((phaseT - 0.06) / 0.65);
-
-      const seg1Hold = smoothstep(1.26, 1.42, phaseT) * smoothstep(4.20, 3.62, phaseT);
-      const actMid   = smoothstep(1.28, 1.70, phaseT) * smoothstep(4.40, 3.74, phaseT);
-      const ripMid   = clamp01((phaseT - 1.30) / 0.68);
-
-      const seg2Hold = smoothstep(2.54, 2.70, phaseT) * smoothstep(4.36, 3.78, phaseT);
-      const actBase  = smoothstep(2.58, 3.00, phaseT) * smoothstep(4.54, 3.88, phaseT);
-      const ripBase  = clamp01((phaseT - 2.60) / 0.70);
-
-      const shimmer1 = clamp01((phaseT - 2.86) / 0.70);
-      const shimmer2 = clamp01((phaseT - 3.16) / 0.70);
-      const focusDim = smoothstep(0.14, 0.60, phaseT) * smoothstep(4.40, 3.90, phaseT);
-
+      // Accumulate independent activation, lift, touchdown ripples, beams, and deck pierces
       const activeMap = new Map();
-      const liftMap   = new Map();
       const pulseMap  = new Map();
-
-      activeMap.set("T0", actApex);
-      pulseMap.set("T0", ripApex);
-      activeMidIds.forEach((id) => { activeMap.set(id, actMid); pulseMap.set(id, ripMid); });
-      activeBaseIds.forEach((id) => { activeMap.set(id, actBase); pulseMap.set(id, ripBase); });
-
-      for (const cube of all) {
-        const act = activeMap.get(cube.id) || 0;
-        const breathe = rm ? 0 : Math.sin(rawSec * 1.08 + cube.phase) * 0.022;
-        liftMap.set(cube.id, easeOutCubic(act) * LIFT_MAX + breathe);
-      }
-
-      const seg1Vis = Math.max(smoothstep(0.46, 0.70, phaseT) * smoothstep(4.20, 3.62, phaseT), seg1Hold);
-      const seg2Vis = Math.max(smoothstep(1.74, 2.00, phaseT) * smoothstep(4.36, 3.78, phaseT), seg2Hold);
-      const topPierces = seg1Vis > 0.01 ? [{
-        wx: 0, wz: 0, alpha: seg1Vis,
-        col: dark ? TIER_ACCENT[2].dark : TIER_ACCENT[2].light,
-        sc: 1.0,
-      }] : [];
+      const seg1Beams = [];
+      const seg2Beams = [];
+      const topPierces = [];
       const midPierces = [];
-      if (seg2Vis > 0.01) {
-        activeMidIds.forEach((id) => {
-          const mc = byId.get(id);
+
+      const raiseMax = (map, key, val) => {
+        if (val > (map.get(key) || 0)) map.set(key, val);
+      };
+
+      for (const th of threads) {
+        if (tSec < th.start || tSec > th.midEnd + 0.35) continue;
+
+        // Apex T0 wakes briefly when dispatching & glows softly while any thread is active
+        const apexEnv = smoothstep(th.start - 0.10, th.start + 0.34, tSec) *
+                        smoothstep(th.midEnd + 0.10, th.midWorkEnd - 0.15, tSec);
+        raiseMax(activeMap, "T0", Math.max(apexEnv * 0.92, smoothstep(th.start, th.start + 0.25, tSec) * smoothstep(th.midArrive + 0.5, th.midArrive, tSec)));
+        if (tSec >= th.start && tSec < th.start + 0.62) {
+          raiseMax(pulseMap, "T0", (tSec - th.start) / 0.62);
+        }
+
+        // Top -> Mid edge (independent travel + hold + subtle return report-back!)
+        const p1 = clamp01((tSec - th.start) / th.d1);
+        const hold1 = smoothstep(th.midArrive - 0.08, th.midArrive + 0.14, tSec) *
+                      smoothstep(th.midEnd, th.midWorkEnd - 0.05, tSec);
+        const ret1 = tSec > th.midWorkEnd ? clamp01((tSec - th.midWorkEnd) / th.midReturnDur) : 0;
+
+        if (p1 > 0.004 || hold1 > 0.004) {
+          seg1Beams.push({ fromId: "T0", toId: th.midId, pProg: p1, hold: hold1, ret: ret1 });
+          const pierceA = Math.max(smoothstep(0.02, 0.24, p1) * smoothstep(th.midEnd, th.midWorkEnd, tSec), hold1);
+          if (pierceA > 0.01) {
+            topPierces.push({
+              wx: 0, wz: 0, alpha: pierceA * 0.85,
+              col: dark ? TIER_ACCENT[2].dark : TIER_ACCENT[2].light,
+              sc: 1.0,
+            });
+          }
+        }
+
+        // Mid node independent active envelope & arrival ripple
+        const midEnv = smoothstep(th.midArrive - 0.06, th.midArrive + 0.32, tSec) *
+                       smoothstep(th.midEnd + 0.05, th.midWorkEnd - 0.05, tSec);
+        raiseMax(activeMap, th.midId, midEnv);
+        if (tSec >= th.midArrive && tSec < th.midArrive + 0.65) {
+          raiseMax(pulseMap, th.midId, (tSec - th.midArrive) / 0.65);
+        }
+
+        // Staggered asynchronous Mid -> Base child delegations!
+        const mc = byId.get(th.midId);
+        let midPierceA = 0;
+        for (const ch of th.children) {
+          if (tSec < ch.start || tSec > ch.end + 0.25) continue;
+
+          const p2 = clamp01((tSec - ch.start) / ch.d2);
+          const hold2 = smoothstep(ch.arrive - 0.08, ch.arrive + 0.14, tSec) *
+                        smoothstep(ch.end, ch.workEnd - 0.05, tSec);
+          const ret2 = tSec > ch.workEnd ? clamp01((tSec - ch.workEnd) / ch.returnDur) : 0;
+
+          if (p2 > 0.004 || hold2 > 0.004) {
+            seg2Beams.push({ fromId: th.midId, toId: ch.baseId, pProg: p2, hold: hold2, ret: ret2 });
+            const pa = Math.max(smoothstep(0.02, 0.24, p2) * smoothstep(ch.end, ch.workEnd, tSec), hold2);
+            if (pa > midPierceA) midPierceA = pa;
+          }
+
+          const baseEnv = smoothstep(ch.arrive - 0.06, ch.arrive + 0.30, tSec) *
+                          smoothstep(ch.end + 0.04, ch.workEnd - 0.04, tSec);
+          raiseMax(activeMap, ch.baseId, baseEnv);
+          if (tSec >= ch.arrive && tSec < ch.arrive + 0.65) {
+            raiseMax(pulseMap, ch.baseId, (tSec - ch.arrive) / 0.65);
+          }
+        }
+        if (midPierceA > 0.01) {
           midPierces.push({
-            wx: mc.wx, wz: mc.wz, alpha: seg2Vis,
+            wx: mc.wx, wz: mc.wz, alpha: midPierceA * 0.88,
             col: dark ? TIER_ACCENT[1].dark : TIER_ACCENT[1].light,
             sc: 0.94,
           });
-        });
+        }
+      }
+
+      // Quietly swap one idle cube's LLM family asynchronously every ~2.4–3.4s
+      if (!rm && tSec >= nextSwapTime) {
+        swapOneIdle(tSec, activeMap);
+        nextSwapTime = tSec + randRange(2.3, 3.4);
+      }
+
+      const liftMap = new Map();
+      for (const cube of all) {
+        const act = activeMap.get(cube.id) || 0;
+        const breathe = rm ? 0 : Math.sin(tSec * 1.12 + cube.phase) * 0.020;
+        liftMap.set(cube.id, easeOutCubic(act) * LIFT_MAX + breathe);
       }
 
       ctx.save();
@@ -759,38 +866,34 @@
       // ══ EXACT 8-PASS TRUE 3D PAINTER'S ORDER (ZERO OVERLAP GUARANTEED) ══
       drawGlassDeck(ctx, DECK_SPECS[0], baseSorted, activeMap, liftMap, null, dark);
       for (const c of baseSorted) {
-        drawRaytracedCube(ctx, c, activeMap.get(c.id) || 0, liftMap.get(c.id) || 0, pulseMap.get(c.id) || 0, focusDim, rawSec, dark);
+        drawRaytracedCube(ctx, c, activeMap.get(c.id) || 0, liftMap.get(c.id) || 0, pulseMap.get(c.id) || 0, tSec, dark);
       }
 
-      wave.seg2.forEach(([fromId, toId], i) => {
-        const pC = byId.get(fromId), cC = byId.get(toId);
-        const pProg = clamp01((phaseT - (1.74 + i * 0.02)) / 0.86);
-        draw3DBranchBeam(ctx, pC, cC, liftMap.get(toId) || 0, pProg, seg2Hold, shimmer2, dark);
-      });
+      for (const b of seg2Beams) {
+        drawAsyncBeam(ctx, byId.get(b.fromId), byId.get(b.toId), liftMap.get(b.toId) || 0, b.pProg, b.hold, b.ret, dark);
+      }
 
       drawGlassDeck(ctx, DECK_SPECS[1], midSorted, activeMap, liftMap, midPierces, dark);
       for (const c of midSorted) {
-        drawRaytracedCube(ctx, c, activeMap.get(c.id) || 0, liftMap.get(c.id) || 0, pulseMap.get(c.id) || 0, focusDim, rawSec, dark);
+        drawRaytracedCube(ctx, c, activeMap.get(c.id) || 0, liftMap.get(c.id) || 0, pulseMap.get(c.id) || 0, tSec, dark);
       }
 
-      wave.seg1.forEach(([fromId, toId], i) => {
-        const pC = byId.get(fromId), cC = byId.get(toId);
-        const pProg = clamp01((phaseT - (0.48 + i * 0.025)) / 0.84);
-        draw3DBranchBeam(ctx, pC, cC, liftMap.get(toId) || 0, pProg, seg1Hold, shimmer1, dark);
-      });
+      for (const b of seg1Beams) {
+        drawAsyncBeam(ctx, byId.get(b.fromId), byId.get(b.toId), liftMap.get(b.toId) || 0, b.pProg, b.hold, b.ret, dark);
+      }
 
       drawGlassDeck(ctx, DECK_SPECS[2], top, activeMap, liftMap, topPierces, dark);
-      drawRaytracedCube(ctx, top[0], activeMap.get("T0") || 0, liftMap.get("T0") || 0, pulseMap.get("T0") || 0, focusDim, rawSec, dark);
+      drawRaytracedCube(ctx, top[0], activeMap.get("T0") || 0, liftMap.get("T0") || 0, pulseMap.get("T0") || 0, tSec, dark);
 
       ctx.restore();
     }
 
     ensureAssets(() => {
-      if (rm) renderFrame(3.05);
+      if (rm) renderFrame(0.35);
     });
 
     if (rm) {
-      renderFrame(3.05);
+      renderFrame(0.35);
       return { stop() { canvas.removeEventListener("click", onClick); } };
     }
 
@@ -801,7 +904,7 @@
     }
 
     function loop(ts) {
-      if (!startTs) startTs = ts - 250;
+      if (!startTs) startTs = ts;
       if (visible && !document.hidden) {
         renderFrame((ts - startTs) / 1000);
       }
@@ -818,7 +921,7 @@
     };
   }
 
-  // ── Matching Wide Landscape 1 -> 3 -> 6 Glass-Deck & Cube Brand Mark (#brand-mark) ──
+  // ── Matching True Triangular Pyramid 1-3-6 Brand Mark (#brand-mark) ────────
   function mountMiniSvg(svg) {
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     svg.setAttribute("viewBox", "0 0 42 32");
@@ -840,25 +943,24 @@
       el("rect", { x, y, width: w, height: h, fill: frontFill }, g);
       el("polygon", {
         points: `${x},${y} ${x + d},${y - d * 0.55} ${x + w + d},${y - d * 0.55} ${x + w + d},${y + h - d * 0.55} ${x + w},${y + h} ${x},${y + h}`,
-        fill: "none", stroke, "stroke-width": "0.6", "stroke-linejoin": "round",
+        fill: "none", stroke, "stroke-width": "0.58", "stroke-linejoin": "round",
       }, g);
     };
 
-    // Base 3-column wide glass deck
-    drawDeck("2.5,26.6 10.5,22.4 39.5,25.4 31.5,29.8", "rgba(52,168,83,0.10)", "rgba(44,150,85,0.42)");
-    drawCube(7.0,  22.2, 4.4, 4.2, 1.9, "#f1fbf5", "#5ec484", "#ffffff", "rgba(36,134,65,0.56)");
-    drawCube(17.8, 23.2, 4.4, 4.2, 1.9, "#f1fbf5", "#5ec484", "#ffffff", "rgba(36,134,65,0.56)");
-    drawCube(28.6, 24.2, 4.4, 4.2, 1.9, "#f1fbf5", "#5ec484", "#ffffff", "rgba(36,134,65,0.56)");
+    // Base triangular glass deck + 1-2-3 front-prominent cubes
+    drawDeck("22.5,21.4 2.5,27.2 39.2,29.6", "rgba(52,168,83,0.10)", "rgba(44,150,85,0.44)");
+    drawCube(7.2,  22.8, 4.1, 3.9, 1.7, "#f1fbf5", "#5ec484", "#ffffff", "rgba(36,134,65,0.56)");
+    drawCube(18.6, 23.6, 4.1, 3.9, 1.7, "#f1fbf5", "#5ec484", "#ffffff", "rgba(36,134,65,0.56)");
+    drawCube(30.0, 24.4, 4.1, 3.9, 1.7, "#f1fbf5", "#5ec484", "#ffffff", "rgba(36,134,65,0.56)");
 
-    // Mid 3x1 glass bridge
-    drawDeck("6.0,17.2 11.5,14.6 36.2,17.0 30.8,19.8", "rgba(234,67,53,0.10)", "rgba(220,74,58,0.42)");
-    drawCube(9.5,  12.8, 4.3, 4.1, 1.9, "#fef4f2", "#ee7b6e", "#ffffff", "rgba(196,48,37,0.56)");
-    drawCube(18.6, 13.7, 4.3, 4.1, 1.9, "#fef4f2", "#ee7b6e", "#ffffff", "rgba(196,48,37,0.56)");
-    drawCube(27.7, 14.6, 4.3, 4.1, 1.9, "#fef4f2", "#ee7b6e", "#ffffff", "rgba(196,48,37,0.56)");
+    // Mid triangular glass deck + 1+2 cubes
+    drawDeck("22.0,13.6 8.2,17.8 34.4,19.4", "rgba(234,67,53,0.10)", "rgba(220,74,58,0.44)");
+    drawCube(12.2, 13.4, 4.1, 3.9, 1.7, "#fef4f2", "#ee7b6e", "#ffffff", "rgba(196,48,37,0.56)");
+    drawCube(24.8, 14.2, 4.1, 3.9, 1.7, "#fef4f2", "#ee7b6e", "#ffffff", "rgba(196,48,37,0.56)");
 
-    // Top 1x1 glass deck & Apex cube
-    drawDeck("15.4,8.6 19.6,6.8 26.8,7.6 22.6,9.5", "rgba(66,133,244,0.12)", "rgba(59,118,232,0.46)");
-    drawCube(18.0, 3.6, 4.8, 4.6, 2.1, "#f2f7ff", "#6da4fb", "#ffffff", "rgba(40,96,204,0.58)");
+    // Top triangular glass deck + Apex cube
+    drawDeck("21.4,6.4 15.8,8.8 26.6,9.5", "rgba(66,133,244,0.12)", "rgba(59,118,232,0.48)");
+    drawCube(18.4, 3.4, 4.6, 4.4, 1.9, "#f2f7ff", "#6da4fb", "#ffffff", "rgba(40,96,204,0.58)");
 
     return { stop() {} };
   }

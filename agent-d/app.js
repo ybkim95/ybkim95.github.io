@@ -1309,10 +1309,11 @@
 
     // High-contrast, distinct hues so no two providers or tiers blend together
     const UNI_SERIES = [
-      { key: "claude_sonnet_55", label: "Claude Sonnet 5.5 (API)", short: "Sonnet 5.5",   col: "var(--amber)",  dash: "",    dx: -12, emph: true  },
-      { key: "claude_haiku_55",  label: "Claude Haiku 5.5 (API)",  short: "Haiku 5.5",    col: "#e07a5f",       dash: "4 3", dx: -4,  emph: true  },
-      { key: "gpt_54_mini",      label: "GPT-5.4-mini (API)",      short: "GPT-5.4-mini", col: "#148f85",       dash: "5 3", dx: 4,   emph: true  },
-      { key: "gpt_54",           label: "GPT-5.4 (API)",           short: "GPT-5.4",      col: "var(--green)",  dash: "",    dx: 12,  emph: true  },
+      { key: "claude_sonnet_55", label: "Claude Sonnet 5.5 (API)", short: "Sonnet 5.5",      col: "var(--amber)",  dash: "",    dx: -14, emph: true  },
+      { key: "claude_haiku_55",  label: "Claude Haiku 5.5 (API)",  short: "Haiku 5.5",       col: "#e07a5f",       dash: "4 3", dx: -7,  emph: true  },
+      { key: "gemini_4_helium",  label: "Gemini 4 Helium (API)",   short: "Gemini 4 Helium", col: "var(--blue)",   dash: "",    dx: 0,   emph: true  },
+      { key: "gpt_54_mini",      label: "GPT-5.4-mini (API)",      short: "GPT-5.4-mini",    col: "#148f85",       dash: "5 3", dx: 7,   emph: true  },
+      { key: "gpt_54",           label: "GPT-5.4 (API)",           short: "GPT-5.4",         col: "var(--green)",  dash: "",    dx: 14,  emph: true  },
     ];
 
     const ADV_SERIES = [
@@ -1325,11 +1326,11 @@
     ];
 
     const NAT_SERIES = [
-      { key: "sonnet_homog",     label: "Claude Sonnet 5.5 (self)",  short: "Sonnet (self)",     col: "var(--amber)",  dash: "",    dx: -14, emph: true  },
-      { key: "gpt54mini_homog",  label: "GPT-5.4-mini (self)",       short: "GPT-5.4-mini (self)",col: "#148f85",      dash: "",    dx: -7,  emph: true  },
-      { key: "codex_gpt6_live",  label: "GPT-6-Astra → Haiku 5.5",   short: "GPT-6 → Haiku",     col: "var(--green)",  dash: "5 3", dx: 0,   emph: false },
-      { key: "agy_gemini4_live", label: "Gemini 4 → Haiku 5.5",      short: "Gemini 4 → Haiku",  col: "var(--blue)",   dash: "5 3", dx: 7,   emph: false },
-      { key: "haiku_homog",      label: "Claude Haiku 5.5 (self)",   short: "Haiku (self)",      col: "var(--red)",    dash: "",    dx: 14,  emph: true  },
+      { key: "gemini4helium_homog", label: "Gemini 4 Helium (self)",    short: "Gemini 4 Helium",   col: "var(--blue)",   dash: "",    dx: -15, emph: true  },
+      { key: "sonnet_homog",        label: "Claude Sonnet 5.5 (self)",  short: "Sonnet (self)",     col: "var(--amber)",  dash: "",    dx: -8,  emph: true  },
+      { key: "gpt54mini_homog",     label: "GPT-5.4-mini (self)",       short: "GPT-5.4-mini (self)",col: "#148f85",      dash: "",    dx: -1,  emph: true  },
+      { key: "codex_gpt6_live",     label: "GPT-6-Astra → Haiku 5.5",   short: "GPT-6 → Haiku",     col: "var(--green)",  dash: "5 3", dx: 7,   emph: false },
+      { key: "haiku_homog",         label: "Claude Haiku 5.5 (self)",   short: "Haiku (self)",      col: "var(--red)",    dash: "",    dx: 14,  emph: true  },
     ];
 
     function draw(mode) {
@@ -1369,14 +1370,14 @@
       }
       if (capEl) {
         if (isUni) {
-          const nEps = depthData.total_unified_oversight_episodes || 384;
-          capEl.textContent = `Zero scaffold confound: all four models evaluated inside one identical API harness across 8 repositories x 3 seeds (${nEps} runs; 95% Wilson intervals). Pooled pass rate drops from 32.3% at d = 1 to 4.2% at d = 2, 1.0% at d = 3, and 7.3% at d = 4 (Fisher p = 1.9e-5), showing that raw frontier models collapse without CLI scaffolding.`;
+          const nEps = depthData.total_unified_oversight_episodes || 480;
+          capEl.textContent = `Zero scaffold confound: five models across Anthropic, OpenAI, and Google evaluated inside one identical API harness across 8 repositories x 3 seeds (${nEps} runs; 95% Wilson intervals). Pooled pass rate drops from 35.8% at d = 1 to 3.3% at d = 2, 0.8% at d = 3, and 5.8% at d = 4 (Fisher p = 7.3e-9).`;
         } else if (isAdv) {
           const nEps = depthData.total_adv_depth_episodes || 192;
           capEl.textContent = `Native CLI harnesses (Claude Code, Codex CLI, Antigravity) across 8 repositories per depth (${nEps} runs; 95% Wilson intervals). Comparing against Unified API isolates how strongly CLI scaffolding props up deep oversight.`;
         } else if (isNat) {
-          const nEps = depthData.total_natural_episodes || 232;
-          capEl.textContent = `Real LLM trees with zero scripted agents and zero injected faults (${nEps} runs; 95% Wilson intervals). Self managed hierarchies peak at d = 0 to 1 and degrade across both Anthropic (Sonnet 100% to 50%, Haiku 87.5% to 12.5%) and OpenAI (GPT-5.4-mini 87.5% at d = 1 to 50% at d = 4).`;
+          const nEps = depthData.total_natural_episodes || 272;
+          capEl.textContent = `Real LLM trees with zero scripted agents and zero injected faults (${nEps} runs; 95% Wilson intervals). Gemini 4 Helium holds 87.5% at d = 4 with 5x fewer tokens than Claude Sonnet 5.5 (50% at d = 4), proving cooperative delegation and adversarial oversight are orthogonal.`;
         } else {
           capEl.textContent = "Mean total tokens across real LLM hierarchies from d = 1 to d = 4 (log scale; ±1 SD whiskers). Adding layers drives mean token usage up 10x to 25x across both providers.";
         }

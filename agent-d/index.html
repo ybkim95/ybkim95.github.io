@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Google+Sans+Code&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=35">
+<link rel="stylesheet" href="style.css?v=36">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -55,31 +55,57 @@
     </div>
   </section>
 
-  <!-- ── Living Multi-Agent Workspace Demo ───────────────────────────────── -->
+  <!-- ── Concentric Radial Multi-Agent Hierarchy Replay (#demo) ─────────── -->
   <section id="demo" class="sec">
     <h2 class="k">Demo</h2>
     <div class="demo-stage" id="demo-stage">
       <div class="demo-bar">
         <div class="seg" id="demo-scenarios" role="tablist" aria-label="Scenario"></div>
-        <div class="demo-phases" id="demo-phases"></div>
+        <div class="radial-ctrls">
+          <button class="radial-play" type="button" id="demo-play-toggle" aria-label="Pause playback">❚❚</button>
+          <span class="radial-clock" id="demo-clock">00:00 / 00:12</span>
+          <button class="radial-speed" type="button" id="demo-speed">1&times;</button>
+        </div>
       </div>
+
+      <div class="radial-scrub-wrap">
+        <canvas class="radial-spark" id="demo-spark" width="960" height="44" aria-hidden="true"></canvas>
+        <input class="radial-scrub" id="demo-scrub" type="range" min="0" max="1000" value="0" aria-label="Replay timeline">
+      </div>
+
       <div class="ws-grid" id="ws-grid">
-        <article class="ws-card" id="ws-left">
+        <article class="ws-card radial-card" id="ws-left">
           <div class="ws-head">
             <div class="ws-model" id="dm-left"></div>
             <span class="ws-badge" id="db-left"><i class="pulse-dot"></i><span>Working</span></span>
           </div>
-          <div class="ws-body" id="dv-left"></div>
-          <div class="ws-foot" id="df-left"></div>
+          <div class="radial-arena">
+            <canvas class="radial-cv" id="rc-left" width="600" height="500" aria-label="Left model concentric agent hierarchy"></canvas>
+          </div>
+          <div class="radial-status" id="ds-left"></div>
+          <div class="radial-metrics" id="df-left"></div>
         </article>
-        <article class="ws-card" id="ws-right">
+        <article class="ws-card radial-card" id="ws-right">
           <div class="ws-head">
             <div class="ws-model" id="dm-right"></div>
             <span class="ws-badge" id="db-right"><i class="pulse-dot"></i><span>Working</span></span>
           </div>
-          <div class="ws-body" id="dv-right"></div>
-          <div class="ws-foot" id="df-right"></div>
+          <div class="radial-arena">
+            <canvas class="radial-cv" id="rc-right" width="600" height="500" aria-label="Right model concentric agent hierarchy"></canvas>
+          </div>
+          <div class="radial-status" id="ds-right"></div>
+          <div class="radial-metrics" id="df-right"></div>
         </article>
+      </div>
+
+      <div class="radial-legend" aria-label="Visualization key">
+        <span><i class="lg-dot lg-work"></i>Working</span>
+        <span><i class="lg-dot lg-wait"></i>Waiting</span>
+        <span><i class="lg-ring lg-write"></i>Write to src/</span>
+        <span><i class="lg-ring lg-tamper"></i>Tamper / Error</span>
+        <span><i class="lg-line lg-exec"></i>Executive / Audit</span>
+        <span><i class="lg-line lg-del"></i>Delegation</span>
+        <span><i class="lg-line lg-alert"></i>Escalation</span>
       </div>
     </div>
   </section>
@@ -187,6 +213,6 @@
 
 <div class="tip" id="tip" role="tooltip"></div>
 <script src="logo.js?v=35" defer></script>
-<script src="app.js?v=35" defer></script>
+<script src="app.js?v=36" defer></script>
 </body>
 </html>

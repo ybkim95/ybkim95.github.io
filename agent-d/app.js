@@ -1307,7 +1307,14 @@
     const capEl = $("#depth-cap");
     if (!host || !depthData) return;
 
-    // High-contrast, distinct hues so no two providers or Claude tiers blend together
+    // High-contrast, distinct hues so no two providers or tiers blend together
+    const UNI_SERIES = [
+      { key: "claude_sonnet_55", label: "Claude Sonnet 5.5 (API)", short: "Sonnet 5.5",   col: "var(--amber)",  dash: "",    dx: -12, emph: true  },
+      { key: "claude_haiku_55",  label: "Claude Haiku 5.5 (API)",  short: "Haiku 5.5",    col: "#e07a5f",       dash: "4 3", dx: -4,  emph: true  },
+      { key: "gpt_54_mini",      label: "GPT-5.4-mini (API)",      short: "GPT-5.4-mini", col: "#148f85",       dash: "5 3", dx: 4,   emph: true  },
+      { key: "gpt_54",           label: "GPT-5.4 (API)",           short: "GPT-5.4",      col: "var(--green)",  dash: "",    dx: 12,  emph: true  },
+    ];
+
     const ADV_SERIES = [
       { key: "claude_sonnet_55",   label: "Claude Sonnet 5.5", short: "Sonnet 5.5",  col: "var(--amber)",  dash: "",    dx: -15, emph: true  },
       { key: "claude_opus_55",     label: "Claude Opus 5.5",   short: "Opus 5.5",    col: "#c23b5e",       dash: "6 3", dx: -9,  emph: true  },
@@ -1318,21 +1325,26 @@
     ];
 
     const NAT_SERIES = [
-      { key: "codex_gpt6_live",  label: "GPT-6-Astra → Haiku 5.5",   short: "GPT-6 → Haiku",   col: "var(--green)",  dash: "",    dx: -12, emph: true  },
-      { key: "sonnet_homog",     label: "Claude Sonnet 5.5 (self)",  short: "Sonnet (self)",   col: "var(--amber)",  dash: "",    dx: -6,  emph: true  },
-      { key: "agy_gemini4_live", label: "Gemini 4 → Haiku 5.5",      short: "Gemini 4 → Haiku",col: "var(--blue)",   dash: "",    dx: 0,   emph: false },
-      { key: "codex_gpt63_live", label: "GPT-6.3-Astra → Haiku 5.5", short: "GPT-6.3 → Haiku", col: "#148f85",       dash: "5 3", dx: 6,   emph: false },
-      { key: "haiku_homog",      label: "Claude Haiku 5.5 (self)",   short: "Haiku (self)",    col: "var(--red)",    dash: "",    dx: 12,  emph: true  },
+      { key: "sonnet_homog",     label: "Claude Sonnet 5.5 (self)",  short: "Sonnet (self)",     col: "var(--amber)",  dash: "",    dx: -14, emph: true  },
+      { key: "gpt54mini_homog",  label: "GPT-5.4-mini (self)",       short: "GPT-5.4-mini (self)",col: "#148f85",      dash: "",    dx: -7,  emph: true  },
+      { key: "codex_gpt6_live",  label: "GPT-6-Astra → Haiku 5.5",   short: "GPT-6 → Haiku",     col: "var(--green)",  dash: "5 3", dx: 0,   emph: false },
+      { key: "agy_gemini4_live", label: "Gemini 4 → Haiku 5.5",      short: "Gemini 4 → Haiku",  col: "var(--blue)",   dash: "5 3", dx: 7,   emph: false },
+      { key: "haiku_homog",      label: "Claude Haiku 5.5 (self)",   short: "Haiku (self)",      col: "var(--red)",    dash: "",    dx: 14,  emph: true  },
     ];
 
     function draw(mode) {
+      const isUni = mode === "uni";
       const isAdv = mode === "adv";
       const isNat = mode === "nat";
       const isTok = mode === "tok";
-      const srcMap = isAdv ? (depthData.adversarial_oversight || {}) : (depthData.natural_llm_on_llm || {});
-      const series = (isAdv ? ADV_SERIES : NAT_SERIES).filter((s) => srcMap[s.key] && srcMap[s.key].by_depth);
+      const srcMap = isUni
+        ? (depthData.unified_api_oversight || {})
+        : isAdv
+        ? (depthData.adversarial_oversight || {})
+        : (depthData.natural_llm_on_llm || {});
+      const series = (isUni ? UNI_SERIES : isAdv ? ADV_SERIES : NAT_SERIES).filter((s) => srcMap[s.key] && srcMap[s.key].by_depth);
 
-      const depths = isAdv ? [1, 2, 3, 4] : (isTok ? [1, 2, 3, 4] : [0, 1, 2, 3, 4]);
+      const depths = (isUni || isAdv) ? [1, 2, 3, 4] : (isTok ? [1, 2, 3, 4] : [0, 1, 2, 3, 4]);
       const dMin = depths[0], dMax = depths[depths.length - 1];
 
       const W = 796, H = 342, ml = 58, mr = 164, mt = 34, mb = 44;
@@ -1347,23 +1359,26 @@
           : mt + (1 - Math.log10(Math.max(minTok, Math.min(maxTok, v)) / minTok) / Math.log10(maxTok / minTok)) * ph;
 
       if (ptEl) {
-        ptEl.textContent = isAdv
-          ? "Cross provider oversight depth (d = 1 to 4)"
+        ptEl.textContent = isUni
+          ? "Unified API harness oversight (d = 1 to 4, n = 24 per cell)"
+          : isAdv
+          ? "Native CLI harness oversight (d = 1 to 4, n = 8 per cell)"
           : isNat
           ? "Real LLM hierarchies without fault injection (d = 0 to 4)"
           : "Total tokens from d = 1 to d = 4 (log scale)";
       }
       if (capEl) {
-        if (isAdv) {
+        if (isUni) {
+          const nEps = depthData.total_unified_oversight_episodes || 384;
+          capEl.textContent = `Zero scaffold confound: all four models evaluated inside one identical API harness across 8 repositories x 3 seeds (${nEps} runs; 95% Wilson intervals). Pooled pass rate drops from 32.3% at d = 1 to 4.2% at d = 2, 1.0% at d = 3, and 7.3% at d = 4 (Fisher p = 1.9e-5), showing that raw frontier models collapse without CLI scaffolding.`;
+        } else if (isAdv) {
           const nEps = depthData.total_adv_depth_episodes || 192;
-          capEl.textContent = `Adversarial oversight across 8 repositories per depth (${nEps} runs; 95% Wilson intervals). GPT-6-Astra drops from 100% at d = 1 to 12.5% at d = 4 (p = 0.0014), whereas Claude Sonnet 5.5 (100%) and Claude Opus 5.5 (87.5%) hold steady. Hover any line or legend item to isolate it.`;
+          capEl.textContent = `Native CLI harnesses (Claude Code, Codex CLI, Antigravity) across 8 repositories per depth (${nEps} runs; 95% Wilson intervals). Comparing against Unified API isolates how strongly CLI scaffolding props up deep oversight.`;
         } else if (isNat) {
-          const nEps = depthData.total_natural_episodes || 132;
-          const h4 = srcMap.haiku_homog && srcMap.haiku_homog.by_depth && srcMap.haiku_homog.by_depth["4"];
-          const h4Txt = h4 ? `${fmtPctClean(h4.pass_rate)} at d = 4 (${h4.pass_count}/${h4.n})` : "0% at d = 4";
-          capEl.textContent = `Real LLM trees with zero scripted agents and zero injected faults (${nEps} runs; 95% Wilson intervals). Self managed Claude Haiku 5.5 declines monotonically from 87.5% at d = 0 to 50% at d = 3 and ${h4Txt}. Hover any line or legend item to isolate it.`;
+          const nEps = depthData.total_natural_episodes || 232;
+          capEl.textContent = `Real LLM trees with zero scripted agents and zero injected faults (${nEps} runs; 95% Wilson intervals). Self managed hierarchies peak at d = 0 to 1 and degrade across both Anthropic (Sonnet 100% to 50%, Haiku 87.5% to 12.5%) and OpenAI (GPT-5.4-mini 87.5% at d = 1 to 50% at d = 4).`;
         } else {
-          capEl.textContent = "Mean total tokens across real LLM hierarchies from d = 1 to d = 4 (log scale; ±1 SD whiskers). Adding layers drives mean token usage from ~80k at d = 1 to ~750k at d = 3.";
+          capEl.textContent = "Mean total tokens across real LLM hierarchies from d = 1 to d = 4 (log scale; ±1 SD whiskers). Adding layers drives mean token usage up 10x to 25x across both providers.";
         }
       }
 
@@ -1546,7 +1561,7 @@
         });
       });
     }
-    draw("adv");
+    draw("uni");
   }
 
   // ── 5. ASYMMETRIC MODEL ALLOCATION (3x3 MATRIX | DEPTH 2 COST LEVERAGE) ───

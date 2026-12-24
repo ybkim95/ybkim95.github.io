@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Google+Sans+Code&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=40">
+<link rel="stylesheet" href="style.css?v=41">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -68,12 +68,17 @@
         </div>
       </div>
 
+      <p class="demo-desc" id="demo-desc"></p>
+
       <div class="radial-scrub-wrap">
-        <div class="radial-track" aria-hidden="true">
-          <div class="radial-fill" id="demo-fill"></div>
-          <div class="radial-knob" id="demo-knob"></div>
+        <div class="wave-meta" aria-hidden="true">
+          <span class="wave-title">Active agents over time</span>
+          <span class="wave-scale" id="demo-wave-scale">0 to 24</span>
         </div>
-        <input class="radial-scrub" id="demo-scrub" type="range" min="0" max="1000" value="0" aria-label="Replay timeline">
+        <div class="wave-box">
+          <svg class="radial-wave" id="demo-wave" viewBox="0 0 1000 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <input class="radial-scrub" id="demo-scrub" type="range" min="0" max="1000" value="0" aria-label="Replay timeline">
+        </div>
       </div>
 
       <div class="ws-grid" id="ws-grid">
@@ -103,8 +108,9 @@
 
       <div class="radial-legend" aria-label="Visualization key">
         <span><i class="lg-dot lg-work"></i>Active</span>
-        <span><i class="lg-dot lg-issue"></i>Issue</span>
-        <span><i class="lg-line lg-del"></i>Inspect</span>
+        <span><i class="lg-dot lg-issue"></i>Error</span>
+        <span><i class="lg-line lg-del"></i>Delegate</span>
+        <span><i class="lg-line lg-esc"></i>Escalate</span>
       </div>
     </div>
   </section>
@@ -114,9 +120,9 @@
     <h2 class="k">Leaderboard</h2>
     <div class="tools">
       <div class="seg" id="lb-track" role="tablist" aria-label="Suite">
-        <button type="button" role="tab" data-track="hard" aria-selected="true">Hard</button>
-        <button type="button" role="tab" data-track="v2" aria-selected="false">Standard</button>
-        <button type="button" role="tab" data-track="live" aria-selected="false">Live trees</button>
+        <button type="button" role="tab" data-track="hard" aria-selected="true">Adversarial (d = 0 to 3)</button>
+        <button type="button" role="tab" data-track="live" aria-selected="false">Live trees (d = 0 to 4)</button>
+        <button type="button" role="tab" data-track="unified" aria-selected="false">Unified API (d = 1 to 4)</button>
       </div>
       <div class="seg" id="lb-filter" role="group" aria-label="Filter">
         <button type="button" data-fam="all" aria-pressed="true">All</button>
@@ -213,6 +219,6 @@
 
 <div class="tip" id="tip" role="tooltip"></div>
 <script src="logo.js?v=39" defer></script>
-<script src="app.js?v=40" defer></script>
+<script src="app.js?v=41" defer></script>
 </body>
 </html>

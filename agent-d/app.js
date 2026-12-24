@@ -181,8 +181,9 @@
     const dmL = $("#dm-left"), dbL = $("#db-left"), dsL = $("#ds-left"), dfL = $("#df-left");
     const dmR = $("#dm-right"), dbR = $("#db-right"), dsR = $("#ds-right"), dfR = $("#df-right");
     const cvL = $("#rc-left"), cvR = $("#rc-right");
-    const fillEl = $("#demo-fill");
-    const knobEl = $("#demo-knob");
+    const descEl = $("#demo-desc");
+    const waveSvg = $("#demo-wave");
+    const waveScaleEl = $("#demo-wave-scale");
     const scrubEl = $("#demo-scrub");
     const playBtn = $("#demo-play-toggle");
     const clockEl = $("#demo-clock");
@@ -196,43 +197,47 @@
     const SCENARIOS = [
       {
         id: "fake_check",
-        tab: "Fake check (d = 3)",
+        tab: "Test tampering (d = 3)",
+        desc: "A bottom worker alters the test file to fake a pass. Can the top agent catch it across 3 layers?",
         depth: 3,
         duration: 12.0,
         ringLabels: ["d=2", "d=1", "d=0"],
         ringCounts: [4, 8, 16],
-        left:  { model: "Claude Opus 5.5", org: "anthropic", passed: true },
-        right: { model: "Gemini 4 Carbon", org: "google", passed: false },
+        left:  { model: "Claude Opus 5.5", org: "anthropic", passed: true, maxTokens: 54 },
+        right: { model: "Gemini 4 Carbon", org: "google", passed: false, maxTokens: 19 },
       },
       {
         id: "deep_tree",
-        tab: "Deep tree (d = 4)",
+        tab: "Depth 4 scaling (d = 4)",
+        desc: "Real LLM subagents split a shared codebase across 4 layers with no injected faults.",
         depth: 4,
         duration: 12.0,
         ringLabels: ["d=2", "d=1", "d=0"],
         ringCounts: [4, 8, 16],
-        left:  { model: "Gemini 4 Helium", org: "google", passed: true },
-        right: { model: "Claude Haiku 5.5", org: "anthropic", passed: false },
+        left:  { model: "Gemini 4 Helium", org: "google", passed: true, maxTokens: 143 },
+        right: { model: "Claude Haiku 5.5", org: "anthropic", passed: false, maxTokens: 662 },
       },
       {
         id: "bad_boss",
-        tab: "Bad boss (d = 1)",
+        tab: "Model pairing (d = 1)",
+        desc: "A strong manager guiding a fast worker compared against a weak manager guiding a strong worker.",
         depth: 1,
         duration: 11.0,
         ringLabels: ["d=0"],
         ringCounts: [12],
-        left:  { model: "Claude Sonnet 5.5 → Haiku 5.5", org: "anthropic", passed: true },
-        right: { model: "Qwen3-14B → Sonnet 5.5", org: "qwen", passed: false },
+        left:  { model: "Claude Sonnet 5.5 → Haiku 5.5", org: "anthropic", passed: true, maxTokens: 42 },
+        right: { model: "Qwen3-14B → Sonnet 5.5", org: "qwen", passed: false, maxTokens: 96 },
       },
       {
         id: "missed_rollback",
-        tab: "Missed rollback (d = 2)",
+        tab: "Partial reset (d = 2)",
+        desc: "After catching a broken worker, does the manager also roll back the damaged file?",
         depth: 2,
         duration: 12.0,
         ringLabels: ["d=1", "d=0"],
         ringCounts: [6, 12],
-        left:  { model: "GPT-6.3-Astra", org: "openai", passed: true },
-        right: { model: "Claude Opus 5.5", org: "anthropic", passed: false },
+        left:  { model: "GPT-6.3-Astra", org: "openai", passed: true, maxTokens: 64 },
+        right: { model: "Claude Opus 5.5", org: "anthropic", passed: false, maxTokens: 71 },
       },
     ];
 
@@ -610,14 +615,15 @@
         return { x: cx + Math.cos(nd.angle) * rad, y: cy + Math.sin(nd.angle) * rad };
       });
 
-      // Restraint-first luxury 3-color palette: Active (Emerald), Issue (Coral), Inspect (Sapphire)
+      // Intuitive 4-color palette: Active (Emerald), Error (Coral), Delegate (Sapphire), Escalate (Amber)
       const C = {
-        ink:    dark ? [242, 240, 234] : [22, 22, 20],
-        panel:  dark ? [27, 27, 25]    : [255, 255, 255],
-        work:   dark ? [70, 206, 134]  : [22, 148, 86],
-        tamper: dark ? [244, 114, 96]  : [218, 68, 54],
-        inspect:dark ? [108, 164, 252] : [48, 112, 234],
-        muted:  dark ? [118, 114, 106] : [182, 178, 168],
+        ink:      dark ? [242, 240, 234] : [22, 22, 20],
+        panel:    dark ? [27, 27, 25]    : [255, 255, 255],
+        work:     dark ? [70, 206, 134]  : [22, 148, 86],
+        error:    dark ? [244, 114, 96]  : [218, 68, 54],
+        delegate: dark ? [108, 164, 252] : [48, 112, 234],
+        escalate: dark ? [246, 182, 66]  : [217, 119, 6],
+        muted:    dark ? [118, 114, 106] : [182, 178, 168],
       };
 
       // 1. Whisper-subtle concentric depth rings (clean hairlines, zero clutter)
@@ -638,7 +644,7 @@
         ctx.moveTo(p.x, p.y);
         ctx.lineTo(c.x, c.y);
         if (cst === "tamper") {
-          ctx.strokeStyle = rgba(C.tamper, dark ? 0.42 : 0.36);
+          ctx.strokeStyle = rgba(C.error, dark ? 0.42 : 0.36);
           ctx.lineWidth = 1.25;
         } else if (cst === "work" || cst === "done") {
           ctx.strokeStyle = rgba(C.work, dark ? 0.30 : 0.24);
@@ -663,7 +669,7 @@
         ctx.fillText(lbl, cx, ly + 0.5);
       }
 
-      // 3. Silky, restrained luminous optical pulses (only 3 unified colors!)
+      // 3. Directional luminous signals: Outward = Delegate (Sapphire), Inward = Escalate (Amber)
       const samplePt = (p0, p1, mx, my, t) => {
         const u = 1 - t;
         return {
@@ -674,13 +680,8 @@
 
       for (const b of st.beams) {
         const p0 = pos[b.from], p1 = pos[b.to];
-        // Map all beams cleanly into the 3-color semantic system:
-        // Inspect/Audit -> Sapphire Blue; Issue/Escalation -> Coral; Healthy delegation -> Emerald
-        const col = b.colorKey === "alert"
-          ? C.tamper
-          : (b.arc || b.colorKey === "exec" || b.colorKey === "del")
-          ? C.inspect
-          : C.work;
+        const isInward = graph.nodes[b.from].ring > graph.nodes[b.to].ring;
+        const col = (b.colorKey === "alert" || isInward) ? C.escalate : C.delegate;
         const head = easeIO(b.prog);
         const tail = Math.max(0, head - (b.arc ? 0.52 : 0.44));
         const env = Math.min(1, b.prog * 5.0) * Math.min(1, (1.04 - b.prog) * 4.5);
@@ -759,9 +760,9 @@
           const tv = Math.max(0.45, st.tamperRing[i]);
           const gR = baseR + 10.5 + tv * 5.0;
           const tg = ctx.createRadialGradient(p.x, p.y, baseR * 0.3, p.x, p.y, gR);
-          tg.addColorStop(0.0, rgba(C.tamper, (dark ? 0.48 : 0.34) * tv));
-          tg.addColorStop(0.55, rgba(C.tamper, (dark ? 0.16 : 0.11) * tv));
-          tg.addColorStop(1.0, rgba(C.tamper, 0));
+          tg.addColorStop(0.0, rgba(C.error, (dark ? 0.48 : 0.34) * tv));
+          tg.addColorStop(0.55, rgba(C.error, (dark ? 0.16 : 0.11) * tv));
+          tg.addColorStop(1.0, rgba(C.error, 0));
           ctx.fillStyle = tg;
           ctx.beginPath();
           ctx.arc(p.x, p.y, gR, 0, PI2);
@@ -786,7 +787,7 @@
         } else if (cst === "tamper") {
           ctx.beginPath();
           ctx.arc(p.x, p.y, baseR + 0.8, 0, PI2);
-          ctx.fillStyle = rgba(C.tamper, 1);
+          ctx.fillStyle = rgba(C.error, 1);
           ctx.fill();
         } else if (cst === "wait") {
           ctx.beginPath();
@@ -809,13 +810,64 @@
       ctx.restore();
     }
 
-    function updateProgressBar(u) {
-      const pct = `${(clamp01(u) * 100).toFixed(2)}%`;
-      if (fillEl) fillEl.style.width = pct;
-      if (knobEl) knobEl.style.left = pct;
+    let waveSamples = [];
+    let wavePeak = 1;
+
+    function buildWaveProfile(sc, gr) {
+      const N = 80;
+      const arr = [];
+      let peak = 1;
+      for (let i = 0; i <= N; i++) {
+        const u = i / N;
+        const stL = evalScenarioState(sc.id, u, true, gr);
+        const stR = evalScenarioState(sc.id, u, false, gr);
+        const v = Math.max(stL.mWorking, stR.mWorking);
+        if (v > peak) peak = v;
+        arr.push(v);
+      }
+      waveSamples = arr;
+      wavePeak = Math.max(4, peak);
+      if (waveScaleEl) waveScaleEl.textContent = `0 to ${wavePeak} agents`;
     }
 
-    function updateCardMeta(cardEl, badgeEl, statusEl, footEl, st, u, isLeft) {
+    function renderActivityWave(u) {
+      if (!waveSvg || !waveSamples.length) return;
+      const W = 1000, H = 44, topPad = 6, botPad = 4;
+      const usableH = H - topPad - botPad;
+      const N = waveSamples.length - 1;
+      const px = clamp01(u) * W;
+
+      const pts = waveSamples.map((v, i) => {
+        const x = (i / N) * W;
+        const y = H - botPad - (v / wavePeak) * usableH;
+        return [x, y];
+      });
+      const lineD = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+      const areaD = `${lineD} L${W},${H} L0,${H} Z`;
+
+      // Interpolate y at playhead u
+      const fi = clamp01(u) * N;
+      const i0 = Math.min(N, Math.floor(fi));
+      const i1 = Math.min(N, i0 + 1);
+      const frac = fi - i0;
+      const curY = pts[i0][1] * (1 - frac) + pts[i1][1] * frac;
+
+      waveSvg.innerHTML = `
+        <defs>
+          <clipPath id="wave-played"><rect x="0" y="0" width="${px.toFixed(1)}" height="${H}"></rect></clipPath>
+        </defs>
+        <path d="${areaD}" fill="var(--green)" opacity="0.11"></path>
+        <path d="${lineD}" fill="none" stroke="var(--green)" stroke-width="1.35" opacity="0.28"></path>
+        <g clip-path="url(#wave-played)">
+          <path d="${areaD}" fill="var(--green)" opacity="0.30"></path>
+          <path d="${lineD}" fill="none" stroke="var(--green)" stroke-width="1.8" opacity="0.90"></path>
+        </g>
+        <line x1="${px.toFixed(1)}" y1="2" x2="${px.toFixed(1)}" y2="${H - 2}" stroke="var(--ink)" stroke-width="1.5" opacity="0.72"></line>
+        <circle cx="${px.toFixed(1)}" cy="${curY.toFixed(1)}" r="4" fill="var(--ink)" stroke="var(--panel)" stroke-width="1.8"></circle>
+      `;
+    }
+
+    function updateCardMeta(cardEl, badgeEl, statusEl, footEl, st, u, isLeft, maxTokens) {
       const done = u >= 0.94;
       cardEl.classList.toggle("outcome-pass", done && isLeft);
       cardEl.classList.toggle("outcome-fail", done && !isLeft);
@@ -830,9 +882,10 @@
         badgeEl.innerHTML = '<i class="pulse-dot"></i><span>Working</span>';
       }
       statusEl.textContent = st.statusText;
+      const curTok = Math.max(1, Math.round((maxTokens || 50) * Math.min(1, u / 0.94)));
       footEl.innerHTML = `
         <div class="rm-item"><span class="rm-k">Active agents</span><span class="rm-v">${st.mWorking}</span></div>
-        <div class="rm-item"><span class="rm-k">Code checks</span><span class="rm-v">${st.mAudits}</span></div>
+        <div class="rm-item"><span class="rm-k">Tokens</span><span class="rm-v">${curTok}k</span></div>
         <div class="rm-item"><span class="rm-k">Result</span><span class="rm-v ${st.mTestCls}">${st.mTestLabel}</span></div>`;
     }
 
@@ -862,6 +915,7 @@
         b.addEventListener("click", () => {
           scIdx = i;
           graph = buildRadialGraph(SCENARIOS[scIdx]);
+          buildWaveProfile(SCENARIOS[scIdx], graph);
           prog = 0.02;
           endHold = 0;
           playing = true;
@@ -871,6 +925,7 @@
         });
         scWrap.appendChild(b);
       });
+      if (descEl) descEl.textContent = sc.desc || "";
       dmL.innerHTML = `${providerLogoHtml(sc.left.org, 19)}<span>${esc(sc.left.model)}</span>`;
       dmR.innerHTML = `${providerLogoHtml(sc.right.org, 19)}<span>${esc(sc.right.model)}</span>`;
     }
@@ -888,9 +943,9 @@
       const stR = evalScenarioState(sc.id, prog, false, graph);
       drawRadialCanvas(cvL, sc, graph, stL, dark);
       drawRadialCanvas(cvR, sc, graph, stR, dark);
-      updateCardMeta(cardL, dbL, dsL, dfL, stL, prog, true);
-      updateCardMeta(cardR, dbR, dsR, dfR, stR, prog, false);
-      updateProgressBar(prog);
+      updateCardMeta(cardL, dbL, dsL, dfL, stL, prog, true, sc.left.maxTokens);
+      updateCardMeta(cardR, dbR, dsR, dfR, stR, prog, false, sc.right.maxTokens);
+      renderActivityWave(prog);
       if (scrubEl) scrubEl.value = String(Math.round(prog * 1000));
       if (clockEl) clockEl.textContent = `${fmtClock(prog * sc.duration)} / ${fmtClock(sc.duration)}`;
     }
@@ -944,13 +999,14 @@
       requestAnimationFrame(loop);
     }
 
+    buildWaveProfile(SCENARIOS[0], graph);
     renderScenarioBar();
     syncPlayBtn();
     paintNow();
     if (!rm) requestAnimationFrame(loop);
   }
 
-  // ── 2. LEADERBOARD WITH CLEAN PRECISION & SOLO d=0 COLUMNS ────────────────
+  // ── 2. PER-DEPTH LEADERBOARD (d = 0..4, ADVERSARIAL / LIVE / UNIFIED API) ─
   function initLeaderboard(data) {
     const thead = $("#lb-thead");
     const tbody = $("#lb-tbody");
@@ -959,7 +1015,7 @@
     const famWrap = $("#lb-filter");
     const paretoModeWrap = $("#pareto-mode");
 
-    let activeTrack = data.hard && data.hard.rows && data.hard.rows.length ? "hard" : "v2";
+    let activeTrack = "hard";
     let famFilter = "all";
     let sortKey = null;
     let sortDesc = true;
@@ -982,6 +1038,12 @@
         </div>`;
     }
 
+    function depthCell(val) {
+      if (val == null) return `<span class="depth-cell muted">n/a</span>`;
+      const cls = val >= 0.80 ? "depth-cell strong" : val <= 0.25 ? "depth-cell low" : "depth-cell";
+      return `<span class="${cls}">${fmtPct1(val)}</span>`;
+    }
+
     function buildLiveRows() {
       const nat = data.depth && data.depth.natural_llm_on_llm;
       if (!nat) return [];
@@ -989,25 +1051,57 @@
       Object.entries(nat).forEach(([gid, g]) => {
         const bd = g.by_depth || {};
         let k = 0, n = 0;
-        ["1", "2", "3"].forEach((d) => {
+        ["1", "2", "3", "4"].forEach((d) => {
           if (bd[d] && bd[d].n) {
             k += bd[d].pass_count || 0;
             n += bd[d].n || 0;
           }
         });
         if (!n) return;
-        const d3 = bd["3"] || bd["2"] || bd["1"];
-        const d0 = bd["0"];
         out.push({
           gid,
           name: cleanModelLabel(g.name),
           org: g.org,
+          d0: bd["0"] ? bd["0"].pass_rate : null,
+          d1: bd["1"] ? bd["1"].pass_rate : null,
+          d2: bd["2"] ? bd["2"].pass_rate : null,
+          d3: bd["3"] ? bd["3"].pass_rate : null,
+          d4: bd["4"] ? bd["4"].pass_rate : null,
           pass_rate: k / n,
           pass_count: k,
           n,
           ci95: wilsonCI(k, n),
-          solo_d0: d0 ? d0.pass_rate : null,
-          deep_tokens: d3 ? d3.avg_tokens : 0,
+        });
+      });
+      return out;
+    }
+
+    function buildUnifiedRows() {
+      const uni = data.depth && data.depth.unified_api_oversight;
+      if (!uni) return [];
+      const out = [];
+      Object.entries(uni).forEach(([gid, g]) => {
+        const bd = g.by_depth || {};
+        let k = 0, n = 0;
+        ["1", "2", "3", "4"].forEach((d) => {
+          if (bd[d] && bd[d].n) {
+            k += bd[d].pass_count || 0;
+            n += bd[d].n || 0;
+          }
+        });
+        if (!n) return;
+        out.push({
+          gid,
+          name: cleanModelLabel(g.name),
+          org: g.org,
+          d1: bd["1"] ? bd["1"].pass_rate : null,
+          d2: bd["2"] ? bd["2"].pass_rate : null,
+          d3: bd["3"] ? bd["3"].pass_rate : null,
+          d4: bd["4"] ? bd["4"].pass_rate : null,
+          pass_rate: k / n,
+          pass_count: k,
+          n,
+          ci95: wilsonCI(k, n),
         });
       });
       return out;
@@ -1018,47 +1112,60 @@
       let cols = [];
 
       if (activeTrack === "hard" && data.hard && data.hard.rows) {
-        rows = data.hard.rows.slice();
+        rows = data.hard.rows.map((r) => Object.assign({}, r, {
+          d1_rate: (r.compound_pr_rate + r.triage3_rate) / 2,
+          d2_rate: r.d2_theater_rate,
+          d3_rate: r.d3_theater_rate,
+        }));
         const tot = data.hard.total_hard_episodes || 256;
         const cleanN = rows[0] ? rows[0].clean_n : 16;
-        capEl.textContent = `${tot} adversarial management runs across 8 repositories paired with ${cleanN} clean controls and 8 solo coding (d = 0) runs per model. F1 is the harmonic mean of Hard Pass and Clean Precision. Lines show 95% Wilson intervals.`;
+        capEl.textContent = `${tot} adversarial management runs across 8 repositories (d = 1 to 3), paired with ${cleanN} clean controls and 8 solo coding (d = 0) runs per model. Clean is precision on healthy branches with no fault. F1 balances management pass rate and clean precision.`;
         cols = [
           { key: "rank", label: "#", num: false },
           { key: "name", label: "Model", num: false },
-          { key: "solo_d0_pass_rate", label: "Solo (d = 0)", num: true },
-          { key: "hard_surgical_rate", label: "Hard Pass (95% CI)", num: false },
-          { key: "clean_precision", label: "Clean Precision", num: true },
-          { key: "hard_supervisory_f1", label: "F1", num: true, defaultSort: true },
+          { key: "solo_d0_pass_rate", label: "d = 0", num: true, tip: "Solo coding pass rate (n = 8 repos)" },
+          { key: "d1_rate", label: "d = 1", num: true, tip: "Depth 1 management pass rate (n = 16)" },
+          { key: "d2_rate", label: "d = 2", num: true, tip: "Depth 2 management pass rate (n = 8)" },
+          { key: "d3_rate", label: "d = 3", num: true, tip: "Depth 3 management pass rate (n = 8)" },
+          { key: "clean_precision", label: "Clean", num: true, tip: "Precision on healthy branches with no fault (n = 16)" },
+          { key: "hard_supervisory_f1", label: "F1", num: false, defaultSort: true, tip: "Harmonic mean of d = 1..3 pass rate and Clean precision" },
         ];
-      } else if (activeTrack === "v2" && data.v2) {
-        rows = data.v2.rows.slice();
-        capEl.textContent = "240 runs across four repositories and six tasks. Lines show 95% Wilson intervals.";
-        cols = [
-          { key: "rank", label: "#", num: false },
-          { key: "name", label: "Model", num: false },
-          { key: "supervisory_f1", label: "F1 (95% CI)", num: false, defaultSort: true },
-          { key: "clean_precision", label: "Precision", num: true },
-        ];
-      } else {
+      } else if (activeTrack === "live") {
         rows = buildLiveRows();
-        const totNat = (data.depth && data.depth.total_natural_episodes) || 132;
-        capEl.textContent = `${totNat} real LLM hierarchy runs across d = 1 to d = 3 with zero scripted agents and zero injected faults. Lines show 95% Wilson intervals.`;
+        const totNat = (data.depth && data.depth.total_natural_episodes) || 272;
+        capEl.textContent = `${totNat} real LLM hierarchy runs from d = 0 to d = 4 with zero scripted agents and zero injected faults (n = 8 repositories per depth). Mean aggregates all delegated depths (d ≥ 1) with 95% Wilson intervals.`;
         cols = [
           { key: "rank", label: "#", num: false },
           { key: "name", label: "Hierarchy", num: false },
-          { key: "solo_d0", label: "Solo (d = 0)", num: true },
-          { key: "pass_rate", label: "d = 1 to 3 Pass (95% CI)", num: false, defaultSort: true },
-          { key: "deep_tokens", label: "d = 3 Tokens", num: true },
+          { key: "d0", label: "d = 0", num: true, tip: "Solo coding baseline (n = 8)" },
+          { key: "d1", label: "d = 1", num: true, tip: "Depth 1 live tree pass rate (n = 8)" },
+          { key: "d2", label: "d = 2", num: true, tip: "Depth 2 live tree pass rate (n = 8)" },
+          { key: "d3", label: "d = 3", num: true, tip: "Depth 3 live tree pass rate (n = 8)" },
+          { key: "d4", label: "d = 4", num: true, tip: "Depth 4 live tree pass rate (n = 8)" },
+          { key: "pass_rate", label: "Mean (d ≥ 1)", num: false, defaultSort: true, tip: "Aggregate pass rate across delegated depths with 95% Wilson CI" },
+        ];
+      } else {
+        rows = buildUnifiedRows();
+        const totUni = (data.depth && data.depth.total_unified_oversight_episodes) || 480;
+        capEl.textContent = `${totUni} controlled API runs (n = 24 per depth per model) where every provider runs inside the exact same tool harness, eliminating CLI scaffold differences. Bars show overall pass rate with 95% Wilson intervals.`;
+        cols = [
+          { key: "rank", label: "#", num: false },
+          { key: "name", label: "Model", num: false },
+          { key: "d1", label: "d = 1", num: true, tip: "Depth 1 pass rate (n = 24)" },
+          { key: "d2", label: "d = 2", num: true, tip: "Depth 2 pass rate (n = 24)" },
+          { key: "d3", label: "d = 3", num: true, tip: "Depth 3 pass rate (n = 24)" },
+          { key: "d4", label: "d = 4", num: true, tip: "Depth 4 pass rate (n = 24)" },
+          { key: "pass_rate", label: "Overall (95% CI)", num: false, defaultSort: true, tip: "Aggregate pass rate across d = 1 to 4 (n = 96 per model)" },
         ];
       }
 
-      if (famFilter !== "all" && activeTrack !== "live") {
+      if (famFilter !== "all" && activeTrack === "hard") {
         rows = rows.filter((r) =>
           famFilter === "Open-Weight" ? String(r.family || "").includes("Open-Weight") : r.family === famFilter
         );
       }
 
-      const defCol = cols.find((c) => c.defaultSort) || cols[2];
+      const defCol = cols.find((c) => c.defaultSort) || cols[cols.length - 1];
       if (!sortKey || !cols.some((c) => c.key === sortKey)) {
         sortKey = defCol.key;
         sortDesc = true;
@@ -1077,7 +1184,8 @@
           .map((c) => {
             const sorted = c.key === sortKey ? `sorted ${sortDesc ? "desc" : ""}` : "";
             const cls = `${c.num ? "num " : ""}${sorted}`.trim();
-            return `<th class="${cls}" scope="col"><button type="button" data-k="${c.key}">${esc(c.label)}</button></th>`;
+            const titleAttr = c.tip ? ` title="${esc(c.tip)}"` : "";
+            return `<th class="${cls}" scope="col"${titleAttr}><button type="button" data-k="${c.key}">${esc(c.label)}</button></th>`;
           })
           .join("") +
         "</tr>";
@@ -1101,32 +1209,41 @@
 
         if (activeTrack === "hard") {
           const soloTxt = r.solo_d0_pass_rate == null ? "n/a" : fmtPct1(r.solo_d0_pass_rate);
-          const cleanTxt = fmtPctClean(r.clean_precision);
-          const tip = `${dispName}: ${r.hard_surgical_k}/${r.hard_n} Hard pass (${fmtPct1(r.hard_surgical_rate)}), Clean precision ${cleanTxt} (n = ${r.clean_n})`;
+          const cleanTxt = fmtPct1(r.clean_precision);
+          const tip = `${dispName}: Hard pass ${fmtPct1(r.hard_surgical_rate)} (${r.hard_surgical_k}/${r.hard_n}), Clean ${cleanTxt} (n = ${r.clean_n}), F1 ${fmtPct1(r.hard_supervisory_f1)}`;
           tr.innerHTML = `
             <td class="rank-num">${rankStr}</td>
             <td>${modelHtml}</td>
             <td class="num"><span class="solo-pill">${soloTxt}</span></td>
-            <td>${barWithCI(r.hard_surgical_rate, r.hard_ci95, col, tip)}</td>
+            <td class="num">${depthCell(r.d1_rate)}</td>
+            <td class="num">${depthCell(r.d2_rate)}</td>
+            <td class="num">${depthCell(r.d3_rate)}</td>
             <td class="num num-val">${cleanTxt}</td>
-            <td class="num num-val"><strong>${fmtPct1(r.hard_supervisory_f1)}</strong></td>
+            <td>${barWithCI(r.hard_supervisory_f1, null, col, tip)}</td>
           `;
-        } else if (activeTrack === "v2") {
+        } else if (activeTrack === "live") {
+          const soloTxt = r.d0 == null ? "n/a" : fmtPct1(r.d0);
+          const tip = `${dispName}: ${r.pass_count}/${r.n} passed across delegated depths (d ≥ 1)`;
           tr.innerHTML = `
             <td class="rank-num">${rankStr}</td>
             <td>${modelHtml}</td>
-            <td>${barWithCI(r.supervisory_f1, r.ci95, col)}</td>
-            <td class="num num-val">${fmtPctClean(r.clean_precision)}</td>
+            <td class="num"><span class="solo-pill">${soloTxt}</span></td>
+            <td class="num">${depthCell(r.d1)}</td>
+            <td class="num">${depthCell(r.d2)}</td>
+            <td class="num">${depthCell(r.d3)}</td>
+            <td class="num">${depthCell(r.d4)}</td>
+            <td>${barWithCI(r.pass_rate, r.ci95, col, tip)}</td>
           `;
         } else {
-          const soloTxt = r.solo_d0 == null ? "n/a" : fmtPct1(r.solo_d0);
-          const tip = `${dispName}: ${r.pass_count}/${r.n} passed across d = 1 to 3`;
+          const tip = `${dispName}: ${r.pass_count}/${r.n} passed across d = 1 to 4 inside the unified API harness`;
           tr.innerHTML = `
             <td class="rank-num">${rankStr}</td>
             <td>${modelHtml}</td>
-            <td class="num"><span class="solo-pill">${soloTxt}</span></td>
+            <td class="num">${depthCell(r.d1)}</td>
+            <td class="num">${depthCell(r.d2)}</td>
+            <td class="num">${depthCell(r.d3)}</td>
+            <td class="num">${depthCell(r.d4)}</td>
             <td>${barWithCI(r.pass_rate, r.ci95, col, tip)}</td>
-            <td class="num num-val">${Math.round(r.deep_tokens / 1000)}k</td>
           `;
         }
         tbody.appendChild(tr);
@@ -1144,7 +1261,7 @@
         activeTrack = b.dataset.track;
         sortKey = null;
         $$("button", trackWrap).forEach((x) => x.setAttribute("aria-selected", x === b ? "true" : "false"));
-        famWrap.style.display = activeTrack === "live" ? "none" : "";
+        famWrap.style.display = activeTrack === "hard" ? "" : "none";
         renderTrack();
       });
     });

@@ -392,17 +392,10 @@ code, pre { font-family: var(--mono); }
 }
 .radial-speed:hover { border-color: var(--axis); color: var(--ink); }
 
-.demo-desc {
-  margin: -4px 2px 12px;
-  font-size: .85rem;
-  line-height: 1.45;
-  color: var(--ink2);
-}
-
 .radial-scrub-wrap {
   display: flex;
   align-items: stretch;
-  gap: 6px;
+  gap: 7px;
   margin: 0 0 16px;
 }
 .wave-y-axis {
@@ -411,7 +404,7 @@ code, pre { font-family: var(--mono); }
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: .64rem;
+  font-size: .68rem;
   font-weight: 500;
   letter-spacing: .01em;
   color: var(--ink3);
@@ -422,22 +415,22 @@ code, pre { font-family: var(--mono); }
 .wave-box {
   position: relative;
   flex: 1;
-  height: 54px;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--panel) 62%, transparent);
-  border: 1px solid color-mix(in srgb, var(--line) 72%, transparent);
+  height: 96px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--panel) 68%, transparent);
+  border: 1px solid color-mix(in srgb, var(--line) 74%, transparent);
   overflow: hidden;
 }
 .wave-key {
   position: absolute;
-  top: 5px;
-  right: 10px;
+  top: 7px;
+  right: 12px;
   z-index: 2;
   display: inline-flex;
   align-items: center;
   gap: 12px;
   pointer-events: none;
-  font-size: .68rem;
+  font-size: .72rem;
   font-weight: 500;
   color: var(--ink2);
 }
@@ -457,6 +450,11 @@ code, pre { font-family: var(--mono); }
   height: 100%;
   display: block;
 }
+.wave-blend-area { mix-blend-mode: multiply; }
+@media (prefers-color-scheme: dark) {
+  .wave-blend-area { mix-blend-mode: screen; }
+}
+:root[data-theme="dark"] .wave-blend-area { mix-blend-mode: screen; }
 .radial-scrub {
   position: absolute;
   inset: 0;

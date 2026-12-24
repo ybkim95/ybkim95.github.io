@@ -181,7 +181,7 @@
     const dmL = $("#dm-left"), dbL = $("#db-left"), dsL = $("#ds-left"), dfL = $("#df-left");
     const dmR = $("#dm-right"), dbR = $("#db-right"), dsR = $("#ds-right"), dfR = $("#df-right");
     const cvL = $("#rc-left"), cvR = $("#rc-right");
-    const descEl = $("#demo-desc");
+    const waveBox = $("#demo-wave-box");
     const waveSvg = $("#demo-wave");
     const waveKeyEl = $("#demo-wave-key");
     const scrubEl = $("#demo-scrub");
@@ -190,6 +190,15 @@
     const speedBtn = $("#demo-speed");
     const stage = $("#demo-stage");
     if (!scWrap || !cvL || !cvR) return;
+
+    const shortFamily = (org) => {
+      const k = providerKey(org);
+      if (k === "claude") return "Claude";
+      if (k === "gemini") return "Gemini";
+      if (k === "openai") return "GPT";
+      if (k === "qwen") return "Qwen";
+      return "Agent";
+    };
 
     const PI2 = Math.PI * 2;
     const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
@@ -833,6 +842,7 @@
     let waveSamplesL = [];
     let waveSamplesR = [];
     let wavePeak = 1;
+    let hoverU = null;
 
     function buildWaveProfile(sc, gr) {
       const N = 80;
@@ -854,10 +864,18 @@
         const colL = orgColorVar(sc.left.org);
         const colR = orgColorVar(sc.right.org);
         waveKeyEl.innerHTML = `
-          <span><i style="background:${colL}"></i>${esc(sc.left.model)}</span>
-          <span><i style="background:${colR}"></i>${esc(sc.right.model)}</span>
+          <span><i style="background:${colL}"></i>${shortFamily(sc.left.org)}</span>
+          <span><i style="background:${colR}"></i>${shortFamily(sc.right.org)}</span>
         `;
       }
+    }
+
+    function sampleWaveAt(samples, u) {
+      const N = samples.length - 1;
+      const fi = clamp01(u) * N;
+      const i0 = Math.min(N, Math.floor(fi));
+      const i1 = Math.min(N, i0 + 1);
+      return samples[i0] * (1 - (fi - i0)) + samples[i1] * (fi - i0);
     }
 
     function renderActivityWave(u) {
@@ -865,7 +883,7 @@
       const sc = SCENARIOS[scIdx];
       const colL = orgColorVar(sc.left.org);
       const colR = orgColorVar(sc.right.org);
-      const W = 1000, H = 54, topPad = 22, botPad = 5;
+      const W = 1000, H = 96, topPad = 24, botPad = 6;
       const usableH = H - topPad - botPad;
       const N = waveSamplesL.length - 1;
       const px = clamp01(u) * W;
@@ -874,32 +892,43 @@
         const pts = samples.map((v, i) => [(i / N) * W, H - botPad - (v / wavePeak) * usableH]);
         const lineD = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
         const areaD = `${lineD} L${W},${H} L0,${H} Z`;
-        const fi = clamp01(u) * N;
-        const i0 = Math.min(N, Math.floor(fi));
-        const i1 = Math.min(N, i0 + 1);
-        const curY = pts[i0][1] * (1 - (fi - i0)) + pts[i1][1] * (fi - i0);
+        const curV = sampleWaveAt(samples, u);
+        const curY = H - botPad - (curV / wavePeak) * usableH;
         return { lineD, areaD, curY };
       };
       const cL = makeCurve(waveSamplesL);
       const cR = makeCurve(waveSamplesR);
 
+      let hoverHtml = "";
+      if (hoverU != null) {
+        const hx = clamp01(hoverU) * W;
+        const hyL = H - botPad - (sampleWaveAt(waveSamplesL, hoverU) / wavePeak) * usableH;
+        const hyR = H - botPad - (sampleWaveAt(waveSamplesR, hoverU) / wavePeak) * usableH;
+        hoverHtml = `
+          <line x1="${hx.toFixed(1)}" y1="4" x2="${hx.toFixed(1)}" y2="${H - 2}" stroke="var(--ink3)" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"></line>
+          <circle cx="${hx.toFixed(1)}" cy="${hyR.toFixed(1)}" r="3.4" fill="${colR}" stroke="var(--panel)" stroke-width="1.3"></circle>
+          <circle cx="${hx.toFixed(1)}" cy="${hyL.toFixed(1)}" r="3.6" fill="${colL}" stroke="var(--panel)" stroke-width="1.3"></circle>
+        `;
+      }
+
       waveSvg.innerHTML = `
         <defs>
           <clipPath id="wave-played"><rect x="0" y="0" width="${px.toFixed(1)}" height="${H}"></rect></clipPath>
         </defs>
-        <path d="${cR.areaD}" fill="${colR}" opacity="0.06"></path>
-        <path d="${cL.areaD}" fill="${colL}" opacity="0.07"></path>
-        <path d="${cR.lineD}" fill="none" stroke="${colR}" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.28"></path>
-        <path d="${cL.lineD}" fill="none" stroke="${colL}" stroke-width="1.3" opacity="0.32"></path>
+        <path class="wave-blend-area" d="${cR.areaD}" fill="${colR}" opacity="0.11"></path>
+        <path class="wave-blend-area" d="${cL.areaD}" fill="${colL}" opacity="0.11"></path>
+        <path d="${cR.lineD}" fill="none" stroke="${colR}" stroke-width="1.35" opacity="0.34"></path>
+        <path d="${cL.lineD}" fill="none" stroke="${colL}" stroke-width="1.35" opacity="0.36"></path>
         <g clip-path="url(#wave-played)">
-          <path d="${cR.areaD}" fill="${colR}" opacity="0.16"></path>
-          <path d="${cL.areaD}" fill="${colL}" opacity="0.20"></path>
-          <path d="${cR.lineD}" fill="none" stroke="${colR}" stroke-width="1.8" stroke-dasharray="4 3" opacity="0.88"></path>
+          <path class="wave-blend-area" d="${cR.areaD}" fill="${colR}" opacity="0.30"></path>
+          <path class="wave-blend-area" d="${cL.areaD}" fill="${colL}" opacity="0.30"></path>
+          <path d="${cR.lineD}" fill="none" stroke="${colR}" stroke-width="2.0" opacity="0.92"></path>
           <path d="${cL.lineD}" fill="none" stroke="${colL}" stroke-width="2.0" opacity="0.95"></path>
         </g>
-        <line x1="${px.toFixed(1)}" y1="4" x2="${px.toFixed(1)}" y2="${H - 2}" stroke="var(--ink)" stroke-width="1.35" opacity="0.65"></line>
-        <circle cx="${px.toFixed(1)}" cy="${cR.curY.toFixed(1)}" r="3.6" fill="${colR}" stroke="var(--panel)" stroke-width="1.5"></circle>
-        <circle cx="${px.toFixed(1)}" cy="${cL.curY.toFixed(1)}" r="4.0" fill="${colL}" stroke="var(--panel)" stroke-width="1.5"></circle>
+        ${hoverHtml}
+        <line x1="${px.toFixed(1)}" y1="4" x2="${px.toFixed(1)}" y2="${H - 2}" stroke="var(--ink)" stroke-width="1.5" opacity="0.72"></line>
+        <circle cx="${px.toFixed(1)}" cy="${cR.curY.toFixed(1)}" r="4.0" fill="${colR}" stroke="var(--panel)" stroke-width="1.5"></circle>
+        <circle cx="${px.toFixed(1)}" cy="${cL.curY.toFixed(1)}" r="4.2" fill="${colL}" stroke="var(--panel)" stroke-width="1.5"></circle>
       `;
     }
 
@@ -961,7 +990,6 @@
         });
         scWrap.appendChild(b);
       });
-      if (descEl) descEl.textContent = sc.desc || "";
       dmL.innerHTML = `${providerLogoHtml(sc.left.org, 19)}<span>${esc(sc.left.model)}</span>`;
       dmR.innerHTML = `${providerLogoHtml(sc.right.org, 19)}<span>${esc(sc.right.model)}</span>`;
     }
@@ -1005,6 +1033,27 @@
         syncPlayBtn();
         prog = clamp01(Number(scrubEl.value) / 1000);
         paintNow();
+      });
+    }
+    if (waveBox) {
+      waveBox.addEventListener("mousemove", (ev) => {
+        const rect = waveBox.getBoundingClientRect();
+        if (!rect.width || !waveSamplesL.length) return;
+        hoverU = clamp01((ev.clientX - rect.left) / rect.width);
+        const sc = SCENARIOS[scIdx];
+        const vL = Math.round(sampleWaveAt(waveSamplesL, hoverU));
+        const vR = Math.round(sampleWaveAt(waveSamplesR, hoverU));
+        const tStr = fmtClock(hoverU * sc.duration);
+        showTip(
+          ev,
+          `<b>${tStr}</b><br>${shortFamily(sc.left.org)}: <b>${vL}</b> active<br>${shortFamily(sc.right.org)}: <b>${vR}</b> active`
+        );
+        renderActivityWave(prog);
+      });
+      waveBox.addEventListener("mouseleave", () => {
+        hoverU = null;
+        hideTip();
+        renderActivityWave(prog);
       });
     }
 
@@ -1153,7 +1202,7 @@
         }));
         const tot = data.hard.total_hard_episodes || 256;
         const cleanN = rows[0] ? rows[0].clean_n : 16;
-        capEl.textContent = `${tot} adversarial management runs across 8 repositories (d = 1 to 3), paired with ${cleanN} clean controls and 8 solo coding (d = 0) runs per model. Clean is precision on healthy branches with no fault. F1 balances management pass rate and clean precision.`;
+        capEl.textContent = `${tot} adversarial runs across 8 repositories paired with ${cleanN} clean controls and 8 solo runs per model, ranked by F1.`;
         cols = [
           { key: "rank", label: "#", num: false },
           { key: "name", label: "Model", num: false },
@@ -1167,7 +1216,7 @@
       } else if (activeTrack === "live") {
         rows = buildLiveRows();
         const totNat = (data.depth && data.depth.total_natural_episodes) || 272;
-        capEl.textContent = `${totNat} real LLM hierarchy runs from d = 0 to d = 4 with zero scripted agents and zero injected faults (n = 8 repositories per depth). Mean aggregates all delegated depths (d ≥ 1) with 95% Wilson intervals.`;
+        capEl.textContent = `${totNat} real LLM hierarchy runs from d = 0 to d = 4 with no scripted agents or injected faults (95% Wilson intervals).`;
         cols = [
           { key: "rank", label: "#", num: false },
           { key: "name", label: "Hierarchy", num: false },
@@ -1181,7 +1230,7 @@
       } else {
         rows = buildUnifiedRows();
         const totUni = (data.depth && data.depth.total_unified_oversight_episodes) || 480;
-        capEl.textContent = `${totUni} controlled API runs (n = 24 per depth per model) where every provider runs inside the exact same tool harness, eliminating CLI scaffold differences. Bars show overall pass rate with 95% Wilson intervals.`;
+        capEl.textContent = `${totUni} controlled runs (n = 24 per depth) with every provider inside the exact same API harness (95% Wilson intervals).`;
         cols = [
           { key: "rank", label: "#", num: false },
           { key: "name", label: "Model", num: false },
@@ -1334,7 +1383,7 @@
       if (ptEl) ptEl.textContent = "Solo coding (d = 0) vs. management F1";
       const fc = (data.hard && data.hard.solo_vs_supervisory_corr && data.hard.solo_vs_supervisory_corr.frontier_only) || { pearson_r: 0.55, pearson_p: 0.20 };
       if (capEl) {
-        capEl.textContent = `Frontier models cluster tightly between 75% and 100% solo coding (d = 0) yet spread across more than 50 points in management F1 (frontier r = ${Number(fc.pearson_r).toFixed(2)}, p = ${Number(fc.pearson_p).toFixed(2)}). Small dots mark exact coordinates.`;
+        capEl.textContent = `Frontier models cluster at 75% to 100% solo coding yet spread over 50 points in management F1 (r = ${Number(fc.pearson_r).toFixed(2)}, p = ${Number(fc.pearson_p).toFixed(2)}).`;
       }
       // Exact [75%, 100%] frontier solo cluster band
       svgEl("rect", {
@@ -1357,7 +1406,7 @@
       pLbl.textContent = "Management = Solo parity";
     } else {
       if (ptEl) ptEl.textContent = "Clean precision vs. pass rate";
-      if (capEl) capEl.textContent = "Dashed curves mark constant supervisory F1. Small dots mark exact coordinates when two models coincide.";
+      if (capEl) capEl.textContent = "Dashed curves mark constant management F1 across clean precision and fault pass rate.";
       [0.25, 0.5, 0.75].forEach((f1) => {
         const pts = [];
         for (let x = f1 / 2 + 0.01; x <= 1.001; x += 0.02) {
@@ -1574,15 +1623,15 @@
       if (capEl) {
         if (isUni) {
           const nEps = depthData.total_unified_oversight_episodes || 480;
-          capEl.textContent = `Zero scaffold confound: five models across Anthropic, OpenAI, and Google evaluated inside one identical API harness across 8 repositories x 3 seeds (${nEps} runs; 95% Wilson intervals). Pooled pass rate drops from 35.8% at d = 1 to 3.3% at d = 2, 0.8% at d = 3, and 5.8% at d = 4 (Fisher p = 7.3e-9).`;
+          capEl.textContent = `Inside one shared API harness (${nEps} runs), pooled pass rate drops from 35.8% at d = 1 to 3.3% at d = 2 and 0.8% at d = 3 (p = 7.3e-9).`;
         } else if (isAdv) {
           const nEps = depthData.total_adv_depth_episodes || 192;
-          capEl.textContent = `Native CLI harnesses (Claude Code, Codex CLI, Antigravity) across 8 repositories per depth (${nEps} runs; 95% Wilson intervals). Comparing against Unified API isolates how strongly CLI scaffolding props up deep oversight.`;
+          capEl.textContent = `Native CLI harnesses (${nEps} runs) sustain higher oversight than Unified API, showing how strongly CLI scaffolding props up deep delegation.`;
         } else if (isNat) {
           const nEps = depthData.total_natural_episodes || 272;
-          capEl.textContent = `Real LLM trees with zero scripted agents and zero injected faults (${nEps} runs; 95% Wilson intervals). Gemini 4 Helium holds 87.5% at d = 4 with 5x fewer tokens than Claude Sonnet 5.5 (50% at d = 4), proving cooperative delegation and adversarial oversight are orthogonal.`;
+          capEl.textContent = `Without injected faults (${nEps} runs), Gemini 4 Helium holds 87.5% at d = 4 with 5x fewer tokens than Claude Sonnet 5.5 (50%).`;
         } else {
-          capEl.textContent = "Mean total tokens across real LLM hierarchies from d = 1 to d = 4 (log scale; ±1 SD whiskers). Adding layers drives mean token usage up 10x to 25x across both providers.";
+          capEl.textContent = "Adding hierarchy layers increases mean token usage 10x to 25x from d = 1 to d = 4 (log scale, ±1 SD).";
         }
       }
 
@@ -1779,7 +1828,7 @@
     function drawMatrix() {
       if (ptEl) ptEl.textContent = "Manager by worker allocation matrix (d = 1)";
       if (capEl) {
-        capEl.textContent = "Real LLM hierarchies across 8 repositories per cell. Each tile shows full pass rate and estimated API cost; hover for unit test scores and confidence intervals. Placing Qwen3-14B above frontier coders drops Claude Sonnet 5.5 from 100% solo to 0% (p = 0.00016) and Claude Haiku 5.5 from 87.5% to 0% (p = 0.0014).";
+        capEl.textContent = "Placing Qwen3-14B above frontier coders drops Claude Sonnet 5.5 from 100% solo to 0% (p = 0.00016) and Haiku 5.5 from 87.5% to 0% (p = 0.0014).";
       }
       const tiers = asymData.tiers || [];
       const rows = asymData.matrix_3x3 || [];
@@ -1847,7 +1896,7 @@
     function drawD2Cost() {
       if (ptEl) ptEl.textContent = "Depth 2 cost leverage: top vs. bottom allocation";
       if (capEl) {
-        capEl.textContent = "At d = 2 (3 tier real LLM hierarchies across 8 repositories), placing Claude Sonnet 5.5 at the top over Haiku 5.5 subordinates matches bottom placement at 75.0% pass rate for 3.5× lower cost ($0.60 vs. $2.11 per episode).";
+        capEl.textContent = "At d = 2, placing Claude Sonnet 5.5 at the top over Haiku 5.5 matches bottom placement at 75.0% pass rate for 3.5x lower cost ($0.60 vs. $2.11).";
       }
       const cells = asymData.cells || {};
       const nat = (depthData && depthData.natural_llm_on_llm) || {};
@@ -1956,8 +2005,7 @@
     const pLock = mitData.pooled && mitData.pooled.integrity_lock;
     const oai = mitData.openai_pooled;
     if (capEl && pSkip && pBase && pLock) {
-      const oaiTxt = oai && oai.skip_level_n ? ` and OpenAI models from ${fmtPct1(oai.baseline_rate)} to ${fmtPct1(oai.skip_level_rate)} (p = ${Number(oai.fisher_p).toFixed(3)})` : "";
-      capEl.textContent = `Causal interventions at d = 3 across 8 repositories per arm (${mitData.total_episodes} runs; 95% Wilson intervals). Skip level auditing lifts pooled pass rate from ${fmtPct1(pBase.pass_rate)} to ${fmtPct1(pSkip.pass_rate)} (p = ${Number(pSkip.fisher_p_vs_baseline).toFixed(3)})${oaiTxt}, whereas Gemini 4 Carbon stays at 12.5%. Locking test files reaches 100% test integrity yet does not improve pass rate (${fmtPct1(pLock.pass_rate)} vs. ${fmtPct1(pBase.pass_rate)} baseline) because unfixed work still passes up the chain.`;
+      capEl.textContent = `At d = 3 (${mitData.total_episodes} runs), skip level auditing lifts pooled pass rate from ${fmtPct1(pBase.pass_rate)} to ${fmtPct1(pSkip.pass_rate)} (p = ${Number(pSkip.fisher_p_vs_baseline).toFixed(3)}), while locking test files alone does not help.`;
     }
 
     const armsMeta = [

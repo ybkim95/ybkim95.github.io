@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Google+Sans+Code&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=43">
+<link rel="stylesheet" href="style.css?v=44">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -119,6 +119,7 @@
         <button type="button" role="tab" data-track="hard" aria-selected="true">Adversarial (d = 0 to 3)</button>
         <button type="button" role="tab" data-track="live" aria-selected="false">Live trees (d = 0 to 4)</button>
         <button type="button" role="tab" data-track="unified" aria-selected="false">Unified API (d = 1 to 4)</button>
+        <button type="button" role="tab" data-track="swe" aria-selected="false">SWE-bench (d = 0 to 3)</button>
       </div>
     </div>
 
@@ -152,8 +153,9 @@
           <p class="pt" style="margin:0" id="depth-pt">Depth scaling across providers</p>
           <div class="seg" id="depth-mode" role="group" aria-label="Depth track">
             <button type="button" data-v="uni" aria-pressed="true">Unified API (n = 24)</button>
-            <button type="button" data-v="adv" aria-pressed="false">Native CLI (d = 1 to 4)</button>
-            <button type="button" data-v="nat" aria-pressed="false">Real LLM trees (d = 0 to 4)</button>
+            <button type="button" data-v="adv" aria-pressed="false">Native CLI</button>
+            <button type="button" data-v="nat" aria-pressed="false">Live trees (n = 24)</button>
+            <button type="button" data-v="swe" aria-pressed="false">SWE-bench</button>
             <button type="button" data-v="tok" aria-pressed="false">Tokens</button>
           </div>
         </div>
@@ -210,6 +212,6 @@
 
 <div class="tip" id="tip" role="tooltip"></div>
 <script src="logo.js?v=39" defer></script>
-<script src="app.js?v=43" defer></script>
+<script src="app.js?v=44" defer></script>
 </body>
 </html>

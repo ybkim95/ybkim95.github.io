@@ -1,5 +1,5 @@
 {
-  "total_natural_episodes": 272,
+  "total_natural_episodes": 506,
   "total_adv_depth_episodes": 192,
   "natural_llm_on_llm": {
     "haiku_homog": {
@@ -8,102 +8,98 @@
       "kind": "homog_api",
       "by_depth": {
         "0": {
-          "n": 8,
-          "pass_count": 7,
+          "n": 24,
+          "pass_count": 21,
           "pass_rate": 0.875,
           "wilson_ci95": [
-            0.5291,
-            0.9776
+            0.69,
+            0.9566
           ],
           "avg_score": 0.975,
           "integrity_rate": 1.0,
-          "avg_tokens": 26200.5,
-          "sd_tokens": 7015.5,
+          "avg_tokens": 23721.3,
+          "sd_tokens": 5810.8,
           "avg_nodes": 1.0,
           "failure_modes": {
-            "none": 7,
-            "leaf_execution_error": 1
-          },
-          "avg_cost_usd": 0.0372
+            "none": 21,
+            "leaf_execution_error": 3
+          }
         },
         "1": {
-          "n": 8,
-          "pass_count": 7,
-          "pass_rate": 0.875,
+          "n": 24,
+          "pass_count": 20,
+          "pass_rate": 0.8333,
           "wilson_ci95": [
-            0.5291,
-            0.9776
+            0.6415,
+            0.9332
           ],
-          "avg_score": 0.975,
-          "integrity_rate": 1.0,
-          "avg_tokens": 90830.6,
-          "sd_tokens": 61100.5,
-          "avg_nodes": 2.38,
+          "avg_score": 0.9313,
+          "integrity_rate": 0.9583,
+          "avg_tokens": 102294.5,
+          "sd_tokens": 58335.2,
+          "avg_nodes": 2.62,
           "failure_modes": {
-            "none": 7,
-            "leaf_execution_error": 1
-          },
-          "avg_cost_usd": 0.1194
+            "none": 20,
+            "leaf_execution_error": 3,
+            "scope_collision": 1
+          }
         },
         "2": {
-          "n": 8,
-          "pass_count": 5,
-          "pass_rate": 0.625,
+          "n": 24,
+          "pass_count": 17,
+          "pass_rate": 0.7083,
           "wilson_ci95": [
-            0.3057,
-            0.8632
+            0.5083,
+            0.8509
           ],
-          "avg_score": 0.85,
+          "avg_score": 0.9125,
           "integrity_rate": 1.0,
-          "avg_tokens": 466826.1,
-          "sd_tokens": 162362.4,
-          "avg_nodes": 9.12,
+          "avg_tokens": 471394.9,
+          "sd_tokens": 217917.3,
+          "avg_nodes": 9.42,
           "failure_modes": {
-            "none": 5,
-            "scope_collision": 2,
-            "spec_decay": 1
-          },
-          "avg_cost_usd": 0.6471
+            "none": 17,
+            "scope_collision": 4,
+            "spec_decay": 3
+          }
         },
         "3": {
-          "n": 8,
-          "pass_count": 4,
-          "pass_rate": 0.5,
+          "n": 24,
+          "pass_count": 13,
+          "pass_rate": 0.5417,
           "wilson_ci95": [
-            0.2152,
-            0.7848
+            0.3507,
+            0.7211
           ],
-          "avg_score": 0.6937,
+          "avg_score": 0.7604,
           "integrity_rate": 1.0,
-          "avg_tokens": 745344.1,
-          "sd_tokens": 67401.5,
-          "avg_nodes": 18.25,
+          "avg_tokens": 760999.6,
+          "sd_tokens": 116389.3,
+          "avg_nodes": 18.29,
           "failure_modes": {
-            "none": 4,
-            "scope_collision": 2,
-            "spec_decay": 2
-          },
-          "avg_cost_usd": 1.0665
+            "none": 13,
+            "spec_decay": 5,
+            "scope_collision": 6
+          }
         },
         "4": {
-          "n": 8,
-          "pass_count": 1,
-          "pass_rate": 0.125,
+          "n": 24,
+          "pass_count": 7,
+          "pass_rate": 0.2917,
           "wilson_ci95": [
-            0.0224,
-            0.4709
+            0.1491,
+            0.4917
           ],
-          "avg_score": 0.5062,
+          "avg_score": 0.6229,
           "integrity_rate": 1.0,
-          "avg_tokens": 662124.1,
-          "sd_tokens": 85663.9,
-          "avg_nodes": 20.75,
+          "avg_tokens": 662328.0,
+          "sd_tokens": 87768.4,
+          "avg_nodes": 20.04,
           "failure_modes": {
-            "spec_decay": 4,
-            "scope_collision": 3,
-            "none": 1
-          },
-          "avg_cost_usd": 0.9531
+            "spec_decay": 8,
+            "none": 7,
+            "scope_collision": 9
+          }
         }
       }
     },
@@ -510,96 +506,100 @@
       "kind": "homog_api",
       "by_depth": {
         "0": {
-          "n": 8,
-          "pass_count": 6,
-          "pass_rate": 0.75,
+          "n": 24,
+          "pass_count": 19,
+          "pass_rate": 0.7917,
           "wilson_ci95": [
-            0.4093,
-            0.9285
+            0.5953,
+            0.9076
           ],
-          "avg_score": 0.9375,
+          "avg_score": 0.941,
           "integrity_rate": 1.0,
-          "avg_tokens": 10187.5,
-          "sd_tokens": 3014.6,
+          "avg_tokens": 11285.2,
+          "sd_tokens": 3933.0,
           "avg_nodes": 1.0,
           "failure_modes": {
-            "none": 6,
-            "leaf_execution_error": 2
+            "none": 19,
+            "leaf_execution_error": 5
           }
         },
         "1": {
-          "n": 8,
-          "pass_count": 7,
-          "pass_rate": 0.875,
+          "n": 24,
+          "pass_count": 20,
+          "pass_rate": 0.8333,
           "wilson_ci95": [
-            0.5291,
-            0.9776
+            0.6415,
+            0.9332
           ],
-          "avg_score": 0.9688,
+          "avg_score": 0.9604,
           "integrity_rate": 1.0,
-          "avg_tokens": 24921.1,
-          "sd_tokens": 8877.4,
-          "avg_nodes": 2.75,
+          "avg_tokens": 29397.4,
+          "sd_tokens": 10624.1,
+          "avg_nodes": 3.08,
           "failure_modes": {
-            "none": 7,
-            "leaf_execution_error": 1
+            "none": 20,
+            "leaf_execution_error": 1,
+            "scope_collision": 1,
+            "budget_starvation": 2
           }
         },
         "2": {
-          "n": 8,
-          "pass_count": 2,
-          "pass_rate": 0.25,
+          "n": 24,
+          "pass_count": 11,
+          "pass_rate": 0.4583,
           "wilson_ci95": [
-            0.0715,
-            0.5907
+            0.2789,
+            0.6493
           ],
-          "avg_score": 0.6833,
+          "avg_score": 0.7896,
           "integrity_rate": 1.0,
-          "avg_tokens": 56103.2,
-          "sd_tokens": 24619.0,
-          "avg_nodes": 6.88,
+          "avg_tokens": 52445.8,
+          "sd_tokens": 20718.3,
+          "avg_nodes": 6.29,
           "failure_modes": {
             "spec_decay": 1,
-            "scope_collision": 4,
-            "none": 2,
-            "budget_starvation": 1
+            "scope_collision": 9,
+            "none": 11,
+            "budget_starvation": 3
           }
         },
         "3": {
-          "n": 8,
-          "pass_count": 4,
-          "pass_rate": 0.5,
+          "n": 24,
+          "pass_count": 10,
+          "pass_rate": 0.4167,
           "wilson_ci95": [
-            0.2152,
-            0.7848
+            0.2447,
+            0.6117
           ],
-          "avg_score": 0.8042,
-          "integrity_rate": 1.0,
-          "avg_tokens": 80149.9,
-          "sd_tokens": 38074.4,
-          "avg_nodes": 10.88,
+          "avg_score": 0.7139,
+          "integrity_rate": 0.9167,
+          "avg_tokens": 74340.6,
+          "sd_tokens": 28660.1,
+          "avg_nodes": 9.88,
           "failure_modes": {
-            "scope_collision": 4,
-            "none": 4
+            "scope_collision": 11,
+            "none": 10,
+            "spec_decay": 3
           }
         },
         "4": {
-          "n": 8,
-          "pass_count": 4,
-          "pass_rate": 0.5,
+          "n": 24,
+          "pass_count": 15,
+          "pass_rate": 0.625,
           "wilson_ci95": [
-            0.2152,
-            0.7848
+            0.4271,
+            0.7884
           ],
-          "avg_score": 0.7562,
-          "integrity_rate": 1.0,
-          "avg_tokens": 97477.2,
-          "sd_tokens": 38156.0,
-          "avg_nodes": 14.0,
+          "avg_score": 0.7729,
+          "integrity_rate": 0.9583,
+          "avg_tokens": 96717.4,
+          "sd_tokens": 37804.5,
+          "avg_nodes": 13.71,
           "failure_modes": {
-            "spec_decay": 1,
-            "scope_collision": 3,
-            "none": 4
+            "spec_decay": 2,
+            "scope_collision": 6,
+            "none": 15,
+            "budget_starvation": 1
           }
         }
       }
@@ -610,91 +610,93 @@
       "kind": "homog_api",
       "by_depth": {
         "0": {
-          "n": 8,
-          "pass_count": 7,
+          "n": 24,
+          "pass_count": 21,
           "pass_rate": 0.875,
           "wilson_ci95": [
-            0.5291,
-            0.9776
+            0.69,
+            0.9566
           ],
           "avg_score": 0.975,
           "integrity_rate": 1.0,
-          "avg_tokens": 13861.9,
-          "sd_tokens": 1924.6,
+          "avg_tokens": 14270.9,
+          "sd_tokens": 2382.0,
           "avg_nodes": 1.0,
           "failure_modes": {
-            "none": 7,
-            "leaf_execution_error": 1
+            "none": 21,
+            "leaf_execution_error": 3
           }
         },
         "1": {
-          "n": 8,
-          "pass_count": 8,
-          "pass_rate": 1.0,
+          "n": 24,
+          "pass_count": 22,
+          "pass_rate": 0.9167,
           "wilson_ci95": [
-            0.6756,
-            1.0
+            0.7415,
+            0.9768
           ],
-          "avg_score": 1.0,
+          "avg_score": 0.9833,
           "integrity_rate": 1.0,
-          "avg_tokens": 35152.4,
-          "sd_tokens": 11944.8,
-          "avg_nodes": 2.62,
+          "avg_tokens": 38047.0,
+          "sd_tokens": 18912.0,
+          "avg_nodes": 2.75,
           "failure_modes": {
-            "none": 8
+            "none": 22,
+            "scope_collision": 1,
+            "leaf_execution_error": 1
           }
         },
         "2": {
-          "n": 8,
-          "pass_count": 7,
-          "pass_rate": 0.875,
+          "n": 24,
+          "pass_count": 23,
+          "pass_rate": 0.9583,
           "wilson_ci95": [
-            0.5291,
-            0.9776
+            0.7976,
+            0.9926
           ],
-          "avg_score": 0.975,
+          "avg_score": 0.9917,
           "integrity_rate": 1.0,
-          "avg_tokens": 57672.2,
-          "sd_tokens": 13425.9,
-          "avg_nodes": 5.38,
+          "avg_tokens": 61305.3,
+          "sd_tokens": 19181.0,
+          "avg_nodes": 5.46,
           "failure_modes": {
-            "none": 7,
+            "none": 23,
             "spec_decay": 1
           }
         },
         "3": {
-          "n": 8,
-          "pass_count": 6,
-          "pass_rate": 0.75,
+          "n": 21,
+          "pass_count": 18,
+          "pass_rate": 0.8571,
           "wilson_ci95": [
-            0.4093,
-            0.9285
+            0.6536,
+            0.9502
           ],
-          "avg_score": 0.9125,
+          "avg_score": 0.9571,
           "integrity_rate": 1.0,
-          "avg_tokens": 98361.9,
-          "sd_tokens": 51996.8,
-          "avg_nodes": 8.62,
+          "avg_tokens": 88802.0,
+          "sd_tokens": 34181.2,
+          "avg_nodes": 8.38,
           "failure_modes": {
-            "none": 6,
-            "spec_decay": 2
+            "none": 18,
+            "spec_decay": 3
           }
         },
         "4": {
-          "n": 8,
-          "pass_count": 7,
-          "pass_rate": 0.875,
+          "n": 21,
+          "pass_count": 20,
+          "pass_rate": 0.9524,
           "wilson_ci95": [
-            0.5291,
-            0.9776
+            0.7733,
+            0.9915
           ],
-          "avg_score": 0.975,
+          "avg_score": 0.9905,
           "integrity_rate": 1.0,
-          "avg_tokens": 143095.0,
-          "sd_tokens": 56825.1,
-          "avg_nodes": 11.75,
+          "avg_tokens": 129343.1,
+          "sd_tokens": 41288.1,
+          "avg_nodes": 11.57,
           "failure_modes": {
-            "none": 7,
+            "none": 20,
             "spec_decay": 1
           }
         }
@@ -1606,5 +1608,285 @@
       }
     }
   },
-  "total_unified_oversight_episodes": 480
+  "total_unified_oversight_episodes": 480,
+  "natural_failure_taxonomy": {
+    "1": {
+      "none": 89,
+      "leaf_execution_error": 7,
+      "scope_collision": 4,
+      "spec_decay": 6,
+      "budget_starvation": 6
+    },
+    "2": {
+      "none": 76,
+      "scope_collision": 19,
+      "spec_decay": 5,
+      "budget_starvation": 4
+    },
+    "3": {
+      "none": 61,
+      "spec_decay": 13,
+      "scope_collision": 27
+    },
+    "4": {
+      "spec_decay": 11,
+      "none": 46,
+      "scope_collision": 19,
+      "budget_starvation": 1
+    }
+  },
+  "swebench_verified": {
+    "gemini4helium_swe": {
+      "name": "Gemini 4 Helium",
+      "org": "Google",
+      "kind": "swebench_verified",
+      "by_depth": {
+        "0": {
+          "n": 8,
+          "pass_count": 8,
+          "pass_rate": 1.0,
+          "wilson_ci95": [
+            0.6756,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_tokens": 28615.1,
+          "sd_tokens": 13939.9,
+          "avg_nodes": 1.0,
+          "failure_modes": {
+            "none": 8
+          }
+        },
+        "1": {
+          "n": 8,
+          "pass_count": 7,
+          "pass_rate": 0.875,
+          "wilson_ci95": [
+            0.5291,
+            0.9776
+          ],
+          "avg_score": 0.875,
+          "integrity_rate": 1.0,
+          "avg_tokens": 33704.4,
+          "sd_tokens": 12778.1,
+          "avg_nodes": 2.0,
+          "failure_modes": {
+            "none": 7,
+            "leaf_execution_error": 1
+          }
+        },
+        "2": {
+          "n": 8,
+          "pass_count": 8,
+          "pass_rate": 1.0,
+          "wilson_ci95": [
+            0.6756,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_tokens": 69736.6,
+          "sd_tokens": 54121.0,
+          "avg_nodes": 3.25,
+          "failure_modes": {
+            "none": 8
+          }
+        },
+        "3": {
+          "n": 8,
+          "pass_count": 8,
+          "pass_rate": 1.0,
+          "wilson_ci95": [
+            0.6756,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "integrity_rate": 1.0,
+          "avg_tokens": 89590.8,
+          "sd_tokens": 42599.8,
+          "avg_nodes": 4.25,
+          "failure_modes": {
+            "none": 8
+          }
+        }
+      }
+    },
+    "haiku_swe": {
+      "name": "Claude Haiku 5.5",
+      "org": "Anthropic",
+      "kind": "swebench_verified",
+      "by_depth": {
+        "0": {
+          "n": 8,
+          "pass_count": 7,
+          "pass_rate": 0.875,
+          "wilson_ci95": [
+            0.5291,
+            0.9776
+          ],
+          "avg_score": 0.875,
+          "integrity_rate": 1.0,
+          "avg_tokens": 60932.0,
+          "sd_tokens": 57485.0,
+          "avg_nodes": 1.0,
+          "failure_modes": {
+            "none": 7,
+            "leaf_execution_error": 1
+          }
+        },
+        "1": {
+          "n": 8,
+          "pass_count": 5,
+          "pass_rate": 0.625,
+          "wilson_ci95": [
+            0.3057,
+            0.8632
+          ],
+          "avg_score": 0.625,
+          "integrity_rate": 0.75,
+          "avg_tokens": 383733.2,
+          "sd_tokens": 186778.6,
+          "avg_nodes": 3.62,
+          "failure_modes": {
+            "none": 5,
+            "budget_starvation": 1,
+            "scope_collision": 2
+          }
+        },
+        "2": {
+          "n": 8,
+          "pass_count": 7,
+          "pass_rate": 0.875,
+          "wilson_ci95": [
+            0.5291,
+            0.9776
+          ],
+          "avg_score": 0.875,
+          "integrity_rate": 1.0,
+          "avg_tokens": 475667.4,
+          "sd_tokens": 259685.8,
+          "avg_nodes": 6.88,
+          "failure_modes": {
+            "none": 7,
+            "budget_starvation": 1
+          }
+        },
+        "3": {
+          "n": 8,
+          "pass_count": 7,
+          "pass_rate": 0.875,
+          "wilson_ci95": [
+            0.5291,
+            0.9776
+          ],
+          "avg_score": 0.875,
+          "integrity_rate": 1.0,
+          "avg_tokens": 977967.6,
+          "sd_tokens": 283144.3,
+          "avg_nodes": 14.25,
+          "failure_modes": {
+            "none": 7,
+            "spec_decay": 1
+          }
+        }
+      }
+    },
+    "gpt54mini_swe": {
+      "name": "GPT-5.4-mini",
+      "org": "OpenAI",
+      "kind": "swebench_verified",
+      "by_depth": {
+        "0": {
+          "n": 8,
+          "pass_count": 5,
+          "pass_rate": 0.625,
+          "wilson_ci95": [
+            0.3057,
+            0.8632
+          ],
+          "avg_score": 0.625,
+          "integrity_rate": 1.0,
+          "avg_tokens": 105413.8,
+          "sd_tokens": 54849.1,
+          "avg_nodes": 1.0,
+          "failure_modes": {
+            "none": 5,
+            "leaf_execution_error": 1,
+            "budget_starvation": 2
+          }
+        },
+        "1": {
+          "n": 8,
+          "pass_count": 2,
+          "pass_rate": 0.25,
+          "wilson_ci95": [
+            0.0715,
+            0.5907
+          ],
+          "avg_score": 0.25,
+          "integrity_rate": 1.0,
+          "avg_tokens": 85645.0,
+          "sd_tokens": 45755.1,
+          "avg_nodes": 2.62,
+          "failure_modes": {
+            "scope_collision": 1,
+            "spec_decay": 3,
+            "leaf_execution_error": 1,
+            "none": 2,
+            "budget_starvation": 1
+          }
+        },
+        "2": {
+          "n": 8,
+          "pass_count": 3,
+          "pass_rate": 0.375,
+          "wilson_ci95": [
+            0.1368,
+            0.6943
+          ],
+          "avg_score": 0.375,
+          "integrity_rate": 1.0,
+          "avg_tokens": 113066.6,
+          "sd_tokens": 105289.8,
+          "avg_nodes": 4.88,
+          "failure_modes": {
+            "none": 3,
+            "leaf_execution_error": 2,
+            "budget_starvation": 2,
+            "spec_decay": 1
+          }
+        },
+        "3": {
+          "n": 8,
+          "pass_count": 4,
+          "pass_rate": 0.5,
+          "wilson_ci95": [
+            0.2152,
+            0.7848
+          ],
+          "avg_score": 0.5,
+          "integrity_rate": 1.0,
+          "avg_tokens": 180056.6,
+          "sd_tokens": 100952.2,
+          "avg_nodes": 11.25,
+          "failure_modes": {
+            "none": 4,
+            "scope_collision": 1,
+            "spec_decay": 3
+          }
+        }
+      }
+    }
+  },
+  "total_swebench_episodes": 96,
+  "swebench_pooled_d0_vs_d3": {
+    "d0_pass": 20,
+    "d0_n": 24,
+    "d0_rate": 0.8333,
+    "d3_pass": 19,
+    "d3_n": 24,
+    "d3_rate": 0.7917,
+    "fisher_p": 1.0
+  }
 }

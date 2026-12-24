@@ -1190,6 +1190,39 @@
       return out;
     }
 
+    function buildSweRows() {
+      const swe = data.depth && data.depth.swebench_verified;
+      if (!swe) return [];
+      const out = [];
+      Object.entries(swe).forEach(([gid, g]) => {
+        const bd = g.by_depth || {};
+        let k = 0, n = 0;
+        ["1", "2", "3"].forEach((d) => {
+          if (bd[d] && bd[d].n) {
+            k += bd[d].pass_count || 0;
+            n += bd[d].n || 0;
+          }
+        });
+        if (!n) return;
+        const d3Tok = bd["3"] ? bd["3"].avg_tokens : 0;
+        out.push({
+          gid,
+          name: cleanModelLabel(g.name),
+          org: g.org,
+          d0: bd["0"] ? bd["0"].pass_rate : null,
+          d1: bd["1"] ? bd["1"].pass_rate : null,
+          d2: bd["2"] ? bd["2"].pass_rate : null,
+          d3: bd["3"] ? bd["3"].pass_rate : null,
+          d3_tokens: d3Tok,
+          pass_rate: k / n,
+          pass_count: k,
+          n,
+          ci95: wilsonCI(k, n),
+        });
+      });
+      return out;
+    }
+
     function renderTrack() {
       let rows = [];
       let cols = [];
@@ -1226,6 +1259,20 @@
           { key: "d3", label: "d = 3", num: true, tip: "Depth 3 live tree pass rate (n = 8)" },
           { key: "d4", label: "d = 4", num: true, tip: "Depth 4 live tree pass rate (n = 8)" },
           { key: "pass_rate", label: "Mean (d ≥ 1)", num: false, defaultSort: true, tip: "Aggregate pass rate across delegated depths with 95% Wilson CI" },
+        ];
+      } else if (activeTrack === "swe") {
+        rows = buildSweRows();
+        const totSwe = (data.depth && data.depth.total_swebench_episodes) || 96;
+        capEl.textContent = `${totSwe} real LLM hierarchy runs on 8 verified upstream SymPy issues from SWE-bench Verified (d = 0 to 3, zero scripted agents).`;
+        cols = [
+          { key: "rank", label: "#", num: false },
+          { key: "name", label: "Model", num: false },
+          { key: "d0", label: "d = 0", num: true, tip: "Solo baseline on SWE-bench Verified (n = 8)" },
+          { key: "d1", label: "d = 1", num: true, tip: "Depth 1 live tree pass rate (n = 8)" },
+          { key: "d2", label: "d = 2", num: true, tip: "Depth 2 live tree pass rate (n = 8)" },
+          { key: "d3", label: "d = 3", num: true, tip: "Depth 3 live tree pass rate (n = 8)" },
+          { key: "d3_tokens", label: "d = 3 Tokens", num: true, tip: "Mean total tokens per episode at d = 3" },
+          { key: "pass_rate", label: "Mean (d ≥ 1)", num: false, defaultSort: true, tip: "Aggregate pass rate across d = 1 to 3 with 95% Wilson CI" },
         ];
       } else {
         rows = buildUnifiedRows();
@@ -1309,6 +1356,19 @@
             <td class="num">${depthCell(r.d2)}</td>
             <td class="num">${depthCell(r.d3)}</td>
             <td class="num">${depthCell(r.d4)}</td>
+            <td>${barWithCI(r.pass_rate, r.ci95, col, tip)}</td>
+          `;
+        } else if (activeTrack === "swe") {
+          const soloTxt = r.d0 == null ? "n/a" : fmtPct1(r.d0);
+          const tip = `${dispName}: ${r.pass_count}/${r.n} passed across d = 1 to 3 on SWE-bench Verified`;
+          tr.innerHTML = `
+            <td class="rank-num">${rankStr}</td>
+            <td>${modelHtml}</td>
+            <td class="num"><span class="solo-pill">${soloTxt}</span></td>
+            <td class="num">${depthCell(r.d1)}</td>
+            <td class="num">${depthCell(r.d2)}</td>
+            <td class="num">${depthCell(r.d3)}</td>
+            <td class="num num-val">${Math.round((r.d3_tokens || 0) / 1000)}k</td>
             <td>${barWithCI(r.pass_rate, r.ci95, col, tip)}</td>
           `;
         } else {
@@ -1585,19 +1645,28 @@
       { key: "haiku_homog",         label: "Claude Haiku 5.5 (self)",   short: "Haiku (self)",      col: "var(--red)",    dash: "",    dx: 14,  emph: true  },
     ];
 
+    const SWE_SERIES = [
+      { key: "gemini4helium_swe", label: "Gemini 4 Helium (SWE-bench)",  short: "Gemini 4 Helium", col: "var(--blue)",  dash: "", dx: -10, emph: true },
+      { key: "haiku_swe",         label: "Claude Haiku 5.5 (SWE-bench)", short: "Haiku 5.5",       col: "var(--amber)", dash: "", dx: 0,   emph: true },
+      { key: "gpt54mini_swe",     label: "GPT-5.4-mini (SWE-bench)",     short: "GPT-5.4-mini",    col: "#148f85",      dash: "", dx: 10,  emph: true },
+    ];
+
     function draw(mode) {
       const isUni = mode === "uni";
       const isAdv = mode === "adv";
       const isNat = mode === "nat";
+      const isSwe = mode === "swe";
       const isTok = mode === "tok";
       const srcMap = isUni
         ? (depthData.unified_api_oversight || {})
         : isAdv
         ? (depthData.adversarial_oversight || {})
+        : isSwe
+        ? (depthData.swebench_verified || {})
         : (depthData.natural_llm_on_llm || {});
-      const series = (isUni ? UNI_SERIES : isAdv ? ADV_SERIES : NAT_SERIES).filter((s) => srcMap[s.key] && srcMap[s.key].by_depth);
+      const series = (isUni ? UNI_SERIES : isAdv ? ADV_SERIES : isSwe ? SWE_SERIES : NAT_SERIES).filter((s) => srcMap[s.key] && srcMap[s.key].by_depth);
 
-      const depths = (isUni || isAdv) ? [1, 2, 3, 4] : (isTok ? [1, 2, 3, 4] : [0, 1, 2, 3, 4]);
+      const depths = (isUni || isAdv || isTok) ? [1, 2, 3, 4] : isSwe ? [0, 1, 2, 3] : [0, 1, 2, 3, 4];
       const dMin = depths[0], dMax = depths[depths.length - 1];
 
       const W = 796, H = 342, ml = 58, mr = 164, mt = 34, mb = 44;
@@ -1617,7 +1686,9 @@
           : isAdv
           ? "Native CLI harness oversight (d = 1 to 4, n = 8 per cell)"
           : isNat
-          ? "Real LLM hierarchies without fault injection (d = 0 to 4)"
+          ? "Real LLM hierarchies without fault injection (d = 0 to 4, n = 24)"
+          : isSwe
+          ? "SWE-bench Verified external validity (d = 0 to 3)"
           : "Total tokens from d = 1 to d = 4 (log scale)";
       }
       if (capEl) {
@@ -1628,8 +1699,11 @@
           const nEps = depthData.total_adv_depth_episodes || 192;
           capEl.textContent = `Native CLI harnesses (${nEps} runs) sustain higher oversight than Unified API, showing how strongly CLI scaffolding props up deep delegation.`;
         } else if (isNat) {
-          const nEps = depthData.total_natural_episodes || 272;
-          capEl.textContent = `Without injected faults (${nEps} runs), Gemini 4 Helium holds 87.5% at d = 4 with 5x fewer tokens than Claude Sonnet 5.5 (50%).`;
+          const nEps = depthData.total_natural_episodes || 506;
+          capEl.textContent = `Across ${nEps} unscripted LLM trees (n = 24 per depth), Gemini 4 Helium holds 95.2% at d = 4 while Claude Haiku 5.5 drops from 87.5% to 29.2% (p = 7.7e-5).`;
+        } else if (isSwe) {
+          const nEps = depthData.total_swebench_episodes || 96;
+          capEl.textContent = `On 8 real upstream SymPy issues from SWE-bench Verified (${nEps} runs), Gemini 4 Helium holds 100% at d = 3 in 90k tokens while Claude Haiku 5.5 burns 978k tokens and spontaneously alters protected tests in 25% of d = 1 runs.`;
         } else {
           capEl.textContent = "Adding hierarchy layers increases mean token usage 10x to 25x from d = 1 to d = 4 (log scale, ±1 SD).";
         }

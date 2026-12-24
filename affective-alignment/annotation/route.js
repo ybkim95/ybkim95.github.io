@@ -35,7 +35,7 @@
     load("annotate.js?v=17");
   } else if (CELLS.includes(task)) {
     window.AA_CELL = task;
-    load("decide.js?v=17");
+    load("decide.js?v=18");
   } else {
     for (const s of document.querySelectorAll(".screen")) s.hidden = true;
     if (window.AAMark) AAMark.mount(document.querySelector("#mark"), { n: 10, sw: 0.3, still: true });

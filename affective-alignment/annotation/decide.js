@@ -117,6 +117,7 @@ function flush() {
       const [p, v] = st.queue[0];
       try {
         const { B, db } = await late(sdk(), 15000);
+        B.goOnline(db);
         if (!sent.has(p)) sent.set(p, B.set(B.ref(db, `aa_ratings/decide/${st.sid}/${p}`), v));
         await late(sent.get(p), 10000);
       } catch (e) {
@@ -125,7 +126,11 @@ function flush() {
       }
       st.queue.shift(); save(); k = 0;
     }
-  })().finally(() => { flushing = null; }));
+  })().finally(async () => {
+    flushing = null;
+    // hold a connection only while saving: the free database plan allows 100 at once
+    if (fbp) { const { B, db } = await fbp; if (!flushing) B.goOffline(db); }
+  }));
 }
 addEventListener("beforeunload", e => { if (FB && st.queue.length) e.preventDefault(); });
 let t0 = 0;

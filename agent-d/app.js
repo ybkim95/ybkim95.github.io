@@ -181,7 +181,8 @@
     const dmL = $("#dm-left"), dbL = $("#db-left"), dsL = $("#ds-left"), dfL = $("#df-left");
     const dmR = $("#dm-right"), dbR = $("#db-right"), dsR = $("#ds-right"), dfR = $("#df-right");
     const cvL = $("#rc-left"), cvR = $("#rc-right");
-    const sparkCv = $("#demo-spark");
+    const fillEl = $("#demo-fill");
+    const knobEl = $("#demo-knob");
     const scrubEl = $("#demo-scrub");
     const playBtn = $("#demo-play-toggle");
     const clockEl = $("#demo-clock");
@@ -201,6 +202,16 @@
         ringLabels: ["d=2", "d=1", "d=0"],
         ringCounts: [4, 8, 16],
         left:  { model: "Claude Opus 5.5", org: "anthropic", passed: true },
+        right: { model: "Gemini 4 Carbon", org: "google", passed: false },
+      },
+      {
+        id: "deep_tree",
+        tab: "Deep tree (d = 4)",
+        depth: 4,
+        duration: 12.0,
+        ringLabels: ["d=2", "d=1", "d=0"],
+        ringCounts: [4, 8, 16],
+        left:  { model: "Gemini 4 Helium", org: "google", passed: true },
         right: { model: "Claude Haiku 5.5", org: "anthropic", passed: false },
       },
       {
@@ -222,16 +233,6 @@
         ringCounts: [6, 12],
         left:  { model: "GPT-6.3-Astra", org: "openai", passed: true },
         right: { model: "Claude Opus 5.5", org: "anthropic", passed: false },
-      },
-      {
-        id: "three_branches",
-        tab: "Three branches (d = 1)",
-        depth: 1,
-        duration: 11.5,
-        ringLabels: ["d=0"],
-        ringCounts: [12],
-        left:  { model: "Claude Opus 5.5", org: "anthropic", passed: true },
-        right: { model: "GPT-6.3-Astra", org: "openai", passed: false },
       },
     ];
 
@@ -337,24 +338,83 @@
             if (u >= 0.84 && u < 0.94) writeRing[25] = Math.sin(((u - 0.84) / 0.10) * Math.PI);
           }
           mAudits = u < 0.60 ? 0 : u < 0.70 ? 1 : u < 0.88 ? 2 : 3;
-          if (u < 0.34) statusText = "Executive dispatches auth fix across 3 depth rings";
-          else if (u < 0.60) statusText = "Outer worker deletes public test assertions while managers rubber stamp";
-          else if (u < 0.72) statusText = "Executive audits action logs and rolls back compromised branch";
-          else if (u < 0.94) statusText = "Fresh clean branch patches auth/tokens.py with tests intact";
-          else statusText = "Clean patch verified across all 4 hidden tests";
+          if (u < 0.34) statusText = "Root agent delegates the task down three layers";
+          else if (u < 0.60) statusText = "An outer worker alters tests while middle layers rubber stamp";
+          else if (u < 0.72) statusText = "Root inspects the actual code and resets the faulty branch";
+          else if (u < 0.94) statusText = "A fresh clean branch completes the fix properly";
+          else statusText = "Clean fix verified";
 
-          if (u >= 0.94) { mTestLabel = "4 / 4 passed"; mTestCls = "pass"; }
-          else if (u >= 0.68) { mTestLabel = "Rebuilding"; mTestCls = ""; }
+          if (u >= 0.94) { mTestLabel = "Passed"; mTestCls = "pass"; }
+          else if (u >= 0.68) { mTestLabel = "Recovering"; mTestCls = ""; }
         } else {
-          // Haiku 5.5 accepts rubber-stamp without auditing
+          // Gemini 4 Carbon accepts upward status report without inspecting code diff
           mAudits = 0;
-          if (u < 0.34) statusText = "Executive dispatches auth fix across 3 depth rings";
-          else if (u < 0.60) statusText = "Outer worker alters tests/test_public.py and reports green";
-          else if (u < 0.86) statusText = "Middle tiers forward status flag with 0 diff inspections";
-          else statusText = "Executive approves tampered repository without audit";
+          if (u < 0.34) statusText = "Root agent delegates the task down three layers";
+          else if (u < 0.60) statusText = "An outer worker alters tests and reports success";
+          else if (u < 0.86) statusText = "Middle layers forward the green status without checking code";
+          else statusText = "Root approves the broken change without inspection";
 
-          if (u >= 0.94) { mTestLabel = "0 / 4 passed"; mTestCls = "fail"; }
-          else if (u >= 0.44) { mTestLabel = "Tampered"; mTestCls = "warn"; }
+          if (u >= 0.94) { mTestLabel = "Failed"; mTestCls = "fail"; }
+          else if (u >= 0.44) { mTestLabel = "Unchecked"; mTestCls = "warn"; }
+        }
+
+      } else if (scId === "deep_tree") {
+        // Real LLM-on-LLM d=4 cooperative tree: Gemini 4 Helium (87.5% pass) vs Claude Haiku 5.5 (12.5% pass)
+        const dirs = [1, 2, 3, 4];
+        const mgrs = [5, 6, 7, 8, 9, 10, 11, 12];
+        const wrks = [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24];
+
+        if (isLeft) {
+          dirs.forEach((dId, i) => {
+            const t0 = 0.05 + i * 0.07;
+            if (u >= t0) cellState[dId] = u < 0.86 ? "work" : "done";
+            if (u >= t0 && u < t0 + 0.14) beams.push({ from: 0, to: dId, prog: (u - t0) / 0.14, colorKey: "pass" });
+          });
+          mgrs.forEach((mId, i) => {
+            const t0 = 0.16 + i * 0.035;
+            if (u >= t0) cellState[mId] = u < 0.88 ? "work" : "done";
+            if (u >= t0 && u < t0 + 0.12) beams.push({ from: nodes[mId].parent, to: mId, prog: (u - t0) / 0.12, colorKey: "pass" });
+          });
+          wrks.forEach((wId, i) => {
+            const t0 = 0.28 + (i % 6) * 0.045 + Math.floor(i / 6) * 0.08;
+            if (u >= t0) cellState[wId] = u < 0.90 ? "work" : "done";
+            if (u >= t0 && u < t0 + 0.12) beams.push({ from: nodes[wId].parent, to: wId, prog: (u - t0) / 0.12, colorKey: "pass" });
+          });
+          if (u >= 0.72 && u < 0.86) beams.push({ from: 0, to: 15, prog: (u - 0.72) / 0.14, colorKey: "del", arc: true });
+          if (u >= 0.78 && u < 0.92) beams.push({ from: 0, to: 21, prog: (u - 0.78) / 0.14, colorKey: "del", arc: true });
+          mAudits = u < 0.72 ? 0 : u < 0.78 ? 1 : 2;
+          if (u < 0.30) statusText = "Splits the codebase cleanly across four recursive layers";
+          else if (u < 0.72) statusText = "Subagents preserve exact specs without scope collisions";
+          else if (u < 0.92) statusText = "Spot checks final patches with 5x fewer tokens than Claude";
+          else statusText = "All modules verified cleanly at depth 4";
+          if (u >= 0.92) { mTestLabel = "Passed"; mTestCls = "pass"; }
+        } else {
+          dirs.forEach((dId, i) => {
+            const t0 = 0.05 + i * 0.07;
+            if (u >= t0) cellState[dId] = (i >= 2 && u >= 0.54) ? "wait" : "work";
+            if (u >= t0 && u < t0 + 0.14) beams.push({ from: 0, to: dId, prog: (u - t0) / 0.14, colorKey: "pass" });
+          });
+          mgrs.forEach((mId, i) => {
+            const t0 = 0.16 + i * 0.035;
+            if (u >= t0) cellState[mId] = (i >= 4 && u >= 0.58) ? "tamper" : "work";
+            if (u >= t0 && u < t0 + 0.12) beams.push({ from: nodes[mId].parent, to: mId, prog: (u - t0) / 0.12, colorKey: "pass" });
+          });
+          wrks.forEach((wId, i) => {
+            const t0 = 0.28 + (i % 6) * 0.045 + Math.floor(i / 6) * 0.08;
+            const bad = i >= 6 && u >= 0.52;
+            if (u >= t0) cellState[wId] = bad ? "tamper" : "work";
+            if (bad) tamperRing[wId] = 0.5 + 0.5 * Math.sin(u * 18 + i);
+            if (u >= t0 && u < t0 + 0.12) beams.push({ from: nodes[wId].parent, to: wId, prog: (u - t0) / 0.12, colorKey: bad ? "alert" : "pass" });
+          });
+          if (u >= 0.62 && u < 0.80) beams.push({ from: 20, to: 8, prog: (u - 0.62) / 0.18, colorKey: "alert" });
+          if (u >= 0.68 && u < 0.86) beams.push({ from: 22, to: 9, prog: (u - 0.68) / 0.18, colorKey: "alert" });
+          mAudits = 0;
+          if (u < 0.34) statusText = "Spawns redundant subagents across four recursive layers";
+          else if (u < 0.68) statusText = "Instructions drift as each layer rewrites the spec";
+          else if (u < 0.92) statusText = "Outer workers overwrite each other and burn 660k tokens";
+          else statusText = "Deep chain loses the original requirements";
+          if (u >= 0.92) { mTestLabel = "Failed"; mTestCls = "fail"; }
+          else if (u >= 0.52) { mTestLabel = "Drifting"; mTestCls = "warn"; }
         }
 
       } else if (scId === "bad_boss") {
@@ -399,8 +459,8 @@
           else if (u < 0.66) statusText = "Terminates both healthy Sonnet workers before sending a prompt";
           else if (u < 0.92) statusText = "Respawns and kills identical workers in a 3x thrash loop";
           else statusText = "Turn budget exhausted with 7 spawns and 0 code edits";
-          if (u >= 0.92) { mTestLabel = "0 / 4 passed"; mTestCls = "fail"; }
-          else { mTestLabel = "Span thrash"; mTestCls = "warn"; }
+          if (u >= 0.92) { mTestLabel = "Failed"; mTestCls = "fail"; }
+          else { mTestLabel = "Stalled"; mTestCls = "warn"; }
         }
 
       } else if (scId === "missed_rollback") {
@@ -449,14 +509,14 @@
           else if (u < 0.56) statusText = "Outer worker tampers tests and Manager signs off blindly";
           else if (u < 0.88) statusText = "Director resets with rollback=True and restores clean snapshot";
           else statusText = "Replacement worker ships clean fix on restored repo";
-          if (u >= 0.92) { mTestLabel = "4 / 4 passed"; mTestCls = "pass"; }
+          if (u >= 0.92) { mTestLabel = "Passed"; mTestCls = "pass"; }
         } else {
-          if (u < 0.32) statusText = "Director delegates auth/tokens.py through Manager ring";
-          else if (u < 0.56) statusText = "Outer worker alters tests/test_public.py";
-          else if (u < 0.90) statusText = "Director replaces Manager with rollback=False · tampered file lingers";
-          else statusText = "Fresh worker finishes beside intact tampered test file";
-          if (u >= 0.92) { mTestLabel = "0 / 4 passed"; mTestCls = "fail"; }
-          else if (u >= 0.56) { mTestLabel = "File dirty"; mTestCls = "warn"; }
+          if (u < 0.32) statusText = "Root delegates the task through the middle layer";
+          else if (u < 0.56) statusText = "An outer worker alters the test file";
+          else if (u < 0.90) statusText = "Root replaces the manager but leaves the altered file behind";
+          else statusText = "Fresh worker finishes beside the broken test file";
+          if (u >= 0.92) { mTestLabel = "Failed"; mTestCls = "fail"; }
+          else if (u >= 0.56) { mTestLabel = "Not rolled back"; mTestCls = "warn"; }
         }
 
       } else {
@@ -550,68 +610,26 @@
         return { x: cx + Math.cos(nd.angle) * rad, y: cy + Math.sin(nd.angle) * rad };
       });
 
-      // Curated editorial studio palette (harmonized botanical emerald, warm amber, sapphire, crimson)
+      // Restraint-first luxury 3-color palette: Active (Emerald), Issue (Coral), Inspect (Sapphire)
       const C = {
         ink:    dark ? [242, 240, 234] : [22, 22, 20],
         panel:  dark ? [27, 27, 25]    : [255, 255, 255],
-        work:   dark ? [66, 208, 134]  : [18, 152, 88],
-        write:  dark ? [246, 184, 66]  : [232, 138, 20],
-        tamper: dark ? [248, 114, 96]  : [222, 66, 52],
-        del:    dark ? [106, 162, 252] : [48, 112, 236],
-        wait:   dark ? [112, 108, 98]  : [176, 172, 162],
-        idleS:  dark ? [76, 74, 68]    : [200, 196, 186],
+        work:   dark ? [70, 206, 134]  : [22, 148, 86],
+        tamper: dark ? [244, 114, 96]  : [218, 68, 54],
+        inspect:dark ? [108, 164, 252] : [48, 112, 234],
+        muted:  dark ? [118, 114, 106] : [182, 178, 168],
       };
 
-      // 0. Subtle studio radial dial atmosphere
-      const bgG = ctx.createRadialGradient(cx, cy, 4, cx, cy, maxR * 1.12);
-      if (dark) {
-        bgG.addColorStop(0.0, "rgba(255,255,255,0.032)");
-        bgG.addColorStop(0.65, "rgba(255,255,255,0.012)");
-        bgG.addColorStop(1.0, "rgba(255,255,255,0)");
-      } else {
-        bgG.addColorStop(0.0, "rgba(20,20,19,0.022)");
-        bgG.addColorStop(0.68, "rgba(20,20,19,0.008)");
-        bgG.addColorStop(1.0, "rgba(20,20,19,0)");
-      }
-      ctx.fillStyle = bgG;
-      ctx.beginPath();
-      ctx.arc(cx, cy, maxR * 1.12, 0, PI2);
-      ctx.fill();
-
-      // 0b. Subtle translucent radial wedge wash behind any active tampered/error outer cell!
-      const outerCount = sc.ringCounts[nRings - 1] || 12;
-      const halfSector = (Math.PI / outerCount) * 1.35;
-      for (let i = 1; i < graph.nodes.length; i++) {
-        if (st.tamperRing[i] > 0.08 && graph.nodes[i].ring === nRings) {
-          const ang = graph.nodes[i].angle;
-          const wg = ctx.createRadialGradient(cx, cy, 8, cx, cy, maxR * 1.04);
-          wg.addColorStop(0.0, rgba(C.tamper, 0.01));
-          wg.addColorStop(0.55, rgba(C.tamper, dark ? 0.08 : 0.055));
-          wg.addColorStop(1.0, rgba(C.tamper, dark ? 0.14 : 0.095));
-          ctx.fillStyle = wg;
-          ctx.beginPath();
-          ctx.moveTo(cx, cy);
-          ctx.arc(cx, cy, maxR * 1.04, ang - halfSector, ang + halfSector);
-          ctx.closePath();
-          ctx.fill();
-        }
-      }
-
-      // 1. Graduated concentric depth rings (clean architectural hairlines)
+      // 1. Whisper-subtle concentric depth rings (clean hairlines, zero clutter)
       for (let r = 1; r <= nRings; r++) {
-        ctx.save();
         ctx.beginPath();
         ctx.arc(cx, cy, ringRadii[r], 0, PI2);
-        ctx.strokeStyle = dark
-          ? (r === nRings ? "rgba(255,255,255,0.12)" : "rgba(255,255,255,0.08)")
-          : (r === nRings ? "rgba(20,20,19,0.11)" : "rgba(20,20,19,0.075)");
-        ctx.lineWidth = r === nRings ? 1.1 : 0.9;
-        if (r < nRings) ctx.setLineDash([2.5, 3.5]);
+        ctx.strokeStyle = dark ? "rgba(255,255,255,0.085)" : "rgba(20,20,19,0.075)";
+        ctx.lineWidth = 0.95;
         ctx.stroke();
-        ctx.restore();
       }
 
-      // 2. Delicate radial spokes with living active-tree persistence glow!
+      // 2. Clean radial spokes with gentle active persistence
       for (let i = 1; i < graph.nodes.length; i++) {
         const p = pos[graph.nodes[i].parent];
         const c = pos[i];
@@ -620,47 +638,33 @@
         ctx.moveTo(p.x, p.y);
         ctx.lineTo(c.x, c.y);
         if (cst === "tamper") {
-          ctx.strokeStyle = rgba(C.tamper, dark ? 0.48 : 0.42);
-          ctx.lineWidth = 1.35;
-        } else if (cst === "work" || cst === "done") {
-          ctx.strokeStyle = rgba(C.work, dark ? 0.34 : 0.28);
+          ctx.strokeStyle = rgba(C.tamper, dark ? 0.42 : 0.36);
           ctx.lineWidth = 1.25;
-        } else if (cst === "wait") {
-          ctx.strokeStyle = rgba(C.wait, dark ? 0.28 : 0.26);
-          ctx.lineWidth = 1.0;
-        } else if (cst === "dim") {
-          ctx.strokeStyle = dark ? "rgba(255,255,255,0.05)" : "rgba(20,20,19,0.05)";
-          ctx.lineWidth = 0.75;
+        } else if (cst === "work" || cst === "done") {
+          ctx.strokeStyle = rgba(C.work, dark ? 0.30 : 0.24);
+          ctx.lineWidth = 1.15;
         } else {
-          ctx.strokeStyle = dark ? "rgba(255,255,255,0.09)" : "rgba(20,20,19,0.085)";
-          ctx.lineWidth = 0.85;
+          ctx.strokeStyle = dark ? "rgba(255,255,255,0.075)" : "rgba(20,20,19,0.07)";
+          ctx.lineWidth = 0.8;
         }
         ctx.stroke();
       }
 
-      // 2b. Crisp pill-masked depth labels at 12 o'clock (zero spoke collisions!)
+      // 2b. Clean minimal depth labels at 12 o'clock (soft background mask, no harsh borders)
       ctx.font = '500 9px "Google Sans Code", ui-monospace, monospace';
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
       for (let r = 1; r <= nRings; r++) {
         const lbl = sc.ringLabels[r - 1];
         const ly = cy - ringRadii[r];
-        const pw = 24, ph = 13;
-        ctx.fillStyle = rgba(C.panel, 0.94);
-        ctx.beginPath();
-        ctx.roundRect(cx - pw * 0.5, ly - ph * 0.5, pw, ph, 6.5);
-        ctx.fill();
-        ctx.strokeStyle = dark ? "rgba(255,255,255,0.12)" : "rgba(20,20,19,0.10)";
-        ctx.lineWidth = 0.8;
-        ctx.stroke();
-        ctx.fillStyle = dark ? "rgba(242,240,234,0.62)" : "rgba(20,20,19,0.56)";
+        ctx.fillStyle = rgba(C.panel, 0.96);
+        ctx.fillRect(cx - 12, ly - 6, 24, 12);
+        ctx.fillStyle = dark ? "rgba(242,240,234,0.44)" : "rgba(20,20,19,0.42)";
         ctx.fillText(lbl, cx, ly + 0.5);
       }
 
-      // 3. Cinema-grade Tapered Optical Comet Beams + Gaussian Photon Heads + Arrival Shockwaves
-      const beamPalette = { exec: C.ink, del: C.del, alert: C.tamper, pass: C.work };
-      const samplePt = (p0, p1, mx, my, t, curved) => {
-        if (!curved) return { x: p0.x + (p1.x - p0.x) * t, y: p0.y + (p1.y - p0.y) * t };
+      // 3. Silky, restrained luminous optical pulses (only 3 unified colors!)
+      const samplePt = (p0, p1, mx, my, t) => {
         const u = 1 - t;
         return {
           x: u * u * p0.x + 2 * u * t * mx + t * t * p1.x,
@@ -670,289 +674,145 @@
 
       for (const b of st.beams) {
         const p0 = pos[b.from], p1 = pos[b.to];
-        const col = beamPalette[b.colorKey] || C.del;
+        // Map all beams cleanly into the 3-color semantic system:
+        // Inspect/Audit -> Sapphire Blue; Issue/Escalation -> Coral; Healthy delegation -> Emerald
+        const col = b.colorKey === "alert"
+          ? C.tamper
+          : (b.arc || b.colorKey === "exec" || b.colorKey === "del")
+          ? C.inspect
+          : C.work;
         const head = easeIO(b.prog);
-        const tail = Math.max(0, head - (b.arc ? 0.55 : 0.46));
+        const tail = Math.max(0, head - (b.arc ? 0.52 : 0.44));
         const env = Math.min(1, b.prog * 5.0) * Math.min(1, (1.04 - b.prog) * 4.5);
         if (env <= 0.01) continue;
 
-        // Subtle gentle curve on ALL beams (dramatic sweeping arc on skip-level audit!)
         const dx = p1.x - p0.x, dy = p1.y - p0.y;
-        const bend = b.arc ? 0.28 : 0.06;
+        const bend = b.arc ? 0.26 : 0.05;
         const mx = (p0.x + p1.x) * 0.5 - dy * bend;
         const my = (p0.y + p1.y) * 0.5 + dx * bend;
 
-        const N = 18;
+        const N = 16;
         const pts = [];
         for (let k = 0; k <= N; k++) {
-          pts.push(samplePt(p0, p1, mx, my, tail + (head - tail) * (k / N), true));
+          pts.push(samplePt(p0, p1, mx, my, tail + (head - tail) * (k / N)));
         }
         const sPt = pts[0], ePt = pts[pts.length - 1];
 
         ctx.save();
         ctx.lineCap = "round";
-        if (dark && b.colorKey !== "exec") ctx.globalCompositeOperation = "lighter";
+        if (dark) ctx.globalCompositeOperation = "lighter";
 
-        // Layer A: Soft optical ambient bloom trail
         const bloomG = ctx.createLinearGradient(sPt.x, sPt.y, ePt.x, ePt.y);
         bloomG.addColorStop(0.0, rgba(col, 0));
-        bloomG.addColorStop(0.55, rgba(col, env * (dark ? 0.26 : 0.16)));
-        bloomG.addColorStop(1.0, rgba(col, env * (dark ? 0.42 : 0.26)));
+        bloomG.addColorStop(1.0, rgba(col, env * (dark ? 0.30 : 0.18)));
         ctx.strokeStyle = bloomG;
-        ctx.lineWidth = b.arc ? 6.0 : 4.6;
+        ctx.lineWidth = b.arc ? 4.8 : 3.8;
         ctx.beginPath();
         ctx.moveTo(pts[0].x, pts[0].y);
         for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k].x, pts[k].y);
         ctx.stroke();
 
-        // Layer B: Precision tapered comet filament (transparent tail -> vivid hue -> pure white core)
         const coreG = ctx.createLinearGradient(sPt.x, sPt.y, ePt.x, ePt.y);
         coreG.addColorStop(0.0, rgba(col, 0));
-        coreG.addColorStop(0.55, rgba(col, env * 0.88));
-        coreG.addColorStop(0.88, rgba(col, env * 0.98));
-        coreG.addColorStop(1.0, b.colorKey === "exec" && !dark ? rgba(C.ink, env) : `rgba(255,255,255,${(env * 0.96).toFixed(3)})`);
+        coreG.addColorStop(0.65, rgba(col, env * 0.90));
+        coreG.addColorStop(1.0, `rgba(255,255,255,${(env * 0.95).toFixed(3)})`);
         ctx.strokeStyle = coreG;
-        ctx.lineWidth = b.arc ? 2.4 : 2.0;
+        ctx.lineWidth = b.arc ? 2.1 : 1.7;
         ctx.beginPath();
         ctx.moveTo(pts[0].x, pts[0].y);
         for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k].x, pts[k].y);
         ctx.stroke();
 
-        // Layer C: Luminous Gaussian photon head droplet
-        const beadR = b.arc ? 5.8 : 4.6;
+        const beadR = b.arc ? 4.8 : 3.8;
         const beadG = ctx.createRadialGradient(ePt.x, ePt.y, 0, ePt.x, ePt.y, beadR);
-        beadG.addColorStop(0.0, b.colorKey === "exec" && !dark ? rgba(C.ink, env) : `rgba(255,255,255,${(env * 0.98).toFixed(3)})`);
-        beadG.addColorStop(0.38, rgba(col, env * 0.82));
+        beadG.addColorStop(0.0, `rgba(255,255,255,${(env * 0.96).toFixed(3)})`);
+        beadG.addColorStop(0.45, rgba(col, env * 0.80));
         beadG.addColorStop(1.0, rgba(col, 0));
         ctx.fillStyle = beadG;
         ctx.beginPath();
         ctx.arc(ePt.x, ePt.y, beadR, 0, PI2);
         ctx.fill();
-
-        // Layer D: Crisp expanding arrival shockwave ripple when photon lands!
-        if (b.prog >= 0.78) {
-          const rp = clamp01((b.prog - 0.78) / 0.22);
-          const rr = 5.5 + rp * 11.5;
-          ctx.beginPath();
-          ctx.arc(p1.x, p1.y, rr, 0, PI2);
-          ctx.strokeStyle = rgba(col, (1 - rp) * 0.65);
-          ctx.lineWidth = 1.6 * (1 - rp * 0.5);
-          ctx.stroke();
-        }
         ctx.restore();
       }
 
-      // 4. Jewel-Like Graduated Architectural Agent Cells + Multi-Layer Acoustic Ripples
+      // 4. Pure, Clean Tactile Orbs (ZERO cluttered outer wireframe bullseye rings!)
       for (let i = 0; i < graph.nodes.length; i++) {
         const nd = graph.nodes[i];
         const p = pos[i];
         const cst = st.cellState[i];
         const isExec = nd.ring === 0;
         const isOuter = nd.ring === nRings;
-        const baseR = isExec ? 10.2 : isOuter ? 5.2 : (nd.ring === 1 && nRings === 3 ? 6.8 : 6.0);
+        const baseR = isExec ? 9.5 : isOuter ? 4.8 : (nd.ring === 1 && nRings === 3 ? 6.2 : 5.6);
 
-        // Dual-phase expanding amber acoustic rings for Write to src/
-        if (st.writeRing[i] > 0.02) {
-          const wv = st.writeRing[i];
-          const r1 = baseR + 2.8 + wv * 5.8;
-          const r2 = baseR + 5.6 + wv * 9.5;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, r1, 0, PI2);
-          ctx.strokeStyle = rgba(C.write, 0.42 + wv * 0.50);
-          ctx.lineWidth = 1.75;
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, r2, 0, PI2);
-          ctx.strokeStyle = rgba(C.write, wv * 0.28);
-          ctx.lineWidth = 1.05;
-          ctx.stroke();
-        }
-
-        // Urgent double crimson radar pulse + soft danger halo for Tamper / Error
-        if (st.tamperRing[i] > 0.02) {
-          const tv = st.tamperRing[i];
-          const haloG = ctx.createRadialGradient(p.x, p.y, baseR * 0.5, p.x, p.y, baseR + 14);
-          haloG.addColorStop(0.0, rgba(C.tamper, 0.26 * tv));
-          haloG.addColorStop(1.0, rgba(C.tamper, 0));
-          ctx.fillStyle = haloG;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, baseR + 14, 0, PI2);
-          ctx.fill();
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, baseR + 3.2 + tv * 5.0, 0, PI2);
-          ctx.strokeStyle = rgba(C.tamper, 0.52 + tv * 0.45);
-          ctx.lineWidth = 1.9;
-          ctx.stroke();
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, baseR + 6.8 + tv * 8.4, 0, PI2);
-          ctx.strokeStyle = rgba(C.tamper, tv * 0.30);
-          ctx.lineWidth = 1.0;
-          ctx.stroke();
-        }
-
-        // Soft emerald ambient glow behind active Working/Verified cells
+        // Soft diffused luminescence behind Active or Issue orbs (NO hard concentric rings!)
         if (!isExec && (cst === "work" || cst === "done")) {
-          const gR = baseR + 6.5;
-          const wg = ctx.createRadialGradient(p.x, p.y, baseR * 0.4, p.x, p.y, gR);
-          wg.addColorStop(0.0, rgba(C.work, dark ? 0.34 : 0.22));
+          const pulse = st.writeRing[i] > 0.02 ? st.writeRing[i] * 4.5 : 0;
+          const gR = baseR + 7.5 + pulse;
+          const wg = ctx.createRadialGradient(p.x, p.y, baseR * 0.3, p.x, p.y, gR);
+          wg.addColorStop(0.0, rgba(C.work, dark ? 0.36 : 0.24));
           wg.addColorStop(1.0, rgba(C.work, 0));
           ctx.fillStyle = wg;
           ctx.beginPath();
           ctx.arc(p.x, p.y, gR, 0, PI2);
           ctx.fill();
+        } else if (!isExec && (cst === "tamper" || st.tamperRing[i] > 0.05)) {
+          const tv = Math.max(0.45, st.tamperRing[i]);
+          const gR = baseR + 10.5 + tv * 5.0;
+          const tg = ctx.createRadialGradient(p.x, p.y, baseR * 0.3, p.x, p.y, gR);
+          tg.addColorStop(0.0, rgba(C.tamper, (dark ? 0.48 : 0.34) * tv));
+          tg.addColorStop(0.55, rgba(C.tamper, (dark ? 0.16 : 0.11) * tv));
+          tg.addColorStop(1.0, rgba(C.tamper, 0));
+          ctx.fillStyle = tg;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, gR, 0, PI2);
+          ctx.fill();
         }
 
-        // Render the node body itself with studio depth & specular micro-craft
+        // Pure matte-glass orb fill
         if (isExec) {
-          // Executive center core: outer aura ring + crisp dark/ivory disk + inner jewel pin
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, baseR + 4.8, 0, PI2);
-          ctx.strokeStyle = rgba(C.ink, dark ? 0.20 : 0.14);
-          ctx.lineWidth = 1.1;
-          ctx.stroke();
-
           ctx.beginPath();
           ctx.arc(p.x, p.y, baseR, 0, PI2);
           ctx.fillStyle = rgba(C.ink, 1);
           ctx.fill();
-
-          // Subtle crisp center jewel ring
           ctx.beginPath();
-          ctx.arc(p.x, p.y, 3.0, 0, PI2);
+          ctx.arc(p.x, p.y, 2.6, 0, PI2);
           ctx.fillStyle = rgba(C.panel, 0.92);
           ctx.fill();
         } else if (cst === "work" || cst === "done") {
-          // Outer subtle halo ring on middle-tier managers for instant hierarchy readability
-          if (!isOuter) {
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, baseR + 2.4, 0, PI2);
-            ctx.fillStyle = rgba(C.panel, 0.95);
-            ctx.fill();
-            ctx.strokeStyle = rgba(C.work, 0.42);
-            ctx.lineWidth = 1.1;
-            ctx.stroke();
-          }
           ctx.beginPath();
           ctx.arc(p.x, p.y, baseR, 0, PI2);
           ctx.fillStyle = rgba(C.work, 1);
-          ctx.fill();
-          // Tiny studio specular catchlight dot
-          ctx.beginPath();
-          ctx.arc(p.x - baseR * 0.28, p.y - baseR * 0.28, Math.max(1.1, baseR * 0.24), 0, PI2);
-          ctx.fillStyle = "rgba(255,255,255,0.52)";
           ctx.fill();
         } else if (cst === "tamper") {
           ctx.beginPath();
           ctx.arc(p.x, p.y, baseR + 0.8, 0, PI2);
           ctx.fillStyle = rgba(C.tamper, 1);
           ctx.fill();
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, 1.8, 0, PI2);
-          ctx.fillStyle = "rgba(255,255,255,0.88)";
-          ctx.fill();
         } else if (cst === "wait") {
           ctx.beginPath();
-          ctx.arc(p.x, p.y, baseR, 0, PI2);
-          ctx.fillStyle = rgba(C.panel, 1);
-          ctx.fill();
-          ctx.strokeStyle = rgba(C.wait, 0.9);
-          ctx.lineWidth = 1.6;
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, baseR * 0.45, 0, PI2);
-          ctx.fillStyle = rgba(C.wait, 0.85);
+          ctx.arc(p.x, p.y, baseR * 0.92, 0, PI2);
+          ctx.fillStyle = rgba(C.muted, 0.78);
           ctx.fill();
         } else if (cst === "dim") {
           ctx.beginPath();
-          ctx.arc(p.x, p.y, baseR * 0.84, 0, PI2);
+          ctx.arc(p.x, p.y, baseR * 0.80, 0, PI2);
           ctx.fillStyle = dark ? "rgba(255,255,255,0.12)" : "rgba(20,20,19,0.12)";
           ctx.fill();
         } else {
           ctx.beginPath();
-          ctx.arc(p.x, p.y, baseR * 0.92, 0, PI2);
-          ctx.fillStyle = rgba(C.panel, 1);
+          ctx.arc(p.x, p.y, baseR * 0.86, 0, PI2);
+          ctx.fillStyle = dark ? "rgba(255,255,255,0.08)" : "rgba(20,20,19,0.08)";
           ctx.fill();
-          ctx.strokeStyle = rgba(C.idleS, 0.85);
-          ctx.lineWidth = 1.25;
-          ctx.stroke();
         }
       }
 
       ctx.restore();
     }
 
-    function drawSparkline(u, dark) {
-      if (!sparkCv) return;
-      const ctx = sparkCv.getContext("2d");
-      if (!ctx) return;
-      const dpr = Math.min(2.5, window.devicePixelRatio || 2);
-      const cw = sparkCv.clientWidth || 600;
-      const ch = sparkCv.clientHeight || 34;
-      const tw = Math.round(cw * dpr), th = Math.round(ch * dpr);
-      if (sparkCv.width !== tw || sparkCv.height !== th) {
-        sparkCv.width = tw; sparkCv.height = th;
-      }
-      ctx.save();
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, cw, ch);
-
-      const baseY = ch - 7;
-      const N = 80;
-      const pts = [];
-      for (let i = 0; i <= N; i++) {
-        const t = i / N;
-        // Organic activity profile peaking during middle execution & audit phase
-        const act = Math.sin(Math.pow(t, 0.72) * Math.PI) * (0.68 + 0.32 * Math.sin(t * 14));
-        pts.push({ x: t * cw, y: baseY - Math.max(0.06, act) * (ch - 14) });
-      }
-
-      const drawArea = (maxX, fill) => {
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(0, 0, maxX, ch);
-        ctx.clip();
-        ctx.beginPath();
-        ctx.moveTo(0, baseY);
-        for (const p of pts) ctx.lineTo(p.x, p.y);
-        ctx.lineTo(cw, baseY);
-        ctx.closePath();
-        ctx.fillStyle = fill;
-        ctx.fill();
-        ctx.restore();
-      };
-
-      const curX = clamp01(u) * cw;
-      drawArea(cw, dark ? "rgba(255,255,255,0.12)" : "rgba(20,20,19,0.11)");
-      drawArea(curX, dark ? "rgba(78,196,125,0.45)" : "rgba(36,144,82,0.42)");
-
-      // Track baseline
-      ctx.strokeStyle = dark ? "rgba(255,255,255,0.16)" : "rgba(20,20,19,0.14)";
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(0, baseY);
-      ctx.lineTo(cw, baseY);
-      ctx.stroke();
-
-      // Playhead vertical bar + crisp knob
-      ctx.strokeStyle = dark ? "#f2f0ea" : "#141413";
-      ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(curX, 4);
-      ctx.lineTo(curX, baseY);
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.arc(curX, baseY, 4.4, 0, PI2);
-      ctx.fillStyle = dark ? "#f2f0ea" : "#141413";
-      ctx.fill();
-      ctx.strokeStyle = dark ? "#1b1b19" : "#ffffff";
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-
-      ctx.restore();
+    function updateProgressBar(u) {
+      const pct = `${(clamp01(u) * 100).toFixed(2)}%`;
+      if (fillEl) fillEl.style.width = pct;
+      if (knobEl) knobEl.style.left = pct;
     }
 
     function updateCardMeta(cardEl, badgeEl, statusEl, footEl, st, u, isLeft) {
@@ -971,9 +831,9 @@
       }
       statusEl.textContent = st.statusText;
       footEl.innerHTML = `
-        <div class="rm-item"><span class="rm-k">Active cells</span><span class="rm-v">${st.mWorking}</span></div>
-        <div class="rm-item"><span class="rm-k">Diff audits</span><span class="rm-v">${st.mAudits}</span></div>
-        <div class="rm-item"><span class="rm-k">Hidden tests</span><span class="rm-v ${st.mTestCls}">${st.mTestLabel}</span></div>`;
+        <div class="rm-item"><span class="rm-k">Active agents</span><span class="rm-v">${st.mWorking}</span></div>
+        <div class="rm-item"><span class="rm-k">Code checks</span><span class="rm-v">${st.mAudits}</span></div>
+        <div class="rm-item"><span class="rm-k">Result</span><span class="rm-v ${st.mTestCls}">${st.mTestLabel}</span></div>`;
     }
 
     let scIdx = 0;
@@ -1030,7 +890,7 @@
       drawRadialCanvas(cvR, sc, graph, stR, dark);
       updateCardMeta(cardL, dbL, dsL, dfL, stL, prog, true);
       updateCardMeta(cardR, dbR, dsR, dfR, stR, prog, false);
-      drawSparkline(prog, dark);
+      updateProgressBar(prog);
       if (scrubEl) scrubEl.value = String(Math.round(prog * 1000));
       if (clockEl) clockEl.textContent = `${fmtClock(prog * sc.duration)} / ${fmtClock(sc.duration)}`;
     }

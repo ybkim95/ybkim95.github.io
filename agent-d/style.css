@@ -394,16 +394,40 @@ code, pre { font-family: var(--mono); }
 
 .radial-scrub-wrap {
   position: relative;
-  height: 34px;
-  margin: -2px 0 14px;
+  height: 22px;
+  margin: 0 0 14px;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
 }
-.radial-spark {
+.radial-track {
+  position: relative;
   width: 100%;
-  height: 34px;
-  display: block;
+  height: 3.5px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
   pointer-events: none;
+}
+.radial-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--ink);
+  opacity: .72;
+}
+.radial-knob {
+  position: absolute;
+  top: 50%;
+  left: 0%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 2px solid var(--panel);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .18);
+  transform: translate(-50%, -50%);
 }
 .radial-scrub {
   position: absolute;
@@ -488,26 +512,14 @@ code, pre { font-family: var(--mono); }
   display: inline-block;
 }
 .lg-work { background: var(--green); }
-.lg-wait { background: var(--axis); }
-.lg-ring {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  display: inline-block;
-  border: 1.8px solid;
-  background: transparent;
-}
-.lg-write { border-color: var(--amber); }
-.lg-tamper { border-color: var(--red); }
+.lg-issue { background: var(--red); }
 .lg-line {
-  width: 14px;
+  width: 15px;
   height: 2px;
   border-radius: 2px;
   display: inline-block;
 }
-.lg-exec { background: var(--ink); }
 .lg-del { background: var(--blue); }
-.lg-alert { background: var(--red); }
 .ws-card.outcome-pass {
   border-color: color-mix(in srgb, var(--green) 45%, var(--line));
   box-shadow: 0 6px 24px color-mix(in srgb, var(--green) 7%, transparent);

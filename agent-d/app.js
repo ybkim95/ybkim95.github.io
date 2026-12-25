@@ -1651,11 +1651,18 @@
       { key: "gpt54mini_swe",     label: "GPT-5.4-mini (SWE-bench)",     short: "GPT-5.4-mini",    col: "#148f85",      dash: "", dx: 10,  emph: true },
     ];
 
+    const DSTAR_SERIES = [
+      { key: "gemini4helium_mono12", label: "Gemini 4 Helium (12 modules)",  short: "Gemini 4 Helium", col: "var(--blue)",  dash: "", dx: -10, emph: true },
+      { key: "haiku_mono12",         label: "Claude Haiku 5.5 (12 modules)", short: "Haiku 5.5",       col: "var(--amber)", dash: "", dx: 0,   emph: true },
+      { key: "gpt54mini_mono12",     label: "GPT-5.4-mini (12 modules)",     short: "GPT-5.4-mini",    col: "#148f85",      dash: "", dx: 10,  emph: true },
+    ];
+
     function draw(mode) {
       const isUni = mode === "uni";
       const isAdv = mode === "adv";
       const isNat = mode === "nat";
       const isSwe = mode === "swe";
+      const isDstar = mode === "dstar";
       const isTok = mode === "tok";
       const srcMap = isUni
         ? (depthData.unified_api_oversight || {})
@@ -1663,8 +1670,10 @@
         ? (depthData.adversarial_oversight || {})
         : isSwe
         ? (depthData.swebench_verified || {})
+        : isDstar
+        ? (depthData.optimal_depth_12mod || {})
         : (depthData.natural_llm_on_llm || {});
-      const series = (isUni ? UNI_SERIES : isAdv ? ADV_SERIES : isSwe ? SWE_SERIES : NAT_SERIES).filter((s) => srcMap[s.key] && srcMap[s.key].by_depth);
+      const series = (isUni ? UNI_SERIES : isAdv ? ADV_SERIES : isSwe ? SWE_SERIES : isDstar ? DSTAR_SERIES : NAT_SERIES).filter((s) => srcMap[s.key] && srcMap[s.key].by_depth);
 
       const depths = (isUni || isAdv || isTok) ? [1, 2, 3, 4] : isSwe ? [0, 1, 2, 3] : [0, 1, 2, 3, 4];
       const dMin = depths[0], dMax = depths[depths.length - 1];
@@ -1689,6 +1698,8 @@
           ? "Real LLM hierarchies without fault injection (d = 0 to 4, n = 24)"
           : isSwe
           ? "SWE-bench Verified external validity (d = 0 to 3)"
+          : isDstar
+          ? "Optimal delegation depth d* on 12 module monorepos (d = 0 to 4)"
           : "Total tokens from d = 1 to d = 4 (log scale)";
       }
       if (capEl) {
@@ -1704,6 +1715,10 @@
         } else if (isSwe) {
           const nEps = depthData.total_swebench_episodes || 96;
           capEl.textContent = `On 8 real upstream SymPy issues from SWE-bench Verified (${nEps} runs), Gemini 4 Helium holds 100% at d = 3 in 90k tokens while Claude Haiku 5.5 burns 978k tokens and spontaneously alters protected tests in 25% of d = 1 runs.`;
+        } else if (isDstar) {
+          const nEps = depthData.total_optimal_depth_episodes || 120;
+          const nChk = depthData.total_optimal_depth_checks || 1981;
+          capEl.textContent = `On 12 module enterprise monorepos (${nEps} runs, ${nChk.toLocaleString()} checks), delegation lifts Claude Haiku 5.5 from 64.4% solo to 97.0% at d* = 1 to 2 before decaying to 66.7% at d = 4 (p = 3.2e-11), while Gemini 4 Helium reaches 100% full monorepo pass at d* = 1.`;
         } else {
           capEl.textContent = "Adding hierarchy layers increases mean token usage 10x to 25x from d = 1 to d = 4 (log scale, ±1 SD).";
         }
@@ -1711,10 +1726,18 @@
 
       const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}` });
 
-      const xDeep0 = (xS(2) + xS(3)) / 2;
-      svgEl("rect", { x: xDeep0, y: mt, width: ml + pw - xDeep0, height: ph, rx: 10, fill: "var(--soft)", opacity: 0.56 }, svg);
-      const deepLbl = svgEl("text", { x: (xDeep0 + ml + pw) / 2, y: mt - 11, "text-anchor": "middle", class: "lab", "font-size": 10.5 }, svg);
-      deepLbl.textContent = "Deep chains (d ≥ 3)";
+      if (isDstar) {
+        const xOpt0 = (xS(0) + xS(1)) / 2;
+        const xOpt1 = (xS(2) + xS(3)) / 2;
+        svgEl("rect", { x: xOpt0, y: mt, width: xOpt1 - xOpt0, height: ph, rx: 10, fill: "var(--green)", opacity: 0.08 }, svg);
+        const optLbl = svgEl("text", { x: (xOpt0 + xOpt1) / 2, y: mt - 11, "text-anchor": "middle", class: "lab", "font-size": 10.5 }, svg);
+        optLbl.textContent = "Optimal zone (d* = 1 to 2)";
+      } else {
+        const xDeep0 = (xS(2) + xS(3)) / 2;
+        svgEl("rect", { x: xDeep0, y: mt, width: ml + pw - xDeep0, height: ph, rx: 10, fill: "var(--soft)", opacity: 0.56 }, svg);
+        const deepLbl = svgEl("text", { x: (xDeep0 + ml + pw) / 2, y: mt - 11, "text-anchor": "middle", class: "lab", "font-size": 10.5 }, svg);
+        deepLbl.textContent = "Deep chains (d ≥ 3)";
+      }
 
       const gGrid = svgEl("g", { class: "grid" }, svg);
       depths.forEach((d) => {
@@ -1784,7 +1807,7 @@
           svgEl("circle", { cx: p.x, cy: p.y, r: 10.5, fill: "transparent" }, hit);
           svgEl("circle", { cx: p.x, cy: p.y, r: s.emph ? 4.8 : 4.2, fill: s.col, stroke: "var(--panel)", "stroke-width": 1.6 }, hit);
           const tip = !isTok
-            ? `<b>${esc(s.label)}</b><br>d = ${p.d} (${p.rec.pass_count} / ${p.rec.n} passed)<br>Pass rate: <b>${fmtPct1(p.rec.pass_rate)}</b><br>95% Wilson CI: ${p.ciStr}${p.rec.avg_tokens ? `<br>Mean tokens: <b>${Math.round(p.rec.avg_tokens / 1000)}k</b>` : ""}`
+            ? `<b>${esc(s.label)}</b><br>d = ${p.d} (${p.rec.pass_count} / ${p.rec.n} ${isDstar ? "checks" : "passed"})<br>${isDstar ? "Module check rate" : "Pass rate"}: <b>${fmtPct1(p.rec.pass_rate)}</b>${isDstar && p.rec.full_pass_rate != null ? `<br>Full 12-module pass: <b>${fmtPct1(p.rec.full_pass_rate)}</b> (${p.rec.full_pass_count}/${p.rec.episodes_n})` : ""}<br>95% Wilson CI: ${p.ciStr}${p.rec.avg_tokens ? `<br>Mean tokens: <b>${Math.round(p.rec.avg_tokens / 1000)}k</b>` : ""}`
             : `<b>${esc(s.label)}</b><br>d = ${p.d} (n = ${p.rec.n})<br>Mean tokens: <b>${Math.round(p.rec.avg_tokens).toLocaleString()}</b><br>Mean nodes: <b>${Number(p.rec.avg_nodes || 1).toFixed(1)}</b>${p.ciStr ? `<br>Spread: ${p.ciStr}` : ""}`;
           bindTip(hit, tip);
           hit.addEventListener("mouseenter", () => highlightSeries(s.key));
@@ -1847,7 +1870,7 @@
       const axX = svgEl("text", { x: ml + pw / 2, y: H - 6, "text-anchor": "middle", class: "axt" }, svg);
       axX.textContent = "Management depth (d)";
       const axY = svgEl("text", { x: 15, y: mt + ph / 2, "text-anchor": "middle", class: "axt", transform: `rotate(-90 15 ${mt + ph / 2})` }, svg);
-      axY.textContent = !isTok ? "Pass rate" : "Total tokens";
+      axY.textContent = isTok ? "Total tokens" : isDstar ? "Module check completion" : "Pass rate";
 
       function highlightSeries(activeKey) {
         Object.entries(groupsByKey).forEach(([k, g]) => {
@@ -1898,6 +1921,68 @@
     const ptEl = $("#asym-pt");
     const capEl = $("#asym-cap");
     if (!host || !asymData) return;
+
+    function drawCrossMatrix() {
+      const cp = asymData.cross_provider_3x3;
+      if (!cp || !cp.matrix_3x3) { drawMatrix(); return; }
+      if (ptEl) ptEl.textContent = "Cross provider manager by worker allocation (d = 2)";
+      if (capEl) {
+        capEl.textContent = "Across 144 runs at d = 2, pairing Claude Sonnet 5.5 over Gemini 4 Helium reaches 87.5% pass rate for 9.2x lower cost than All Sonnet ($0.17 vs. $1.55), while placing GPT-5.4-mini above Sonnet 5.5 drops pass rate to 43.8%.";
+      }
+      const tiers = cp.tiers || [];
+      const rows = cp.matrix_3x3 || [];
+      const roleSub = { sonnet: "$4.80 / 1M tok", helium: "$0.35 / 1M tok", gpt54m: "$0.60 / 1M tok" };
+
+      const wrap = document.createElement("div");
+      wrap.className = "mx-wrap";
+
+      const corner = document.createElement("div");
+      corner.className = "mx-corner";
+      corner.innerHTML = `<span>Workers &rarr;</span><span>Manager &darr;</span>`;
+      wrap.appendChild(corner);
+
+      tiers.forEach((t) => {
+        const ch = document.createElement("div");
+        ch.className = "mx-col-head";
+        ch.innerHTML = `<span class="mx-m">${providerLogoHtml(t.org, 16)}${esc(t.name.replace("Claude ", ""))}</span><span class="mx-sub">${roleSub[t.key] || ""}</span>`;
+        wrap.appendChild(ch);
+      });
+
+      rows.forEach((r) => {
+        const m = r.manager;
+        const rh = document.createElement("div");
+        rh.className = "mx-row-head";
+        rh.innerHTML = `<span class="mx-m">${providerLogoHtml(m.org, 16)}${esc(m.name.replace("Claude ", ""))}</span>`;
+        wrap.appendChild(rh);
+
+        r.cells.forEach((c) => {
+          const cell = document.createElement("div");
+          if (c.pass_rate == null || !c.n) {
+            cell.className = "mx-cell tier-pending";
+            cell.innerHTML = `<div class="mx-rate">…</div>`;
+          } else {
+            const pct = c.pass_rate * 100;
+            const cls = pct >= 78 ? "tier-high" : pct >= 55 ? "tier-mid" : "tier-low";
+            cell.className = `mx-cell ${cls}`;
+            const costStr = c.avg_cost_usd != null ? `$${c.avg_cost_usd.toFixed(2)}/ep` : "";
+            cell.innerHTML = `
+              <div class="mx-rate">${fmtPct1(c.pass_rate)}</div>
+              <div class="mx-cost">${costStr}</div>
+            `;
+            const ci = c.wilson_ci95 || wilsonCI(c.pass_count, c.n);
+            const wName = tiers.find((x) => x.key === c.worker)?.name || c.worker;
+            bindTip(
+              cell,
+              `<b>${esc(m.name)} → ${esc(wName)}</b> (d = 2)<br>Combined pass: <b>${fmtPct1(c.pass_rate)}</b> (${c.pass_count}/${c.n})<br>Cooperative d = 2: <b>${fmtPct1(c.coop_rate)}</b> (${c.coop_k}/${c.coop_n})<br>Adversarial d = 2: <b>${fmtPct1(c.adv_rate)}</b> (${c.adv_k}/${c.adv_n})<br>95% Wilson CI: ${fmtPctClean(ci[0])} to ${fmtPctClean(ci[1])}<br>Mean tokens: <b>${Math.round((c.avg_tokens || 0) / 1000)}k</b> · Cost: <b>${costStr}</b>`
+            );
+          }
+          wrap.appendChild(cell);
+        });
+      });
+
+      host.innerHTML = "";
+      host.appendChild(wrap);
+    }
 
     function drawMatrix() {
       if (ptEl) ptEl.textContent = "Manager by worker allocation matrix (d = 1)";
@@ -2051,12 +2136,14 @@
       $$("button", seg).forEach((b) => {
         b.addEventListener("click", () => {
           $$("button", seg).forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false"));
-          if (b.dataset.v === "matrix") drawMatrix();
+          if (b.dataset.v === "cross") drawCrossMatrix();
+          else if (b.dataset.v === "matrix") drawMatrix();
           else drawD2Cost();
         });
       });
     }
-    drawMatrix();
+    if (asymData.cross_provider_3x3) drawCrossMatrix();
+    else drawMatrix();
   }
 
   // ── 6. MULTI-PROVIDER DEPTH 3 MITIGATION ABLATION (#c-mitigation) ─────────

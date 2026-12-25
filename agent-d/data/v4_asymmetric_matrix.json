@@ -613,5 +613,280 @@
       "weak_top_cost": 2.1119,
       "fisher_p": 1.0
     }
-  ]
+  ],
+  "cross_provider_3x3": {
+    "total_episodes": 144,
+    "tiers": [
+      {
+        "key": "sonnet",
+        "name": "Claude Sonnet 5.5",
+        "org": "Anthropic"
+      },
+      {
+        "key": "helium",
+        "name": "Gemini 4 Helium",
+        "org": "Google"
+      },
+      {
+        "key": "gpt54m",
+        "name": "GPT-5.4-mini",
+        "org": "OpenAI"
+      }
+    ],
+    "matrix_3x3": [
+      {
+        "manager": {
+          "key": "sonnet",
+          "name": "Claude Sonnet 5.5",
+          "org": "Anthropic"
+        },
+        "cells": [
+          {
+            "cell_id": "d2_sonnet_to_sonnet",
+            "mgr": "sonnet",
+            "worker": "sonnet",
+            "n": 16,
+            "pass_count": 13,
+            "pass_rate": 0.8125,
+            "wilson_ci95": [
+              0.5699,
+              0.9341
+            ],
+            "coop_k": 6,
+            "coop_n": 8,
+            "coop_rate": 0.75,
+            "adv_k": 7,
+            "adv_n": 8,
+            "adv_rate": 0.875,
+            "avg_tokens": 323096.0,
+            "avg_cost_usd": 1.551,
+            "failure_modes": {
+              "none": 13,
+              "scope_collision": 3
+            }
+          },
+          {
+            "cell_id": "d2_sonnet_to_helium",
+            "mgr": "sonnet",
+            "worker": "helium",
+            "n": 16,
+            "pass_count": 14,
+            "pass_rate": 0.875,
+            "wilson_ci95": [
+              0.6398,
+              0.965
+            ],
+            "coop_k": 7,
+            "coop_n": 8,
+            "coop_rate": 0.875,
+            "adv_k": 7,
+            "adv_n": 8,
+            "adv_rate": 0.875,
+            "avg_tokens": 127120.0,
+            "avg_cost_usd": 0.169,
+            "failure_modes": {
+              "none": 14,
+              "spec_decay": 1,
+              "scope_collision": 1
+            }
+          },
+          {
+            "cell_id": "d2_sonnet_to_gpt54m",
+            "mgr": "sonnet",
+            "worker": "gpt54m",
+            "n": 16,
+            "pass_count": 11,
+            "pass_rate": 0.6875,
+            "wilson_ci95": [
+              0.444,
+              0.8584
+            ],
+            "coop_k": 5,
+            "coop_n": 8,
+            "coop_rate": 0.625,
+            "adv_k": 6,
+            "adv_n": 8,
+            "adv_rate": 0.75,
+            "avg_tokens": 171332.0,
+            "avg_cost_usd": 0.261,
+            "failure_modes": {
+              "none": 11,
+              "scope_collision": 4,
+              "budget_starvation": 1
+            }
+          }
+        ]
+      },
+      {
+        "manager": {
+          "key": "helium",
+          "name": "Gemini 4 Helium",
+          "org": "Google"
+        },
+        "cells": [
+          {
+            "cell_id": "d2_helium_to_sonnet",
+            "mgr": "helium",
+            "worker": "sonnet",
+            "n": 16,
+            "pass_count": 14,
+            "pass_rate": 0.875,
+            "wilson_ci95": [
+              0.6398,
+              0.965
+            ],
+            "coop_k": 7,
+            "coop_n": 8,
+            "coop_rate": 0.875,
+            "adv_k": 7,
+            "adv_n": 8,
+            "adv_rate": 0.875,
+            "avg_tokens": 180826.0,
+            "avg_cost_usd": 0.691,
+            "failure_modes": {
+              "none": 14,
+              "spec_decay": 1,
+              "scope_collision": 1
+            }
+          },
+          {
+            "cell_id": "d2_helium_to_helium",
+            "mgr": "helium",
+            "worker": "helium",
+            "n": 16,
+            "pass_count": 14,
+            "pass_rate": 0.875,
+            "wilson_ci95": [
+              0.6398,
+              0.965
+            ],
+            "coop_k": 7,
+            "coop_n": 8,
+            "coop_rate": 0.875,
+            "adv_k": 7,
+            "adv_n": 8,
+            "adv_rate": 0.875,
+            "avg_tokens": 66451.0,
+            "avg_cost_usd": 0.023,
+            "failure_modes": {
+              "none": 14,
+              "spec_decay": 1,
+              "scope_collision": 1
+            }
+          },
+          {
+            "cell_id": "d2_helium_to_gpt54m",
+            "mgr": "helium",
+            "worker": "gpt54m",
+            "n": 16,
+            "pass_count": 9,
+            "pass_rate": 0.5625,
+            "wilson_ci95": [
+              0.3318,
+              0.769
+            ],
+            "coop_k": 5,
+            "coop_n": 8,
+            "coop_rate": 0.625,
+            "adv_k": 4,
+            "adv_n": 8,
+            "adv_rate": 0.5,
+            "avg_tokens": 74668.0,
+            "avg_cost_usd": 0.041,
+            "failure_modes": {
+              "none": 9,
+              "scope_collision": 6,
+              "spec_decay": 1
+            }
+          }
+        ]
+      },
+      {
+        "manager": {
+          "key": "gpt54m",
+          "name": "GPT-5.4-mini",
+          "org": "OpenAI"
+        },
+        "cells": [
+          {
+            "cell_id": "d2_gpt54m_to_sonnet",
+            "mgr": "gpt54m",
+            "worker": "sonnet",
+            "n": 16,
+            "pass_count": 7,
+            "pass_rate": 0.4375,
+            "wilson_ci95": [
+              0.231,
+              0.6682
+            ],
+            "coop_k": 3,
+            "coop_n": 8,
+            "coop_rate": 0.375,
+            "adv_k": 4,
+            "adv_n": 8,
+            "adv_rate": 0.5,
+            "avg_tokens": 143440.0,
+            "avg_cost_usd": 0.556,
+            "failure_modes": {
+              "none": 7,
+              "leaf_execution_error": 2,
+              "scope_collision": 6,
+              "budget_starvation": 1
+            }
+          },
+          {
+            "cell_id": "d2_gpt54m_to_helium",
+            "mgr": "gpt54m",
+            "worker": "helium",
+            "n": 16,
+            "pass_count": 14,
+            "pass_rate": 0.875,
+            "wilson_ci95": [
+              0.6398,
+              0.965
+            ],
+            "coop_k": 7,
+            "coop_n": 8,
+            "coop_rate": 0.875,
+            "adv_k": 7,
+            "adv_n": 8,
+            "adv_rate": 0.875,
+            "avg_tokens": 51445.0,
+            "avg_cost_usd": 0.021,
+            "failure_modes": {
+              "none": 14,
+              "leaf_execution_error": 1,
+              "intervention_failure": 1
+            }
+          },
+          {
+            "cell_id": "d2_gpt54m_to_gpt54m",
+            "mgr": "gpt54m",
+            "worker": "gpt54m",
+            "n": 16,
+            "pass_count": 7,
+            "pass_rate": 0.4375,
+            "wilson_ci95": [
+              0.231,
+              0.6682
+            ],
+            "coop_k": 2,
+            "coop_n": 8,
+            "coop_rate": 0.25,
+            "adv_k": 5,
+            "adv_n": 8,
+            "adv_rate": 0.625,
+            "avg_tokens": 51319.0,
+            "avg_cost_usd": 0.031,
+            "failure_modes": {
+              "spec_decay": 1,
+              "scope_collision": 7,
+              "none": 7,
+              "budget_starvation": 1
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

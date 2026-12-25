@@ -1888,5 +1888,470 @@
     "d3_n": 24,
     "d3_rate": 0.7917,
     "fisher_p": 1.0
-  }
+  },
+  "optimal_depth_12mod": {
+    "gemini4helium_mono12": {
+      "name": "Gemini 4 Helium",
+      "org": "Google",
+      "kind": "optimal_depth_12mod",
+      "by_depth": {
+        "0": {
+          "n": 132,
+          "pass_count": 117,
+          "pass_rate": 0.8864,
+          "wilson_ci95": [
+            0.821,
+            0.9299
+          ],
+          "episodes_n": 8,
+          "full_pass_count": 3,
+          "full_pass_rate": 0.375,
+          "full_pass_ci95": [
+            0.1368,
+            0.6943
+          ],
+          "avg_score": 0.8864,
+          "avg_tokens": 49951.0,
+          "sd_tokens": 4666.6,
+          "avg_nodes": 1.0,
+          "failure_modes": {
+            "budget_starvation": 5,
+            "none": 3
+          }
+        },
+        "1": {
+          "n": 132,
+          "pass_count": 132,
+          "pass_rate": 1.0,
+          "wilson_ci95": [
+            0.9717,
+            1.0
+          ],
+          "episodes_n": 8,
+          "full_pass_count": 8,
+          "full_pass_rate": 1.0,
+          "full_pass_ci95": [
+            0.6756,
+            1.0
+          ],
+          "avg_score": 1.0,
+          "avg_tokens": 80072.4,
+          "sd_tokens": 13094.0,
+          "avg_nodes": 3.0,
+          "failure_modes": {
+            "none": 8
+          }
+        },
+        "2": {
+          "n": 132,
+          "pass_count": 125,
+          "pass_rate": 0.947,
+          "wilson_ci95": [
+            0.8946,
+            0.9741
+          ],
+          "episodes_n": 8,
+          "full_pass_count": 4,
+          "full_pass_rate": 0.5,
+          "full_pass_ci95": [
+            0.2152,
+            0.7848
+          ],
+          "avg_score": 0.947,
+          "avg_tokens": 102685.0,
+          "sd_tokens": 18952.9,
+          "avg_nodes": 7.0,
+          "failure_modes": {
+            "none": 4,
+            "leaf_execution_error": 3,
+            "spec_decay": 1
+          }
+        },
+        "3": {
+          "n": 132,
+          "pass_count": 124,
+          "pass_rate": 0.9394,
+          "wilson_ci95": [
+            0.885,
+            0.969
+          ],
+          "episodes_n": 8,
+          "full_pass_count": 3,
+          "full_pass_rate": 0.375,
+          "full_pass_ci95": [
+            0.1368,
+            0.6943
+          ],
+          "avg_score": 0.9394,
+          "avg_tokens": 134962.9,
+          "sd_tokens": 6335.3,
+          "avg_nodes": 11.0,
+          "failure_modes": {
+            "none": 3,
+            "scope_collision": 2,
+            "leaf_execution_error": 3
+          }
+        },
+        "4": {
+          "n": 132,
+          "pass_count": 127,
+          "pass_rate": 0.9621,
+          "wilson_ci95": [
+            0.9144,
+            0.9837
+          ],
+          "episodes_n": 8,
+          "full_pass_count": 5,
+          "full_pass_rate": 0.625,
+          "full_pass_ci95": [
+            0.3057,
+            0.8632
+          ],
+          "avg_score": 0.9621,
+          "avg_tokens": 165334.6,
+          "sd_tokens": 10447.4,
+          "avg_nodes": 15.0,
+          "failure_modes": {
+            "none": 5,
+            "leaf_execution_error": 3
+          }
+        }
+      }
+    },
+    "haiku_mono12": {
+      "name": "Claude Haiku 5.5",
+      "org": "Anthropic",
+      "kind": "optimal_depth_12mod",
+      "by_depth": {
+        "0": {
+          "n": 132,
+          "pass_count": 85,
+          "pass_rate": 0.6439,
+          "wilson_ci95": [
+            0.5592,
+            0.7205
+          ],
+          "episodes_n": 8,
+          "full_pass_count": 1,
+          "full_pass_rate": 0.125,
+          "full_pass_ci95": [
+            0.0224,
+            0.4709
+          ],
+          "avg_score": 0.6439,
+          "avg_tokens": 82057.4,
+          "sd_tokens": 32150.4,
+          "avg_nodes": 1.0,
+          "failure_modes": {
+            "budget_starvation": 5,
+            "leaf_execution_error": 2,
+            "none": 1
+          }
+        },
+        "1": {
+          "n": 132,
+          "pass_count": 128,
+          "pass_rate": 0.9697,
+          "wilson_ci95": [
+            0.9247,
+            0.9882
+          ],
+          "episodes_n": 8,
+          "full_pass_count": 4,
+          "full_pass_rate": 0.5,
+          "full_pass_ci95": [
+            0.2152,
+            0.7848
+          ],
+          "avg_score": 0.9697,
+          "avg_tokens": 275101.0,
+          "sd_tokens": 77221.2,
+          "avg_nodes": 4.5,
+          "failure_modes": {
+            "none": 4,
+            "scope_collision": 1,
+            "budget_starvation": 3
+          }
+        },
+        "2": {
+          "n": 132,
+          "pass_count": 128,
+          "pass_rate": 0.9697,
+          "wilson_ci95": [
+            0.9247,
+            0.9882
+          ],
+          "episodes_n": 8,
+          "full_pass_count": 4,
+          "full_pass_rate": 0.5,
+          "full_pass_ci95": [
+            0.2152,
+            0.7848
+          ],
+          "avg_score": 0.9697,
+          "avg_tokens": 497351.6,
+          "sd_tokens": 121207.2,
+          "avg_nodes": 10.12,
+          "failure_modes": {
+            "none": 4,
+            "leaf_execution_error": 1,
+            "scope_collision": 1,
+            "budget_starvation": 1,
+            "spec_decay": 1
+          }
+        },
+        "3": {
+          "n": 132,
+          "pass_count": 105,
+          "pass_rate": 0.7955,
+          "wilson_ci95": [
+            0.7188,
+            0.8554
+          ],
+          "episodes_n": 8,
+          "full_pass_count": 3,
+          "full_pass_rate": 0.375,
+          "full_pass_ci95": [
+            0.1368,
+            0.6943
+          ],
+          "avg_score": 0.7955,
+          "avg_tokens": 700783.1,
+          "sd_tokens": 153127.8,
+          "avg_nodes": 20.5,
+          "failure_modes": {
+            "none": 3,
+            "scope_collision": 2,
+            "spec_decay": 3
+          }
+        },
+        "4": {
+          "n": 132,
+          "pass_count": 88,
+          "pass_rate": 0.6667,
+          "wilson_ci95": [
+            0.5825,
+            0.7414
+          ],
+          "episodes_n": 8,
+          "full_pass_count": 2,
+          "full_pass_rate": 0.25,
+          "full_pass_ci95": [
+            0.0715,
+            0.5907
+          ],
+          "avg_score": 0.6667,
+          "avg_tokens": 725586.0,
+          "sd_tokens": 57838.8,
+          "avg_nodes": 22.38,
+          "failure_modes": {
+            "scope_collision": 3,
+            "none": 2,
+            "spec_decay": 3
+          }
+        }
+      }
+    },
+    "gpt54mini_mono12": {
+      "name": "GPT-5.4-mini",
+      "org": "OpenAI",
+      "kind": "optimal_depth_12mod",
+      "by_depth": {
+        "0": {
+          "n": 133,
+          "pass_count": 111,
+          "pass_rate": 0.8346,
+          "wilson_ci95": [
+            0.7622,
+            0.8882
+          ],
+          "episodes_n": 8,
+          "full_pass_count": 1,
+          "full_pass_rate": 0.125,
+          "full_pass_ci95": [
+            0.0224,
+            0.4709
+          ],
+          "avg_score": 0.8346,
+          "avg_tokens": 38649.4,
+          "sd_tokens": 17385.2,
+          "avg_nodes": 1.0,
+          "failure_modes": {
+            "leaf_execution_error": 4,
+            "budget_starvation": 3,
+            "none": 1
+          }
+        },
+        "1": {
+          "n": 132,
+          "pass_count": 55,
+          "pass_rate": 0.4167,
+          "wilson_ci95": [
+            0.3361,
+            0.502
+          ],
+          "episodes_n": 8,
+          "full_pass_count": 0,
+          "full_pass_rate": 0.0,
+          "full_pass_ci95": [
+            0.0,
+            0.3244
+          ],
+          "avg_score": 0.4167,
+          "avg_tokens": 46422.9,
+          "sd_tokens": 8249.1,
+          "avg_nodes": 3.62,
+          "failure_modes": {
+            "leaf_execution_error": 2,
+            "budget_starvation": 5,
+            "scope_collision": 1
+          }
+        },
+        "2": {
+          "n": 132,
+          "pass_count": 62,
+          "pass_rate": 0.4697,
+          "wilson_ci95": [
+            0.3866,
+            0.5545
+          ],
+          "episodes_n": 8,
+          "full_pass_count": 0,
+          "full_pass_rate": 0.0,
+          "full_pass_ci95": [
+            0.0,
+            0.3244
+          ],
+          "avg_score": 0.4697,
+          "avg_tokens": 72779.0,
+          "sd_tokens": 22647.0,
+          "avg_nodes": 6.62,
+          "failure_modes": {
+            "spec_decay": 3,
+            "budget_starvation": 2,
+            "scope_collision": 3
+          }
+        },
+        "3": {
+          "n": 132,
+          "pass_count": 69,
+          "pass_rate": 0.5227,
+          "wilson_ci95": [
+            0.4381,
+            0.6061
+          ],
+          "episodes_n": 8,
+          "full_pass_count": 1,
+          "full_pass_rate": 0.125,
+          "full_pass_ci95": [
+            0.0224,
+            0.4709
+          ],
+          "avg_score": 0.5227,
+          "avg_tokens": 107982.9,
+          "sd_tokens": 42474.1,
+          "avg_nodes": 12.88,
+          "failure_modes": {
+            "spec_decay": 4,
+            "budget_starvation": 1,
+            "scope_collision": 2,
+            "none": 1
+          }
+        },
+        "4": {
+          "n": 132,
+          "pass_count": 58,
+          "pass_rate": 0.4394,
+          "wilson_ci95": [
+            0.3576,
+            0.5246
+          ],
+          "episodes_n": 8,
+          "full_pass_count": 0,
+          "full_pass_rate": 0.0,
+          "full_pass_ci95": [
+            0.0,
+            0.3244
+          ],
+          "avg_score": 0.4394,
+          "avg_tokens": 105163.6,
+          "sd_tokens": 56959.4,
+          "avg_nodes": 14.62,
+          "failure_modes": {
+            "scope_collision": 5,
+            "budget_starvation": 1,
+            "spec_decay": 2
+          }
+        }
+      }
+    }
+  },
+  "optimal_depth_12mod_pooled": {
+    "0": {
+      "checks_passed": 313,
+      "checks_total": 397,
+      "check_rate": 0.7884,
+      "check_ci95": [
+        0.7456,
+        0.8257
+      ],
+      "full_pass": 5,
+      "episodes_n": 24,
+      "full_rate": 0.2083
+    },
+    "1": {
+      "checks_passed": 315,
+      "checks_total": 396,
+      "check_rate": 0.7955,
+      "check_ci95": [
+        0.753,
+        0.8323
+      ],
+      "full_pass": 12,
+      "episodes_n": 24,
+      "full_rate": 0.5
+    },
+    "2": {
+      "checks_passed": 315,
+      "checks_total": 396,
+      "check_rate": 0.7955,
+      "check_ci95": [
+        0.753,
+        0.8323
+      ],
+      "full_pass": 8,
+      "episodes_n": 24,
+      "full_rate": 0.3333
+    },
+    "3": {
+      "checks_passed": 298,
+      "checks_total": 396,
+      "check_rate": 0.7525,
+      "check_ci95": [
+        0.7077,
+        0.7925
+      ],
+      "full_pass": 7,
+      "episodes_n": 24,
+      "full_rate": 0.2917
+    },
+    "4": {
+      "checks_passed": 273,
+      "checks_total": 396,
+      "check_rate": 0.6894,
+      "check_ci95": [
+        0.6422,
+        0.733
+      ],
+      "full_pass": 7,
+      "episodes_n": 24,
+      "full_rate": 0.2917
+    }
+  },
+  "optimal_depth_12mod_stats": {
+    "d2_vs_d0_fisher_p": 0.86117543,
+    "d2_vs_d4_fisher_p": 0.00083922
+  },
+  "total_optimal_depth_episodes": 120,
+  "total_optimal_depth_checks": 1981
 }

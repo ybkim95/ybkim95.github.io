@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Google+Sans+Code&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=44">
+<link rel="stylesheet" href="style.css?v=45">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -153,9 +153,10 @@
           <p class="pt" style="margin:0" id="depth-pt">Depth scaling across providers</p>
           <div class="seg" id="depth-mode" role="group" aria-label="Depth track">
             <button type="button" data-v="uni" aria-pressed="true">Unified API (n = 24)</button>
-            <button type="button" data-v="adv" aria-pressed="false">Native CLI</button>
+            <button type="button" data-v="dstar" aria-pressed="false">12 module d*</button>
             <button type="button" data-v="nat" aria-pressed="false">Live trees (n = 24)</button>
             <button type="button" data-v="swe" aria-pressed="false">SWE-bench</button>
+            <button type="button" data-v="adv" aria-pressed="false">Native CLI</button>
             <button type="button" data-v="tok" aria-pressed="false">Tokens</button>
           </div>
         </div>
@@ -169,7 +170,8 @@
         <div class="tools">
           <p class="pt" style="margin:0" id="asym-pt">Asymmetric model allocation</p>
           <div class="seg" id="asym-mode" role="group" aria-label="Allocation view">
-            <button type="button" data-v="matrix" aria-pressed="true">3 &times; 3 matrix (d = 1)</button>
+            <button type="button" data-v="cross" aria-pressed="true">Cross provider 3 &times; 3 (d = 2)</button>
+            <button type="button" data-v="matrix" aria-pressed="false">Within family 3 &times; 3 (d = 1)</button>
             <button type="button" data-v="d2" aria-pressed="false">Depth 2 cost leverage</button>
           </div>
         </div>
@@ -212,6 +214,6 @@
 
 <div class="tip" id="tip" role="tooltip"></div>
 <script src="logo.js?v=39" defer></script>
-<script src="app.js?v=44" defer></script>
+<script src="app.js?v=45" defer></script>
 </body>
 </html>

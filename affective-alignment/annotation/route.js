@@ -32,7 +32,7 @@
   let task = rawTask;
   if (!task || task === "decide") task = "advice-mixed";
   if (task === "rate") {
-    load("annotate.js?v=20");
+    load("annotate.js?v=21");
   } else if (CELLS.includes(task)) {
     window.AA_CELL = task;
     load("decide.js?v=18");

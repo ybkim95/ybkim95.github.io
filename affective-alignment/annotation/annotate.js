@@ -140,16 +140,17 @@ async function offline() {
 // on any failure fall back to the hash of the Prolific ID
 let picking = false;
 async function pickDeck(seed) {
-  const nd = DATA.decks.length, h = hash(seed);
+  const nd = DATA.decks.length;
   if (!FB || +Q.get("deck")) return 0;
   picking = true;
   try {
     const { D, db } = await late(sdk(), 8000); D.goOnline(db);
     const v = (await late(D.get(D.ref(db, "aa_ratings/deckfill")), 8000)).val() || {};
     const n = d => Object.keys(v[d] || {}).length;
-    let best = 1 + h % nd;
-    for (let i = 1; i < nd; i++) { const d = 1 + (h + i) % nd; if (n(d) < n(best)) best = d; }
-    return best;
+    // people who start at the same moment all see the same emptiest deck, so spread them at random over every deck near the bottom
+    const all = Array.from({ length: nd }, (_, i) => i + 1), lo = Math.min(...all.map(n));
+    const ok = all.filter(d => n(d) <= lo + 2);
+    return ok[Math.floor(Math.random() * ok.length)];
   } catch (e) { return 0; } finally { picking = false; offline(); }
 }
 const randomId = () => btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(18)))).replace(/\+/g, "-").replace(/\//g, "_");

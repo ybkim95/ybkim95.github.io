@@ -4,7 +4,7 @@
   topics: [Agents, Safety, Health]
   venue: Open-source environment
   year: 2026
-  authors: Health-CUA Team
+  authors: Yubin Kim, Chunjong Park, Samuel Schmidgall, David Dai, et al.
   summary: Health-CUA checks patient records across 355 clinical tasks. When agents reported success, a required order was still missing 7% to 32% of the time, depending on the model and interface.
   image: health-cua.webp
   duration: '2:37'

@@ -116,7 +116,9 @@ function flush() {
       const [p, v] = st.queue[0];
       try {
         const { D, db } = await late(sdk(), 15000);
-        if (!sent.has(p)) sent.set(p, D.set(D.ref(db, `aa_ratings/sessions/${st.sid}/${p}`), v));
+        D.goOnline(db);
+        // a path starting with "/" sits under aa_ratings itself (the deck claim); the rest under this session
+        if (!sent.has(p)) sent.set(p, D.set(D.ref(db, p[0] === "/" ? `aa_ratings${p}` : `aa_ratings/sessions/${st.sid}/${p}`), v));
         await late(sent.get(p), 10000);
       } catch (e) {
         if (!/permission/i.test(`${e.code} ${e.message}`)) {
@@ -127,8 +129,30 @@ function flush() {
       }
       st.queue.shift(); save(); k = 0;
     }
-  })().finally(() => { flushing = null; }));
+  })().finally(offline));
 }
+// hold a connection only while saving: the free database plan allows 100 at once
+async function offline() {
+  flushing = null;
+  if (fbp && !picking) { try { const { D, db } = await fbp; if (!flushing && !picking) D.goOffline(db); } catch (e) {} }
+}
+// balance the decks: take the deck with the fewest claims so far (aa_ratings/deckfill holds only random claim ids);
+// on any failure fall back to the hash of the Prolific ID
+let picking = false;
+async function pickDeck(seed) {
+  const nd = DATA.decks.length, h = hash(seed);
+  if (!FB || +Q.get("deck")) return 0;
+  picking = true;
+  try {
+    const { D, db } = await late(sdk(), 8000); D.goOnline(db);
+    const v = (await late(D.get(D.ref(db, "aa_ratings/deckfill")), 8000)).val() || {};
+    const n = d => Object.keys(v[d] || {}).length;
+    let best = 1 + h % nd;
+    for (let i = 1; i < nd; i++) { const d = 1 + (h + i) % nd; if (n(d) < n(best)) best = d; }
+    return best;
+  } catch (e) { return 0; } finally { picking = false; offline(); }
+}
+const randomId = () => btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(18)))).replace(/\+/g, "-").replace(/\//g, "_");
 addEventListener("beforeunload", e => { if (FB && st && st.queue && st.queue.length) e.preventDefault(); });
 
 function show(id) {
@@ -139,7 +163,7 @@ function show(id) {
 }
 function progress() {
   const total = st && st.order ? st.order.length + (st.pairs || []).length : 0, done = st ? st.answers.length + st.checks.length + (st.judge || []).length : 0;
-  $("#count").textContent = st && st.stage === "items" ? `Text ${Math.min(done + 1, total)} of ${total}` : "";
+  $("#count").textContent = st && st.stage === "items" ? `Screen ${Math.min(done + 1, total)} of ${total}` : "";
   $("#fill").style.width = total ? `${(done / total) * 100}%` : "0";
 }
 
@@ -276,15 +300,15 @@ $("#next").onclick = () => {
   save(); nextItem();
 };
 
-function buildSessionState(pidSeed) {
+function buildSessionState(pidSeed, picked) {
   const nd = DATA.decks.length;
-  const deck = Math.min(Math.max(+Q.get("deck") || (pidSeed ? hash(pidSeed) % nd + 1 : Math.floor(Math.random() * nd) + 1), 1), nd);
+  const deck = Math.min(Math.max(+Q.get("deck") || picked || (pidSeed ? hash(pidSeed) % nd + 1 : Math.floor(Math.random() * nd) + 1), 1), nd);
   const items = DATA.decks[deck - 1];
   const order = shuffle(items.map((_, i) => i), hash(pidSeed || String(Date.now())));
   const pos = [Math.round(order.length * 0.3), Math.round(order.length * 0.7) + 1];
   for (const p of pos) order.splice(p, 0, "check");
   return {
-    study: STUDY, version: CFG.version, deck, pid: pidSeed || "", study_id: SID, session_id: SES, stage: "consent",
+    picked: !!picked && !+Q.get("deck"), study: STUDY, version: CFG.version, deck, pid: pidSeed || "", study_id: SID, session_id: SES, stage: "consent",
     started: new Date().toISOString(), items, order, answers: [], checks: [], about: {}, queue: [],
     feelings: shuffle(FEELINGS.map(f => f[0]), hash(pidSeed || String(Date.now())) + 1),
     ...judgePlan(pidSeed || String(Date.now())),
@@ -300,7 +324,8 @@ async function start() {
     try { PAIRS = await (await fetch("data/pairs_preview.json")).json(); } catch (e) {}
   }
   if (!st || st.version !== CFG.version || (FB && !st.sid && st.stage !== "consent")) {
-    st = buildSessionState(URL_PID || savedPid);
+    // the deck is picked before consent, so the consent text matches the kind of texts the person will see
+    st = buildSessionState(URL_PID || savedPid, await pickDeck(URL_PID || savedPid || String(Date.now())));
     save();
   }
   if (FB && st.queue && st.queue.length) flush();
@@ -329,7 +354,7 @@ function intro() {
     `<div class="ex-row"><p>“${esc(t)}”</p><span>${v}</span><span>${a}</span></div>`).join("");
   show("s-intro");
 }
-$("#agree").onclick = () => {
+$("#agree").onclick = async () => {
   const pidIn = $("#c-pid"), err = $("#c-pid-err");
   const entered = clean(pidIn ? pidIn.value : "");
   if (!PREVIEW && entered.length < 8) {
@@ -341,17 +366,22 @@ $("#agree").onclick = () => {
   const finalPid = PREVIEW ? (entered || "preview") : entered;
   // Lock deterministic deck/order/feelings to the confirmed Prolific ID before writing start
   if (!st.sid) {
-    st = buildSessionState(finalPid);
+    $("#agree").disabled = true;
+    const picked = st.picked ? st.deck : await pickDeck(finalPid);
+    $("#agree").disabled = false;
+    if (st.sid) return;  // a second click while the deck was being picked
+    st = buildSessionState(finalPid, picked);
     KEY = `aa-annot-v2-${USE_PAIRS ? "pairs-" : ""}${PREVIEW ? "preview" : finalPid}`;
     if (!PREVIEW) { try { localStorage.setItem(ACTIVE_KEY, finalPid); } catch (e) {} }
   }
   st.stage = "intro"; st.consent_at = new Date().toISOString();
   if (FB) {
-    st.sid = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(18)))).replace(/\+/g, "-").replace(/\//g, "_"); st.queue = [];
+    st.sid = randomId(); st.queue = [];
     const startObj = { study: STUDY, version: CFG.version, deck: st.deck, pid: clean(st.pid), studyId: clean(SID), sessionId: clean(SES),
       order: st.order.map(o => o === "check" ? o : st.items[o].id), feelings: st.feelings, consentAt: NOW };
     if (st.pairs && st.pairs.length) { startObj.pairs = st.pairs; startObj.first = st.first; }
     put("start", startObj);
+    if (!+Q.get("deck")) put(`/deckfill/${st.deck}/${randomId()}`, true);
   }
   save(); intro();
 };

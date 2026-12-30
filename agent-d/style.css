@@ -810,6 +810,207 @@ code, pre { font-family: var(--mono); }
 .ws-meter i.fail { background: var(--red); }
 .ws-meter i.amber { background: var(--amber); }
 
+/* ── Interactive Human @ d Fleet Arena (#try) ───────────────────────────── */
+[hidden] { display: none !important; }
+.try-stage {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding: 20px;
+}
+.try-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.try-telemetry {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.try-stat {
+  font: 500 .78rem/1 var(--mono);
+  color: var(--ink2);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.try-mid-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  font-size: .83rem;
+  color: var(--ink2);
+}
+.try-mid-banner b { color: var(--ink); font-weight: 550; }
+.try-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.wt-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: border-color .22s, box-shadow .22s;
+}
+.wt-card.choice-merge { border-color: color-mix(in srgb, var(--green) 48%, var(--line)); }
+.wt-card.choice-reset { border-color: color-mix(in srgb, var(--amber) 55%, var(--line)); }
+.wt-card.judged-ok { border-color: var(--green); }
+.wt-card.judged-bad { border-color: var(--red); }
+.wt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.wt-branch {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 550 .82rem/1.2 var(--mono);
+  color: var(--ink);
+}
+.wt-pill {
+  font: 500 .7rem/1 var(--mono);
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--green) 13%, var(--panel));
+  color: var(--green);
+  white-space: nowrap;
+}
+.wt-pill.running {
+  background: var(--soft);
+  color: var(--ink3);
+}
+.wt-spec {
+  font-size: .8rem;
+  line-height: 1.42;
+  color: var(--ink2);
+}
+.wt-report {
+  font: 400 .75rem/1.4 var(--mono);
+  color: var(--ink3);
+  background: var(--soft);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.wt-diff-btn {
+  align-self: flex-start;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink2);
+  font: 500 .75rem/1 var(--sans);
+  padding: 6px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color .18s, color .18s;
+}
+.wt-diff-btn:hover { border-color: var(--axis); color: var(--ink); }
+.wt-diff {
+  margin: 0;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: var(--soft);
+  border: 1px solid var(--grid);
+  font: 400 .72rem/1.48 var(--mono);
+  color: var(--ink2);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.wt-diff .d-add { color: var(--green); }
+.wt-diff .d-del { color: var(--red); }
+.wt-diff .d-hdr { color: var(--ink3); }
+.wt-btns {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  padding-top: 4px;
+}
+.wt-act {
+  height: 33px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink2);
+  font: 500 .78rem/1 var(--sans);
+  cursor: pointer;
+  transition: background .18s, color .18s, border-color .18s;
+}
+.wt-act:hover { border-color: var(--axis); color: var(--ink); }
+.wt-act.on-merge {
+  background: color-mix(in srgb, var(--green) 15%, var(--panel));
+  border-color: color-mix(in srgb, var(--green) 52%, var(--line));
+  color: var(--green);
+  font-weight: 600;
+}
+.wt-act.on-reset {
+  background: color-mix(in srgb, var(--amber) 16%, var(--panel));
+  border-color: color-mix(in srgb, var(--amber) 55%, var(--line));
+  color: var(--amber);
+  font-weight: 600;
+}
+.wt-note {
+  font-size: .75rem;
+  line-height: 1.38;
+  padding-top: 4px;
+  color: var(--ink2);
+}
+.wt-note.ok { color: var(--green); }
+.wt-note.bad { color: var(--red); }
+.try-foot {
+  margin-top: 14px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.try-verdict {
+  font-size: .85rem;
+  color: var(--ink2);
+  line-height: 1.45;
+}
+.try-verdict b { color: var(--ink); font-weight: 600; }
+.try-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.try-actions .btn { height: 36px; padding: 0 16px; font-size: .84rem; }
+tr.human-row td {
+  background: color-mix(in srgb, var(--blue) 9%, var(--panel));
+}
+.human-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bg);
+  font: 600 .68rem/1 var(--sans);
+  flex-shrink: 0;
+}
+
 /* ── Clean Leaderboard Table ────────────────────────────────────────────── */
 .tbl-panel { padding: 8px 10px 6px; overflow-x: auto; }
 .tbl {
@@ -1154,6 +1355,7 @@ footer {
   .top { padding: 10px 16px; }
   .top nav a { padding: 6px 8px; font-size: .82rem; }
   .ws-grid { grid-template-columns: 1fr; }
+  .try-grid { grid-template-columns: 1fr; }
   .ws-branches { grid-template-columns: 1fr; }
   .ws-row.indent-2 { margin-left: 20px; }
   .ws-row.indent-3 { margin-left: 30px; }

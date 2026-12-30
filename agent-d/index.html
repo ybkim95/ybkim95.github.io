@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Google+Sans+Code&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=45">
+<link rel="stylesheet" href="style.css?v=46">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -35,6 +35,7 @@
   </a>
   <nav aria-label="Sections">
     <a href="#demo">Demo</a>
+    <a href="#try">Try</a>
     <a href="#leaderboard">Leaderboard</a>
     <a href="#findings">Findings</a>
     <a href="#cite">Cite</a>
@@ -51,6 +52,7 @@
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>
         Demo video
       </button>
+      <a class="btn" href="#try">Try as manager</a>
       <a class="btn" href="#leaderboard">Leaderboard</a>
     </div>
   </section>
@@ -111,12 +113,40 @@
     </div>
   </section>
 
+  <!-- ── Interactive Human @ d Fleet Arena (#try) ───────────────────────── -->
+  <section id="try" class="sec">
+    <h2 class="k">Try as manager</h2>
+    <div class="try-stage" id="try-stage">
+      <div class="try-bar">
+        <div class="seg" id="try-rounds" role="tablist" aria-label="Challenge round"></div>
+        <div class="try-telemetry">
+          <span class="try-stat" id="try-clock">00:00</span>
+          <span class="try-stat" id="try-diffs">0 diffs</span>
+          <button class="radial-speed" type="button" id="try-reset">Reset</button>
+        </div>
+      </div>
+
+      <div class="try-mid-banner" id="try-mid-banner" hidden></div>
+      <div class="try-grid" id="try-grid"></div>
+
+      <div class="try-foot">
+        <div class="try-verdict" id="try-verdict">Inspect git diffs or merge directly across all three concurrent Antigravity worktrees.</div>
+        <div class="try-actions">
+          <button class="btn primary try-submit" type="button" id="try-submit">Verify main</button>
+          <button class="btn try-next" type="button" id="try-next" hidden>Next round</button>
+          <a class="btn try-lb-link" href="#leaderboard" id="try-lb-link" hidden>View your rank</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ── Leaderboard ─────────────────────────────────────────────────────── -->
   <section id="leaderboard" class="sec">
     <h2 class="k">Leaderboard</h2>
     <div class="tools">
       <div class="seg" id="lb-track" role="tablist" aria-label="Suite">
         <button type="button" role="tab" data-track="hard" aria-selected="true">Adversarial (d = 0 to 3)</button>
+        <button type="button" role="tab" data-track="fleet" aria-selected="false">Async fleet</button>
         <button type="button" role="tab" data-track="live" aria-selected="false">Live trees (d = 0 to 4)</button>
         <button type="button" role="tab" data-track="unified" aria-selected="false">Unified API (d = 1 to 4)</button>
         <button type="button" role="tab" data-track="swe" aria-selected="false">SWE-bench (d = 0 to 3)</button>
@@ -214,6 +244,6 @@
 
 <div class="tip" id="tip" role="tooltip"></div>
 <script src="logo.js?v=39" defer></script>
-<script src="app.js?v=45" defer></script>
+<script src="app.js?v=46" defer></script>
 </body>
 </html>

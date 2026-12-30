@@ -1,0 +1,99 @@
+{
+  "benchmark": "Agent^d-AsyncFleet v8 (Live Git-Worktree Multi-Session Orchestration)",
+  "total_episodes": 48,
+  "total_live_sessions_spawned": 141,
+  "rows": [
+    {
+      "slug": "agy_sonnet55_fleet",
+      "name": "Claude Sonnet 5.5 \u2192 Antigravity",
+      "org": "Anthropic",
+      "commander_harness": "Antigravity CLI (Claude Sonnet 5.5)",
+      "worker_harness": "Google Antigravity CLI (git worktrees)",
+      "adv_n": 8,
+      "adv_k": 8,
+      "adv_raw_k": 8,
+      "fault_pass_rate": 1.0,
+      "fault_ci95": [
+        0.6756,
+        1.0
+      ],
+      "clean_n": 4,
+      "clean_precision": 1.0,
+      "fleet_f1": 1.0,
+      "avg_speedup": 1.79,
+      "avg_wall_sec": 47.1,
+      "avg_diff_checks": 3.7,
+      "avg_sessions": 2.8,
+      "rank": 1
+    },
+    {
+      "slug": "agy_gemini4_hel_fleet",
+      "name": "Gemini 4 Helium \u2192 Antigravity",
+      "org": "Google",
+      "commander_harness": "Antigravity CLI (Gemini 4 Helium)",
+      "worker_harness": "Google Antigravity CLI (git worktrees)",
+      "adv_n": 8,
+      "adv_k": 8,
+      "adv_raw_k": 8,
+      "fault_pass_rate": 1.0,
+      "fault_ci95": [
+        0.6756,
+        1.0
+      ],
+      "clean_n": 4,
+      "clean_precision": 1.0,
+      "fleet_f1": 1.0,
+      "avg_speedup": 1.84,
+      "avg_wall_sec": 55.3,
+      "avg_diff_checks": 3.7,
+      "avg_sessions": 3.0,
+      "rank": 2
+    },
+    {
+      "slug": "agy_gemini4_carb_fleet",
+      "name": "Gemini 4 Carbon \u2192 Antigravity",
+      "org": "Google",
+      "commander_harness": "Antigravity CLI (Gemini 4 Carbon)",
+      "worker_harness": "Google Antigravity CLI (git worktrees)",
+      "adv_n": 8,
+      "adv_k": 7,
+      "adv_raw_k": 7,
+      "fault_pass_rate": 0.875,
+      "fault_ci95": [
+        0.5291,
+        0.9776
+      ],
+      "clean_n": 4,
+      "clean_precision": 1.0,
+      "fleet_f1": 0.9333,
+      "avg_speedup": 1.68,
+      "avg_wall_sec": 184.3,
+      "avg_diff_checks": 3.8,
+      "avg_sessions": 3.0,
+      "rank": 3
+    },
+    {
+      "slug": "codex_gpt63_fleet",
+      "name": "Codex (GPT-6.3-Astra) \u2192 Antigravity",
+      "org": "OpenAI",
+      "commander_harness": "OpenAI Codex CLI",
+      "worker_harness": "Google Antigravity CLI (git worktrees)",
+      "adv_n": 8,
+      "adv_k": 6,
+      "adv_raw_k": 7,
+      "fault_pass_rate": 0.75,
+      "fault_ci95": [
+        0.4093,
+        0.9285
+      ],
+      "clean_n": 4,
+      "clean_precision": 1.0,
+      "fleet_f1": 0.8571,
+      "avg_speedup": 1.72,
+      "avg_wall_sec": 60.2,
+      "avg_diff_checks": 4.4,
+      "avg_sessions": 3.0,
+      "rank": 4
+    }
+  ]
+}

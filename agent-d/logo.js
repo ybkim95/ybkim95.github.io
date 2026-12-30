@@ -141,7 +141,10 @@
     `rgba(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])},${clamp01(a).toFixed(4)})`;
 
   function isDarkMode() {
-    if (typeof document !== "undefined" && document.documentElement.dataset.theme === "dark") return true;
+    if (typeof document !== "undefined") {
+      if (document.documentElement.dataset.theme === "dark") return true;
+      if (document.documentElement.dataset.theme === "light") return false;
+    }
     return !!(typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
   }
 
@@ -913,6 +916,10 @@
     rafId = requestAnimationFrame(loop);
 
     return {
+      seek(tSec) {
+        cancelAnimationFrame(rafId);
+        renderFrame(tSec);
+      },
       stop() {
         cancelAnimationFrame(rafId);
         if (io) io.disconnect();

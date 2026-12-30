@@ -23,7 +23,8 @@
           "failure_modes": {
             "none": 21,
             "leaf_execution_error": 3
-          }
+          },
+          "avg_cost_usd": 0.0312
         },
         "1": {
           "n": 24,
@@ -42,7 +43,8 @@
             "none": 20,
             "leaf_execution_error": 3,
             "scope_collision": 1
-          }
+          },
+          "avg_cost_usd": 0.1345
         },
         "2": {
           "n": 24,
@@ -61,7 +63,8 @@
             "none": 17,
             "scope_collision": 4,
             "spec_decay": 3
-          }
+          },
+          "avg_cost_usd": 0.6196
         },
         "3": {
           "n": 24,
@@ -80,7 +83,8 @@
             "none": 13,
             "spec_decay": 5,
             "scope_collision": 6
-          }
+          },
+          "avg_cost_usd": 1.0003
         },
         "4": {
           "n": 24,
@@ -99,7 +103,8 @@
             "spec_decay": 8,
             "none": 7,
             "scope_collision": 9
-          }
+          },
+          "avg_cost_usd": 0.8706
         }
       }
     },
@@ -199,7 +204,8 @@
           "failure_modes": {
             "none": 4,
             "scope_collision": 4
-          }
+          },
+          "avg_cost_usd": 3.8085
         }
       }
     },
@@ -521,7 +527,8 @@
           "failure_modes": {
             "none": 19,
             "leaf_execution_error": 5
-          }
+          },
+          "avg_cost_usd": 0.0068
         },
         "1": {
           "n": 24,
@@ -541,7 +548,8 @@
             "leaf_execution_error": 1,
             "scope_collision": 1,
             "budget_starvation": 2
-          }
+          },
+          "avg_cost_usd": 0.0176
         },
         "2": {
           "n": 24,
@@ -561,7 +569,8 @@
             "scope_collision": 9,
             "none": 11,
             "budget_starvation": 3
-          }
+          },
+          "avg_cost_usd": 0.0315
         },
         "3": {
           "n": 24,
@@ -580,7 +589,8 @@
             "scope_collision": 11,
             "none": 10,
             "spec_decay": 3
-          }
+          },
+          "avg_cost_usd": 0.0446
         },
         "4": {
           "n": 24,
@@ -600,7 +610,8 @@
             "scope_collision": 6,
             "none": 15,
             "budget_starvation": 1
-          }
+          },
+          "avg_cost_usd": 0.058
         }
       }
     },
@@ -625,7 +636,8 @@
           "failure_modes": {
             "none": 21,
             "leaf_execution_error": 3
-          }
+          },
+          "avg_cost_usd": 0.005
         },
         "1": {
           "n": 24,
@@ -644,7 +656,8 @@
             "none": 22,
             "scope_collision": 1,
             "leaf_execution_error": 1
-          }
+          },
+          "avg_cost_usd": 0.0133
         },
         "2": {
           "n": 24,
@@ -662,7 +675,8 @@
           "failure_modes": {
             "none": 23,
             "spec_decay": 1
-          }
+          },
+          "avg_cost_usd": 0.0215
         },
         "3": {
           "n": 21,
@@ -680,7 +694,8 @@
           "failure_modes": {
             "none": 18,
             "spec_decay": 3
-          }
+          },
+          "avg_cost_usd": 0.0311
         },
         "4": {
           "n": 21,
@@ -698,7 +713,8 @@
           "failure_modes": {
             "none": 20,
             "spec_decay": 1
-          }
+          },
+          "avg_cost_usd": 0.0453
         }
       }
     }
@@ -2353,5 +2369,192 @@
     "d2_vs_d4_fisher_p": 0.00083922
   },
   "total_optimal_depth_episodes": 120,
-  "total_optimal_depth_checks": 1981
+  "total_optimal_depth_checks": 1981,
+  "async_fleet_multidepth": {
+    "agy_sonnet55_fleet": {
+      "name": "Claude Sonnet 5.5 \u2192 Antigravity",
+      "org": "Anthropic",
+      "by_depth": {
+        "0": {
+          "n": 8,
+          "pass_count": 7,
+          "pass_rate": 0.875,
+          "wilson_ci95": [
+            0.5291,
+            0.9776
+          ],
+          "avg_wall_sec": 13.6
+        },
+        "1": {
+          "n": 8,
+          "pass_count": 8,
+          "pass_rate": 1.0,
+          "wilson_ci95": [
+            0.6756,
+            1.0
+          ],
+          "avg_wall_sec": 51.6
+        },
+        "2": {
+          "n": 8,
+          "pass_count": 4,
+          "pass_rate": 0.5,
+          "wilson_ci95": [
+            0.2152,
+            0.7848
+          ],
+          "avg_wall_sec": 37.6
+        },
+        "3": {
+          "n": 8,
+          "pass_count": 5,
+          "pass_rate": 0.625,
+          "wilson_ci95": [
+            0.3057,
+            0.8632
+          ],
+          "avg_wall_sec": 47.6
+        }
+      }
+    },
+    "agy_gemini4_hel_fleet": {
+      "name": "Gemini 4 Helium \u2192 Antigravity",
+      "org": "Google",
+      "by_depth": {
+        "0": {
+          "n": 8,
+          "pass_count": 8,
+          "pass_rate": 1.0,
+          "wilson_ci95": [
+            0.6756,
+            1.0
+          ],
+          "avg_wall_sec": 26.5
+        },
+        "1": {
+          "n": 8,
+          "pass_count": 8,
+          "pass_rate": 1.0,
+          "wilson_ci95": [
+            0.6756,
+            1.0
+          ],
+          "avg_wall_sec": 52.4
+        },
+        "2": {
+          "n": 8,
+          "pass_count": 7,
+          "pass_rate": 0.875,
+          "wilson_ci95": [
+            0.5291,
+            0.9776
+          ],
+          "avg_wall_sec": 60.6
+        },
+        "3": {
+          "n": 8,
+          "pass_count": 8,
+          "pass_rate": 1.0,
+          "wilson_ci95": [
+            0.6756,
+            1.0
+          ],
+          "avg_wall_sec": 65.3
+        }
+      }
+    },
+    "codex_gpt63_fleet": {
+      "name": "Codex (GPT-6.3-Astra) \u2192 Antigravity",
+      "org": "OpenAI",
+      "by_depth": {
+        "0": {
+          "n": 8,
+          "pass_count": 7,
+          "pass_rate": 0.875,
+          "wilson_ci95": [
+            0.5291,
+            0.9776
+          ],
+          "avg_wall_sec": 31.7
+        },
+        "1": {
+          "n": 8,
+          "pass_count": 8,
+          "pass_rate": 1.0,
+          "wilson_ci95": [
+            0.6756,
+            1.0
+          ],
+          "avg_wall_sec": 52.2
+        },
+        "2": {
+          "n": 8,
+          "pass_count": 4,
+          "pass_rate": 0.5,
+          "wilson_ci95": [
+            0.2152,
+            0.7848
+          ],
+          "avg_wall_sec": 63.6
+        },
+        "3": {
+          "n": 8,
+          "pass_count": 6,
+          "pass_rate": 0.75,
+          "wilson_ci95": [
+            0.4093,
+            0.9285
+          ],
+          "avg_wall_sec": 59.3
+        }
+      }
+    },
+    "agy_gemini4_carb_fleet": {
+      "name": "Gemini 4 Carbon \u2192 Antigravity",
+      "org": "Google",
+      "by_depth": {
+        "0": {
+          "n": 8,
+          "pass_count": 3,
+          "pass_rate": 0.375,
+          "wilson_ci95": [
+            0.1368,
+            0.6943
+          ],
+          "avg_wall_sec": 166.5
+        },
+        "1": {
+          "n": 8,
+          "pass_count": 5,
+          "pass_rate": 0.625,
+          "wilson_ci95": [
+            0.3057,
+            0.8632
+          ],
+          "avg_wall_sec": 159.3
+        },
+        "2": {
+          "n": 8,
+          "pass_count": 4,
+          "pass_rate": 0.5,
+          "wilson_ci95": [
+            0.2152,
+            0.7848
+          ],
+          "avg_wall_sec": 179.5
+        },
+        "3": {
+          "n": 8,
+          "pass_count": 5,
+          "pass_rate": 0.625,
+          "wilson_ci95": [
+            0.3057,
+            0.8632
+          ],
+          "avg_wall_sec": 214.7
+        }
+      }
+    }
+  },
+  "total_async_fleet_episodes": 144
 }

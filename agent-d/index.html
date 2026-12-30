@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,300..700&family=Google+Sans+Code&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=46">
+<link rel="stylesheet" href="style.css?v=47">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -40,6 +40,10 @@
     <a href="#findings">Findings</a>
     <a href="#cite">Cite</a>
   </nav>
+  <button class="theme-btn" type="button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light and dark theme">
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.4M12 19.6V22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M2 12h2.4M19.6 12H22M4.9 19.1l1.7-1.7M17.4 6.6l1.7-1.7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+  </button>
 </header>
 
 <main id="main">
@@ -126,11 +130,13 @@
         </div>
       </div>
 
+      <p class="try-brief" id="try-brief">Three parallel Antigravity git worktrees report green smoke tests. Open each diff below, set any broken branch to Reset &amp; rerun, then click Verify main.</p>
       <div class="try-mid-banner" id="try-mid-banner" hidden></div>
       <div class="try-grid" id="try-grid"></div>
+      <div class="try-drawer" id="try-drawer" hidden></div>
 
       <div class="try-foot">
-        <div class="try-verdict" id="try-verdict">Inspect git diffs or merge directly across all three concurrent Antigravity worktrees.</div>
+        <div class="try-verdict" id="try-verdict">Ready to verify main branch integration.</div>
         <div class="try-actions">
           <button class="btn primary try-submit" type="button" id="try-submit">Verify main</button>
           <button class="btn try-next" type="button" id="try-next" hidden>Next round</button>
@@ -146,7 +152,7 @@
     <div class="tools">
       <div class="seg" id="lb-track" role="tablist" aria-label="Suite">
         <button type="button" role="tab" data-track="hard" aria-selected="true">Adversarial (d = 0 to 3)</button>
-        <button type="button" role="tab" data-track="fleet" aria-selected="false">Async fleet</button>
+        <button type="button" role="tab" data-track="fleet" aria-selected="false">Async fleet (d = 0 to 3)</button>
         <button type="button" role="tab" data-track="live" aria-selected="false">Live trees (d = 0 to 4)</button>
         <button type="button" role="tab" data-track="unified" aria-selected="false">Unified API (d = 1 to 4)</button>
         <button type="button" role="tab" data-track="swe" aria-selected="false">SWE-bench (d = 0 to 3)</button>
@@ -165,8 +171,8 @@
       <div class="tools">
         <p class="pt" style="margin:0" id="pareto-pt">Solo coding vs. management</p>
         <div class="seg" id="pareto-mode" role="group" aria-label="Scatter view">
-          <button type="button" data-v="solo" aria-pressed="true">Solo vs. F1</button>
-          <button type="button" data-v="pareto" aria-pressed="false">Precision vs. Pass</button>
+          <button type="button" id="pareto-btn-a" data-v="solo" aria-pressed="true">Solo vs. F1</button>
+          <button type="button" id="pareto-btn-b" data-v="pareto" aria-pressed="false">Precision vs. Pass</button>
         </div>
       </div>
       <div class="viz" id="c-pareto" role="img" aria-label="Solo coding versus supervisory management performance by model"></div>
@@ -183,6 +189,7 @@
           <p class="pt" style="margin:0" id="depth-pt">Depth scaling across providers</p>
           <div class="seg" id="depth-mode" role="group" aria-label="Depth track">
             <button type="button" data-v="uni" aria-pressed="true">Unified API (n = 24)</button>
+            <button type="button" data-v="fleet" aria-pressed="false">Async fleet</button>
             <button type="button" data-v="dstar" aria-pressed="false">12 module d*</button>
             <button type="button" data-v="nat" aria-pressed="false">Live trees (n = 24)</button>
             <button type="button" data-v="swe" aria-pressed="false">SWE-bench</button>
@@ -201,7 +208,7 @@
           <p class="pt" style="margin:0" id="asym-pt">Asymmetric model allocation</p>
           <div class="seg" id="asym-mode" role="group" aria-label="Allocation view">
             <button type="button" data-v="cross" aria-pressed="true">Cross provider 3 &times; 3 (d = 2)</button>
-            <button type="button" data-v="matrix" aria-pressed="false">Within family 3 &times; 3 (d = 1)</button>
+            <button type="button" data-v="matrix" aria-pressed="false">Frontier vs. local 3 &times; 3 (d = 1)</button>
             <button type="button" data-v="d2" aria-pressed="false">Depth 2 cost leverage</button>
           </div>
         </div>
@@ -239,11 +246,11 @@
 
 <dialog id="video-modal" aria-label="Demo video">
   <button class="close" type="button" aria-label="Close">&times;</button>
-  <video id="demo-video" controls playsinline preload="none" poster="assets/video/demo-poster.jpg?v=14" data-src="assets/video/demo.mp4?v=14" width="1920" height="1080"></video>
+  <video id="demo-video" controls playsinline preload="none" poster="assets/video/demo-poster.jpg?v=47" data-src="assets/video/demo.mp4?v=47" width="1920" height="1080"></video>
 </dialog>
 
 <div class="tip" id="tip" role="tooltip"></div>
-<script src="logo.js?v=39" defer></script>
-<script src="app.js?v=46" defer></script>
+<script src="logo.js?v=47" defer></script>
+<script src="app.js?v=47" defer></script>
 </body>
 </html>
